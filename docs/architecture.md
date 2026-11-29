@@ -26,11 +26,15 @@ Workplace guidance is implemented as Markdown instructions and conditional refer
 
 The host supplies the language model, web access and account permissions. Skills do not implement those services. English is a plugin package around one independently installable skill and its local scripts; it currently has no MCP service, backend or mobile app.
 
+## Agent handoff
+
+[Agent Handoff](../skills/skilldock-agent-handoff/SKILL.md) saves a concise project checkpoint and resumes it in another conversation, including within the same AI app. Project entry instructions and README workflow pointers determine the records to use. Partial workflows receive only missing continuation context; inaccessible records and unresolved conflicting authorities do not trigger a competing default. Existing task, queue and review records keep their project-defined ownership and authority; short relay prompts point to them. Projects without such a workflow use a selected private `handoff.md` snapshot, with previous revisions preserved separately and optional named topics. Each conversation retains its last-read baseline so an old chat does not silently restore a superseded decision. File-editing rules detect observed stale changes and preserve divergent candidates; no runtime lock, automatic synchronization or cross-app delivery is implemented. Shared folder access must exist in each receiving session; otherwise use a file attachment or inline handoff. Live handoffs belong outside public source, not inside the installed skill. The handoff document stays readable without a native skill loader; host-specific discovery is separate. Attached snapshots carry source/version and artifact-access limits, and code checkpoints distinguish commit identity from uncommitted work.
+
 ## Code and data boundaries
 
 | Location | Purpose | Public? |
 | --- | --- | --- |
-| `skills/<name>` | Nine standalone task workflows | Yes |
+| `skills/<name>` | Ten standalone task workflows | Yes |
 | `plugins/skilldock-english/skills/skilldock-english` | Single canonical English skill and helpers | Yes |
 | `.agents/plugins/marketplace.json` | Local plugin discovery catalog | Yes |
 | `scripts/catalog.ts` | Canonical installation catalog | Yes |
@@ -64,7 +68,7 @@ No TypeScript compiler, package dependency resolver or backend has been added. C
 
 ## Published update checks
 
-The optional update plugin performs bounded, cached public GitHub checks; its hook never installs skills. The Update workflow offers review, then uses a pinned checkout and receipt-protected installation after consent. Receipt writes share the installer lock; the check cache has its own lock. Task skills remain independently usable. See [update design and release procedure](updates.md).
+The optional update plugin performs bounded public GitHub checks with a 24-hour success cache and a ten-minute failure retry. Safe error categories and offline diagnostics expose check state without claiming host hook activation. The hook separately offers managed updates and optional catalog additions; discovery notices are deduplicated per host/destination and published catalog/version. It never installs skills. The Update workflow offers review, then uses a pinned checkout and receipt-protected installation after consent. Receipt writes share the installer lock; the check cache has its own lock. Task skills remain independently usable. See [update design and release procedure](updates.md).
 
 The local `scripts/message-links.ts` formatter and validator use only Node built-ins. They check reference lines and the selected compact PR format in supplied artifacts, with shared fenced-code exclusion for link and structure checks. HTTP method/path expressions remain prose, while other resource references are checked. Global chat-output interception is supplied by the host and is not configured here. Writing preferences live outside the public source under `extension-profiles/writing.md`.
 

@@ -3,6 +3,7 @@ name: skilldock-job-search
 description: Research and compare software engineering jobs or additional-income opportunities on demand, accounting for the user's criteria, eligibility, evidence, and any existing application tracker. Use for a current job search, opportunity scan, or review of matching roles.
 metadata:
   collection: "SkillDock"
+  author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 

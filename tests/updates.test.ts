@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, mkdir, readFile, symlink } from 'node:fs/promises';
+import { mkdtemp, writeFile, mkdir, readFile, symlink, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { check, plan } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/updates.ts';
 import { repository, validateManifest, hashTree, readReceipts, atomicJSON } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/protocol.ts';
 import { install } from '../scripts/install-skills.ts';
+import { diagnose, fetchRelease } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/engine.ts';
+import { hookOutput } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/adapters.ts';
 async function fixture() {
   const root = await mkdtemp(join(tmpdir(), 'skilldock-updates-'));
   const dest = join(root, 'skills'), data = join(root, 'data');
@@ -154,4 +156,91 @@ test('remote checks use a lightweight branch ref and pin the manifest to its com
   const release = await fetchRelease(fetcher);
   assert.equal(release.commit, 'b'.repeat(40)); assert.equal(calls.length, 2);
   await assert.rejects(fetchRelease((async () => new Response('not found', { status: 404 })) as typeof fetch), /HTTP 404/);
+});
+
+test('missing skills are separate opt-in discoveries, deduplicated across sessions without installing', async () => {
+  const f = await fixture();
+  f.manifest.skills.push({ name: 'skilldock-agent-handoff', path: 'skills/skilldock-agent-handoff', hash: 'd'.repeat(64) });
+  f.manifest.skills[0].hash = await hashTree(join(f.dest, 'skilldock-polish'));
+  const before = await readdir(f.dest), opts = { destination: f.dest, data: f.data, host: 'codex' as const, fetcher: f.fetcher, now: 1000 };
+  const first = await check({ ...opts, session: 'one' });
+  assert.equal(first.entries?.find(e => e.name === 'skilldock-agent-handoff')?.status, 'available');
+  assert.equal(first.notify, true);
+  assert.match(hookOutput('codex', first).hookSpecificOutput.additionalContext, /available to add: skilldock-agent-handoff/);
+  assert.equal((await check({ ...opts, session: 'two' })).notify, false);
+  assert.equal((await check({ ...opts, host: 'claude', session: 'two' })).notify, true);
+  f.manifest.version = '9.0.1';
+  assert.equal((await check({ ...opts, force: true, session: 'three' })).notify, true);
+  assert.deepEqual(await readdir(f.dest), before);
+});
+
+test('failed requests expose safe diagnostics, retry after ten minutes and clear failure on recovery', async () => {
+  const f = await fixture(); let calls = 0;
+  const broken = () => fetchRelease((async () => { calls++; throw new Error('secret-token-and-private-url'); }) as typeof fetch);
+  const opts = { destination: f.dest, data: f.data, fetcher: broken, now: 1000 };
+  const first = await check(opts);
+  assert.equal(first.status, 'unavailable');
+  assert.equal(first.failure?.code, 'network');
+  assert.equal(first.diagnostics?.nextCheckAt, 601000);
+  assert.doesNotMatch(JSON.stringify(first), /secret-token/);
+  assert.equal((await check({ ...opts, now: 600999 })).status, 'unavailable');
+  assert.equal(calls, 1);
+  await check({ ...opts, now: 601000 }); assert.equal(calls, 2);
+  const recovered = await check({ ...opts, now: 601001, force: true, fetcher: f.fetcher });
+  assert.equal(recovered.status, 'ok');
+  const cache = JSON.parse(await readFile(join(f.data, 'check.json'), 'utf8'));
+  assert.equal(cache.failure, undefined); assert.equal(cache.unavailable, undefined);
+  assert.doesNotMatch(JSON.stringify(cache), /secret-token/);
+});
+
+test('HTTP, timeout and invalid release failures have bounded diagnostic codes', async () => {
+  const f = await fixture();
+  await assert.rejects(fetchRelease((async () => new Response('', { status: 429 })) as typeof fetch), (e: any) => e.code === 'http-429');
+  await assert.rejects(fetchRelease((async () => { throw new DOMException('hidden', 'TimeoutError'); }) as typeof fetch), (e: any) => e.code === 'timeout');
+  await assert.rejects(fetchRelease((async () => new Response('broken')) as typeof fetch), (e: any) => e.code === 'invalid-json');
+  await assert.rejects(fetchRelease((async () => new Response('null')) as typeof fetch), (e: any) => e.code === 'invalid-ref');
+  let call = 0;
+  await assert.rejects(fetchRelease((async () => new Response(JSON.stringify(++call === 1 ? { object: { type: 'commit', sha: 'b'.repeat(40) } } : {}))) as typeof fetch), (e: any) => e.code === 'invalid-manifest');
+  const cache = { checkedAt: 1000, unavailable: true, ...await f.fetcher(), notified: [] };
+  await atomicJSON(join(f.data, 'check.json'), cache);
+  const legacy = await check({ destination: f.dest, data: f.data, now: 1001 });
+  assert.equal(legacy.failure?.code, 'previous-check-failed');
+});
+
+test('doctor is offline and read-only and never infers hook activation from package metadata', async () => {
+  const f = await fixture(), pluginRoot = join(f.root, 'plugin');
+  await mkdir(join(pluginRoot, 'hooks'), { recursive: true });
+  await atomicJSON(join(pluginRoot, 'hooks/codex.json'), { hooks: { SessionStart: [] } });
+  const before = await readdir(f.root);
+  const result = await diagnose({ host: 'codex', destination: f.dest, data: f.data, pluginRoot });
+  assert.equal(result.check.status, 'not-checked');
+  assert.equal(result.hook.definitionFound, true);
+  assert.equal(result.hook.activation, 'not-verified');
+  assert.deepEqual(await readdir(f.root), before);
+  const { execFileSync } = await import('node:child_process');
+  const script = new URL('../plugins/skilldock-updates/skills/skilldock-update/scripts/updates.ts', import.meta.url);
+  const output = JSON.parse(execFileSync(process.execPath, [script.pathname, 'doctor', '--host', 'codex', '--dest', f.dest], { env: { ...process.env, SKILLDOCK_HOME: join(f.root, 'empty-home') }, encoding: 'utf8' }));
+  assert.equal(output.hook.activation, 'not-verified');
+  assert.equal(output.check.status, 'not-checked');
+  assert.deepEqual(await readdir(f.root), before);
+});
+
+test('a plugin-owned update skill is not offered as a duplicate standalone addition', async () => {
+  const f = await fixture(), pluginRoot = join(f.root, 'plugin');
+  await mkdir(pluginRoot); await atomicJSON(join(pluginRoot, 'plugin.json'), { name: 'skilldock-updates', version: '9.0.0' });
+  f.manifest.skills.push({ name: 'skilldock-update', path: 'plugins/skilldock-updates/skills/skilldock-update', hash: 'f'.repeat(64) });
+  const result = await check({ destination: f.dest, data: f.data, pluginRoot, fetcher: f.fetcher });
+  assert.equal(result.entries?.some(e => e.name === 'skilldock-update' && e.status === 'available'), false);
+});
+
+test('hook notices retain consent and the pinned commit within the host context limit', () => {
+  for (const host of ['codex', 'claude'] as const) {
+    const result = { version: '0.2.2', commit: 'b'.repeat(40), entries: ['update', 'available'].flatMap(status =>
+      Array.from({ length: 10 }, () => ({ status, name: 'skilldock-' + 'x'.repeat(53) }))) };
+    const text = hookOutput(host, result).hookSpecificOutput.additionalContext;
+    assert.ok(text.length <= 450, `${host}: ${text.length}`);
+    assert.match(text, /Consent is required/);
+    assert.ok(text.includes(result.commit));
+    assert.match(text, /\+9 more/);
+  }
 });

@@ -3,6 +3,7 @@ name: skilldock-product-discovery
 description: Investigate a product opportunity, existing-product improvement or internal tool by examining user problems, alternatives, evidence and relevant business outcomes before UX or technical design. Use for product discovery, user desk research or market validation when relevant.
 metadata:
   collection: "SkillDock"
+  author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 

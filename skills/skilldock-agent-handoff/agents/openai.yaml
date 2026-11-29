@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillDock · Agent Handoff"
+  short_description: "Hand off coding, research and writing between AI agents"
+  default_prompt: "Use $skilldock-agent-handoff to hand off or resume the current work with its objective, decisions, progress, artifacts and next steps."

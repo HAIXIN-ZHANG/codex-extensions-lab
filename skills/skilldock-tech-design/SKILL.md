@@ -3,6 +3,7 @@ name: skilldock-tech-design
 description: Produce a technical design or tech spec from product requirements and UX flows, including architecture, contracts, data, risks, validation and delivery slices. Use for engineering design or a bounded technical feasibility spike before implementation.
 metadata:
   collection: "SkillDock"
+  author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 

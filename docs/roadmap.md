@@ -4,9 +4,11 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 
 ## Current foundation
 
-Ten independent task skills, including PR communication and workplace message drafting, plus an Update workflow and optional cached session-start update plugin; private defaults and one-run overrides; on-demand research; local English chapters/history/audio/manual exports; separately published English Markdown learning records shared via Git; install/update backups; source attribution and runtime regression tests. See [validation](validation.md) for what was actually exercised and [architecture](architecture.md) for current boundaries.
+Eleven independent task skills, including PR communication and workplace message drafting, plus an Update workflow and optional cached session-start update plugin; private defaults and one-run overrides; on-demand research; local English chapters/history/audio/manual exports; separately published English Markdown learning records shared via Git; install/update backups; source attribution and runtime regression tests. See [validation](validation.md) for what was actually exercised and [architecture](architecture.md) for current boundaries.
 
 Reference-line formatting and compact PR-summary validation have a local deterministic helper with shared fenced-code exclusion and HTTP endpoint handling. English exports check total archive and per-audio import limits before writing. Explicit update checks explain migration for installations without receipts. Host-wide automatic output interception remains unimplemented.
+
+The [Agent Handoff workflow](../skills/skilldock-agent-handoff/SKILL.md) supports user-triggered save/resume through existing project task records and relay prompts, or private checkpoints and attachments for simple projects, including business-research folders without Git. Defaults fill gaps without rewriting existing README, brief or review conventions. It does not start agents or continuously merge chat histories. Validate actual Codex/Claude desktop file access and checkpoint quality before adding a connector or transport service. Future AI clients can be evaluated against the same Markdown handoff; no Gemini adapter or native skill support is implemented or verified.
 
 ## Next: confidence and daily usability
 
@@ -43,7 +45,7 @@ Hosted components and API audio are opt-in integrations with applicable costs an
 
 ## Update confidence
 
-Exercise a published-release-to-trusted-hook flow on each actual client. Local fixture tests cover update planning and installation protections, but do not prove hook trust, desktop delivery or cross-device rollout. Snooze settings and signed release manifests remain optional future work, not implemented promises.
+Exercise a published-release-to-trusted-hook flow on each actual client. Local fixture tests cover update planning and installation protections, but do not prove hook trust, desktop delivery or cross-device rollout. Safe check diagnostics, shorter failure retries and separate optional-new-skill notices are implemented. Snooze settings and signed release manifests remain optional future work, not implemented promises.
 
 ## v0.2.0 follow-up verification
 

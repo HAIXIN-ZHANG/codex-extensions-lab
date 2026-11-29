@@ -6,6 +6,7 @@ The project display name is **SkillDock**. Skill identifiers use `skilldock-<pur
 
 | Skill | UI name | Previous identifier |
 | --- | --- | --- |
+| `skilldock-agent-handoff` | SkillDock · Agent Handoff | None |
 | `skilldock-polish` | SkillDock · Polish | `polish` |
 | `skilldock-pr-comms` | SkillDock · PR Comms | None |
 | `skilldock-work-messages` | SkillDock · Work Messages | None |
@@ -31,9 +32,11 @@ Six DevPad source prompts were privately extracted and analyzed on 2026-11-16. T
 | `skilldock-dev-verify` | Targeted verification without automatic fixes |
 | `skilldock-dev-refocus` | Refocus and resume an already authorized task |
 
-These names reserve a consistent future namespace only. There are ten implemented task skills plus the Update workflow; these five reserved development skills remain proposals. The raw work prompts and private analysis have not been published in this repository. An implementation assignment and resolved workflow details are still required.
+These names reserve a consistent future namespace only. There are eleven implemented task skills plus the Update workflow; these five reserved development skills remain proposals. The raw work prompts and private analysis have not been published in this repository. An implementation assignment and resolved workflow details are still required.
 
 ## Migration and compatibility
+
+Agent Handoff uses `skilldock-agent-handoff`. Its earlier `skilldock-handoff` name was an unpublished local draft, not an installed compatibility alias. Existing project handoff filenames and private data locations keep their selected names.
 
 `scripts/catalog.ts` maps public identities to legacy names. `--migrate-legacy` is explicit: first install/update the selected new skills, then move matching legacy folders into `<destination>.backups`. Migration is previewable with `--dry-run`; it does not delete user edits or silently migrate unrelated skill names. Backups are recoverable and outside discovery. This is not an invocation alias: after migrating, use the new `$skilldock-...` names.
 

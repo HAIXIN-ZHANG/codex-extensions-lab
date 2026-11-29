@@ -2,8 +2,11 @@
 
 An independent, open-source extension library with shared Agent Skills and local plugin packaging for Codex and Claude Code. Every public skill uses the `skilldock-` namespace and a `SkillDock · Purpose` display name. Not affiliated with or endorsed by OpenAI or Anthropic. The GitHub repository URL remains `HAIXIN-ZHANG/codex-extensions-lab`.
 
+Created and maintained by **Jar & Prince Explore the World**.
+
 ## Skills
 
+- [Agent handoff](skills/skilldock-agent-handoff/SKILL.md) — hand off coding, research, writing and other work between AI agents or conversations, reusing existing project records or a private checkpoint.
 - [Work messages](skills/skilldock-work-messages/SKILL.md) — draft progress updates, blocker/help requests, follow-ups, QA invitations, clarifications, feedback replies and handoffs.
 - [PR communication](skills/skilldock-pr-comms/SKILL.md) — write concise PR summaries and Slack review requests using actual changes and relevant writing examples.
 - [Polish](skills/skilldock-polish/SKILL.md) — edit prose in its original language; English defaults to natural Australian usage.
@@ -19,7 +22,7 @@ The [message-writing guide](docs/message-writing.md) maps everyday workplace req
 
 The [product workflow](docs/product-workflow.md) explains discovery, experience design and technical handoff. These are independent skills; no cross-stage agent engine is required.
 
-The ten task skills can be installed independently. An additional [Update workflow](plugins/skilldock-updates/skills/skilldock-update/SKILL.md) and optional [update-notice plugin](docs/updates.md) check published versions and offer approved, backed-up updates. The English skill is also packaged as a [local plugin](plugins/skilldock-english/README.md). English helpers and the update checker use Node.js 24+ with no third-party packages. The other task skills are Markdown workflows and do not need Node to use.
+The eleven task skills can be installed independently. An additional [Update workflow](plugins/skilldock-updates/skills/skilldock-update/SKILL.md) and optional [update-notice plugin](docs/updates.md) check published versions, distinguish updates from optional new skills, and offer approved, backed-up changes. An offline diagnostic reports cache/runtime state without claiming hook activation. The English skill is also packaged as a [local plugin](plugins/skilldock-english/README.md). English helpers and the update checker use Node.js 24+ with no third-party packages. The other task skills are Markdown workflows and do not need Node to use.
 
 The owner has chosen to share selected English materials and learning notes in [learning records](plugins/skilldock-english/learning-records/README.md). These Markdown records are public and are transferred between computers using Git; they are separate from the private local helper archive.
 
@@ -50,6 +53,7 @@ To migrate the old unprefixed skill names, preview `node scripts/install-skills.
 
 Examples:
 
+- `用 $skilldock-agent-handoff 同步当前进度，我要换到 Claude 继续聊。` / `读取这份 handoff，接着讨论下一步。`
 - `用 $skilldock-polish 润色下面这段文字。`
 - `用 $skilldock-work-messages 根据这些要点写英文 Slack 消息，请 QA 帮忙回归。`
 - `用 $skilldock-pr-comms 根据当前 diff 写 PR summary 和 Slack review message，沿用我给的范例。`
@@ -71,13 +75,14 @@ The optional [property research helper](perth-property-intelligence/README.md) s
 - [Architecture and private data boundaries](docs/architecture.md)
 - [Roadmap: proposed next capabilities](docs/roadmap.md)
 - [Code review and corrections](docs/reviews/2026-11-16-v01-review.md)
+- [Agent handoff and update-notice source review](docs/reviews/2026-11-29-handoff-and-update-notices.md) — scope, validation and remaining host checks.
 - [Workplace writing review](docs/reviews/2026-11-25-workplace-writing-review.md) — PR and message writing plus the existing work-oriented workflows.
 - [Work-context skill review](docs/reviews/2026-11-23-work-context-review.md) — Job Search clarification, workplace improvements and review findings across all eight task skills.
 - [Third-party comparison and DraftWise lessons](docs/research/2026-11-16-ecosystem-review.md)
 - [Behavioral evaluation scenarios](evals/README.md) — prepared cases, not yet measured model results
 - [Agent entry instructions](AGENTS.md)
 
-GitHub Actions is configured to run metadata/link checks, full YAML parsing and helper tests on Node.js 24 for Linux and macOS; hosted results must be checked separately. It performs no paid model calls or live job/property research. Current version: v0.2.1. The behavioral cases are maintained separately from executable helper tests; `node scripts/check.ts` reports their current count. Neither the source review nor those prepared cases prove teaching or writing quality.
+GitHub Actions is configured to run metadata/link checks, full YAML parsing and helper tests on Node.js 24 for Linux and macOS; hosted results must be checked separately. It performs no paid model calls or live job/property research. Current version: v0.2.2. The behavioral cases are maintained separately from executable helper tests; `node scripts/check.ts` reports their current count. Neither the source review nor those prepared cases prove teaching or writing quality.
 
 ## Contributing and license
 

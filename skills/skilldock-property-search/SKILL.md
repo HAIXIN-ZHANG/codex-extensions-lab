@@ -3,6 +3,7 @@ name: skilldock-property-search
 description: Research and compare current residential property or land opportunities on demand using the user's criteria, verified listings, costs, and property-specific risks. Use for a property search or review of candidate listings.
 metadata:
   collection: "SkillDock"
+  author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 

@@ -3,6 +3,7 @@ name: skilldock-english
 description: Learn English for everyday life and work through bilingual grammar, scenario practice, meeting rehearsals and listening examples, with Australian usage and optional local progress/audio tools. Use for English study or communication practice; not for ordinary prose polishing or pronunciation assessment.
 metadata:
   collection: "SkillDock"
+  author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 

@@ -3,6 +3,7 @@ name: skilldock-pr-comms
 description: Draft or rewrite pull request summaries and Slack messages requesting PR review, grounded in the actual change and the user's writing examples. Use for PR communication, not for performing code review or general prose polishing.
 metadata:
   collection: "SkillDock"
+  author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 

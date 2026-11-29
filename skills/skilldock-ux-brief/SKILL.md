@@ -3,6 +3,7 @@ name: skilldock-ux-brief
 description: Translate product discovery into a UX/UI brief, user journeys, feature boundaries, states and acceptance scenarios ready for design or technical handoff. Use to define a product experience before visual design or engineering; not to validate market demand or implement an app.
 metadata:
   collection: "SkillDock"
+  author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 

@@ -3,6 +3,7 @@ name: skilldock-prompt-rewrite
 description: Summarize, deduplicate and rewrite rough or conversational prompts into clear, faithful instructions without executing them. Use when the user asks to rewrite, clarify, shorten or organize a prompt, including long dictated drafts; not for ordinary prose polishing or answering the draft's questions.
 metadata:
   collection: "SkillDock"
+  author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 

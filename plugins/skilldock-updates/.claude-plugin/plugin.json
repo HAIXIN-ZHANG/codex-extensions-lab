@@ -1,9 +1,9 @@
 {
   "name": "skilldock-updates",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Check published SkillDock releases at session start and offer consent-based skill updates.",
   "author": {
-    "name": "SkillDock maintainers"
+    "name": "Jar & Prince Explore the World"
   },
   "hooks": "./hooks/claude.json"
 }

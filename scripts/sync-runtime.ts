@@ -21,7 +21,7 @@ for(const name of ['skilldock-english','skilldock-updates']) {
 }
 const codexMarket=JSON.parse(await readFile(join(repoRoot,'.agents/plugins/marketplace.json'),'utf8'));
 const suite=JSON.parse(await readFile(join(repoRoot,'package.json'),'utf8'));
-const claudeMarket={name:codexMarket.name,owner:{name:'SkillDock maintainers'},plugins:await Promise.all(codexMarket.plugins.map(async(entry:any)=>({name:entry.name,source:entry.source.path,description:JSON.parse(await readFile(join(repoRoot,entry.source.path,'plugin.json'),'utf8')).description}))),metadata:{description:'Shared local workflows for Codex and Claude Code',version:suite.version}};
+const claudeMarket={name:codexMarket.name,owner:{name:suite.author || 'SkillDock maintainers'},plugins:await Promise.all(codexMarket.plugins.map(async(entry:any)=>({name:entry.name,source:entry.source.path,description:JSON.parse(await readFile(join(repoRoot,entry.source.path,'plugin.json'),'utf8')).description}))),metadata:{description:'Shared local workflows for Codex and Claude Code',version:suite.version}};
 const marketFile=join(repoRoot,'.claude-plugin/marketplace.json'),marketContent=JSON.stringify(claudeMarket,null,2)+'\n';
 if(process.argv.includes('--check')) {if(await readFile(marketFile,'utf8')!==marketContent)throw new Error('Stale generated Claude marketplace');}
 else {await mkdir(join(marketFile,'..'),{recursive:true});await writeFile(marketFile,marketContent);}

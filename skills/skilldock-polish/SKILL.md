@@ -3,6 +3,7 @@ name: skilldock-polish
 description: Polish supplied prose while preserving meaning, facts, voice and input language; English defaults to natural Australian English. Use for editing messages, emails or other prose, not for restructuring AI prompts or answering questions in the text.
 metadata:
   collection: "SkillDock"
+  author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 

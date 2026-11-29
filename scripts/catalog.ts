@@ -6,6 +6,7 @@ export const skills = [
   ['skilldock-pr-comms', 'skilldock-pr-comms'],
   ['skilldock-work-messages', 'skilldock-work-messages'],
   ['skilldock-prompt-rewrite', 'prompt-rewriting'],
+  ['skilldock-agent-handoff', 'skilldock-agent-handoff'],
   ['skilldock-job-search', 'job-opportunity-search'],
   ['skilldock-property-search', 'property-opportunity-search'],
   ['skilldock-product-discovery', 'product-spike'],

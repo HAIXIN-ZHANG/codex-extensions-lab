@@ -3,6 +3,7 @@ name: skilldock-work-messages
 description: Draft workplace Slack or Teams messages and short emails from notes or task context, including progress updates, blockers, follow-ups, QA invitations, clarification, feedback replies and handoffs. Use for composing a message; supplied prose that only needs polishing and PR descriptions or PR review requests have separate workflows.
 metadata:
   collection: "SkillDock"
+  author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 
