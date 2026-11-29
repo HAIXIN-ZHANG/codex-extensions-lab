@@ -3,6 +3,9 @@ import { join, dirname, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { skills, repoRoot } from './catalog.ts';
 import { validatePlugin } from './validate-packages.ts';
+import { checkThirdPartyCatalog } from './third-party-catalog.ts';
+
+await checkThirdPartyCatalog();
 
 for (const skill of skills) {
   const file = join(skill.path, 'SKILL.md');

@@ -1,5 +1,7 @@
 # Setup and portability
 
+For separately selected third-party design, PM, engineering and SEO skills, use the [third-party catalog and installation boundaries](../integrations/README.md). Its pinned manifest is portable desired state; it does not install itself, connect accounts or register ordinary Claude chat imports. The source installer below continues to install only SkillDock-owned skills.
+
 The collection is named SkillDock. Use the [current names and migration table](naming.md); old unprefixed invocation names are retired only when you explicitly migrate their installed folders.
 
 The optional [property research CLI](../perth-property-intelligence/README.md) runs from this checkout with Node.js 24. Supply explicit private database and input paths. Its source and tests are versioned here; keep research records and financial inputs in private storage such as `CODEX_HOME/extension-data/property-opportunity-search`.

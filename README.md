@@ -28,6 +28,8 @@ The owner has chosen to share selected English materials and learning notes in [
 
 ## Cross-agent setup
 
+The optional [third-party skill catalog](integrations/README.md) pins 132 selected design, motion, product-management, engineering, SEO and social-writing skills for separate Codex/Claude Code installation. It records upstream sources rather than vendoring them into SkillDock. Third-party folders are not managed by the SkillDock updater.
+
 Version 0.2.0 adds explicit Codex, Claude and all-target installation, native plugin metadata and self-contained package generation. Existing no-target commands remain compatible. [Cross-agent setup and verification](docs/cross-agent.md) distinguishes automated evidence from client behavior still requiring manual validation. No MCP or personal data migration is included.
 
 ```sh

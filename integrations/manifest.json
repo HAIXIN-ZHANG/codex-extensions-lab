@@ -1,0 +1,717 @@
+{
+  "schemaVersion": 1,
+  "kind": "third-party-skill-selection",
+  "selectedOn": "2026-11-30",
+  "policy": {
+    "scope": "user-local",
+    "installHooks": false,
+    "connectServices": false,
+    "installDependencies": false,
+    "overwriteExisting": false
+  },
+  "packages": [
+    {
+      "id": "impeccable",
+      "repository": "pbakaus/impeccable",
+      "ref": "89dd7ea1627fa5a68fc528212293fa9e46ee8972",
+      "purpose": "Frontend design critique, typography and visual refinement.",
+      "skills": [
+        {
+          "name": "impeccable",
+          "codex": ".agents/skills/impeccable",
+          "claude": ".claude/skills/impeccable"
+        }
+      ],
+      "notes": [
+        "Includes a launcher that downloads its engine on first use; engine and browser workflows are not installed or executed in this trial.",
+        "No hooks are installed."
+      ]
+    },
+    {
+      "id": "ui-ux-pro-max",
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "ref": "968fb3156775cd86f2b2be8652fa25971b9ecacd",
+      "purpose": "Searchable design-system guidance, palettes and typography.",
+      "skills": [
+        {
+          "name": "ui-ux-pro-max",
+          "path": ".claude/skills/ui-ux-pro-max"
+        }
+      ],
+      "notes": [
+        "Bundled search uses Python 3; no pip or npm dependency installation."
+      ]
+    },
+    {
+      "id": "pm-skills",
+      "repository": "phuryn/pm-skills",
+      "ref": "9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef",
+      "purpose": "69 active product-management skills; three migrated AI-shipping skills are selected from product-engineering.",
+      "skills": [
+        {
+          "name": "ab-test-analysis",
+          "path": "pm-data-analytics/skills/ab-test-analysis"
+        },
+        {
+          "name": "cohort-analysis",
+          "path": "pm-data-analytics/skills/cohort-analysis"
+        },
+        {
+          "name": "sql-queries",
+          "path": "pm-data-analytics/skills/sql-queries"
+        },
+        {
+          "name": "brainstorm-okrs",
+          "path": "pm-execution/skills/brainstorm-okrs"
+        },
+        {
+          "name": "create-prd",
+          "path": "pm-execution/skills/create-prd"
+        },
+        {
+          "name": "dummy-dataset",
+          "path": "pm-execution/skills/dummy-dataset"
+        },
+        {
+          "name": "job-stories",
+          "path": "pm-execution/skills/job-stories"
+        },
+        {
+          "name": "live-polls",
+          "path": "pm-execution/skills/live-polls"
+        },
+        {
+          "name": "live-qa",
+          "path": "pm-execution/skills/live-qa"
+        },
+        {
+          "name": "outcome-roadmap",
+          "path": "pm-execution/skills/outcome-roadmap"
+        },
+        {
+          "name": "pre-mortem",
+          "path": "pm-execution/skills/pre-mortem"
+        },
+        {
+          "name": "prioritization-frameworks",
+          "path": "pm-execution/skills/prioritization-frameworks"
+        },
+        {
+          "name": "release-notes",
+          "path": "pm-execution/skills/release-notes"
+        },
+        {
+          "name": "retro",
+          "path": "pm-execution/skills/retro"
+        },
+        {
+          "name": "sprint-plan",
+          "path": "pm-execution/skills/sprint-plan"
+        },
+        {
+          "name": "stakeholder-map",
+          "path": "pm-execution/skills/stakeholder-map"
+        },
+        {
+          "name": "strategy-red-team",
+          "path": "pm-execution/skills/strategy-red-team"
+        },
+        {
+          "name": "summarize-meeting",
+          "path": "pm-execution/skills/summarize-meeting"
+        },
+        {
+          "name": "test-scenarios",
+          "path": "pm-execution/skills/test-scenarios"
+        },
+        {
+          "name": "user-stories",
+          "path": "pm-execution/skills/user-stories"
+        },
+        {
+          "name": "wwas",
+          "path": "pm-execution/skills/wwas"
+        },
+        {
+          "name": "beachhead-segment",
+          "path": "pm-go-to-market/skills/beachhead-segment"
+        },
+        {
+          "name": "competitive-battlecard",
+          "path": "pm-go-to-market/skills/competitive-battlecard"
+        },
+        {
+          "name": "growth-loops",
+          "path": "pm-go-to-market/skills/growth-loops"
+        },
+        {
+          "name": "gtm-motions",
+          "path": "pm-go-to-market/skills/gtm-motions"
+        },
+        {
+          "name": "gtm-strategy",
+          "path": "pm-go-to-market/skills/gtm-strategy"
+        },
+        {
+          "name": "ideal-customer-profile",
+          "path": "pm-go-to-market/skills/ideal-customer-profile"
+        },
+        {
+          "name": "competitor-analysis",
+          "path": "pm-market-research/skills/competitor-analysis"
+        },
+        {
+          "name": "customer-journey-map",
+          "path": "pm-market-research/skills/customer-journey-map"
+        },
+        {
+          "name": "market-segments",
+          "path": "pm-market-research/skills/market-segments"
+        },
+        {
+          "name": "market-sizing",
+          "path": "pm-market-research/skills/market-sizing"
+        },
+        {
+          "name": "sentiment-analysis",
+          "path": "pm-market-research/skills/sentiment-analysis"
+        },
+        {
+          "name": "survey-design",
+          "path": "pm-market-research/skills/survey-design"
+        },
+        {
+          "name": "user-personas",
+          "path": "pm-market-research/skills/user-personas"
+        },
+        {
+          "name": "user-segmentation",
+          "path": "pm-market-research/skills/user-segmentation"
+        },
+        {
+          "name": "marketing-ideas",
+          "path": "pm-marketing-growth/skills/marketing-ideas"
+        },
+        {
+          "name": "north-star-metric",
+          "path": "pm-marketing-growth/skills/north-star-metric"
+        },
+        {
+          "name": "positioning-ideas",
+          "path": "pm-marketing-growth/skills/positioning-ideas"
+        },
+        {
+          "name": "product-name",
+          "path": "pm-marketing-growth/skills/product-name"
+        },
+        {
+          "name": "value-prop-statements",
+          "path": "pm-marketing-growth/skills/value-prop-statements"
+        },
+        {
+          "name": "analyze-feature-requests",
+          "path": "pm-product-discovery/skills/analyze-feature-requests"
+        },
+        {
+          "name": "brainstorm-experiments-existing",
+          "path": "pm-product-discovery/skills/brainstorm-experiments-existing"
+        },
+        {
+          "name": "brainstorm-experiments-new",
+          "path": "pm-product-discovery/skills/brainstorm-experiments-new"
+        },
+        {
+          "name": "brainstorm-ideas-existing",
+          "path": "pm-product-discovery/skills/brainstorm-ideas-existing"
+        },
+        {
+          "name": "brainstorm-ideas-new",
+          "path": "pm-product-discovery/skills/brainstorm-ideas-new"
+        },
+        {
+          "name": "identify-assumptions-existing",
+          "path": "pm-product-discovery/skills/identify-assumptions-existing"
+        },
+        {
+          "name": "identify-assumptions-new",
+          "path": "pm-product-discovery/skills/identify-assumptions-new"
+        },
+        {
+          "name": "interview-script",
+          "path": "pm-product-discovery/skills/interview-script"
+        },
+        {
+          "name": "metrics-dashboard",
+          "path": "pm-product-discovery/skills/metrics-dashboard"
+        },
+        {
+          "name": "opportunity-solution-tree",
+          "path": "pm-product-discovery/skills/opportunity-solution-tree"
+        },
+        {
+          "name": "prioritize-assumptions",
+          "path": "pm-product-discovery/skills/prioritize-assumptions"
+        },
+        {
+          "name": "prioritize-features",
+          "path": "pm-product-discovery/skills/prioritize-features"
+        },
+        {
+          "name": "summarize-interview",
+          "path": "pm-product-discovery/skills/summarize-interview"
+        },
+        {
+          "name": "ansoff-matrix",
+          "path": "pm-product-strategy/skills/ansoff-matrix"
+        },
+        {
+          "name": "business-model",
+          "path": "pm-product-strategy/skills/business-model"
+        },
+        {
+          "name": "lean-canvas",
+          "path": "pm-product-strategy/skills/lean-canvas"
+        },
+        {
+          "name": "monetization-strategy",
+          "path": "pm-product-strategy/skills/monetization-strategy"
+        },
+        {
+          "name": "pestle-analysis",
+          "path": "pm-product-strategy/skills/pestle-analysis"
+        },
+        {
+          "name": "porters-five-forces",
+          "path": "pm-product-strategy/skills/porters-five-forces"
+        },
+        {
+          "name": "pricing-strategy",
+          "path": "pm-product-strategy/skills/pricing-strategy"
+        },
+        {
+          "name": "product-strategy",
+          "path": "pm-product-strategy/skills/product-strategy"
+        },
+        {
+          "name": "product-vision",
+          "path": "pm-product-strategy/skills/product-vision"
+        },
+        {
+          "name": "startup-canvas",
+          "path": "pm-product-strategy/skills/startup-canvas"
+        },
+        {
+          "name": "swot-analysis",
+          "path": "pm-product-strategy/skills/swot-analysis"
+        },
+        {
+          "name": "value-proposition",
+          "path": "pm-product-strategy/skills/value-proposition"
+        },
+        {
+          "name": "draft-nda",
+          "path": "pm-toolkit/skills/draft-nda"
+        },
+        {
+          "name": "grammar-check",
+          "path": "pm-toolkit/skills/grammar-check"
+        },
+        {
+          "name": "privacy-policy",
+          "path": "pm-toolkit/skills/privacy-policy"
+        },
+        {
+          "name": "review-resume",
+          "path": "pm-toolkit/skills/review-resume"
+        }
+      ],
+      "notes": [
+        "All active skill folders selected; plugin commands, hooks and service connections are not installed.",
+        "live-polls and live-qa describe optional AskOne workflows. Installing their files grants no service access."
+      ],
+      "excludedRedirects": [
+        {
+          "name": "code-review",
+          "path": "pm-ai-shipping/skills/code-review",
+          "reason": "Upstream redirect only; full implementation selected from phuryn/product-engineering."
+        },
+        {
+          "name": "intended-vs-implemented",
+          "path": "pm-ai-shipping/skills/intended-vs-implemented",
+          "reason": "Upstream redirect only; full implementation selected from phuryn/product-engineering."
+        },
+        {
+          "name": "shipping-artifacts",
+          "path": "pm-ai-shipping/skills/shipping-artifacts",
+          "reason": "Upstream redirect only; full implementation selected from phuryn/product-engineering."
+        }
+      ]
+    },
+    {
+      "id": "marketing-skills",
+      "repository": "coreyhaines31/marketingskills",
+      "ref": "2bf95edb4ebd37198ab7fd18b99ba95c2145ec64",
+      "purpose": "SEO, social media, marketing copy and content strategy.",
+      "skills": [
+        {
+          "name": "seo-audit",
+          "path": "skills/seo-audit"
+        },
+        {
+          "name": "site-architecture",
+          "path": "skills/site-architecture"
+        },
+        {
+          "name": "schema",
+          "path": "skills/schema"
+        },
+        {
+          "name": "social",
+          "path": "skills/social"
+        },
+        {
+          "name": "copywriting",
+          "path": "skills/copywriting"
+        },
+        {
+          "name": "content-strategy",
+          "path": "skills/content-strategy"
+        }
+      ],
+      "notes": [
+        "Optional paid services mentioned by upstream are not connected or authorized by installation."
+      ]
+    },
+    {
+      "id": "taste-skill",
+      "repository": "Leonxlnx/taste-skill",
+      "ref": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+      "purpose": "Company websites and marketing landing pages.",
+      "skills": [
+        {
+          "name": "design-taste-frontend",
+          "path": "skills/taste-skill"
+        }
+      ],
+      "notes": [
+        "Browser checks require Node.js 22+ and Chromium; no runtime dependencies installed.",
+        "The upstream skill-scoped Stop hook is omitted locally; manual gate scripts remain."
+      ],
+      "transforms": [
+        {
+          "file": "SKILL.md",
+          "operation": "remove-top-level-frontmatter-field",
+          "field": "hooks",
+          "reason": "Skills-only trial; no automatic hooks."
+        }
+      ]
+    },
+    {
+      "id": "superpowers",
+      "repository": "obra/superpowers",
+      "ref": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "purpose": "Planning, implementation, testing, debugging and review workflows.",
+      "skills": [
+        {
+          "name": "brainstorming",
+          "path": "skills/brainstorming"
+        },
+        {
+          "name": "diagnosing-superpowers",
+          "path": "skills/diagnosing-superpowers"
+        },
+        {
+          "name": "dispatching-parallel-agents",
+          "path": "skills/dispatching-parallel-agents"
+        },
+        {
+          "name": "executing-plans",
+          "path": "skills/executing-plans"
+        },
+        {
+          "name": "finishing-a-development-branch",
+          "path": "skills/finishing-a-development-branch"
+        },
+        {
+          "name": "receiving-code-review",
+          "path": "skills/receiving-code-review"
+        },
+        {
+          "name": "requesting-code-review",
+          "path": "skills/requesting-code-review"
+        },
+        {
+          "name": "subagent-driven-development",
+          "path": "skills/subagent-driven-development"
+        },
+        {
+          "name": "systematic-debugging",
+          "path": "skills/systematic-debugging"
+        },
+        {
+          "name": "test-driven-development",
+          "path": "skills/test-driven-development"
+        },
+        {
+          "name": "using-git-worktrees",
+          "path": "skills/using-git-worktrees"
+        },
+        {
+          "name": "using-superpowers",
+          "path": "skills/using-superpowers"
+        },
+        {
+          "name": "verification-before-completion",
+          "path": "skills/verification-before-completion"
+        },
+        {
+          "name": "writing-plans",
+          "path": "skills/writing-plans"
+        },
+        {
+          "name": "writing-skills",
+          "path": "skills/writing-skills"
+        }
+      ],
+      "notes": [
+        "Skills only; no plugin session hooks or bootstrap instructions added to global settings."
+      ]
+    },
+    {
+      "id": "xhs-skills",
+      "repository": "davidai1024/xhs-skills",
+      "ref": "6734599f2ca9640e12e05bf672bf43600bedae9c",
+      "purpose": "Xiaohongshu writing, titles and post copy.",
+      "skills": [
+        {
+          "name": "xhs-writing",
+          "path": "skills/xhs-writing"
+        },
+        {
+          "name": "xhs-title",
+          "path": "skills/xhs-title"
+        },
+        {
+          "name": "xhs-content",
+          "path": "skills/xhs-content"
+        }
+      ],
+      "notes": [
+        "Upstream defaults reflect a particular technology content style; current user instructions and voice take precedence.",
+        "Drafting only; no platform login, access or publishing is installed."
+      ]
+    },
+    {
+      "id": "emil-skills",
+      "repository": "emilkowalski/skills",
+      "ref": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "purpose": "Animation, gestures, interaction craft and design engineering.",
+      "skills": [
+        {
+          "name": "animate-expo",
+          "path": "skills/animate-expo"
+        },
+        {
+          "name": "animate",
+          "path": "skills/animate"
+        },
+        {
+          "name": "animation-performance",
+          "path": "skills/animation-performance"
+        },
+        {
+          "name": "animation-vocabulary",
+          "path": "skills/animation-vocabulary"
+        },
+        {
+          "name": "apple-design",
+          "path": "skills/apple-design"
+        },
+        {
+          "name": "ask-emil",
+          "path": "skills/ask-emil"
+        },
+        {
+          "name": "ask-sonner",
+          "path": "skills/ask-sonner"
+        },
+        {
+          "name": "break-ui",
+          "path": "skills/break-ui"
+        },
+        {
+          "name": "choreograph",
+          "path": "skills/choreograph"
+        },
+        {
+          "name": "emil-design-eng",
+          "path": "skills/emil-design-eng"
+        },
+        {
+          "name": "find-animation-opportunities",
+          "path": "skills/find-animation-opportunities"
+        },
+        {
+          "name": "gestures",
+          "path": "skills/gestures"
+        },
+        {
+          "name": "improve-animations",
+          "path": "skills/improve-animations"
+        },
+        {
+          "name": "learn-taste",
+          "path": "skills/learn-taste"
+        },
+        {
+          "name": "mobile-native",
+          "path": "skills/mobile-native"
+        },
+        {
+          "name": "pick-ui-library",
+          "path": "skills/pick-ui-library"
+        },
+        {
+          "name": "prototype",
+          "path": "skills/prototype"
+        },
+        {
+          "name": "remove-animations",
+          "path": "skills/remove-animations"
+        },
+        {
+          "name": "review-animations",
+          "path": "skills/review-animations"
+        },
+        {
+          "name": "write-swift",
+          "path": "skills/write-swift"
+        }
+      ],
+      "notes": [
+        "Standalone skills only; no plugin hooks, external accounts or runtime dependency installation.",
+        "Optional browser, video and local editor workflows need separate project-specific runtime verification."
+      ]
+    },
+    {
+      "id": "ui-skills",
+      "repository": "ibelick/ui-skills",
+      "ref": "8185e64690b8f5e4e7a18df600ea2e67cf3a7128",
+      "purpose": "Interface standards, accessibility, motion performance and visual tools.",
+      "skills": [
+        {
+          "name": "baseline-ui",
+          "path": "skills/baseline-ui"
+        },
+        {
+          "name": "component-canvas",
+          "path": "skills/component-canvas"
+        },
+        {
+          "name": "create-canvas",
+          "path": "skills/create-canvas"
+        },
+        {
+          "name": "create-design-md",
+          "path": "skills/create-design-md"
+        },
+        {
+          "name": "device-frames",
+          "path": "skills/device-frames"
+        },
+        {
+          "name": "filming-software",
+          "path": "skills/filming-software"
+        },
+        {
+          "name": "fixing-accessibility",
+          "path": "skills/fixing-accessibility"
+        },
+        {
+          "name": "fixing-metadata",
+          "path": "skills/fixing-metadata"
+        },
+        {
+          "name": "fixing-motion-performance",
+          "path": "skills/fixing-motion-performance"
+        },
+        {
+          "name": "improve-ui",
+          "path": "skills/improve-ui"
+        },
+        {
+          "name": "photographing-software",
+          "path": "skills/photographing-software"
+        },
+        {
+          "name": "ui-skills-root",
+          "path": "skills/ui-skills-root"
+        }
+      ],
+      "notes": [
+        "Standalone skills only; no plugin hooks, external accounts or runtime dependency installation.",
+        "Optional browser, video and local editor workflows need separate project-specific runtime verification."
+      ]
+    },
+    {
+      "id": "unslop",
+      "repository": "heydamir/unslop",
+      "ref": "620163eedb3529d9cd23a3994ed8d287d06f760d",
+      "purpose": "Audit and refine AI-looking interfaces.",
+      "skills": [
+        {
+          "name": "unslop",
+          "path": "skills/unslop"
+        }
+      ],
+      "notes": [
+        "Standalone skills only; no plugin hooks, external accounts or runtime dependency installation.",
+        "Optional browser, video and local editor workflows need separate project-specific runtime verification.",
+        "CC BY 4.0; preserve attribution to Damir Sokolovsky and upstream source link."
+      ]
+    },
+    {
+      "id": "product-engineering",
+      "repository": "phuryn/product-engineering",
+      "ref": "fc9b20033489afcd8205c7b8f91779161a270e0c",
+      "purpose": "Full implementations of three AI-shipping skills migrated out of PM Skills.",
+      "skills": [
+        {
+          "name": "code-review",
+          "path": "ai-shipping/skills/code-review"
+        },
+        {
+          "name": "intended-vs-implemented",
+          "path": "ai-shipping/skills/intended-vs-implemented"
+        },
+        {
+          "name": "shipping-artifacts",
+          "path": "ai-shipping/skills/shipping-artifacts"
+        }
+      ],
+      "notes": [
+        "Replaces three PM redirect stubs, preserving the same invocation names.",
+        "Previous local stub folders were backed up; no plugin hooks or service connections installed."
+      ]
+    }
+  ],
+  "deferred": [
+    {
+      "id": "stitch-skills",
+      "reason": "Core design workflows require Stitch service access."
+    },
+    {
+      "id": "exa-mcp",
+      "reason": "External search/research service deferred."
+    },
+    {
+      "id": "ahrefs",
+      "reason": "Paid account and external authorization deferred."
+    }
+  ],
+  "installation": {
+    "codex": "Use the discovery directory supported by the host; this desktop environment currently exposes CODEX_HOME/skills.",
+    "claude": "Local Claude Code discovery only; ordinary Claude chat account imports are separate.",
+    "updating": "Pinned revisions; no background third-party updater or automatic cross-device installation."
+  }
+}
