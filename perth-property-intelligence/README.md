@@ -4,6 +4,36 @@ A small, on-demand research foundation. It stores manually gathered, dated marke
 
 Requires Node.js 24. No third-party packages are required. Its built-in SQLite module currently emits an experimental-feature warning. Keep the database, import files, reports containing private information and financial inputs outside this repository, for example under your configured private directory. Back up the database independently.
 
+## Trace a listing status change
+
+Run this example from the repository root with Node.js 24. It writes two fictional observations to a fresh temporary directory. The second import of `day1.json` deliberately returns an error. Run the final history command to inspect both records.
+
+```sh
+demo_dir=$(mktemp -d)
+cli=perth-property-intelligence/cli.ts
+db="$demo_dir/lots.sqlite"
+
+cat > "$demo_dir/day1.json" <<'JSON'
+{"observed_at":"2026-01-08T09:00:00Z","observations":[{"kind":"lot","key":"demo:lot-7","source_url":"https://example.org/lot-7","source_date":"2026-01-08","status":"available"}]}
+JSON
+cat > "$demo_dir/day2.json" <<'JSON'
+{"observed_at":"2026-01-09T09:00:00Z","observations":[{"kind":"lot","key":"demo:lot-7","source_url":"https://example.org/lot-7","source_date":"2026-01-09","status":"under_offer"}]}
+JSON
+
+node "$cli" import "$db" "$demo_dir/day1.json"
+node "$cli" import "$db" "$demo_dir/day2.json"
+node "$cli" latest "$db"
+node "$cli" import "$db" "$demo_dir/day1.json"
+node "$cli" history "$db" demo:lot-7
+```
+
+`latest` returns one row for `demo:lot-7` with status `under_offer`. Replaying the older observation prints `Stale or conflicting observation: lot/demo:lot-7`. The final `history` output retains both source dates and statuses inside `raw_json`:
+
+| Source date | Status |
+| --- | --- |
+| 2026-01-08 | `available` |
+| 2026-01-09 | `under_offer` |
+
 ## Import observations
 
 Prepare a JSON file like the following in your private directory. Every field shown is required. `observed_at` is UTC ISO 8601 with a `Z` suffix; `source_date` is the publication/statistical date (or a clearly identified observation date). Prices and areas are optional and must be non-negative finite numbers. Status is one of `available`, `reserved`, `under_offer`, `sold`, `withdrawn`, `unknown`. Supply `unknown` when the source does not establish status. Identifiers must represent the same lot or metric consistently across imports.
