@@ -2,7 +2,12 @@
 
 An independent, open-source extension library with shared Agent Skills and local plugin packaging for Codex and Claude Code. Every public skill uses the `skilldock-` namespace and a `SkillDock · Purpose` display name. Not affiliated with or endorsed by OpenAI or Anthropic. The GitHub repository URL remains `HAIXIN-ZHANG/codex-extensions-lab`.
 
-Created and maintained by **Jar & Prince Explore the World**.
+Maintained by [Haixin Zhang](https://github.com/HAIXIN-ZHANG) under the name **Jar & Prince Explore the World**.
+
+## Two examples
+
+- [Trace a change in a property's listing status](perth-property-intelligence/README.md#trace-a-listing-status-change). A fictional lot goes from available to under offer. Look up both dated observations, then see what happens when you import the older one again.
+- [Polish a Slack update](skills/skilldock-polish/SKILL.md). “Regarding WEB-42, we might be in a position to ship on Friday” can become “We might be able to ship WEB-42 on Friday.” The ticket number and the tentative date both survive the edit.
 
 ## Skills
 
