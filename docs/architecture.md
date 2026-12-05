@@ -2,6 +2,10 @@
 
 The optional [third-party catalog](../integrations/README.md) is declarative source/revision selection, separate from canonical SkillDock skills, installation receipts and private data. Third-party folders stay in host discovery directories; no third-party runtime code is vendored here. The existing installer and updater do not manage this catalog. No automatic installation, account synchronization or hook registration is added.
 
+## Job discovery
+
+[Job Search](../skills/skilldock-job-search/SKILL.md) separates broad, date-bounded discovery from deeper verification. Ranking and evidence status are separate. Routine scans use available application IDs read-only and leave inbox refresh and record maintenance to separate requests.
+
 ## Responsibility map
 
 ```text

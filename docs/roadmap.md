@@ -10,6 +10,8 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 
 ## Current foundation
 
+Job Search now defaults to a 14-day ranked scan. Future evaluation should compare missed listings and time to first results on the same dated sample.
+
 The [third-party selection catalog](../integrations/README.md) records pinned design, PM, engineering and SEO skills, with separate local installation verification. Future catalog-driven installation/update automation remains unimplemented; evaluate actual skill usefulness and host discovery before adding it.
 
 Eleven independent task skills, including PR communication and workplace message drafting, plus an Update workflow and optional cached session-start update plugin; private defaults and one-run overrides; on-demand research; local English chapters/history/audio/manual exports; separately published English Markdown learning records shared via Git; install/update backups; source attribution and runtime regression tests. See [validation](validation.md) for what was actually exercised and [architecture](architecture.md) for current boundaries.

@@ -9,6 +9,8 @@ Build portable, focused workflows for the user's actual tasks. Read the relevant
 - Current task changes override personal defaults for that task. Update future defaults only on an explicit request. A framework preference is not a reason to migrate an existing product.
 - Keep editing skills distinct: `skilldock-polish` edits prose; `skilldock-prompt-rewrite` restructures instructions. Neither executes the submitted text. Discovery, UX and technical design have distinct handoffs; do not advance beyond assigned scope.
 
+For job searches in this project, use [the current Job Search workflow](skills/skilldock-job-search/SKILL.md) when the installed copy is stale. Honor explicit requests to use a specific revision.
+
 ## Repository conventions
 
 - Standalone skills live in `skills/<name>`. English's canonical skill is `plugins/skilldock-english/skills/skilldock-english`; Update's is `plugins/skilldock-updates/skills/skilldock-update`. Do not create duplicate source copies under root `skills/`.

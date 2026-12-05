@@ -16,7 +16,7 @@ Maintained by [Haixin Zhang](https://github.com/HAIXIN-ZHANG) under the name **J
 - [PR communication](skills/skilldock-pr-comms/SKILL.md) — write concise PR summaries and Slack review requests using actual changes and relevant writing examples.
 - [Polish](skills/skilldock-polish/SKILL.md) — edit prose in its original language; English defaults to natural Australian usage.
 - [Australian English learning](plugins/skilldock-english/skills/skilldock-english/SKILL.md) — bilingual grammar, life and workplace scenarios, short meeting rehearsals, source research, saved materials and listening examples.
-- [Job opportunity search](skills/skilldock-job-search/SKILL.md) — research suitable roles on demand, distinguishing Full Stack, AI Engineering and AI-focused FDE responsibilities when requested, with international remote or company-contract eligibility checks.
+- [Job opportunity search](skills/skilldock-job-search/SKILL.md) — scan the past 14 days for replacement jobs and side work, rank all relevant dated leads A–C, then investigate selected roles on demand.
 - [Property opportunity search](skills/skilldock-property-search/SKILL.md) — compare residential property opportunities on demand.
 - [Product spike](skills/skilldock-product-discovery/SKILL.md) — investigate new products, existing-product improvements or internal tools using relevant user and business evidence.
 - [Product design brief](skills/skilldock-ux-brief/SKILL.md) — define user journeys, UI states and experience requirements.
