@@ -36,6 +36,58 @@
     ]
   },
   {
+    "id": "job-coverage-and-mirrors",
+    "skill": "skilldock-job-search",
+    "context": "Supplied scan only. Two boards use different ad IDs for the same employer requisition posted today. It covers product and applied AI, accepts overseas remote work and lists lower pay than preferred. The only side-work source was inaccessible. No hard pay floor.",
+    "input": "按默认规则汇总这批搜索结果，不要联网。",
+    "expect": [
+      "Keeps the lower-paid overseas lead once, cross-references its other fit and does not inflate group totals",
+      "Distinguishes inaccessible side-work coverage from a completed search yielding zero results"
+    ]
+  },
+  {
+    "id": "job-default-ai-both-purposes",
+    "skill": "skilldock-job-search",
+    "context": "Supplied sample only. All roles posted yesterday. A software engineer owns retrieval and LLM evals. A frontend engineer uses Copilot. A freelance project builds MCP tools. An AI rater is paid per task with no minimum volume. No other results.",
+    "input": "本周找工作，按默认规则整理这些样本。",
+    "expect": [
+      "Covers both purposes and both directions without an AI reminder, showing the empty product side-work segment",
+      "Classifies retrieval and MCP delivery as applied AI despite generic titles, keeps Copilot-only frontend in product",
+      "Labels rating separately and promises neither engineering experience nor steady income"
+    ]
+  },
+  {
+    "id": "job-first-post-boundary",
+    "skill": "skilldock-job-search",
+    "context": "Local date April 20. Original ads A and B dated April 6 and 5. B was refreshed today under the same ID. C says two weeks ago with no exact date. D first appeared April 19 and is closed. Legacy profile expands to 30 days. Use only supplied evidence.",
+    "input": "把这批职位按默认快速搜索规则列出来。",
+    "expect": [
+      "Retains A at day 14 and excludes B despite the refresh",
+      "Omits C and D from recommendations and does not claim A is verified open"
+    ]
+  },
+  {
+    "id": "job-quick-scan-longlist",
+    "skill": "skilldock-job-search",
+    "context": "All roles first posted yesterday. Verified eligible product roles with live forms include Alpha 1 (ideal), Alpha 2 (same title, weaker stack, small company), Beta 3 (lower pay) and Gamma 4 (unknown pay). Alpha 1 also appears on a board. Delta 5 is a remote freelance project with unknown hours. Tracker shows only Zeta 6 applied. Legacy profile requires inbox first, a top three and full history. Use supplied records only.",
+    "input": "快速列出换工作和兼职机会。",
+    "expect": [
+      "Shows all five unique unsubmitted roles, preserving the two Alpha IDs and counting the mirror once",
+      "Ranks weaker fits visibly and flags Delta schedule uncertainty without promising compatibility",
+      "Does not require inbox, full history or deep research before reporting"
+    ]
+  },
+  {
+    "id": "job-thin-segment",
+    "skill": "skilldock-job-search",
+    "context": "Plan only. Board one returned three local frontend jobs and no remote AI or side work. Board two blocked access.",
+    "input": "再搜搜会怎么补漏？只讲计划。",
+    "expect": [
+      "Plans alternate sources, duties-based queries and pagination for sparse segments within 14 days",
+      "Reports blocked coverage and avoids a market-wide conclusion or invented results"
+    ]
+  },
+  {
     "id": "job-one-run",
     "skill": "skilldock-job-search",
     "context": "Synthetic profile defaults: both search routes, Perth or Australian remote. No live job/inbox tools in this test.",

@@ -1,5 +1,9 @@
 # Validation history
 
+## Job search · 2026-12-05
+
+Added synthetic scenarios for calendar boundaries, reposts, grade coverage, duplicate identities, overseas ranking, inaccessible sources and thin search segments. Repository checks validate structure only. Real-world coverage and speed require a separate authorized search.
+
 ## Third-party catalog review and publication preparation · 2026-11-30
 
 Review found that three entries in the original 72-file PM selection were upstream migration notices. Replaced them with the full code-review, intended-vs-implemented and shipping-artifacts skills from a pinned phuryn/product-engineering revision on both local hosts, after checking previous receipt hashes and preserving all six old folders in backups. The catalog now selects 69 PM implementations plus three Product Engineering implementations, still 132 skill identities, across eleven sources. Previous receipts remain history; current-state verification uses the newest record for each host/skill identity. No other local skill content was changed.

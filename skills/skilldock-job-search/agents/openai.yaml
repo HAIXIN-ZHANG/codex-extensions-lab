@@ -1,4 +1,4 @@
 interface:
   display_name: "SkillDock · Job Search"
-  short_description: "Find roles using defaults and this run's updated criteria"
-  default_prompt: "Use $skilldock-job-search to find opportunities using my private preferences or criteria I provide for this run, including an optional compensation preference."
+  short_description: "Rank recent jobs and side work across multiple sources"
+  default_prompt: "Use $skilldock-job-search for a 14-day scan of Full Stack and Applied AI roles, covering both replacement jobs and side work. Show all relevant roles by priority, including weaker matches and clear verification gaps."
