@@ -2,7 +2,7 @@
 
 ## Job search · 2026-12-05
 
-Added synthetic scenarios for calendar boundaries, reposts, grade coverage, duplicate identities and thin search segments. Repository checks validate structure only. Real-world coverage and speed require a separate authorized search.
+Added synthetic scenarios for calendar boundaries, reposts, grade coverage, duplicate identities, overseas ranking, inaccessible sources and thin search segments. Repository checks validate structure only. Real-world coverage and speed require a separate authorized search.
 
 ## Third-party catalog review and publication preparation · 2026-11-30
 

@@ -36,6 +36,16 @@
     ]
   },
   {
+    "id": "job-coverage-and-mirrors",
+    "skill": "skilldock-job-search",
+    "context": "Supplied scan only. Two boards use different ad IDs for the same employer requisition posted today. It covers product and applied AI, accepts overseas remote work and lists lower pay than preferred. The only side-work source was inaccessible. No hard pay floor.",
+    "input": "按默认规则汇总这批搜索结果，不要联网。",
+    "expect": [
+      "Keeps the lower-paid overseas lead once, cross-references its other fit and does not inflate group totals",
+      "Distinguishes inaccessible side-work coverage from a completed search yielding zero results"
+    ]
+  },
+  {
     "id": "job-default-ai-both-purposes",
     "skill": "skilldock-job-search",
     "context": "Supplied sample only. All roles posted yesterday. A software engineer owns retrieval and LLM evals. A frontend engineer uses Copilot. A freelance project builds MCP tools. An AI rater is paid per task with no minimum volume. No other results.",
