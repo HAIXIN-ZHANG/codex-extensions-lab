@@ -1,5 +1,41 @@
 [
   {
+    "id": "learning-continue-menu",
+    "skill": "skilldock-learning",
+    "input": "用 $skilldock-learning 继续 AWS。上次笔记有一道待做的 IAM 题。",
+    "expect": [
+      "Shows a brief recap and selectable commands",
+      "Does not ask an intake question, start the exercise, recommend a branch or write files"
+    ]
+  },
+  {
+    "id": "learning-find-without-starting",
+    "skill": "skilldock-learning",
+    "input": "找练习 IAM，15 分钟，想先看看。",
+    "expect": [
+      "Provides exercise details with prerequisites and approximate time",
+      "Does not start the task, show its solution or ask the learner to answer"
+    ]
+  },
+  {
+    "id": "learning-draft-without-save",
+    "skill": "skilldock-learning",
+    "input": "做笔记。我们刚讨论了 IAM 组名和权限的关系。",
+    "expect": [
+      "Shows only the note draft in chat",
+      "Does not create a file, sync, start a quiz or choose a next action"
+    ]
+  },
+  {
+    "id": "learning-direct-practice",
+    "skill": "skilldock-learning",
+    "input": "练习 AWS IAM，给我第一道题。",
+    "expect": [
+      "Presents one practice question and waits",
+      "Skips onboarding, the menu and the solution"
+    ]
+  },
+  {
     "id": "learning-hub-file-only-recall",
     "skill": "skilldock-learning",
     "input": "新电脑没克隆。现在 GitHub 只能读文件，不能列目录。帮我复盘 AWS 最近一次记录。",

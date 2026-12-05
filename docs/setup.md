@@ -83,6 +83,9 @@ The Update skill supports `doctor --host codex` or `doctor --host claude` for of
 
 ## Learning Copilot
 
+Use `继续 AWS` for a short recap and a menu, then choose the action. `复盘` and `讲解` read or explain material. `找练习` shows a task and `练习` begins it. `做笔记` drafts in chat, `保存笔记` stores locally and `同步笔记` handles the selected pending notes. Send `选项` at any time for the full command list.
+
+
 Both learning skills can read an authorized private GitHub repository without cloning when the host exposes repository access. On a new device, use either skill and specify the private repository link once, or link an existing checkout. The root `index.md` maps stable topic IDs to repository-relative Markdown links. English plans keep their own IDs and named directories. The optional private `extension-data/learning/config.json` under your data root accepts `{"repository":"OWNER/REPO"}` with an optional `repositoryId` and absolute `localPath`. After you ask to link a verified hub, the assistant saves the binding on that device. Leave these settings out of public checkouts.
 
 When access fails, expect a reminder and available local context. Requested hub saves stay in `extension-data/learning/pending/` until you ask “同步学习笔记”. Each session gets its own file under `sessions/<topic-id>/` and a link in that topic’s `index.md`. An explicit sync can publish a new topic and its first note together. If an existing checkout is available offline, the assistant can read its cached notes and label them as local. Completed drafts move to the private `synced/` folder after verification. On another computer, read the remote to see the latest successfully uploaded notes. An offline draft must be synced from the device that holds it. For the published English plan or the local English audio archive, use the explicitly selected workflow.

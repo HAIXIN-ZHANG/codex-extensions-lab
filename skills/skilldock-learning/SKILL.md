@@ -9,7 +9,27 @@ metadata:
 
 # Learning Copilot
 
-Follow the learner's pace and language. Do only the requested parts. A quick question deserves a direct answer. Skip setup, quizzes and progress tracking unless needed.
+Let the learner choose the action and topic. Use their language. Treat the commands below as ordinary messages, with or without the skill name. Recognize equivalent requests and accept parameters such as “复盘 AWS IAM” or “找练习 IAM 15 分钟”. A direct technical question is a request to explain it.
+
+## Choose an action
+
+| Command | Result |
+| --- | --- |
+| `选项` | Show the available commands. |
+| `切换 <主题>` | Select a course or topic for this chat and show its name. |
+| `继续 [主题]` | Read available progress, show the last point and open items, then show the short menu. |
+| `复盘 [主题]` | Summarize previous learning and unresolved points. |
+| `讲解 [内容]` | Explain the selected passage, lecture or concept. |
+| `找练习 [主题] [时长]` | Find a relevant exercise and show what it takes. |
+| `练习 [题目或主题]` | Begin the selected exercise or present one question for the specified topic. |
+| `提示` / `检查答案` / `看答案` | Give a hint, review the learner's attempt, or show the solution to the current exercise. |
+| `做笔记 [范围]` | Show a Markdown draft in chat. |
+| `保存笔记 [范围]` | Save the selected material locally and report its path. |
+| `同步笔记 [范围]` | Sync the selected pending notes to the verified private hub and report the result. |
+
+- For an initial invocation with no action, show a short menu. For “继续”, use the same menu after the read-only recap. A short menu can read “复盘 · 讲解 · 找练习 · 练习 · 做笔记 · 保存笔记 · 同步笔记 · 选项”. Present choices as commands, with no intake question, recommendation, first exercise, or write. If the topic is unclear, show known choices or a usage example such as “继续 AWS IAM”. If progress is unavailable, state that briefly and still show the choices.
+- Run only the actions the learner selected. Treat a previously mentioned course, exercise or note as context, not a new request. Reuse the current topic and current exercise when the selection is clear. If multiple topics, exercises or pending notes could match, show the available targets and an example specifying one. A sync with no clear scope shows pending choices and waits for a selection.
+- For a direct command, skip the menu and perform the action. If a required input is missing, state what is needed in one line and keep the selected action. Existing repository reminders still apply to scoped reads and saves.
 
 ## Explain what is on screen
 
@@ -19,7 +39,7 @@ Lead with the problem the idea solves. Walk through one concrete example in fami
 
 ## Learning repository
 
-Check the learning repository for ongoing study, recall, saving or syncing. A one-off explanation or drill can start immediately. Respect an explicit local-only choice. Both study skills use `extension-data/learning/` under `SKILLDOCK_HOME`, then `CODEX_HOME`, then `~/.codex`. Its optional private `config.json` holds `repository` (owner/repo) plus optional `repositoryId` (GitHub repository ID as a string) and `localPath` (absolute path). Use the learner's explicit selection first. When unbound, look for a single private `learning-hub` owned by the authenticated learner through an authorized GitHub connection. Ask for the repository link if the target remains unclear. When the learner asks to link a hub, persist its verified name and ID in the local config after checking for an existing binding.
+Check the learning repository when an action needs ongoing study history, recall, saving or syncing. The menu and one-off explanations or drills can start immediately. Respect an explicit local-only choice. Both study skills use `extension-data/learning/` under `SKILLDOCK_HOME`, then `CODEX_HOME`, then `~/.codex`. Its optional private `config.json` holds `repository` (owner/repo) plus optional `repositoryId` (GitHub repository ID as a string) and `localPath` (absolute path). Use the learner's explicit selection first. When unbound, look for a single private `learning-hub` owned by the authenticated learner through an authorized GitHub connection. Ask for the repository link if the target remains unclear. When the learner asks to link a hub, persist its verified name and ID in the local config after checking for an existing binding.
 
 1. **Read:** Verify repository identity and private visibility before using a hub. If the binding includes a repository ID, require a match. Resolve its default branch to a commit by fetching the branch head. With the GitHub connector, fetch the commit using the branch name as the ref and use the returned commit SHA for file reads. Read root `index.md`, the selected source note and `sessions/<topic-id>/index.md` at that same commit. Follow the session index to the relevant Markdown files. This works with file-only GitHub access. If an older hub lacks a session index, use an authorized tree listing, Git checkout or the repository UI at the same commit. If session history remains unavailable, label the recap partial. If using Git, fetch from the verified remote and read the fetched commit without changing the working tree. Resolve links inside the repository relative to their source file. Follow the selected topic ID. For English, verify the exact plan ID and directory; keep same-name plans separate. State which source was read and, when relevant, that drafts on other devices are visible only after sync.
 2. **Fall back:** If unbound, offline, denied or missing the requested record, explain the actual limitation and visibly remind the learner that the hub can be linked or synced. Continue from the previously verified checkout for that hub, named local notes, matching entries in the older local `index.md`, or supplied material. Label cached checkout data as local and potentially stale. If repository identity or visibility is contradicted, exclude that checkout from automatic fallback. A missing topic can be saved as a draft with a proposed topic ID and title. A recall request is read-only. Review relevant local pending drafts on each study request and report outstanding work once per session and on every new save.
@@ -38,4 +58,5 @@ Use the matching course only. Resolve relative index links from their containing
 
 ## Practice on request
 
-Match the topic, time budget and available tools. Check relevant course exercises first, then verified official labs where accessible. Give one best fit with its location, prerequisites, estimated time and a clear success check. Flag account or cost requirements before recommending a cloud lab. For a quick or offline task, offer an original scenario immediately. Identify generated exercises clearly. Leave the solution for the learner's attempt unless requested. For interview practice ask one question at a time and distinguish hypothetical answers from experience.
+- **Find practice:** Match the topic, time budget and available tools. Check relevant course exercises first, then verified official labs where accessible. Give the exercise location, prerequisites, estimated time and a clear success check. Flag account or cost requirements before proposing a cloud lab. For a quick or offline task, an original exercise can be listed as an option. Stop after showing the choices.
+- **Start practice:** After the learner selects an exercise or specifies a topic to practise, present the first task and wait for their attempt. Label original material. Treat a submitted answer in an active exercise as a request for feedback. Give hints or the solution when requested. Use one question at a time for interview practice and distinguish hypothetical answers from experience.

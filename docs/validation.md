@@ -1,5 +1,9 @@
 # Validation history
 
+## Learning Copilot action selection · v0.2.6
+
+Prepared behavioral cases cover resuming to a menu, finding an exercise, drafting notes, and explicitly beginning practice. The skill distinguishes reading, in-chat output, private writes and remote sync. These fixtures require a separate model run.
+
 ## Learning Hub session discovery · v0.2.5
 
 The GitHub file connector rejects directory reads. Each topic now has a fixed session index, and the assistant publishes and verifies the index link with the note. The workflow also covers cached checkout reads and the first sync for a new topic. Verified the default branch and all four session indexes through the GitHub connector. A disposable Git remote exercised concurrent session indexing, retry without duplication and first sync of a new topic. The additional behavioral fixtures are prepared for separate model runs.

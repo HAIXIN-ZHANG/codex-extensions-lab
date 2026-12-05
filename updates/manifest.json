@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "repository": "HAIXIN-ZHANG/codex-extensions-lab",
-  "version": "0.2.5",
-  "updaterHash": "39794fe13cc445b26bbf937104aa09ac611fc9d07ae80dd8899b1fb57a6fd994",
+  "version": "0.2.6",
+  "updaterHash": "79d2180d7102dfcbd3effba12c04d65f6f7ecc997db93a685360228ad6489a22",
   "skills": [
     {
       "name": "skilldock-polish",
@@ -52,10 +52,10 @@
     {
       "name": "skilldock-learning",
       "path": "skills/skilldock-learning",
-      "hash": "6dc27e78b2e40c5735bc295836438d1b4f55b8bee68f8bbb9701fbbd167fdea4",
+      "hash": "86563ececfdca448a20d341a68ed3d5bb49f2ac2e456e7d3daae0d2656678f6e",
       "artifacts": {
-        "codex": "6dc27e78b2e40c5735bc295836438d1b4f55b8bee68f8bbb9701fbbd167fdea4",
-        "claude": "6dc27e78b2e40c5735bc295836438d1b4f55b8bee68f8bbb9701fbbd167fdea4"
+        "codex": "86563ececfdca448a20d341a68ed3d5bb49f2ac2e456e7d3daae0d2656678f6e",
+        "claude": "86563ececfdca448a20d341a68ed3d5bb49f2ac2e456e7d3daae0d2656678f6e"
       }
     },
     {
@@ -124,19 +124,19 @@
   ],
   "plugins": {
     "skilldock-english": {
-      "version": "0.2.5",
-      "hash": "04ad87e3aa0846bbb5ce501caadeb5b3efafabc1f0cb4c6978119399c757c23d",
+      "version": "0.2.6",
+      "hash": "bf3cf012396be5c6948358694e053f52b49d956e97107657f659b436f3e05996",
       "artifacts": {
-        "codex": "d0358a96c916325f5eb86e2010564202988ce46e0b09098a4dae422b23b5ba29",
-        "claude": "d0358a96c916325f5eb86e2010564202988ce46e0b09098a4dae422b23b5ba29"
+        "codex": "5b15233b961666abe395f7c67f3a83be36ead7944b016c4ca3feb95c74fe6b1f",
+        "claude": "5b15233b961666abe395f7c67f3a83be36ead7944b016c4ca3feb95c74fe6b1f"
       }
     },
     "skilldock-updates": {
-      "version": "0.2.5",
-      "hash": "39794fe13cc445b26bbf937104aa09ac611fc9d07ae80dd8899b1fb57a6fd994",
+      "version": "0.2.6",
+      "hash": "79d2180d7102dfcbd3effba12c04d65f6f7ecc997db93a685360228ad6489a22",
       "artifacts": {
-        "codex": "4ad10e15a62e2e516609915e97f25045a258b3ae7cc6fde047381a67edbed085",
-        "claude": "4ad10e15a62e2e516609915e97f25045a258b3ae7cc6fde047381a67edbed085"
+        "codex": "3d9535ba25db54d213cca59d244c1f4237d01acf8d0aa8276f4b22545adcf7b7",
+        "claude": "3d9535ba25db54d213cca59d244c1f4237d01acf8d0aa8276f4b22545adcf7b7"
       }
     }
   }
