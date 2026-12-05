@@ -10,7 +10,7 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 
 ## Current foundation
 
-Job Search now defaults to a 14-day ranked scan. Future evaluation should compare missed listings and time to first results on the same dated sample.
+Job Search now defaults to a 14-day ranked scan. Future evaluation should compare missed listings, time to first decision and usefulness of individual advice on the same dated sample.
 
 The [third-party selection catalog](../integrations/README.md) records pinned design, PM, engineering and SEO skills, with separate local installation verification. Future catalog-driven installation/update automation remains unimplemented; evaluate actual skill usefulness and host discovery before adding it.
 

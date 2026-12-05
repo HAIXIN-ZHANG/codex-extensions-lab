@@ -1,5 +1,9 @@
 # Validation history
 
+## Job search presentation · 2026-12-05
+
+Added synthetic cases for short briefs, complete listings, application evidence and unavailable reports. These require model runs and human review. No live search was run for this revision.
+
 ## Job search · 2026-12-05
 
 Added synthetic scenarios for calendar boundaries, reposts, grade coverage, duplicate identities, overseas ranking, inaccessible sources and thin search segments. Repository checks validate structure only. Real-world coverage and speed require a separate authorized search.
