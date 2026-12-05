@@ -92,3 +92,13 @@ Both learning skills can read an authorized private GitHub repository without cl
 When access fails, expect a reminder and available local context. Requested hub saves stay in `extension-data/learning/pending/` until you request sync. Each session gets its own file under `sessions/<topic-id>/` and a link in that topic’s `index.md`. An explicit sync can publish a new topic and its first note together. If an existing checkout is available offline, the assistant can read its cached notes and label them as local. Completed drafts move to the private `synced/` folder after verification. On another computer, read the remote to see the latest successfully uploaded notes. An offline draft must be synced from the device that holds it. For the published English plan or the local English audio archive, use the explicitly selected workflow.
 
 Preview with `node scripts/install-skills.ts skilldock-learning --dry-run`. Use `$skilldock-learning` with a selected lesson, screenshot or notes. For example, “Recap my last AWS note” or “Give me one five-minute exercise and wait for my answer”. The optional private `extension-data/learning/index.md` maps course names to notes under the configured data root or elsewhere on the same machine. Existing course folders can stay in place.
+
+
+## Career and Property archives
+
+In a GitHub-authorized client, ask the relevant skill to link an existing private repository by its URL. Verify the owner, repository ID and private visibility. The local binding uses a per-device checkout path only when needed. Alternatively, give the skill a link and a one-time request to read the index. A menu is available before linking.
+
+- **Career Hub** provides a dated read-only view of roles and applications. The local tracker owns application evidence and state. See the [Career Hub workflow](../skills/skilldock-job-search/references/career-hub.md).
+- **Property Hub** carries selected historical observations, decisions and a watchlist. Use a separate local database for queries and follow the [Property Hub workflow](../skills/skilldock-property-search/references/property-hub.md).
+
+When offline, report which private data is available locally. Selected drafts need a later successful sync before another device can read them. Repository authentication belongs to the client on that device.

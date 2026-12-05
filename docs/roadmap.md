@@ -10,7 +10,7 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 
 ## Release priorities
 
-The [product requirements](PRD-SkillDock.md) define the 0.3 experience and documentation work, 0.4 Career continuity and 0.5 Property continuity. Shared tooling follows demonstrated reuse. Private transfers require a selected source, destination and field review.
+The [product requirements](PRD-SkillDock.md) describe the 0.3 experience update and the Career and Property continuity milestones through 0.5. Current support includes a private Career summary and selected Property observations. Evaluate repeated refreshes, larger archives and device-specific access before expanding the data models. Shared tooling follows demonstrated reuse.
 
 ## Current foundation
 

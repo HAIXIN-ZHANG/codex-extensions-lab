@@ -1,5 +1,13 @@
 # Validation history
 
+## Career and Property continuity · v0.5.0
+
+On macOS with Node.js 24.14.1 the tracker export was tested against a synthetic tracker with private references, repeated exports and duplicate IDs. In an isolated working copy the existing tracker renderer reproduced both derived views byte for byte. A fresh authenticated checkout of the private Career repository passed its summary check. The GitHub file connector read the pinned summary without a checkout. Career status remains in the source tracker, and cross-device reading uses a dated summary.
+
+Property tests covered a delayed observation, byte-identical retries, same-time conflicts and refusal to replace an existing database. A temporary rebuild of four local observations reproduced the exported archive byte for byte. The selected single lot observation in the private Hub rebuilt separately. A fresh authenticated checkout and the file connector both read the published private archive. The watchlist and decisions index is prepared for explicit user input. Source-guided cases checked a scoped career review and a property draft with uncertain identity. Review tightened the no-write fallback and default-branch handling. No background action or listing refresh is required for these checks.
+
+Separate source-guided English runs exercised the exact English starter, inaccessible history, ambiguous plan IDs and a partial answer. Isolated model checks and prepared cases are distinct from desktop skill discovery. No physical second computer was used.
+
 ## Action menus and English collections · v0.3.0
 
 Source-guided forward tests in two isolated Codex agent sessions covered six options prompts for Learning, Job and Property, plus a Chinese English invocation, an explicit stand-up rehearsal and a sanitized expression draft. Bare prompts returned menus. The rehearsal began with one turn. The collection removed the synthetic person and project and preserved the difference in commitment. The English menu initially led with a question, so the source now calls for a heading and options. The test agents accessed only skill source and its workplace reference. Desktop discovery, full bilingual and multi-turn coverage, generated audio and authenticated tool behavior require separate verification.

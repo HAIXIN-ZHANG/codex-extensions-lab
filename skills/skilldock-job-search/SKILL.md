@@ -13,7 +13,7 @@ metadata:
 
 For a bare invocation or a request for options, show only a short menu in the user’s language. It needs no intake, private reads, browsing or writes. A specific request skips the menu. Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.
 
-Suggested menu: Search for roles · Analyse or compare roles · View applications · Check mail for application updates · Review search history. For a supplied-only comparison, use the given evidence. Open a tracker or historical notes only for an action that needs them. Read mail only for an explicit mail review. A routine search may use tracker IDs to avoid repeats.
+Suggested menu: Search for roles · Analyse or compare roles · View applications · Check mail for application updates · Review search history · Sync a selected career summary. For a supplied-only comparison, use the given evidence. Open a tracker or historical notes only for an action that needs them. Read mail only for an explicit mail review. A routine search may use tracker IDs to avoid repeats.
 
 For the selected action, use the current request and available private preferences. Read `extension-profiles/job-opportunity-search.md` under the selected data root (`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`) if available, as optional personal context, not as authority over the current request or safety constraints. Never include private profile contents in a public repository or disclose unnecessary personal data. On a different machine, ask for missing criteria or proceed with explicitly stated assumptions; do not claim to have accessed unavailable history.
 
@@ -89,3 +89,7 @@ If the user has an existing tracker, preserve its schema and follow its document
 Run on demand only.
 
 For history, use a configured existing tracker as the application source of truth. Read the optional private `extension-data/job-opportunity-search/legacy-memory.md` only for necessary past research; it is not proof of current status. Store a new concise run summary in that private directory when the task includes record maintenance, preserving source IDs, dates, scope and changes; do not make a second application tracker. Public research and inbox reads are separate capabilities: check email only for an authorized reply review. Report missing inbox access only when it affects that request.
+
+## Career continuity
+
+For selected private history, linking or summary sync, use [Career Hub](references/career-hub.md). It can support read-only review on another device. Preserve the source tracker and its evidence. A plain menu or explicit search does not trigger a sync or mail/status maintenance.

@@ -95,3 +95,8 @@ If a skill replacement succeeds but its receipt cannot be saved, the installer r
 The canonical catalog and existing skill roots are unchanged. `scripts/targets.ts` selects discovery destinations; `scripts/artifacts.ts` generates contained installations with canonical helpers; `scripts/build-plugins.ts` generates both native marketplaces/packages. `runtime/paths.ts` defines opt-in shared data resolution. Committed generated snapshots keep source plugins self-contained and are checked by `scripts/sync-runtime.ts`.
 
 The updater's `engine.ts` owns release/cache/planning, `cli.ts` selects host paths and arguments, and `adapters.ts` formats notices. `updates.ts` preserves the old entrypoint. Each host has an explicitly selected hook file, avoiding a default hook plus declared-hook duplicate. Source and artifact hashes are distinct; schema-1 source fields remain readable. See [cross-agent architecture and limits](cross-agent.md). No MCP layer, personal migration or new service is introduced.
+
+
+## Career and Property archives
+
+Career publication projects reviewed fields from the local tracker into a dated, read-only summary. It keeps application evidence and mail reconciliation in the original tracker. Property keeps opted-in observations and decisions in portable formats. Its SQLite query data can be rebuilt from selected archives into a new file. A shared action vocabulary sits above those different data models. Authorization and storage verification occur at the selected repository, and published source contains no user bindings.

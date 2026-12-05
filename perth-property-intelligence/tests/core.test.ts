@@ -1,11 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { importSnapshot, model, openDatabase, validateSnapshot } from '../cli.ts';
+import { exportSnapshots, importSnapshot, model, openDatabase, rebuildDatabase, validateSnapshot } from '../cli.ts';
 
 const observation = { kind: 'lot', key: 'estate:1', source_url: 'https://example.org', source_date: '2026-01-01', status: 'available', price_aud: 500000 };
 function snapshot(time: string, observations = [observation]): string { return JSON.stringify({ observed_at: time, observations }); }
@@ -38,6 +38,47 @@ test('calculates the upgrade gap separately from mortgage payoff', () => {
     plans: [{ name: 'existing', total_cost: 1560000, upgrade_gap: 585000, cash_required_after_debt: 885000 }],
   });
   assert.throws(() => model({ sale_gross: 1, sale_costs: 0, mortgage_balance: 0, plans: [{ name: 'bad', purchase: -1 }] }), /non-negative/);
+});
+
+test('rebuild replays delayed snapshots, skips identical retries and rejects conflicting evidence', () => {
+  const folder = mkdtempSync(join(tmpdir(), 'property-rebuild-'));
+  try {
+    const original = join(folder, 'original.sqlite');
+    const base = join(folder, 'archive.json');
+    const recent = snapshot('2026-01-04T01:00:00Z', [{ ...observation, status: 'under_offer' }]);
+    const earlier = snapshot('2026-01-02T01:00:00Z');
+    const db = openDatabase(original);
+    try {
+      importSnapshot(db, recent);
+      assert.throws(() => importSnapshot(db, earlier), /Stale/);
+    } finally {
+      db.close();
+    }
+    assert.equal(exportSnapshots(original, base), 1);
+    assert.throws(() => exportSnapshots(original, base), /EEXIST/);
+    assert.deepEqual(JSON.parse(readFileSync(base, 'utf8')).snapshots, [recent]);
+
+    const extra = join(folder, 'offline.json');
+    writeFileSync(extra, JSON.stringify({ schema: 1, snapshots: [recent, earlier] }));
+    const restoredPath = join(folder, 'restored.sqlite');
+    assert.equal(rebuildDatabase(restoredPath, [base, extra, base]), 2);
+    const restored = openDatabase(restoredPath);
+    try {
+      assert.deepEqual(restored.prepare('SELECT raw_json FROM snapshots ORDER BY observed_at').all().map(row => row.raw_json), [earlier, recent]);
+    } finally {
+      restored.close();
+    }
+    assert.throws(() => rebuildDatabase(restoredPath, [extra]), /EEXIST/);
+    assert.equal(exportSnapshots(original, join(folder, 'original-check.json')), 1);
+
+    const conflicting = snapshot('2026-01-04T01:00:00.000Z', [{ ...observation, status: 'sold' }]);
+    writeFileSync(extra, JSON.stringify({ schema: 1, snapshots: [earlier, conflicting] }));
+    const failure = join(folder, 'conflicted.sqlite');
+    assert.throws(() => rebuildDatabase(failure, [base, extra]), /conflicting/);
+    assert.equal(existsSync(failure), false);
+  } finally {
+    rmSync(folder, { recursive: true, force: true });
+  }
 });
 
 test('CLI imports, queries history and evaluates supplied scenarios from another directory', () => {

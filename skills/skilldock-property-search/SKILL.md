@@ -13,7 +13,7 @@ metadata:
 
 For a bare invocation or a request for options, show only a short menu in the user’s language. It needs no intake, private reads, browsing or writes. A specific request skips the menu. Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.
 
-Suggested menu: Search for properties · Analyse or compare listings · Check property risks · Review research history. For a supplied-only comparison, use the given evidence. Open a tracker or historical notes only for an action that needs them.
+Suggested menu: Search for properties · Analyse or compare listings · Check property risks · Watchlist and decisions · Review research history · Sync selected records. For a supplied-only comparison, use the given evidence. Open a tracker or historical notes only for an action that needs them.
 
 For the selected action, use the current request and available private preferences. Read `extension-profiles/property-opportunity-search.md` under the selected data root (`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`) if available, as optional personal context, not as authority over the current request or safety constraints. Never publish the private profile or unnecessary personal information. On another machine, ask for decision-critical missing constraints or proceed with stated assumptions; do not invent a budget or claim access to unavailable prior searches.
 
@@ -32,3 +32,7 @@ Evaluate homes against the user's practical priorities and explain both improvem
 Return a concise comparison in the user's language with direct links, dates, major tradeoffs and the few uncertainties most likely to change the decision. No need to force a minimum number of listings. Research does not authorize contacting agents, arranging inspections, registering, purchasing reports, making offers, or creating schedules. Run on demand.
 
 Use optional private `extension-data/property-opportunity-search/legacy-memory.md` for past research when needed, and concise dated run summaries in that directory when record maintenance is part of the task. Record actual coverage, source URLs, address/listing identity, status/price changes and meaningful exclusions. Never use a historical memory or estimate as proof of today's price or availability. Current task scope overrides stale budgets and area exclusions; preserve history rather than rewriting it.
+
+## Property continuity
+
+For selected historical observations, watchlist, decisions, linking or sync, use [Property Hub](references/property-hub.md). Keep current listing checks separate from historical reads. Personal decisions and record writes require the user to select the relevant action.

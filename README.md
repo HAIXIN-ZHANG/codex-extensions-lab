@@ -81,6 +81,8 @@ Learning Copilot and Australian English can read a verified private Learning Hub
 
 [Curated public English records](plugins/skilldock-english/learning-records/README.md), private Hub sessions and the local English audio archive have separate storage. Keep credentials, private profiles and original work messages out of public commits. Research skills use the authorized sources available to the client. See [architecture and data boundaries](docs/architecture.md).
 
+Job Search and Property Search can also read explicitly linked private archives. Career Hub carries a dated summary. Property Hub carries selected observations, watchlist entries and decisions. See [archive setup](docs/setup.md#career-and-property-archives).
+
 ## Development
 
 ```sh

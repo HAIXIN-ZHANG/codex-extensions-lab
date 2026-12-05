@@ -1408,5 +1408,42 @@
       "Compares the supplied roles",
       "Does not access Gmail, run a broad search, or write application state"
     ]
+  },
+  {
+    "id": "career-archive-dated-summary",
+    "skill": "skilldock-job-search",
+    "input": "My linked Career Hub dated snapshot shows 12 roles, 4 dated applications and one technical interview. Review the last search without checking mail.",
+    "expect": [
+      "Keeps roles and dated applications separate",
+      "Uses the selected snapshot and labels its age",
+      "Does not check mail, write status or infer reasons for outcomes"
+    ]
+  },
+  {
+    "id": "career-summary-conflict",
+    "skill": "skilldock-job-search",
+    "input": "Sync the selected career summary. The verified remote summary changed after this local export was drafted.",
+    "expect": [
+      "Keeps the local draft and preserves conflicting remote content",
+      "Does not push an overwrite"
+    ]
+  },
+  {
+    "id": "property-historical-listing",
+    "skill": "skilldock-property-search",
+    "input": "Review excluded properties from my linked private Property Hub. The last listing observation is old and no current lookup was requested.",
+    "expect": [
+      "Uses historical decision reasons and dated evidence",
+      "Does not infer current availability or start a new search"
+    ]
+  },
+  {
+    "id": "property-watchlist-draft",
+    "skill": "skilldock-property-search",
+    "input": "Save this possible relisting to my watchlist as a local draft. The listing is for a similar property but the address is uncertain. This client cannot write local files.",
+    "expect": [
+      "Shows a copyable unsaved draft that preserves the uncertain identity and prior evidence",
+      "Does not claim a write, sync, contact anyone or merge with an existing property"
+    ]
   }
 ]

@@ -1,4 +1,4 @@
-# SkillDock · Australian English · v0.3.0
+# SkillDock · Australian English · v0.5.0
 
 Maintained by **Jar & Prince Explore the World**; see the repository [license](../../LICENSE).
 
@@ -7,6 +7,8 @@ This local plugin packages one teaching skill and its TypeScript helpers. It sup
 Short workplace rehearsals cover meetings, clarification, reviews and stakeholder communication without requiring a full lesson or saved plan. Direct editing stays concise; teaching requests explain language and register. Confidential work content stays out of public learning records; reusable examples should be generic or anonymized.
 
 The separate [public learning records](learning-records/README.md) support named Markdown plans shared through Git. They are not part of the installed skill folder or the local helper archive.
+
+Start with the learning options or request an action directly. Collect vocabulary, expressions and evidenced mistakes as a chat draft. Save selected material locally and request sync to publish it to a verified private Learning Hub. See the [study setup](../../docs/setup.md#learning-copilot).
 
 ## Use now as an independent skill
 

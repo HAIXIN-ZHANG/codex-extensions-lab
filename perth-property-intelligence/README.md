@@ -89,3 +89,15 @@ The model prints acquisition and other costs less net sale proceeds before mortg
 Run on demand: quick updates check recent market and watched listings; weekly updates compare successive observations; monthly reviews reassess macroeconomic drivers, suburbs and comparable transactions. Before each update read the latest private report, inspect `latest`, then import only verified new observations. Keep unavailable data marked unknown. Store the research report and evidence privately. No automatic schedule or scraping has been configured.
 
 Run `node --test perth-property-intelligence/tests/*.test.ts` for focused tests.
+
+
+## Export and rebuild
+
+```sh
+node perth-property-intelligence/cli.ts export /private/path/research.sqlite /private/path/archive.json
+node perth-property-intelligence/cli.ts rebuild /private/path/rebuilt.sqlite /private/path/archive.json
+```
+
+Export reads the source database without modifying it and creates a new archive with the original observation JSON. Rebuild accepts one or more archives, deduplicates identical snapshot bytes and replays them in timestamp order into a new database. Delayed historical records can be included in that replay. Same-time evidence for the same identity that differs stops the rebuild before publication. The existing import operation keeps its stale-write check. Rebuild refuses to replace an existing database.
+
+An export can carry private notes and source URLs. Review selected fields before moving it to a shared repository.

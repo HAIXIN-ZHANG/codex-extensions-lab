@@ -1,6 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { chmodSync, linkSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 type Observation = { kind: string; key: string; source_url: string; source_date: string; status: string; price_aud?: number; area_sqm?: number; [key: string]: unknown };
@@ -74,6 +75,56 @@ export function importSnapshot(db: DatabaseSync, raw: string): number {
     return snapshot.observations.length;
   } catch (error) { db.exec('ROLLBACK'); throw error; }
 }
+
+export function exportSnapshots(source: string, output: string): number {
+  const db = new DatabaseSync(source, { readOnly: true });
+  try {
+    const rows = db.prepare('SELECT raw_json, sha256 FROM snapshots ORDER BY observed_at, sha256').all();
+    const snapshots = rows.map(({ raw_json, sha256 }) => {
+      if (typeof raw_json !== 'string' || createHash('sha256').update(raw_json).digest('hex') !== sha256) {
+        fail('Snapshot has a mismatched checksum');
+      }
+      validateSnapshot(JSON.parse(raw_json));
+      return raw_json;
+    });
+    writeFileSync(output, JSON.stringify({ schema: 1, snapshots }, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
+    return snapshots.length;
+  } finally {
+    db.close();
+  }
+}
+
+export function rebuildDatabase(output: string, archives: string[]): number {
+  const snapshots = new Map<string, string>();
+  for (const file of archives) {
+    const value = JSON.parse(readFileSync(file, 'utf8'));
+    if (value?.schema !== 1 || !Array.isArray(value.snapshots)) fail('Invalid snapshot archive');
+    for (const raw of value.snapshots) {
+      if (typeof raw !== 'string') fail('Invalid raw snapshot');
+      const snapshot = validateSnapshot(JSON.parse(raw));
+      snapshots.set(raw, new Date(snapshot.observed_at).toISOString());
+    }
+  }
+  const ordered = [...snapshots].sort((a, b) => a[1].localeCompare(b[1]));
+  // A temporary sibling keeps the final publish on the same volume.
+  const staging = mkdtempSync(join(dirname(output), '.property-rebuild-'));
+  const stagedDb = join(staging, 'research.sqlite');
+  let count = 0;
+  try {
+    const db = openDatabase(stagedDb);
+    try {
+      for (const [raw] of ordered) count += importSnapshot(db, raw);
+    } finally {
+      db.close();
+    }
+    chmodSync(stagedDb, 0o600);
+    // A hard link publishes the completed database without replacing any existing file.
+    linkSync(stagedDb, output);
+    return count;
+  } finally {
+    rmSync(staging, { force: true, recursive: true });
+  }
+}
 export function model(input: unknown): object {
   if (!input || typeof input !== 'object' || Array.isArray(input)) fail('Model must be an object');
   const data = input as Record<string, unknown>;
@@ -95,7 +146,17 @@ export function model(input: unknown): object {
 function main(args: string[]): void {
   const [command, file, input] = args;
   if (command === 'model' && file && !input) { console.log(JSON.stringify(model(JSON.parse(readFileSync(file, 'utf8'))), null, 2)); return; }
-  if (!file || !['import', 'latest', 'history'].includes(command)) fail('Usage: cli.ts import DB SNAPSHOT | latest DB | history DB KEY | model INPUT');
+  if (command === 'export' && file && input && args.length === 3) {
+    console.log(`Exported ${exportSnapshots(file, input)} snapshots.`);
+    return;
+  }
+  if (command === 'rebuild' && file && input) {
+    console.log(`Restored ${rebuildDatabase(file, args.slice(2))} observations.`);
+    return;
+  }
+  if (!file || !['import', 'latest', 'history'].includes(command)) {
+    fail('Use import DB SNAPSHOT | latest DB | history DB KEY | model INPUT | export DB NEW_ARCHIVE | rebuild NEW_DB ARCHIVE...');
+  }
   if ((command === 'import' || command === 'history') && !input) fail(`${command} requires an input`);
   const db = openDatabase(file);
   try {
