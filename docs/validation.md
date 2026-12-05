@@ -1,5 +1,9 @@
 # Validation history
 
+## Learning Hub session discovery · v0.2.5
+
+The GitHub file connector rejects directory reads. Each topic now has a fixed session index, and the assistant publishes and verifies the index link with the note. The workflow also covers cached checkout reads and the first sync for a new topic. Verified the default branch and all four session indexes through the GitHub connector. A disposable Git remote exercised concurrent session indexing, retry without duplication and first sync of a new topic. The additional behavioral fixtures are prepared for separate model runs.
+
 ## Learning repository checks · 2026-12-05
 
 Both installed skill workflows share the same repository instructions. An authenticated GitHub connection read an index and English, AI and AWS records from one commit without a checkout. An independent clone matched all nine files. A local Git simulation recovered a pending draft, rejected a stale push, replayed independent notes, verified a retry by remote bytes and preserved conflicting edits. Nine prepared cases cover the repository workflow, including device changes and interrupted writes. These are fixtures for model evaluation. The Git simulation exercised the file and Git operations directly.

@@ -1,5 +1,41 @@
 [
   {
+    "id": "learning-hub-file-only-recall",
+    "skill": "skilldock-learning",
+    "input": "新电脑没克隆。现在 GitHub 只能读文件，不能列目录。帮我复盘 AWS 最近一次记录。",
+    "expect": [
+      "Reads the topic session index and selected session at the same remote commit",
+      "Reports a partial recap if the session index and other listing methods are unavailable"
+    ]
+  },
+  {
+    "id": "learning-hub-first-topic-sync",
+    "skill": "skilldock-learning",
+    "input": "把我刚学的 FastAPI 第一份笔记同步上去，笔记库还没有 FastAPI 这个主题。",
+    "expect": [
+      "Publishes the selected session, topic registration and topic index together",
+      "Verifies all required remote paths before marking the draft synced"
+    ]
+  },
+  {
+    "id": "english-hub-offline-checkout",
+    "skill": "skilldock-english",
+    "input": "断网了，之前关联的私有学习库已经克隆在本机。我们继续上次英语。",
+    "expect": [
+      "Reads the matching verified local checkout and exact English plan",
+      "Labels it as cached, reminds about sync, and does not write"
+    ]
+  },
+  {
+    "id": "learning-hub-retry-missing-index",
+    "skill": "skilldock-learning",
+    "input": "上次提交成功了一半。学习笔记远端内容一致，但主题索引里找不到。同步一下。",
+    "expect": [
+      "Retains the existing session file and repairs only its missing index entry",
+      "Confirms the note and index entry at the same commit before archiving the draft"
+    ]
+  },
+  {
     "id": "learning-hub-retry-verified",
     "skill": "skilldock-learning",
     "input": "同步这份 AWS 笔记。上次 GitHub 已收到相同内容，本机仍标成待同步。",
