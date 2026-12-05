@@ -1,12 +1,24 @@
 # SkillDock update notices
 
-SkillDock v0.2.0 retains the update workflow and adds explicit Codex/Claude adapters. The twelve task skills remain independently installable. A standalone `skilldock-update` supports explicit checks; the plugin contains the same canonical update skill plus a session-start hook. Choose one installation of the update skill to avoid duplicate discovery entries.
+SkillDock checks the same published release from Codex and Claude Code. The twelve task skills remain independently installable. A standalone `skilldock-update` supports explicit checks; the plugin contains the same canonical update skill plus a session-start hook. Choose one installation of the update skill to avoid duplicate discovery entries.
+
+## Set up automatic checks once per client
+
+Enable the SkillDock Updates plugin in each Codex or Claude Code installation using [cross-agent setup](cross-agent.md). Review the session hook in each client. Start a new session, then run `npm run doctor` from the checkout. Check the selected client under `clients`.
+
+- `updatePluginConfigured` indicates an enabled plugin setting.
+- `lastHookInvocation` records the latest completed hook command for that client and skill directory. It contains a UTC timestamp, result status and whether the command prepared a notice. A null value means no recorded invocation. A manual check cannot populate it. A simulated hook can, so compare the timestamp against a real session start.
+- `ok` can use a cached release. `unavailable` means the release check failed. For `busy` or `error`, retry at the next session and inspect the explicit check if it persists.
+
+Each computer checks independently. A release needs no new prompt to trigger detection on a configured client. There is no polling while the client is closed, and installation still requires approval. The updater never syncs private Hubs.
 
 ## What runs
 
 The hook runs Node.js 24 code at session startup, resume or clear. It reads the installed skill receipts and checks the fixed public repository `HAIXIN-ZHANG/codex-extensions-lab`. A check resolves `main` to an immutable commit and reads `updates/manifest.json` from that commit. Successful remote checks are cached for 24 hours. Failed requests are cached for ten minutes, with a safe failure category (network, timeout, HTTP status or invalid release data), before another session/check may retry. Legacy failure caches without a reason receive explicit retry guidance. Failed attempts preserve the prior per-session notification history for later recovery. Two HTTP requests have separate 2.5-second timeouts; hook definitions request an eight-second timeout, while actual async enforcement is host-specific and needs runtime verification. Checks use no model API, paid service, background daemon or schedule.
 
 The release manifest contains a suite version and content hashes for each skill, plus the updater plugin hash. Only installed skills with a known baseline, unchanged local files and a newer published version are eligible. Same-hash skills, README-only commits and public learning records do not produce skill update notices. Skills absent from the selected standalone directory appear separately as `available`; a discovery notice is deduplicated across chats per published catalog/version and host/destination, and never installs anything. Check plugin-provided copies before installing a suggested addition. A local edit, unknown baseline or non-newer release is reported separately by an explicit check. Hook errors remain quiet; they do not establish that the installation is current.
+
+When two hosts start together, the second hook waits up to 5.5 seconds for the shared cache and then checks its own installation. A subsequent check can recover an empty legacy lock or a dead process lock after 30 seconds. A live or unknown owner blocks recovery. Recovery never removes arbitrary files.
 
 A session ID from the hook input deduplicates notices for a release; the cache retains the most recent 100 notified session IDs. The assistant also avoids repeating an offer already shown or declined in the current chat. Missing session IDs produce no hook notice. A force check bypasses the network cache but not installation protections. Explicit results include the destination, check timestamps and safe failure reason. `doctor --host codex|claude` is an offline, read-only diagnostic for the runtime, receipts, cache and package hook definition; it deliberately reports activation as unverified. Snooze settings and indefinite notification history are not implemented.
 

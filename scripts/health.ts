@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { dataHome } from '../runtime/paths.ts';
 import { repoRoot } from './catalog.ts';
 import { context } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/cli.ts';
-import { plan } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/engine.ts';
+import { plan, hookRecord } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/engine.ts';
 import { pluginInventory } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/plugin-inventory.ts';
 import { readJSON } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/protocol.ts';
 
@@ -65,12 +65,14 @@ async function main(args: string[]) {
   const clients: Record<string, unknown> = {};
   for (const host of ['codex', 'claude'] as const) {
     try {
-      const { destination } = await context(['--host', host]);
+      const { destination, data: updateData } = await context(['--host', host]);
       const plugins = await pluginInventory(host, homedir());
       const entries = await plan(destination, manifest, host, plugins);
       const duplicate = plugins.filter(p => entries.some(e => e.name === p.skill && !e.status.startsWith('plugin-')));
       clients[host] = {
         destination, pluginRuntime: 'requires-client-session-check',
+        updatePluginConfigured: plugins.some(p => p.plugin === 'skilldock-updates'),
+        lastHookInvocation: await readJSON(hookRecord(updateData, host, destination), null),
         matching: entries.filter(e => ['current', 'plugin-current'].includes(e.status)).length,
         total: entries.length,
         attention: entries.filter(e => !['current', 'plugin-current'].includes(e.status)).map(e => ({ name: e.name, status: e.status })),

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "repository": "HAIXIN-ZHANG/codex-extensions-lab",
-  "version": "0.6.0",
-  "updaterHash": "ac4163e7458fe4f24a86a62a6676252eaf4e53a53845300a967ce2c4b9f79f09",
+  "version": "0.6.1",
+  "updaterHash": "7edb233ea61f5cf18c778f640f78acf93f4c75625bc6ed366e8a49095982b279",
   "skills": [
     {
       "name": "skilldock-polish",
@@ -124,28 +124,28 @@
     {
       "name": "skilldock-update",
       "path": "plugins/skilldock-updates/skills/skilldock-update",
-      "hash": "fbbfefae14b3a520545134ca9d448d805d4541d173fa26bb5bc59a10182e4412",
+      "hash": "6e59ca8a663de19c1ef801519260b46ab56b76f3db23477780869922d247ed74",
       "artifacts": {
-        "codex": "54c3f65c344b2114dcb546bb8afbd787265133f439c92b6fe7f9d4f331b067ec",
-        "claude": "54c3f65c344b2114dcb546bb8afbd787265133f439c92b6fe7f9d4f331b067ec"
+        "codex": "549de2f6c19e84e72475cc2140aa4fd069bd4c57c466024cea622426d479a7af",
+        "claude": "549de2f6c19e84e72475cc2140aa4fd069bd4c57c466024cea622426d479a7af"
       }
     }
   ],
   "plugins": {
     "skilldock-english": {
-      "version": "0.6.0",
-      "hash": "5e247a22fb43843675cebb982ce976d001d7b13b134ff03b765712800d548a4f",
+      "version": "0.6.1",
+      "hash": "8f417155fe0c16f9c899700394fde103dea49d9fa45c99af6aab65bb46029004",
       "artifacts": {
-        "codex": "efa7422c02394375bb39120c156a54a886a7d2af560dea78bf76562a8e608658",
-        "claude": "efa7422c02394375bb39120c156a54a886a7d2af560dea78bf76562a8e608658"
+        "codex": "dade6a545bea2cc8bee7d478665bb93328588474c862448e9733d9157d008b1b",
+        "claude": "dade6a545bea2cc8bee7d478665bb93328588474c862448e9733d9157d008b1b"
       }
     },
     "skilldock-updates": {
-      "version": "0.6.0",
-      "hash": "ac4163e7458fe4f24a86a62a6676252eaf4e53a53845300a967ce2c4b9f79f09",
+      "version": "0.6.1",
+      "hash": "7edb233ea61f5cf18c778f640f78acf93f4c75625bc6ed366e8a49095982b279",
       "artifacts": {
-        "codex": "76307306ed959765221a4c43d9d5f8c9185336c9a8430b40414d0bb484e107db",
-        "claude": "76307306ed959765221a4c43d9d5f8c9185336c9a8430b40414d0bb484e107db"
+        "codex": "7621ef2cd96b18dbdaaea378e41fcc2a4e720d6c90a403fe89e160df946eee01",
+        "claude": "7621ef2cd96b18dbdaaea378e41fcc2a4e720d6c90a403fe89e160df946eee01"
       }
     }
   }

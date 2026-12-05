@@ -1,6 +1,10 @@
 # Validation history
 
 
+## SkillDock 0.6.1
+
+Isolated tests exercise simultaneous Codex and Claude checks with one release fetch, dead and live lock owners, clock rollback and per-host invocation records. The packaged hook tests use simulated session input. Actual client trust and notice delivery require a new session on each device.
+
 ## SkillDock 0.6.0
 
 Regression tests exercise shared Hub baselines, verification of published bytes, chronological property validation, relistings, configured plugin ownership and distribution of both project and upstream license texts. The private Property Hub checker uses the same snapshot validator as the SQLite importer. Its one historical observation passed the check. Synthetic future sources, invalid calendar dates and conflicting listing links were rejected.

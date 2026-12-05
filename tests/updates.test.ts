@@ -306,3 +306,37 @@ test('standalone packages carry SkillDock terms alongside preserved upstream ter
   assert.equal(await readFile(root + '/skills/skilldock-prompt-rewrite/SKILLDOCK-LICENSE', 'utf8'), terms);
   assert.equal(await readFile(root + '/skills/skilldock-prompt-rewrite/LICENSE', 'utf8'), await readFile('skills/skilldock-prompt-rewrite/LICENSE', 'utf8'));
 });
+
+test('simultaneous startup hooks share one fetch and each host gets its own notice', async () => {
+  const f = await fixture();
+  const fetcher = async () => {
+    await new Promise(resolve => setTimeout(resolve, 100));
+    return f.fetcher();
+  };
+  const results = await Promise.all((['codex', 'claude'] as const).map(host =>
+    check({ data: f.data, destination: f.dest, session: 'shared', host, fetcher })));
+  assert.deepEqual(results.map(r => r.notify), [true, true]);
+  assert.equal(f.calls(), 1);
+});
+
+test('abandoned locks recover, but a live or unrecognized owner stays protected', async () => {
+  const { utimes } = await import('node:fs/promises');
+  const f = await fixture(), lock = join(f.data, '.check-lock');
+  const opts = { destination: f.dest, data: f.data, fetcher: f.fetcher };
+  for (const owner of ['', '2147483647-12345678-1234-1234-1234-123456789abc', process.pid + '-12345678-1234-1234-1234-123456789abc', 'unexpected']) {
+    await mkdir(join(lock, owner), { recursive: true });
+    await utimes(lock, new Date(0), new Date(0));
+    assert.equal((await check(opts)).status, !owner || owner.startsWith('2147483647-') ? 'ok' : 'busy');
+    await rm(lock, { recursive: true, force: true });
+  }
+});
+
+test('a future cache timestamp is due immediately in both doctor and check', async () => {
+  const f = await fixture();
+  const opts = { destination: f.dest, data: f.data, fetcher: f.fetcher };
+  await check({ ...opts, now: 5000 });
+  const report = await diagnose({ ...opts, host: 'codex', now: 1000 });
+  assert.equal(report.check.retryDue, true);
+  await check({ ...opts, now: 1000 });
+  assert.equal(f.calls(), 2);
+});

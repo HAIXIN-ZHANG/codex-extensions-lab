@@ -1,8 +1,16 @@
 import type { PluginInventory } from './plugin-inventory.ts';
-import { mkdir, rmdir, lstat, realpath } from 'node:fs/promises';
+import { mkdir, lstat, realpath } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { join, sep } from 'node:path';
 import { repository, validateManifest, hashTree, readJSON, atomicJSON, readReceipts, newer, type Manifest } from './protocol.ts';
+import { acquireCheckLock } from './check-lock.ts';
+import { createHash } from 'node:crypto';
+
+export function hookRecord(data: string, host: 'codex' | 'claude', destination: string) {
+  const id = createHash('sha256').update(destination).digest('hex').slice(0, 16);
+  return join(data, 'hook-' + host + '-' + id + '.json');
+}
+
 const day = 86_400_000;
 const retryDelay = 600_000;
 type Failure = { code: string; message: string };
@@ -94,25 +102,28 @@ export async function diagnose(options: { destination: string; data: string; hos
   const receipts = await readReceipts(options.destination);
   const definition = options.pluginRoot ? await readJSON(join(options.pluginRoot, 'hooks', options.host + '.json'), null) : null;
   const checkedAt = Number.isFinite(cache?.checkedAt) ? cache.checkedAt : null;
-  const nextCheckAt = checkedAt === null ? null : checkedAt + (cache.unavailable ? retryDelay : day);
+  const now = options.now ?? Date.now();
+  const nextCheckAt = checkedAt === null ? null : checkedAt > now ? now : checkedAt + (cache.unavailable ? retryDelay : day);
+  const lastInvocation = await readJSON(hookRecord(options.data, options.host, options.destination), null);
   return {
     status: 'diagnostic', host: options.host, destination: options.destination,
     runtime: { node: process.version, supported: Number(process.versions.node.split('.')[0]) >= 24 },
     managedSkills: Object.keys(receipts).sort(),
     check: { status: !cache ? 'not-checked' : cache.unavailable ? 'unavailable' : 'cached-release', checkedAt, nextCheckAt,
-      retryDue: nextCheckAt === null || (options.now ?? Date.now()) >= nextCheckAt,
+      retryDue: nextCheckAt === null || now >= nextCheckAt,
       failure: cache?.unavailable ? cache.failure ?? { code: 'previous-check-failed', message: 'Run check --force for a fresh result.' } : null,
       version: cache?.manifest?.version ?? null },
-    hook: { packageMetadataFound: !!options.pluginRoot, definitionFound: !!definition?.hooks?.SessionStart,
+    hook: { lastInvocation, packageMetadataFound: !!options.pluginRoot, definitionFound: !!definition?.hooks?.SessionStart,
       activation: 'not-verified', guidance: 'Package files do not prove host registration, hook trust or execution. Inspect the plugin and hooks in this client; ordinary chat skill uploads do not register a Claude Code hook.' },
   };
 }
 export async function check(options: { destination: string; data: string; session?: string; force?: boolean; now?: number; fetcher?: typeof fetchRelease; pluginRoot?: string; plugins?: PluginInventory; host?: 'codex' | 'claude' }) {
-  const { destination, data, session, force } = options, now = options.now ?? Date.now();
+  const { destination, data, session, force } = options;
   await mkdir(data, { recursive: true, mode: 0o700 });
-  const lock = join(data, '.check-lock');
-  try { await mkdir(lock); } catch (e) { if ((e as NodeJS.ErrnoException).code === 'EEXIST') return { status: 'busy' }; throw e; }
+  const releaseLock = await acquireCheckLock(data, !!session);
+  if (!releaseLock) return { status: 'busy' };
   try {
+    const now = options.now ?? Date.now();
     const cacheFile = join(data, 'check.json');
     let cache = await readJSON(cacheFile, {});
     if (!cache || typeof cache !== 'object' || Array.isArray(cache)) throw new Error('Invalid update cache');
@@ -158,5 +169,5 @@ export async function check(options: { destination: string; data: string; sessio
     }
     return { status: 'ok', commit: cache.commit, version: cache.manifest.version, entries, notify,
       noticeEntries: [...notifyUpdates ? updates : [], ...notifyAvailable ? available : []], diagnostics };
-  } finally { await rmdir(lock); }
+  } finally { await releaseLock(); }
 }

@@ -2,8 +2,8 @@ import { homedir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { dataHome, legacyHome, discovery, absolute, hasSkillDock, type Host } from './_shared/paths.ts';
-import { readJSON } from './protocol.ts';
-import { check, diagnose, verifyCheckout } from './engine.ts';
+import { atomicJSON, readJSON } from './protocol.ts';
+import { check, diagnose, hookRecord, verifyCheckout } from './engine.ts';
 import { pluginInventory } from './plugin-inventory.ts';
 import { hookOutput } from './adapters.ts';
 export async function context(args: string[], env: NodeJS.ProcessEnv = process.env, home=homedir()) {
@@ -26,6 +26,10 @@ export async function context(args: string[], env: NodeJS.ProcessEnv = process.e
 }
 export async function runCLI() {
   const hookMode=process.argv[2]==='hook';
+  let record: string | undefined;
+  async function trace(status: string, notice = false) {
+    if (record) await atomicJSON(record, { at: new Date().toISOString(), status, notice }).catch(() => {});
+  }
   try {
     const [command='check', ...args]=process.argv.slice(2);
     const resolved=await context(args);
@@ -48,10 +52,12 @@ export async function runCLI() {
       const value=JSON.parse(input||'{}');
       if(typeof value.session_id==='string'&&value.session_id.length<500)session=value.session_id;
       if(!session)return;
+      record = hookRecord(resolved.data, resolved.host, resolved.destination);
     }
     const plugins=await pluginInventory(resolved.host,homedir());
     const result=await check({ ...resolved, plugins, session, force:resolved.args.includes('--force'), pluginRoot });
+    await trace(result.status, result.status === 'ok' && !!result.notify);
     if(command==='check')console.log(JSON.stringify(result,null,2));
     else if(result.status==='ok'&&result.notify)console.log(JSON.stringify(hookOutput(resolved.host,result)));
-  } catch(e) { if(!hookMode){console.error((e as Error).message);process.exitCode=1;} }
+  } catch(e) { await trace('error'); if(!hookMode){console.error((e as Error).message);process.exitCode=1;} }
 }

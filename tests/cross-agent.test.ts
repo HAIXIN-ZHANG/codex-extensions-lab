@@ -122,9 +122,18 @@ test('both packaged hook adapters run in isolation without duplicate notices or 
    assert.ok(hook.command.includes(host==='claude'?'CLAUDE_PLUGIN_ROOT':'${PLUGIN_ROOT}'));
    const script=join(plugin,'skills/skilldock-update/scripts/updates.ts');
    const options={cwd:root,input:JSON.stringify({session_id:'shared-session'}),env:{...process.env,SKILLDOCK_HOME:privateRoot},encoding:'utf8' as const};
+   const doctor = () => JSON.parse(execFileSync(process.execPath, [script, 'doctor', '--host', host], options)).hook;
+   assert.equal(doctor().lastInvocation, null);
    const first=JSON.parse(execFileSync(process.execPath,[script,'hook','--host',host],options));
+   const receipt = doctor().lastInvocation;
+   assert.deepEqual(Object.keys(receipt).sort(), ['at', 'notice', 'status']);
+   assert.equal(receipt.status, 'ok');
+   assert.equal(receipt.notice, true);
+   assert.ok(Number.isFinite(Date.parse(receipt.at)));
    assert.match(first.hookSpecificOutput.additionalContext,new RegExp('for '+host));
    assert.equal(execFileSync(process.execPath,[script,'hook','--host',host],options),'');
+   assert.equal(doctor().lastInvocation.notice, false);
+   assert.equal(doctor().activation, 'not-verified');
  }
  assert.equal(await hashTree(codex),beforeCodex);assert.equal(await hashTree(claude),beforeClaude);
 });

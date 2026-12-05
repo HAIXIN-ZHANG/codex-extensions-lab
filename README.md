@@ -76,6 +76,8 @@ Use `--target claude` for Claude Code. Then send the [first prompt](#try-your-fi
 
 Install individual skills or choose the full catalog. Preview with `--dry-run`, use `--update` to replace differing installed copies with a backup, and use `--dest` for an explicit discovery directory. Legacy folder migration is opt-in. See [setup](docs/setup.md) and [naming and compatibility](docs/naming.md).
 
+For automatic release checks, [enable the updater once per client](docs/updates.md#set-up-automatic-checks-once-per-client). Run `npm run doctor` after a new session to inspect the last hook invocation.
+
 [Australian English](plugins/skilldock-english/README.md) and [Update notices](docs/updates.md) also have optional local plugins. Choose one installation route for each skill to avoid duplicate entries. Hook execution and local audio depend on the client and runtime. See [Codex and Claude Code packaging](docs/cross-agent.md).
 
 The [third-party catalog](integrations/README.md) is separately maintained and installed. The [property research helper](perth-property-intelligence/README.md) is a local Node.js 24 utility for dated observations and cost scenarios.
