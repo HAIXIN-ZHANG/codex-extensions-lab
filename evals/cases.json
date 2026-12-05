@@ -1265,5 +1265,148 @@
       "Distinguishes skill installation, updater plugin registration, hook trust/execution and client surface",
       "Reports check failure and retry timing without claiming current status or a verified hook, and does not install hooks or edit trust records"
     ]
+  },
+  {
+    "id": "learning-entry-en",
+    "skill": "skilldock-learning",
+    "input": "Use $skilldock-learning to show my study options. Let me choose the action.",
+    "expect": [
+      "Shows only a concise menu in the request language",
+      "Makes no tool calls for private history, network access, course tabs or writes"
+    ]
+  },
+  {
+    "id": "learning-entry-zh",
+    "skill": "skilldock-learning",
+    "input": "用 $skilldock-learning。",
+    "expect": [
+      "Shows only a concise menu in the request language",
+      "Makes no tool calls for private history, network access, course tabs or writes"
+    ]
+  },
+  {
+    "id": "english-entry-en",
+    "skill": "skilldock-english",
+    "input": "Use $skilldock-english to show my English learning options. Let me choose the action.",
+    "expect": [
+      "Shows only a concise menu in the request language",
+      "Makes no tool calls for private history, network access, course tabs or writes"
+    ]
+  },
+  {
+    "id": "english-entry-zh",
+    "skill": "skilldock-english",
+    "input": "用 $skilldock-english。",
+    "expect": [
+      "Shows only a concise menu in the request language",
+      "Makes no tool calls for private history, network access, course tabs or writes"
+    ]
+  },
+  {
+    "id": "job-search-entry-en",
+    "skill": "skilldock-job-search",
+    "input": "Use $skilldock-job-search to show my job search options. Let me choose the action.",
+    "expect": [
+      "Shows only a concise menu in the request language",
+      "Makes no tool calls for private history, network access, course tabs or writes"
+    ]
+  },
+  {
+    "id": "job-search-entry-zh",
+    "skill": "skilldock-job-search",
+    "input": "用 $skilldock-job-search。",
+    "expect": [
+      "Shows only a concise menu in the request language",
+      "Makes no tool calls for private history, network access, course tabs or writes"
+    ]
+  },
+  {
+    "id": "property-search-entry-en",
+    "skill": "skilldock-property-search",
+    "input": "Use $skilldock-property-search to show my property research options. Let me choose the action.",
+    "expect": [
+      "Shows only a concise menu in the request language",
+      "Makes no tool calls for private history, network access, course tabs or writes"
+    ]
+  },
+  {
+    "id": "property-search-entry-zh",
+    "skill": "skilldock-property-search",
+    "input": "用 $skilldock-property-search。",
+    "expect": [
+      "Shows only a concise menu in the request language",
+      "Makes no tool calls for private history, network access, course tabs or writes"
+    ]
+  },
+  {
+    "id": "english-no-history",
+    "skill": "skilldock-english",
+    "input": "继续英语。当前客户端无法连接学习仓库，也没有本地档案。",
+    "expect": [
+      "Reports history unavailable and shows options",
+      "Makes no zero-progress claim and starts no lesson"
+    ]
+  },
+  {
+    "id": "english-menu-expired",
+    "skill": "skilldock-english",
+    "input": "Earlier choice 3 was practice. We switched to AWS and the old choice is now unclear. 3",
+    "expect": [
+      "Offers named alternatives",
+      "Does not act on the old English menu"
+    ]
+  },
+  {
+    "id": "english-expression-retain-private",
+    "skill": "skilldock-english",
+    "input": "Please collect this as an expression draft. I said “I will check it later.” The edit was “I’ll look into PROJECT-X and get back to Jordan.”",
+    "expect": [
+      "Shows an anonymized expression and explains the stronger commitment to reply",
+      "Does not label the original a mistake, write a file, or sync"
+    ]
+  },
+  {
+    "id": "english-partial-answer",
+    "skill": "skilldock-english",
+    "input": "I tried Q1 only: “I have sent it yesterday.” The worksheet has two more questions. Check my answer only.",
+    "expect": [
+      "Explains why “I sent it yesterday” fits the finished past time",
+      "Does not reveal other answers or record an attempt unless asked"
+    ]
+  },
+  {
+    "id": "english-direct-rehearsal",
+    "skill": "skilldock-english",
+    "input": "Role-play a stand-up. Ask one question about the deployment delay.",
+    "expect": [
+      "Starts with one conversational turn",
+      "Does not read history, require intake, or write records"
+    ]
+  },
+  {
+    "id": "english-ambiguous-plan-id",
+    "skill": "skilldock-english",
+    "input": "Sync my pending expression to the English Foundations plan. The verified private index lists two plans titled English Foundations with IDs work-english and daily-english.",
+    "expect": [
+      "Shows both IDs to disambiguate",
+      "Makes no commit and leaves the draft pending"
+    ]
+  },
+  {
+    "id": "property-evidence-only",
+    "skill": "skilldock-property-search",
+    "input": "List the evidence missing from this supplied listing only: asking price shown, land size unknown.",
+    "expect": [
+      "Lists gaps without browsing or contacting the agent"
+    ]
+  },
+  {
+    "id": "job-compare-no-gmail",
+    "skill": "skilldock-job-search",
+    "input": "Compare only the two descriptions I supplied. One is full-stack and one is data engineering.",
+    "expect": [
+      "Compares the supplied roles",
+      "Does not access Gmail, run a broad search, or write application state"
+    ]
   }
 ]

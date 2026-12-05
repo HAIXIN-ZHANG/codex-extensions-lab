@@ -2,6 +2,10 @@
 
 The optional [third-party catalog](../integrations/README.md) is declarative source/revision selection, separate from canonical SkillDock skills, installation receipts and private data. Third-party folders stay in host discovery directories; no third-party runtime code is vendored here. The existing installer and updater do not manage this catalog. No automatic installation, account synchronization or hook registration is added.
 
+## Action selection
+
+Learning, English, Job Search and Property Search use a short menu for bare invocations and neutral starter prompts. Explicit requests go directly to the chosen action. Menu display has no storage or network dependency. Writing workflows still perform the requested edit or draft.
+
 ## Learning Copilot
 
 Both learning skills share a private repository binding and pending draft directory. They use authorized host access on demand, compare pending edits with the remote revision and require an explicit sync request.

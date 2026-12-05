@@ -1,5 +1,11 @@
 # Validation history
 
+## Action menus and English collections · v0.3.0
+
+Source-guided forward tests in two isolated Codex agent sessions covered six options prompts for Learning, Job and Property, plus a Chinese English invocation, an explicit stand-up rehearsal and a sanitized expression draft. Bare prompts returned menus. The rehearsal began with one turn. The collection removed the synthetic person and project and preserved the difference in commitment. The English menu initially led with a question, so the source now calls for a heading and options. The test agents accessed only skill source and its workplace reference. Desktop discovery, full bilingual and multi-turn coverage, generated audio and authenticated tool behavior require separate verification.
+
+On Node.js 24.14.1 the metadata, YAML, runtime, release manifest and 69 automated tests passed. Codex and Claude standalone installs, repeat preview and both platform plugin packages were exercised in temporary folders. The private Hub plan change passed its link check and all three tests with zero session notes. The behavioral corpus is checked as data only.
+
 ## Learning Copilot action selection · v0.2.6
 
 Prepared behavioral cases cover resuming to a menu, finding an exercise, drafting notes, and explicitly beginning practice. The skill distinguishes reading, in-chat output, private writes and remote sync. These fixtures require a separate model run.

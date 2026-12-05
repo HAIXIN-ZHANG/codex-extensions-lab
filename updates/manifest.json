@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "repository": "HAIXIN-ZHANG/codex-extensions-lab",
-  "version": "0.2.6",
-  "updaterHash": "79d2180d7102dfcbd3effba12c04d65f6f7ecc997db93a685360228ad6489a22",
+  "version": "0.3.0",
+  "updaterHash": "e4ff4c0220699f9a972346975fe8cb75e0960ca32096bd3f2fb1584809ba9b63",
   "skills": [
     {
       "name": "skilldock-polish",
@@ -52,28 +52,28 @@
     {
       "name": "skilldock-learning",
       "path": "skills/skilldock-learning",
-      "hash": "86563ececfdca448a20d341a68ed3d5bb49f2ac2e456e7d3daae0d2656678f6e",
+      "hash": "8066627d23f042499e861031b0d2750096b9022cc24ab1300cc246e7b5bdfcda",
       "artifacts": {
-        "codex": "86563ececfdca448a20d341a68ed3d5bb49f2ac2e456e7d3daae0d2656678f6e",
-        "claude": "86563ececfdca448a20d341a68ed3d5bb49f2ac2e456e7d3daae0d2656678f6e"
+        "codex": "8066627d23f042499e861031b0d2750096b9022cc24ab1300cc246e7b5bdfcda",
+        "claude": "8066627d23f042499e861031b0d2750096b9022cc24ab1300cc246e7b5bdfcda"
       }
     },
     {
       "name": "skilldock-job-search",
       "path": "skills/skilldock-job-search",
-      "hash": "18d7cb8a07f68eb7bc3f701483ad7fd96f86b8721e4b98287c0a09d766268645",
+      "hash": "1dedaff7e9be7958c0031b26a9a5e2006a417566ef228a9bba41c8c6fee38c86",
       "artifacts": {
-        "codex": "18d7cb8a07f68eb7bc3f701483ad7fd96f86b8721e4b98287c0a09d766268645",
-        "claude": "18d7cb8a07f68eb7bc3f701483ad7fd96f86b8721e4b98287c0a09d766268645"
+        "codex": "1dedaff7e9be7958c0031b26a9a5e2006a417566ef228a9bba41c8c6fee38c86",
+        "claude": "1dedaff7e9be7958c0031b26a9a5e2006a417566ef228a9bba41c8c6fee38c86"
       }
     },
     {
       "name": "skilldock-property-search",
       "path": "skills/skilldock-property-search",
-      "hash": "7f9dd3a3ba1701ff1773cb3a165c539c3fef40501f500c6453b3b30b9fa1e253",
+      "hash": "5aee6bc2b46afb2c71942ee5377e027aeefaf5e559e711816f77c44d7853f954",
       "artifacts": {
-        "codex": "7f9dd3a3ba1701ff1773cb3a165c539c3fef40501f500c6453b3b30b9fa1e253",
-        "claude": "7f9dd3a3ba1701ff1773cb3a165c539c3fef40501f500c6453b3b30b9fa1e253"
+        "codex": "5aee6bc2b46afb2c71942ee5377e027aeefaf5e559e711816f77c44d7853f954",
+        "claude": "5aee6bc2b46afb2c71942ee5377e027aeefaf5e559e711816f77c44d7853f954"
       }
     },
     {
@@ -106,10 +106,10 @@
     {
       "name": "skilldock-english",
       "path": "plugins/skilldock-english/skills/skilldock-english",
-      "hash": "067889f4c0b514ebf55792eb3de6c64c73837e46a321412877f8487eb74320a0",
+      "hash": "070552bc142055a0d461cc09646fb212d92e84f0db927f6454beba6847cb7cae",
       "artifacts": {
-        "codex": "067889f4c0b514ebf55792eb3de6c64c73837e46a321412877f8487eb74320a0",
-        "claude": "067889f4c0b514ebf55792eb3de6c64c73837e46a321412877f8487eb74320a0"
+        "codex": "070552bc142055a0d461cc09646fb212d92e84f0db927f6454beba6847cb7cae",
+        "claude": "070552bc142055a0d461cc09646fb212d92e84f0db927f6454beba6847cb7cae"
       }
     },
     {
@@ -124,19 +124,19 @@
   ],
   "plugins": {
     "skilldock-english": {
-      "version": "0.2.6",
-      "hash": "bf3cf012396be5c6948358694e053f52b49d956e97107657f659b436f3e05996",
+      "version": "0.3.0",
+      "hash": "86c37d2b541124e4f7d4839287e23372b1b88add54748b8f2059346ed0322069",
       "artifacts": {
-        "codex": "5b15233b961666abe395f7c67f3a83be36ead7944b016c4ca3feb95c74fe6b1f",
-        "claude": "5b15233b961666abe395f7c67f3a83be36ead7944b016c4ca3feb95c74fe6b1f"
+        "codex": "7f4564e0f17afd13bc7f3ba9466032491cdc2a2acc0dd15afaf754bd6417c310",
+        "claude": "7f4564e0f17afd13bc7f3ba9466032491cdc2a2acc0dd15afaf754bd6417c310"
       }
     },
     "skilldock-updates": {
-      "version": "0.2.6",
-      "hash": "79d2180d7102dfcbd3effba12c04d65f6f7ecc997db93a685360228ad6489a22",
+      "version": "0.3.0",
+      "hash": "e4ff4c0220699f9a972346975fe8cb75e0960ca32096bd3f2fb1584809ba9b63",
       "artifacts": {
-        "codex": "3d9535ba25db54d213cca59d244c1f4237d01acf8d0aa8276f4b22545adcf7b7",
-        "claude": "3d9535ba25db54d213cca59d244c1f4237d01acf8d0aa8276f4b22545adcf7b7"
+        "codex": "45bf191a5801f72a0fa2a9761b07cda1eb779083a9e3e4c3019ab3e32933b5b4",
+        "claude": "45bf191a5801f72a0fa2a9761b07cda1eb779083a9e3e4c3019ab3e32933b5b4"
       }
     }
   }

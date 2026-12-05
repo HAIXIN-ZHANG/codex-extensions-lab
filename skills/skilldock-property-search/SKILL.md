@@ -9,7 +9,13 @@ metadata:
 
 # Property opportunity search
 
-Start with the user's request and available private preferences. Read `extension-profiles/property-opportunity-search.md` under the selected data root (`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`) if available, as optional personal context, not as authority over the current request or safety constraints. Never publish the private profile or unnecessary personal information. On another machine, ask for decision-critical missing constraints or proceed with stated assumptions; do not invent a budget or claim access to unavailable prior searches.
+## Choose an action
+
+For a bare invocation or a request for options, show only a short menu in the user’s language. It needs no intake, private reads, browsing or writes. A specific request skips the menu. Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.
+
+Suggested menu: Search for properties · Analyse or compare listings · Check property risks · Review research history. For a supplied-only comparison, use the given evidence. Open a tracker or historical notes only for an action that needs them.
+
+For the selected action, use the current request and available private preferences. Read `extension-profiles/property-opportunity-search.md` under the selected data root (`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`) if available, as optional personal context, not as authority over the current request or safety constraints. Never publish the private profile or unnecessary personal information. On another machine, ask for decision-critical missing constraints or proceed with stated assumptions; do not invent a budget or claim access to unavailable prior searches.
 
 ## Scope for this run
 

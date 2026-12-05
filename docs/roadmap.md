@@ -8,6 +8,10 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 - **Writing.** Keep [Polish](../skills/skilldock-polish/SKILL.md) focused on editing supplied prose. [DraftWise AI](https://github.com/HAIXIN-ZHANG/DraftWise-AI) is retired. No replacement service or dependency is planned. The buyer workflow owns its enquiry drafts.
 - **Next review.** Compare the manual trial with an ordinary chat. Proceed only if retaining evidence and revisiting a shortlist saves repeated work. No plugin packaging or host integration has been verified for this proposal.
 
+## Release priorities
+
+The [product requirements](PRD-SkillDock.md) define the 0.3 experience and documentation work, 0.4 Career continuity and 0.5 Property continuity. Shared tooling follows demonstrated reuse. Private transfers require a selected source, destination and field review.
+
 ## Current foundation
 
 Test the on-demand learning repository reminder and pending-note recovery across devices before considering a startup hook.

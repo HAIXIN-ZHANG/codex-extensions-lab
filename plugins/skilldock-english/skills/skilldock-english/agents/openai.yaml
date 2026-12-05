@@ -1,4 +1,4 @@
 interface:
   display_name: "SkillDock · Australian English"
   short_description: "Practise grammar and English for everyday life and work"
-  default_prompt: "Use $skilldock-english to continue my English studies or practise a life or workplace conversation, adapting to my available time."
+  default_prompt: "Use $skilldock-english to show my English learning options. Let me choose the action."
