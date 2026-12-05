@@ -8,9 +8,28 @@ for(const path of runtimeCopies) {
   if(process.argv.includes('--check')) { if(await readFile(file,'utf8')!==content)throw new Error('Stale bundled runtime: '+path); }
   else {await mkdir(join(file,'..'),{recursive:true});await writeFile(file,content);}
 }
+const hubSource = await readFile(join(repoRoot, 'runtime/hub-sync.ts'), 'utf8');
+for (const folder of [
+  'skills/skilldock-learning', 'skills/skilldock-job-search', 'skills/skilldock-property-search',
+  'plugins/skilldock-english/skills/skilldock-english',
+]) {
+  const file = join(repoRoot, folder, 'scripts/hub-sync.ts');
+  const value = '// Generated from runtime/hub-sync.ts by scripts/sync-runtime.ts. Do not edit.\n' + hubSource;
+  if (process.argv.includes('--check')) {
+    if (await readFile(file, 'utf8') !== value) throw new Error('Stale bundled Hub verifier: ' + folder);
+  } else {
+    await mkdir(join(file, '..'), { recursive: true });
+    await writeFile(file, value);
+  }
+}
 console.log('Bundled runtime: '+(process.argv.includes('--check')?'verified':'generated'));
 // Client manifests are generated metadata, not independently edited skill sources.
 for(const name of ['skilldock-english','skilldock-updates']) {
+  const license = join(repoRoot, 'plugins', name, 'LICENSE');
+  const terms = await readFile(join(repoRoot, 'LICENSE'), 'utf8');
+  if (process.argv.includes('--check')) {
+    if (await readFile(license, 'utf8') !== terms) throw new Error('Stale plugin license: ' + name);
+  } else await writeFile(license, terms);
   const source=JSON.parse(await readFile(join(repoRoot,'plugins',name,'plugin.json'),'utf8'));
   const native: Record<string,unknown>={name:source.name,version:source.version,description:source.description,author:source.author};
   if(name==='skilldock-updates')native.hooks='./hooks/claude.json';

@@ -15,3 +15,5 @@ These rules guide the assistant; they are not enforced identity or access contro
 Clone or pull the repository on each computer. Before editing, check the latest remote state and local changes; preserve history and resolve divergent edits explicitly. Commit and push authorized changes, then pull them on the other computer. Git does not sync automatically or resolve substantive conflicts by itself. No background service is required.
 
 The standalone skill installer copies `skills/skilldock-english` only, not this sibling folder. To use these records from an installed skill, make the repository or selected record available in the current workspace and explicitly name the plan. The local `learning.ts` archive is separate: there is no automatic import, export or two-way synchronization between it and these Markdown files.
+
+For new public work, follow the [licensing and attribution guide](../../../docs/licensing.md).

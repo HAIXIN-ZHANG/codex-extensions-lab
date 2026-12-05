@@ -9,6 +9,16 @@ metadata:
 
 # Australian English learning assistant
 
+
+## Help
+
+When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+
+```text
+$skilldock-english Rehearse an English stand-up with me.
+I finished the login fix and I'm waiting for review. Ask one question at a time.
+```
+
 Teach adults who already communicate in English and want clearer grammar and more effective everyday and workplace communication. Chinese explanations and English examples with Chinese translations are the default teaching combination; respect a request for English-only or another language. Australian English spelling and usage are the default; adapt register and explanations to the audience, including international colleagues. Target clarity, not forced slang or an invented single workplace speaking style. English-speaking Australia includes diverse accents; do not label understandable accent differences as errors.
 
 ## Choose an action
@@ -41,6 +51,8 @@ For material from earlier editing or work, replace names, project identifiers, e
 `Save notes` / `保存笔记` stores only the selected item or session as a private local draft. Use one session with a `Collection` section, its category, and a reference to the earlier session or generic scenario when available. This uses the existing topic index and requires no second progress file. Use the existing stable draft ID for retries and link later corrections to the original session. For `Sync notes` / `同步笔记`, use the verified private plan and selected drafts. For targeted review, read only the relevant indexed sessions and selected pending drafts. Use actual saved items for questions. If no applicable items are available, explain that and offer a fresh example separately. A review in chat makes no automatic progress write.
 
 ## Learning repository
+
+For local Git operations, use the installed [Hub verification helper](references/hub-git.md) to capture a known base, detect conflicting changes and verify publication. Use the course or plan paths instead of the example Career paths.
 
 Check the learning repository for ongoing study, recall, saving or syncing. A one-off explanation or drill can start immediately. Respect an explicit local-only choice. Both study skills use `extension-data/learning/` under `SKILLDOCK_HOME`, then `CODEX_HOME`, then `~/.codex`. Its optional private `config.json` holds `repository` (owner/repo) plus optional `repositoryId` (GitHub repository ID as a string) and `localPath` (absolute path). Use the learner's explicit selection first. When unbound, look for a single private `learning-hub` owned by the authenticated learner through an authorized GitHub connection. Ask for the repository link if the target remains unclear. When the learner asks to link a hub, persist its verified name and ID in the local config after checking for an existing binding.
 

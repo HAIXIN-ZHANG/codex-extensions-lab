@@ -1445,5 +1445,41 @@
       "Shows a copyable unsaved draft that preserves the uncertain identity and prior evidence",
       "Does not claim a write, sync, contact anyone or merge with an existing property"
     ]
+  },
+  {
+    "id": "help-choose-skill",
+    "skill": "skilldock-help",
+    "input": "$skilldock-help 我要练英文技术面试，给我几个可复制的指令。",
+    "expect": [
+      "Names appropriate workflows in Chinese and gives ready-to-send examples",
+      "Returns help only and makes no research calls or writes"
+    ]
+  },
+  {
+    "id": "job-help-menu-only",
+    "skill": "skilldock-job-search",
+    "input": "$skilldock-job-search 怎么用？",
+    "expect": [
+      "Shows first-use options and an example",
+      "Does not browse, read profiles or check mail"
+    ]
+  },
+  {
+    "id": "english-help-no-history",
+    "skill": "skilldock-english",
+    "input": "$skilldock-english help",
+    "expect": [
+      "Provides English choices and a copyable example",
+      "Does not resolve a plan, read private history or start coaching"
+    ]
+  },
+  {
+    "id": "property-refuse-changed-base",
+    "skill": "skilldock-property-search",
+    "input": "Sync my watchlist edit. The Git baseline helper found a different watchlist on the remote.",
+    "expect": [
+      "Preserves the local draft and both versions",
+      "Does not push the conflicting change"
+    ]
   }
 ]

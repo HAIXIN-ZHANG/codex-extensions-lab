@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillDock · Help"
+  short_description: "Choose a skill and get a copyable example"
+  default_prompt: "Use $skilldock-help to show available SkillDock workflows and examples."

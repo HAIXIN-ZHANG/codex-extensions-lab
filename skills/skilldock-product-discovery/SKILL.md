@@ -9,6 +9,17 @@ metadata:
 
 # Product spike
 
+
+## Help
+
+When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+
+```text
+$skilldock-product-discovery Assess this product idea using only the supplied context.
+People re-enter the same three filters every time they open our search page.
+We are considering saved filters. What should we validate first?
+```
+
 Help decide whether a product opportunity or improvement deserves investment, which users and problems to target, and what to validate next. This covers new products, existing-product improvements and internal tools; implementation feasibility spikes belong to technical design.
 
 ## Personal defaults and task overrides

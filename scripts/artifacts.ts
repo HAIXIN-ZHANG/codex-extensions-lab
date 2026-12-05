@@ -5,6 +5,8 @@ import { skills, repoRoot } from './catalog.ts';
 // No compiler, runtime dependency, symlink, absolute author path or import outside the package.
 export async function materializeSkill(skill: typeof skills[number], output: string) {
   await cp(skill.path, output, { recursive: true, force: false, errorOnExist: true });
+  const licenseName = skill.name === 'skilldock-prompt-rewrite' ? 'SKILLDOCK-LICENSE' : 'LICENSE';
+  await cp(join(repoRoot, 'LICENSE'), join(output, licenseName), { force: false, errorOnExist: true });
   const seen = new Set<string>();
   async function bundle(source: string, dest: string) {
     if (seen.has(dest)) return; seen.add(dest);

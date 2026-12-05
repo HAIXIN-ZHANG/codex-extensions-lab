@@ -1,4 +1,4 @@
-# SkillDock · Australian English · v0.5.0
+# SkillDock · Australian English · v0.6.0
 
 Maintained by **Jar & Prince Explore the World**; see the repository [license](../../LICENSE).
 

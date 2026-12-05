@@ -1,5 +1,12 @@
 # Validation history
 
+
+## SkillDock 0.6.0
+
+Regression tests exercise shared Hub baselines, verification of published bytes, chronological property validation, relistings, configured plugin ownership and distribution of both project and upstream license texts. The private Property Hub checker uses the same snapshot validator as the SQLite importer. Its one historical observation passed the check. Synthetic future sources, invalid calendar dates and conflicting listing links were rejected.
+
+An isolated source-guided agent tried the English interview routing and Chinese Job Search help prompts with supplied context. Both replies provided choices and copyable examples without accessing private input, network or mail. These runs cover source-guided responses. Test real client loading, hook activation and publication of user-selected personal drafts independently.
+
 ## Career and Property continuity · v0.5.0
 
 On macOS with Node.js 24.14.1 the tracker export was tested against a synthetic tracker with private references, repeated exports and duplicate IDs. In an isolated working copy the existing tracker renderer reproduced both derived views byte for byte. A fresh authenticated checkout of the private Career repository passed its summary check. The GitHub file connector read the pinned summary without a checkout. Career status remains in the source tracker, and cross-device reading uses a dated summary.

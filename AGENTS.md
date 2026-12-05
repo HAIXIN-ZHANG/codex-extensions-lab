@@ -2,6 +2,8 @@
 
 Build portable, focused workflows for the user's actual tasks. Read the relevant skill and necessary references before changing it. README describes current capabilities; [roadmap](docs/roadmap.md) lists proposals, not execution authorization.
 
+For cross-agent project work, read [current development status](docs/development/current.md) and compare it with the actual branch, commit and working tree.
+
 ## Ownership and boundaries
 
 - Work within the concrete user assignment. Preserve user changes and existing private data. Do not activate schedules, deploy services, change access or install dependencies just because a workflow mentions them.

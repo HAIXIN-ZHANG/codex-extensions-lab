@@ -1,6 +1,6 @@
 {
   "name": "skilldock",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -17,7 +17,8 @@
     "build:plugins": "node scripts/build-plugins.ts",
     "check:runtime": "node scripts/sync-runtime.ts --check",
     "prepare:evals": "node scripts/prepare-evals.ts",
-    "doctor:skills": "node scripts/doctor.ts"
+    "doctor:skills": "node scripts/doctor.ts",
+    "doctor": "node scripts/health.ts"
   },
   "author": "Jar & Prince Explore the World"
 }

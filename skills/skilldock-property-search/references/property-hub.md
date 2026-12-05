@@ -15,3 +15,7 @@ Save requested changes as drafts in the skill's private data folder. Give each d
 On explicit sync, verify the intended private repo and read the current head of its default branch. Review selected records and commit their index changes alongside them. Give each dated observation a stable path under `observations/`. If that path already holds the intended bytes, reuse it. Compare a watchlist or decision edit with its known base. Preserve independent additions and keep overlapping edits pending for review. A watchlist or decision entry without a known base remains a draft until reviewed. Use a non-force push and verify expected files and links at the resulting commit. Keep drafts until verification.
 
 The optional Property Intelligence helper can export and rebuild JSON snapshots. Exports preserve raw fields and may contain private data. Review fields before selecting anything for sync. Use a new database path for recovery.
+
+For a local Git workflow, follow the [Hub verification helper](hub-git.md) to capture the baseline alongside the draft, check for conflicts, and verify publication against the selected files.
+
+An observation may include `listing_id` and `property_id`. Assign a stable observation `key` per listing. Record a new listing for a relist and link it to the same property only when verified. Leave uncertain property links unset. Older observations keep their existing keys.

@@ -6,6 +6,7 @@ The project display name is **SkillDock**. Skill identifiers use `skilldock-<pur
 
 | Skill | UI name | Previous identifier |
 | --- | --- | --- |
+| `skilldock-help` | SkillDock · Help | None |
 | `skilldock-agent-handoff` | SkillDock · Agent Handoff | None |
 | `skilldock-learning` | SkillDock · Learning Copilot | None |
 | `skilldock-polish` | SkillDock · Polish | `polish` |
@@ -33,7 +34,7 @@ Six DevPad source prompts were privately extracted and analyzed on 2026-11-16. T
 | `skilldock-dev-verify` | Targeted verification without automatic fixes |
 | `skilldock-dev-refocus` | Refocus and resume an already authorized task |
 
-These names reserve a consistent future namespace only. There are twelve implemented task skills plus the Update workflow; these five reserved development skills remain proposals. The raw work prompts and private analysis have not been published in this repository. An implementation assignment and resolved workflow details are still required.
+These names reserve a consistent future namespace only. There are twelve implemented task skills plus Help and Update; these five reserved development skills remain proposals. The raw work prompts and private analysis have not been published in this repository. An implementation assignment and resolved workflow details are still required.
 
 ## Migration and compatibility
 

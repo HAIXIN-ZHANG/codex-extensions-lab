@@ -164,6 +164,16 @@ API response includes filters. Check how the page initializes its state next.
 
 **Next message** `Add the repository, branch and commit so a fresh chat can pick it up.` For a real handoff, verify the source revision and include the location of any uncommitted changes. See [how to check versions and resume a task](../cross-agent.md#verify-a-version-and-resume-a-task).
 
+### Help
+
+```text
+$skilldock-help Which skill should I use to prepare for an English technical interview?
+```
+
+**First reply** Suggested workflows with ready-to-send examples.
+
+**Next message** Copy the example for the skill you choose.
+
 ### Update
 
 ```text

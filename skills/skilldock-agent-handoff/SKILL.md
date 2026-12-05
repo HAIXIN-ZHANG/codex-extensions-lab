@@ -9,6 +9,17 @@ metadata:
 
 # Agent handoff
 
+
+## Help
+
+When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+
+```text
+$skilldock-agent-handoff Draft a handoff in chat from these notes.
+Goal: keep filters after a page reload. Reproduced on staging.
+API response includes filters. Check how the page initializes its state next.
+```
+
 Preserve the working context another AI agent or conversation needs to continue: the objective, decisions, progress, artifacts and next useful action. Use for coding, research, writing, planning and other work, with or without a code repository or formal team. Support both different AI agents and the same agent across chats. The user chooses where to continue; neither agent is permanently the lead.
 
 ## Project compatibility

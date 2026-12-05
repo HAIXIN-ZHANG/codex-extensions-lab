@@ -9,6 +9,15 @@ metadata:
 
 # Learning Copilot
 
+
+## Help
+
+When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+
+```text
+$skilldock-learning Show my study options.
+```
+
 Let the learner choose the action and topic. Use their language. Treat the commands below as ordinary messages, with or without the skill name. Recognize equivalent requests and parameters such as “Recap AWS IAM” or “Find an IAM exercise for 15 minutes”. A direct technical question is a request to explain it.
 
 ## Choose an action
@@ -39,6 +48,8 @@ Use the supplied excerpt, screenshot or selected course tab. For “what did the
 Lead with the problem the idea solves. Walk through one concrete example in familiar terms and explain what would go wrong without it. Distinguish the teacher's point from your example. For changing APIs, pricing or advice, check current primary sources when authorized and link them, otherwise flag what needs checking. Stop at the learner's question.
 
 ## Learning repository
+
+For local Git operations, use the installed [Hub verification helper](references/hub-git.md) to capture a known base, detect conflicting changes and verify publication. Use the course or plan paths instead of the example Career paths.
 
 Check the learning repository when an action needs ongoing study history, recall, saving or syncing. The menu and one-off explanations or drills can start immediately. Respect an explicit local-only choice. Both study skills use `extension-data/learning/` under `SKILLDOCK_HOME`, then `CODEX_HOME`, then `~/.codex`. Its optional private `config.json` holds `repository` (owner/repo) plus optional `repositoryId` (GitHub repository ID as a string) and `localPath` (absolute path). Use the learner's explicit selection first. When unbound, look for a single private `learning-hub` owned by the authenticated learner through an authorized GitHub connection. Ask for the repository link if the target remains unclear. When the learner asks to link a hub, persist its verified name and ID in the local config after checking for an existing binding.
 

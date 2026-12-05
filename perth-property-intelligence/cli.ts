@@ -4,48 +4,9 @@ import { chmodSync, linkSync, mkdtempSync, readFileSync, rmSync, writeFileSync }
 import { dirname, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-type Observation = { kind: string; key: string; source_url: string; source_date: string; status: string; price_aud?: number; area_sqm?: number; [key: string]: unknown };
-type Snapshot = { observed_at: string; observations: Observation[] };
+import { fail, number, validateSnapshot, listingIdentity } from './snapshot.ts';
+export { validateSnapshot } from './snapshot.ts';
 
-function fail(message: string): never { throw new Error(message); }
-function validDate(value: unknown): boolean {
-  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const d = new Date(value + 'T00:00:00Z');
-  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
-}
-function validTimestamp(value: unknown): value is string {
-  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?Z$/.test(value) && validDate(value.slice(0, 10)) && !Number.isNaN(Date.parse(value));
-}
-function number(value: unknown, label: string): number {
-  if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) fail(`${label} must be a finite non-negative number`);
-  return value;
-}
-function text(value: unknown, label: string): string {
-  if (typeof value !== 'string' || !value.trim()) fail(`${label} is required`);
-  return value;
-}
-export function validateSnapshot(value: unknown): Snapshot {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) fail('Snapshot must be an object');
-  const snapshot = value as Snapshot;
-  if (!validTimestamp(snapshot.observed_at)) fail('observed_at must be a UTC ISO timestamp');
-  if (!Array.isArray(snapshot.observations) || snapshot.observations.length === 0) fail('observations must be a non-empty array');
-  const identities = new Set<string>();
-  for (const o of snapshot.observations) {
-    if (!o || typeof o !== 'object' || Array.isArray(o)) fail('Invalid observation');
-    if (!['market', 'lot'].includes(o.kind)) fail('kind must be market or lot');
-    text(o.key, 'key');
-    const identity = JSON.stringify([o.kind, o.key]);
-    if (identities.has(identity)) fail('Duplicate observation identity');
-    identities.add(identity);
-    try { const url = new URL(text(o.source_url, 'source_url')); if (!['http:', 'https:'].includes(url.protocol)) fail('source_url must be HTTP(S)'); } catch { fail('source_url must be HTTP(S)'); }
-    if (!validDate(o.source_date)) fail('source_date must be a valid date');
-    if (o.source_date > snapshot.observed_at.slice(0, 10)) fail('source_date is later than observed_at');
-    if (!['available', 'reserved', 'under_offer', 'sold', 'withdrawn', 'unknown'].includes(o.status)) fail('Invalid status');
-    for (const field of ['price_aud', 'area_sqm', 'frontage_m', 'depth_m']) if (o[field] !== undefined) number(o[field], field);
-    if (o.value !== undefined && (typeof o.value !== 'number' || !Number.isFinite(o.value))) fail('value must be a finite number');
-  }
-  return snapshot;
-}
 export function openDatabase(path: string): DatabaseSync {
   const db = new DatabaseSync(path);
   db.exec(`PRAGMA foreign_keys = ON;
@@ -64,7 +25,14 @@ export function importSnapshot(db: DatabaseSync, raw: string): number {
   const digest = createHash('sha256').update(raw).digest('hex');
   db.exec('BEGIN IMMEDIATE');
   try {
+    const keys = new Map<string, string>(), properties = new Map<string, string>(), streams = new Map<string, string>();
+    if (snapshot.observations.some(o => o.listing_id !== undefined)) {
+      for (const row of db.prepare("SELECT raw_json FROM observations WHERE json_extract(raw_json, '$.listing_id') IS NOT NULL").all()) {
+        listingIdentity(JSON.parse(String(row.raw_json)), keys, properties, streams);
+      }
+    }
     for (const o of snapshot.observations) {
+      listingIdentity(o, keys, properties, streams);
       const latest = db.prepare('SELECT observed_at FROM observations WHERE kind = ? AND key = ? ORDER BY observed_at DESC LIMIT 1').get(o.kind, o.key);
       if (latest && timestamp <= String(latest.observed_at)) fail(`Stale or conflicting observation: ${o.kind}/${o.key}`);
     }
@@ -135,7 +103,8 @@ export function model(input: unknown): object {
   const plans = data.plans.map((p: unknown) => {
     if (!p || typeof p !== 'object' || Array.isArray(p)) fail('Invalid plan');
     const plan = p as Record<string, unknown>;
-    const name = text(plan.name, 'plan name');
+    const name = plan.name;
+    if (typeof name !== 'string' || !name.trim()) fail('plan name is required');
     if (!Object.hasOwn(plan, 'purchase')) fail('purchase is required');
     let total = 0;
     for (const [key, value] of Object.entries(plan)) if (key !== 'name') total += number(value, key);

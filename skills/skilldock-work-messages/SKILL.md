@@ -9,6 +9,16 @@ metadata:
 
 # Work messages
 
+
+## Help
+
+When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+
+```text
+$skilldock-work-messages Draft a short Slack update for QA.
+Regression testing is blocked while staging is being restored. There is no ETA yet.
+```
+
 Read the optional private `extension-profiles/writing.md` under the selected data root (`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`) for persistent output preferences. Apply the current request first, then repository requirements and the private profile. Preserve unknown facts as unknown.
 
 Turn the user's facts and intent into a natural, concise message ready to send. Infer the audience, channel and purpose from context; do not require the user to choose a mode or fill in a template. Use only the relevant pattern from [message patterns](references/patterns.md) when it helps the current task.

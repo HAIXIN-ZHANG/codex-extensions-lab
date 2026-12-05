@@ -9,6 +9,17 @@ metadata:
 
 # Property opportunity search
 
+
+## Help
+
+When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+
+```text
+$skilldock-property-search Compare these two fictional listings using only the supplied details.
+A asks AUD 720,000 with a 400 square metre lot. B asks AUD 690,000 and omits land size.
+List the facts I should verify before choosing.
+```
+
 ## Choose an action
 
 For a bare invocation or a request for options, show only a short menu in the user’s language. It needs no intake, private reads, browsing or writes. A specific request skips the menu. Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.

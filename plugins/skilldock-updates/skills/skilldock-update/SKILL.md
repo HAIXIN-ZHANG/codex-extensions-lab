@@ -9,6 +9,15 @@ metadata:
 
 # SkillDock updates
 
+
+## Help
+
+When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+
+```text
+$skilldock-update Diagnose the local Codex installation offline.
+```
+
 Preserve the user's current task. A hook notice authorizes an offer, not installation. At a safe pause, name the affected skills and offer to review and update them; do not repeat an offer already shown or declined in this chat. Declining continues the original task immediately. This workflow does not update unrelated plugins or personal instructions.
 
 ## Check and review
@@ -38,3 +47,5 @@ The update plugin's own hook code runs from its plugin cache, separately from st
 Node.js 24+ is required. The optional updater plugin supplies the session hook; this skill alone can check on demand. Plugin installation and hook trust must be verified in the actual client. Do not register a background schedule, send notifications elsewhere or write global instructions as a fallback. Unpublished workspace edits cannot be discovered remotely. Public learning records and README-only changes do not change skill hashes.
 
 The shared data root is opt-in through `SKILLDOCK_HOME`; otherwise legacy `CODEX_HOME` or `~/.codex` is preserved. No personal data is migrated. Codex and Claude hook definitions live in separate files and invoke the same CLI with an explicit host. Native invocation syntax and plugin namespaces belong to host setup, not shared business instructions.
+
+For a whole-project health check from an accessible SkillDock checkout, run `npm run doctor`. Add `-- --online` when the user asks for live origin comparison. Report missing skills as available and configured plugin caches separately from runtime activation.

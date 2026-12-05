@@ -12,7 +12,7 @@ At 0.2.6 the root guide introduces a property database helper and a writing exam
 
 ## Objective and release measures
 
-- At the 0.3 review, all 13 first-party workflows have a working source link, one primary category and a copyable English example with a testable outcome.
+- At the 0.3 review, all 13 first-party workflows in the original 0.3 scope have a working source link, one primary category and a copyable English example with a testable outcome.
 - For each changed interactive skill, review the bare invocation, UI starter, explicit action and an ambiguous follow-up in English and Chinese. Every reviewed case must respect the selected action and language. Record untested combinations.
 - For each supported storage workflow, demonstrate a successful round trip, an interrupted retry and a concurrent change in isolated fixtures. Require zero lost records, duplicate writes or unrequested uploads in these tests.
 

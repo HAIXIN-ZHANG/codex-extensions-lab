@@ -1,3 +1,4 @@
+import type { PluginInventory } from './plugin-inventory.ts';
 import { mkdir, rmdir, lstat, realpath } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { join, sep } from 'node:path';
@@ -52,7 +53,7 @@ export async function fetchRelease(fetcher: typeof fetch = fetch): Promise<{ com
   try { manifest = validateManifest(raw); } catch { throw new ReleaseError('invalid-manifest', 'Release manifest failed validation.'); }
   return { commit, manifest };
 }
-export async function plan(destination: string, manifest: Manifest, host: 'codex' | 'claude' = 'codex') {
+export async function plan(destination: string, manifest: Manifest, host: 'codex' | 'claude' = 'codex', plugins: PluginInventory = []) {
   validateManifest(manifest);
   const receipts = await readReceipts(destination);
   const entries = [];
@@ -60,6 +61,17 @@ export async function plan(destination: string, manifest: Manifest, host: 'codex
     const target = join(destination, e.name);
     try { await lstat(target); } catch (err) {
       if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
+      const owner = plugins.find(plugin => plugin.skill === e.name);
+      if (owner) {
+        const published = manifest.plugins?.[owner.plugin];
+        const hash = owner.folder ? await hashTree(owner.folder) : null;
+        const current = hash && published && [published.hash, published.artifacts?.[host]].includes(hash);
+        const upgrade = published && owner.version && newer(published.version, owner.version);
+        entries.push({ name: e.name, status: current ? 'plugin-current' : upgrade ? 'plugin-review' : 'plugin-unverified',
+          installedVersion: owner.version ?? null, latestVersion: manifest.version, plugin: owner.plugin,
+          guidance: 'Use the host plugin controls to inspect or refresh this skill.' });
+        continue;
+      }
       entries.push({ name: e.name, status: 'available', installedVersion: null, latestVersion: manifest.version,
         guidance: 'Not installed. Offer this skill separately; adding it requires an explicit request and a reviewed source install.' });
       continue;
@@ -95,7 +107,7 @@ export async function diagnose(options: { destination: string; data: string; hos
       activation: 'not-verified', guidance: 'Package files do not prove host registration, hook trust or execution. Inspect the plugin and hooks in this client; ordinary chat skill uploads do not register a Claude Code hook.' },
   };
 }
-export async function check(options: { destination: string; data: string; session?: string; force?: boolean; now?: number; fetcher?: typeof fetchRelease; pluginRoot?: string; host?: 'codex' | 'claude' }) {
+export async function check(options: { destination: string; data: string; session?: string; force?: boolean; now?: number; fetcher?: typeof fetchRelease; pluginRoot?: string; plugins?: PluginInventory; host?: 'codex' | 'claude' }) {
   const { destination, data, session, force } = options, now = options.now ?? Date.now();
   await mkdir(data, { recursive: true, mode: 0o700 });
   const lock = join(data, '.check-lock');
@@ -122,7 +134,7 @@ export async function check(options: { destination: string; data: string; sessio
     if (cache.unavailable) return { status: 'unavailable', diagnostics, failure: cache.failure ?? { code: 'previous-check-failed', message: 'The previous release check failed; run check --force to retry.' } };
     validateManifest(cache.manifest);
     if (!/^[a-f0-9]{40}$/.test(cache.commit) || !Array.isArray(cache.notified) || cache.notified.some((s: unknown) => typeof s !== 'string')) throw new Error('Invalid update cache');
-    const entries = (await plan(destination, cache.manifest, options.host))
+    const entries = (await plan(destination, cache.manifest, options.host, options.plugins))
       .filter(e => !(options.pluginRoot && e.name === 'skilldock-update' && e.status === 'available'));
     const sessionKey = options.host && session ? JSON.stringify([options.host, destination, session]) : session;
     if (options.pluginRoot) {
@@ -130,7 +142,7 @@ export async function check(options: { destination: string; data: string; sessio
       const published = cache.manifest.plugins?.['skilldock-updates'];
       const version = published?.version ?? cache.manifest.version;
       const expectedHash = published?.artifacts?.[options.host ?? 'codex'] ?? cache.manifest.updaterHash;
-      if (plugin?.name === 'skilldock-updates' && newer(version, plugin.version) && await hashTree(options.pluginRoot) !== expectedHash) entries.push({ name: 'skilldock-updates', status: 'plugin-review', installedVersion: plugin.version, latestVersion: version });
+      if (!entries.some(e => e.name === 'skilldock-update' && e.status === 'plugin-review') && plugin?.name === 'skilldock-updates' && newer(version, plugin.version) && await hashTree(options.pluginRoot) !== expectedHash) entries.push({ name: 'skilldock-updates', status: 'plugin-review', installedVersion: plugin.version, latestVersion: version });
     }
     const updates = entries.filter(e => ['update', 'plugin-review'].includes(e.status));
     const available = entries.filter(e => e.status === 'available');

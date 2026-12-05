@@ -9,6 +9,16 @@ metadata:
 
 # Product design brief
 
+
+## Help
+
+When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+
+```text
+$skilldock-ux-brief Define the user flow for saving and reopening a filter.
+Users can name a filter, reuse it and delete it. Include empty and error states.
+```
+
 Define how the proposed product helps people complete their tasks. Produce an actionable experience specification, and prepare a handoff to visual design or engineering. A brief is not a rendered, tested or approved UI.
 
 ## Personal defaults and task overrides

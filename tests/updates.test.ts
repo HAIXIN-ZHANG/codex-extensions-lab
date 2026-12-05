@@ -271,3 +271,38 @@ test('hook notices retain consent and the pinned commit within the host context 
     assert.match(text, /\+9 more/);
   }
 });
+
+test('configured English plugins are classified separately from absent standalone skills', async (t) => {
+  const f = await fixture();
+  t.after(() => rm(f.root, { recursive: true, force: true }));
+  const { pluginInventory } = await import('../plugins/skilldock-updates/skills/skilldock-update/scripts/plugin-inventory.ts');
+  const base = join(f.root, '.codex');
+  const folder = join(base, 'plugins/cache/codex-extensions-lab/skilldock-english/9.0.0');
+  const skill = join(folder, 'skills/skilldock-english');
+  const manifest = await readFile('updates/manifest.json', 'utf8').then(JSON.parse);
+  await mkdir(skill, { recursive: true });
+  await writeFile(join(skill, 'SKILL.md'), 'English fixture');
+  await writeFile(join(folder, 'plugin.json'), JSON.stringify({ name: 'skilldock-english', version: '9.0.0' }));
+  const hash = await hashTree(folder);
+  manifest.plugins['skilldock-english'] = { ...manifest.plugins['skilldock-english'], hash };
+  const config = join(base, 'config.toml');
+  const detect = async () => (await plan(f.dest, manifest, 'codex', await pluginInventory('codex', f.root, {}))).find(e => e.name === 'skilldock-english')?.status;
+  assert.equal(await detect(), 'available');
+  const header = '[plugins."skilldock-english@codex-extensions-lab"]\n';
+  await writeFile(config, header + 'enabled = false\n');
+  assert.equal(await detect(), 'available');
+  await writeFile(config, header + 'enabled = true\n');
+  assert.equal(await detect(), 'plugin-current');
+  await writeFile(join(skill, 'SKILL.md'), 'Modified fixture');
+  assert.equal(await detect(), 'plugin-unverified');
+});
+
+test('standalone packages carry SkillDock terms alongside preserved upstream terms', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'skilldock-license-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await install(root + '/skills', ['skilldock-learning', 'skilldock-prompt-rewrite']);
+  const terms = await readFile('LICENSE', 'utf8');
+  assert.equal(await readFile(root + '/skills/skilldock-learning/LICENSE', 'utf8'), terms);
+  assert.equal(await readFile(root + '/skills/skilldock-prompt-rewrite/SKILLDOCK-LICENSE', 'utf8'), terms);
+  assert.equal(await readFile(root + '/skills/skilldock-prompt-rewrite/LICENSE', 'utf8'), await readFile('skills/skilldock-prompt-rewrite/LICENSE', 'utf8'));
+});

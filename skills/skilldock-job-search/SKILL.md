@@ -9,6 +9,17 @@ metadata:
 
 # Job opportunity search
 
+
+## Help
+
+When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+
+```text
+$skilldock-job-search Compare these two excerpts using only the information supplied.
+A is a full-stack role with TypeScript and two office days a week.
+B is a backend role with Python and fully remote work. I prefer TypeScript and flexibility.
+```
+
 ## Choose an action
 
 For a bare invocation or a request for options, show only a short menu in the user’s language. It needs no intake, private reads, browsing or writes. A specific request skips the menu. Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.

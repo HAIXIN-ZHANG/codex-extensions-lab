@@ -20,7 +20,7 @@ Try `$skilldock-english Show my English learning options.` for language practice
 
 ## Skill library
 
-Twelve task skills and one maintenance workflow.
+Twelve task skills, Help and Update.
 
 ### Study and practice
 
@@ -58,6 +58,7 @@ Twelve task skills and one maintenance workflow.
 | Skill | Use it for | First prompt |
 | --- | --- | --- |
 | [Agent Handoff](skills/skilldock-agent-handoff/SKILL.md) | Pass the current goal, evidence and next action to another chat. | [Draft a handoff](docs/examples/prompts.md#agent-handoff) |
+| [Help](skills/skilldock-help/SKILL.md) | Find a skill and see what to say first. | [Choose a skill](docs/examples/prompts.md#help) |
 | [Update](plugins/skilldock-updates/skills/skilldock-update/SKILL.md) | Inspect installed copies and review available updates. | [Diagnose locally](docs/examples/prompts.md#update) |
 
 See the [prompt examples](docs/examples/prompts.md) for more workflows, the [message-writing guide](docs/message-writing.md) for writing cases and the [product workflow](docs/product-workflow.md) for product work.
@@ -102,4 +103,4 @@ The CI matrix uses Node.js 24 on Linux and macOS. See [validation history](docs/
 
 ## Contributing and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). MIT licensed. See [LICENSE](LICENSE). See the [upstream attribution](skills/skilldock-prompt-rewrite/UPSTREAM.md) for Prompt Rewrite.
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). MIT licensed. See [LICENSE](LICENSE) and [licensing and attribution](docs/licensing.md). See the [upstream attribution](skills/skilldock-prompt-rewrite/UPSTREAM.md) for Prompt Rewrite.

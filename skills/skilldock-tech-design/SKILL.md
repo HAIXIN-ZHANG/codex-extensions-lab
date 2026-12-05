@@ -9,6 +9,17 @@ metadata:
 
 # Technical design
 
+
+## Help
+
+When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+
+```text
+$skilldock-tech-design Propose a small implementation for saved filters.
+Each signed-in user can name, reopen and delete their own filters.
+Use our existing app and database. Include the authorization and retry checks.
+```
+
 Translate product behavior into a proportionate, reviewable engineering design. Also support a focused feasibility spike when a technical unknown blocks the decision. Design alone does not authorize implementation.
 
 ## Personal defaults and task overrides
