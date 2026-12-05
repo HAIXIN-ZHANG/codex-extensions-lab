@@ -98,6 +98,60 @@ Legacy `destination` remains Codex-only; it is not applied to Claude. Network re
 
 The schema-1 manifest retains source `hash` fields and `updaterHash` for old readers. New `artifacts.codex` / `artifacts.claude` fields describe generated installed skills. Plugin entries include their actual version and source/artifact hashes. New checkers compare installed artifacts, not source hashes. Before a v0.1-to-v0.2 update, review and refresh the updater itself so subsequent checks understand generated artifacts; old source-only readers cannot fully classify new artifact installs. A pinned clean checkout and consent remain mandatory. Version 0.2.0 is shared by suite and platform manifests; static checks reject drift.
 
+## Verify a version and resume a task
+
+| What you want to match | Evidence |
+| --- | --- |
+| GitHub and your checkout | Fetch `origin` and compare the full commit IDs and working tree status. |
+| The checkout and installed skills | Verify the release manifest. Preview the named skills for the actual client and discovery folder. |
+| The client and a cached plugin | Check the enabled plugin and version inside the client. Refresh the named plugin separately when needed. |
+| The task and its current work | Read the handoff at its named path and revision. Check its branch, commit, open items and uncommitted changes against the applicable checkout. |
+
+### Check source and installed copies
+
+From the SkillDock checkout, look at the local branch and compare it with the freshly fetched version of `main`.
+
+```sh
+git fetch origin main
+git status --short --branch
+git rev-parse HEAD origin/main
+node scripts/check.ts
+```
+
+Matching IDs and a clean status confirm the source matches GitHub. If local `main` is only behind, `git pull --ff-only origin main` can advance it. If there are local edits or divergent commits, review them before switching or integrating. Check CI for the commit you intend to use.
+
+Preview a selected installed skill in Claude Code. For Codex, use `--target codex`. If you installed to a custom discovery folder, pass its exact path with `--dest`.
+
+```sh
+node scripts/install-skills.ts skilldock-job-search --target claude --update --managed-only --dry-run
+```
+
+`unchanged` means the installed artifact matches this checkout. `update-with-backup` means the managed copy can be replaced with a backup. Inspect local edits or an unknown baseline before proceeding. For an already approved update, run the same command without `--dry-run` and preview again. A Git pull alone leaves installed copies and cached plugins at their previous revisions. A docs-only commit can change Git HEAD without changing any installed artifact.
+
+### How Claude Code finds an update
+
+With the SkillDock updater plugin installed and its hook enabled, supported session events can surface eligible updates. The checker reads the published manifest for the remote commit, compares it with the artifacts and receipts for the selected client, and offers updates for review. A recent release check can be cached for 24 hours. For an immediate check or offline troubleshooting, run the appropriate command from a reviewed checkout.
+
+```sh
+node plugins/skilldock-updates/skills/skilldock-update/scripts/updates.ts check --host claude --force
+node plugins/skilldock-updates/skills/skilldock-update/scripts/updates.ts doctor --host claude
+```
+
+The doctor reports the runtime, destination, cache and available hook files. Confirm actual plugin loading and hook behavior in a new Claude Code session. A skill imported into a Claude chat account has its own version and delivery path. See [update notices](updates.md) for version eligibility, backups and plugin refresh.
+
+### Give the next chat a task checkpoint
+
+Use a project task record or a private handoff. Include the objective, branch, full commit ID, changes outside that commit, verified results, and the next action. Give the receiving chat the exact document and make it accessible there. A remote Git pull can bring over committed files. For a local or Git-ignored checkpoint, share the actual document with the authorized chat or open it in the same workspace.
+
+```text
+Read the handoff I attached or linked. Verify its repository, branch and commit against
+the checkout you can access. Check the actual skill versions for this client. Summarize
+the latest verified progress, any changes outside the commit and the next unresolved item.
+Resume that item and keep new results in the same task record.
+```
+
+Keep task details and personal Hub records in their appropriate private locations. The updater announces published skill changes. An explicit handoff carries task context between chats. For study or research continuity, give the other client its own authorized access to the relevant private Hub.
+
 ## Private data and a future migration
 
 No migration command runs during install, build, checks or normal startup. Path rules are host-independent:
