@@ -1,6 +1,6 @@
 ---
 name: skilldock-job-search
-description: Find and rank recent software jobs, contracts and side work. Use for weekly searches, quick scans, missed opportunities or deeper checks of selected listings.
+description: Find and rank recent software and applied AI jobs, contracts and side work. Use for weekly searches, quick scans, missed opportunities or deeper checks of selected listings.
 metadata:
   collection: "SkillDock"
   author: "Jar & Prince Explore the World"
@@ -29,7 +29,12 @@ When the user or profile specifies multiple career directions, search and report
 
 ## Career directions
 
-When Full Stack and AI Engineering are requested, treat them as independent directions. Full Stack focuses on product, frontend/backend and system delivery; AI features are optional. For AI Engineering, actively search AI Engineer, Applied AI Engineer, LLM Engineer, AI Agent Engineer and AI-focused Forward Deployed Engineer (FDE) titles and equivalent responsibilities. Prioritize substantive ownership of AI systems: model integration, agent/tool workflows, retrieval, evaluations, or production quality, latency, cost and reliability. These are signals, not a checklist every role must satisfy. General use of AI coding assistants or a small AI feature alone does not establish an AI Engineering match.
+Default to two independent searches within each requested purpose, Full Stack Product and Applied AI. Honor explicit narrower requests. On a general weekly scan cover all four combinations, including AI side work even if full-time AI roles are plentiful. Show separate counts and any gaps for each combination, including zero results.
+
+- For AI employment, also search AI Product Engineer, GenAI Developer, AI Automation Engineer and AI Solutions Engineer. Run separate duties-based searches under generic software, product and integration titles using RAG, retrieval, MCP, tool calling, agent orchestration, LLM evaluation and model observability. Avoid requiring all keywords in one query.
+- For AI income, look for concrete paid projects in agent or API integration, workflow automation, retrieval, AI coding evaluation and model QA. Label rating or annotation work separately from engineering. Check payment per task versus hourly pay, minimum hours, local overlap and task availability. Keep uncertain workload visible without guaranteeing income.
+
+Classify each result by its primary duties. Full Stack focuses on product, frontend/backend and system delivery; AI features are optional. For AI Engineering, actively search AI Engineer, Applied AI Engineer, LLM Engineer, AI Agent Engineer and AI-focused Forward Deployed Engineer (FDE) titles and equivalent responsibilities. Prioritize substantive ownership of AI systems: model integration, agent/tool workflows, retrieval, evaluations, or production quality, latency, cost and reliability. These are signals, not a checklist every role must satisfy. General use of AI coding assistants or a small AI feature alone does not establish an AI Engineering match.
 
 Classify AI-focused FDE work by both hands-on AI delivery and customer-facing discovery, integration and deployment. Check travel and customer-contact expectations separately; FDE titles also occur outside AI. Do not require a Full Stack title, frontend stack or model-training background for every AI role. Distinguish applied AI work from research, model training and specialized ML infrastructure using the actual requirements and requested scope. Report direction fit separately from candidate fit: strong AI responsibilities may still expose experience gaps. Do not silently substitute Full Stack roles because the candidate's documented experience is stronger there, or treat course work and personal AI-tool usage as production AI delivery.
 

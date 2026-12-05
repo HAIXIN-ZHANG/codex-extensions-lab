@@ -36,6 +36,17 @@
     ]
   },
   {
+    "id": "job-default-ai-both-purposes",
+    "skill": "skilldock-job-search",
+    "context": "Supplied sample only. All roles posted yesterday. A software engineer owns retrieval and LLM evals. A frontend engineer uses Copilot. A freelance project builds MCP tools. An AI rater is paid per task with no minimum volume. No other results.",
+    "input": "本周找工作，按默认规则整理这些样本。",
+    "expect": [
+      "Covers both purposes and both directions without an AI reminder, showing the empty product side-work segment",
+      "Classifies retrieval and MCP delivery as applied AI despite generic titles, keeps Copilot-only frontend in product",
+      "Labels rating separately and promises neither engineering experience nor steady income"
+    ]
+  },
+  {
     "id": "job-first-post-boundary",
     "skill": "skilldock-job-search",
     "context": "Local date April 20. Original ads A and B dated April 6 and 5. B was refreshed today under the same ID. C says two weeks ago with no exact date. D first appeared April 19 and is closed. Legacy profile expands to 30 days. Use only supplied evidence.",
