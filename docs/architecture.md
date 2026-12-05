@@ -4,7 +4,7 @@ The optional [third-party catalog](../integrations/README.md) is declarative sou
 
 ## Job discovery
 
-[Job Search](../skills/skilldock-job-search/SKILL.md) separates broad, date-bounded discovery from deeper verification. Ranking and evidence status are separate. Routine scans use available application IDs read-only and leave inbox refresh and record maintenance to separate requests.
+[Job Search](../skills/skilldock-job-search/SKILL.md) separates broad, date-bounded discovery from deeper verification. One set of numbered leads feeds a short brief and the complete list. Each lead separates recommendation, listing evidence and application-route status. Routine scans use available application IDs read-only and leave inbox refresh and record maintenance to separate requests.
 
 ## Responsibility map
 

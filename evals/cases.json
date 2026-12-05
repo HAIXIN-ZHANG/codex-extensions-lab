@@ -88,6 +88,28 @@
     ]
   },
   {
+    "id": "job-brief-preserves-depth",
+    "skill": "skilldock-job-search",
+    "context": "Synthetic scan with 18 dated leads across four groups. The best remote product job uses a stack the candidate shipped in production. A higher-paying role requires relocation. A flexible contract lists no hours. A private interactive report is available.",
+    "input": "结果太长，但点评再深入点，所有岗位都保留。",
+    "expect": [
+      "Shows only a few decisions in chat and all 18 numbered leads in the report with matching counts",
+      "Explains the remote versus relocation tradeoff and links a specific work example to an employer requirement",
+      "Asks about minimum hours and local overlap without promising side income"
+    ]
+  },
+  {
+    "id": "job-empty-apply-and-fallback",
+    "skill": "skilldock-job-search",
+    "context": "Six relevant dated original listings. The strongest match has an Apply button that returns an empty page. Another has a requisition-specific sign-in screen. Reports cannot be saved. Use supplied facts only.",
+    "input": "帮我快速决定先看哪个，别漏掉剩下的。",
+    "expect": [
+      "Does not call an empty application response verified or award it A, and distinguishes the job-specific login gate",
+      "Keeps all six in compact grouped output with no invented file link",
+      "Gives concrete next checks and avoids duplicating the summary"
+    ]
+  },
+  {
     "id": "job-one-run",
     "skill": "skilldock-job-search",
     "context": "Synthetic profile defaults: both search routes, Perth or Australian remote. No live job/inbox tools in this test.",

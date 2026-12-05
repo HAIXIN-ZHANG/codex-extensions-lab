@@ -1,4 +1,4 @@
 interface:
   display_name: "SkillDock · Job Search"
   short_description: "Rank recent jobs and side work across multiple sources"
-  default_prompt: "Use $skilldock-job-search for a 14-day scan of Full Stack and Applied AI roles, covering both replacement jobs and side work. Show all relevant roles by priority, including weaker matches and clear verification gaps."
+  default_prompt: "Use $skilldock-job-search for a 14-day scan of Full Stack and Applied AI roles, covering both replacement jobs and side work. Give a short decision brief and a complete ranked list with personal fit, risks and next steps."
