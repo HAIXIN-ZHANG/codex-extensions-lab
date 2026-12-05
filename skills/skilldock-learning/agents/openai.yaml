@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillDock · Learning Copilot"
+  short_description: "Explain lessons, save study notes, recap and find practice"
+  default_prompt: "Use $skilldock-learning to help me pick up where I left off in my course."

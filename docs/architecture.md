@@ -2,6 +2,12 @@
 
 The optional [third-party catalog](../integrations/README.md) is declarative source/revision selection, separate from canonical SkillDock skills, installation receipts and private data. Third-party folders stay in host discovery directories; no third-party runtime code is vendored here. The existing installer and updater do not manage this catalog. No automatic installation, account synchronization or hook registration is added.
 
+## Learning Copilot
+
+Both learning skills share a private repository binding and pending draft directory. They use authorized host access on demand, compare pending edits with the remote revision and require an explicit sync request.
+
+The [study workflow](../skills/skilldock-learning/SKILL.md) uses host-visible course material and private Markdown notes. The optional learning index links existing study files. Note edits rely on the host's file access and cooperative checks. English lesson archives have their own storage.
+
 ## Job discovery
 
 [Job Search](../skills/skilldock-job-search/SKILL.md) separates broad, date-bounded discovery from deeper verification. One set of numbered leads feeds a short brief and the complete list. Each lead separates recommendation, listing evidence and application-route status. Routine scans use available application IDs read-only and leave inbox refresh and record maintenance to separate requests.

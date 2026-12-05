@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, writeFile, mkdir, readFile, symlink, readdir } from 'node:fs/promises';
+import { mkdtemp, writeFile, mkdir, readFile, symlink, readdir, rm } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { check, plan } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/updates.ts';
@@ -34,6 +34,33 @@ test('checks cache for 24h, deduplicate per session and do not install', async (
   await check({ ...base, now: 1000 + 86_400_000 }); assert.equal(f.calls(), 2);
   await check({ ...base, force: true, now: 1000 + 86_400_001 }); assert.equal(f.calls(), 3);
   assert.equal(await hashTree(join(f.dest, 'skilldock-polish')), before);
+});
+test('the repository release offers Job Search to an older managed 0.2.2 installation', async (t) => {
+  const root = await mkdtemp(join(tmpdir(), 'skilldock-job-search-update-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const destination = join(root, 'skills');
+  const name = 'skilldock-job-search';
+  const installed = join(destination, name);
+  await mkdir(installed, { recursive: true });
+  await writeFile(join(installed, 'SKILL.md'), 'Fixture for an older Job Search artifact');
+  const hash = await hashTree(installed);
+  await atomicJSON(destination + '.skilldock-state/receipts.json', {
+    [name]: { hash, version: '0.2.2', history: [] },
+  });
+
+  const manifest = validateManifest(JSON.parse(await readFile(new URL('../updates/manifest.json', import.meta.url), 'utf8')));
+  const result = await check({
+    destination,
+    data: join(root, 'data'),
+    host: 'codex',
+    session: 'job-search-update',
+    fetcher: async () => ({ manifest, commit: 'b'.repeat(40) }),
+  });
+  assert.deepEqual(result.entries?.find(entry => entry.name === name), {
+    name, status: 'update', installedVersion: '0.2.2', latestVersion: manifest.version,
+  });
+  assert.ok(result.noticeEntries?.some(entry => entry.name === name && entry.status === 'update'));
+  assert.equal(await hashTree(installed), hash);
 });
 test('failed and concurrent checks stay bounded and are not reported current', async () => {
   const f = await fixture(); let calls = 0;

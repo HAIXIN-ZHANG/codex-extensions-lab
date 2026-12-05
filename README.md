@@ -11,6 +11,9 @@ Maintained by [Haixin Zhang](https://github.com/HAIXIN-ZHANG) under the name **J
 
 ## Skills
 
+Learning Copilot and Australian English can read a private learning repository on demand. See [study setup](docs/setup.md#learning-copilot) for local drafts and sync reminders.
+
+- [Learning Copilot](skills/skilldock-learning/SKILL.md) — explain a lecture, save private notes, resume a topic or find a time-boxed exercise.
 - [Agent handoff](skills/skilldock-agent-handoff/SKILL.md) — hand off coding, research, writing and other work between AI agents or conversations, reusing existing project records or a private checkpoint.
 - [Work messages](skills/skilldock-work-messages/SKILL.md) — draft progress updates, blocker/help requests, follow-ups, QA invitations, clarifications, feedback replies and handoffs.
 - [PR communication](skills/skilldock-pr-comms/SKILL.md) — write concise PR summaries and Slack review requests using actual changes and relevant writing examples.
@@ -27,7 +30,7 @@ The [message-writing guide](docs/message-writing.md) maps everyday workplace req
 
 The [product workflow](docs/product-workflow.md) explains discovery, experience design and technical handoff. These are independent skills; no cross-stage agent engine is required.
 
-The eleven task skills can be installed independently. An additional [Update workflow](plugins/skilldock-updates/skills/skilldock-update/SKILL.md) and optional [update-notice plugin](docs/updates.md) check published versions, distinguish updates from optional new skills, and offer approved, backed-up changes. An offline diagnostic reports cache/runtime state without claiming hook activation. The English skill is also packaged as a [local plugin](plugins/skilldock-english/README.md). English helpers and the update checker use Node.js 24+ with no third-party packages. The other task skills are Markdown workflows and do not need Node to use.
+The twelve task skills can be installed independently. An additional [Update workflow](plugins/skilldock-updates/skills/skilldock-update/SKILL.md) and optional [update-notice plugin](docs/updates.md) check published versions, distinguish updates from optional new skills, and offer approved, backed-up changes. An offline diagnostic reports cache/runtime state without claiming hook activation. The English skill is also packaged as a [local plugin](plugins/skilldock-english/README.md). English helpers and the update checker use Node.js 24+ with no third-party packages. The other task skills are Markdown workflows and do not need Node to use.
 
 The owner has chosen to share selected English materials and learning notes in [learning records](plugins/skilldock-english/learning-records/README.md). These Markdown records are public and are transferred between computers using Git; they are separate from the private local helper archive.
 
@@ -89,7 +92,7 @@ The optional [property research helper](perth-property-intelligence/README.md) s
 - [Behavioral evaluation scenarios](evals/README.md) — prepared cases, not yet measured model results
 - [Agent entry instructions](AGENTS.md)
 
-GitHub Actions is configured to run metadata/link checks, full YAML parsing and helper tests on Node.js 24 for Linux and macOS; hosted results must be checked separately. It performs no paid model calls or live job/property research. Current version: v0.2.2. The behavioral cases are maintained separately from executable helper tests; `node scripts/check.ts` reports their current count. Neither the source review nor those prepared cases prove teaching or writing quality.
+GitHub Actions is configured to run metadata/link checks, full YAML parsing and helper tests on Node.js 24 for Linux and macOS; hosted results must be checked separately. It performs no paid model calls or live job/property research. Current version: v0.2.4. The behavioral cases are maintained separately from executable helper tests; `node scripts/check.ts` reports their current count. Neither the source review nor those prepared cases prove teaching or writing quality.
 
 ## Contributing and license
 

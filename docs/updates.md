@@ -1,6 +1,6 @@
 # SkillDock update notices
 
-SkillDock v0.2.0 retains the update workflow and adds explicit Codex/Claude adapters. The eleven task skills remain independently installable. A standalone `skilldock-update` supports explicit checks; the plugin contains the same canonical update skill plus a session-start hook. Choose one installation of the update skill to avoid duplicate discovery entries.
+SkillDock v0.2.0 retains the update workflow and adds explicit Codex/Claude adapters. The twelve task skills remain independently installable. A standalone `skilldock-update` supports explicit checks; the plugin contains the same canonical update skill plus a session-start hook. Choose one installation of the update skill to avoid duplicate discovery entries.
 
 ## What runs
 
@@ -12,10 +12,10 @@ A session ID from the hook input deduplicates notices for a release; the cache r
 
 ## Local installation
 
-Install the eleven task skills and register their exact current contents using the source installer. An unchanged skill gets a baseline receipt without changing its folder. Before adopting an existing installation, inspect differences; do not bless unexplained local edits as a managed baseline.
+Install the twelve task skills and register their exact current contents using the source installer. An unchanged skill gets a baseline receipt without changing its folder. Before adopting an existing installation, inspect differences; do not bless unexplained local edits as a managed baseline.
 
 ```sh
-node scripts/install-skills.ts skilldock-polish skilldock-pr-comms skilldock-work-messages skilldock-prompt-rewrite skilldock-agent-handoff skilldock-job-search skilldock-property-search skilldock-product-discovery skilldock-ux-brief skilldock-tech-design skilldock-english --update --dry-run
+node scripts/install-skills.ts skilldock-polish skilldock-pr-comms skilldock-work-messages skilldock-prompt-rewrite skilldock-agent-handoff skilldock-learning skilldock-job-search skilldock-property-search skilldock-product-discovery skilldock-ux-brief skilldock-tech-design skilldock-english --update --dry-run
 # After reviewing the preview, repeat without --dry-run.
 codex plugin marketplace add /absolute/path/to/codex-extensions-lab
 codex plugin add skilldock-updates@codex-extensions-lab
@@ -53,7 +53,7 @@ For an `available` entry, first check whether a plugin already provides it. Afte
 
 ## Publishing a release
 
-1. Make and validate source changes. Advance `package.json` and both portable plugin manifests together. Run `node scripts/sync-runtime.ts` to refresh native metadata and bundled path code. Static checks require matching versions.
+1. Make and validate source changes. Advance `package.json` and both portable plugin manifests together before merging changed skill artifacts into `main`. A changed artifact at the same suite version is reported as `not-newer` for installations already on that version. Run `node scripts/sync-runtime.ts` to refresh native metadata and bundled path code. Static checks require matching versions.
 2. Run `node scripts/release-manifest.ts`, which hashes skill directories and the updater package, excluding unrelated documentation and public learning records by construction.
 3. Run repository checks, including `node scripts/release-manifest.ts --check`, and inspect the generated manifest and actual changes.
 4. Commit and push source plus the manifest only with the user's publication authorization. The checker sees published `main`, not uncommitted source or changes only on another computer. A release must not be made by changing the manifest without matching source.

@@ -10,11 +10,15 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 
 ## Current foundation
 
+Test the on-demand learning repository reminder and pending-note recovery across devices before considering a startup hook.
+
+[Learning Copilot](../skills/skilldock-learning/SKILL.md) covers on-demand explanations, private notes, recall and short exercises. Try resuming a real session from its notes and check whether the exercise fits the learner’s available time before expanding the workflow.
+
 Job Search now defaults to a 14-day ranked scan. Future evaluation should compare missed listings, time to first decision and usefulness of individual advice on the same dated sample.
 
 The [third-party selection catalog](../integrations/README.md) records pinned design, PM, engineering and SEO skills, with separate local installation verification. Future catalog-driven installation/update automation remains unimplemented; evaluate actual skill usefulness and host discovery before adding it.
 
-Eleven independent task skills, including PR communication and workplace message drafting, plus an Update workflow and optional cached session-start update plugin; private defaults and one-run overrides; on-demand research; local English chapters/history/audio/manual exports; separately published English Markdown learning records shared via Git; install/update backups; source attribution and runtime regression tests. See [validation](validation.md) for what was actually exercised and [architecture](architecture.md) for current boundaries.
+Twelve independent task skills, including PR communication and workplace message drafting, plus an Update workflow and optional cached session-start update plugin; private defaults and one-run overrides; on-demand research; local English chapters/history/audio/manual exports; separately published English Markdown learning records shared via Git; install/update backups; source attribution and runtime regression tests. See [validation](validation.md) for what was actually exercised and [architecture](architecture.md) for current boundaries.
 
 Reference-line formatting and compact PR-summary validation have a local deterministic helper with shared fenced-code exclusion and HTTP endpoint handling. English exports check total archive and per-audio import limits before writing. Explicit update checks explain migration for installations without receipts. Host-wide automatic output interception remains unimplemented.
 

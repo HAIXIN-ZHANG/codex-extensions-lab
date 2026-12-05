@@ -1,5 +1,19 @@
 # Validation history
 
+## Learning repository checks · 2026-12-05
+
+Both installed skill workflows share the same repository instructions. An authenticated GitHub connection read an index and English, AI and AWS records from one commit without a checkout. An independent clone matched all nine files. A local Git simulation recovered a pending draft, rejected a stale push, replayed independent notes, verified a retry by remote bytes and preserved conflicting edits. Nine prepared cases cover the repository workflow, including device changes and interrupted writes. These are fixtures for model evaluation. The Git simulation exercised the file and Git operations directly.
+
+## Learning Copilot · 2026-12-05
+
+A browser trial before implementation verified lecture text and playback controls, including a transient mismatch after switching lessons. Four synthetic cases cover stale transcripts, private note merging, recall and offline practice. They require separate model assessment. The workflow runs on request and depends on host access.
+
+## Job Search release detection · v0.2.3
+
+The release test uses a managed 0.2.2 installation fixture and the repository's generated manifest. It reproduced `not-newer` before the version bump and verified that the checker offers Job Search as `update` with the 0.2.3 manifest. A separate offline check with the actual pre-PR #2 installer and checker confirmed both results. A 0.2.2 installation with the current Job Search files still reports `current`.
+
+Repository metadata and links, bundled runtime, release-manifest consistency, Ruby YAML parsing, all 69 automated tests and whitespace checks passed on macOS with Node.js v24.14.1. No live job search was run.
+
 ## Job search presentation · 2026-12-05
 
 Added synthetic cases for short briefs, complete listings, application evidence and unavailable reports. These require model runs and human review. No live search was run for this revision.

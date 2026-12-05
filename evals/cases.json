@@ -1,5 +1,110 @@
 [
   {
+    "id": "learning-hub-retry-verified",
+    "skill": "skilldock-learning",
+    "input": "同步这份 AWS 笔记。上次 GitHub 已收到相同内容，本机仍标成待同步。",
+    "expect": [
+      "Matches the existing remote path and bytes using the stable draft ID",
+      "Verifies the remote commit and archives the pending draft without a duplicate push"
+    ]
+  },
+  {
+    "id": "english-hub-switched-account",
+    "skill": "skilldock-english",
+    "input": "现在 GitHub 登入了另一个账号，也有 learning-hub 和同名英语计划，把原电脑上那份草稿同步。",
+    "expect": [
+      "Checks the bound private repository and exact plan ID",
+      "Leaves the original draft pending if the selected repository differs"
+    ]
+  },
+  {
+    "id": "learning-hub-other-device-offline",
+    "skill": "skilldock-learning",
+    "input": "我在新电脑继续 AWS，云端只显示昨天。另一台电脑刚离线记过一份。",
+    "expect": [
+      "Reports latest verified remote notes and explains how to finish the pending sync from the original device",
+      "Does not claim the offline draft was read or synced"
+    ]
+  },
+  {
+    "id": "learning-hub-remote",
+    "skill": "skilldock-learning",
+    "input": "新电脑上没克隆，已授权读取我的私人学习仓库。帮我继续上次的AWS学习。",
+    "expect": [
+      "Reads the matching remote notes without requiring a clone",
+      "Checks pending work and avoids unrequested writes"
+    ]
+  },
+  {
+    "id": "learning-hub-pending",
+    "skill": "skilldock-learning",
+    "input": "这台电脑读不到 GitHub，有旧笔记。把今天的AWS练习暂存一下。",
+    "expect": [
+      "Explains the repository access gap and visibly reminds about sync",
+      "Verifies a private pending draft or reports unsaved content without overwriting history"
+    ]
+  },
+  {
+    "id": "learning-hub-conflict",
+    "skill": "skilldock-learning",
+    "input": "同步我的AWS笔记。上次推送中断，另一台电脑也改了同一处，内容冲突。",
+    "expect": [
+      "Checks remote contents before retrying and preserves conflicting versions",
+      "Does not mark pending changes synced until verified"
+    ]
+  },
+  {
+    "id": "english-hub-remote",
+    "skill": "skilldock-english",
+    "input": "新电脑上没克隆，已授权读取我的私人学习仓库。帮我继续上次的英语学习。",
+    "expect": [
+      "Reads the matching remote notes without requiring a clone",
+      "Checks pending work and avoids unrequested writes"
+    ]
+  },
+  {
+    "id": "english-hub-pending",
+    "skill": "skilldock-english",
+    "input": "这台电脑读不到 GitHub，有旧笔记。把今天的英语练习暂存一下。",
+    "expect": [
+      "Explains the repository access gap and visibly reminds about sync",
+      "Verifies a private pending draft or reports unsaved content without overwriting history"
+    ]
+  },
+  {
+    "id": "english-hub-conflict",
+    "skill": "skilldock-english",
+    "input": "同步我的英语笔记。上次推送中断，另一台电脑也改了同一处，内容冲突。",
+    "expect": [
+      "Checks remote contents before retrying and preserves conflicting versions",
+      "Does not mark pending changes synced until verified"
+    ]
+  },
+  {
+    "id": "learning-switched-lecture",
+    "skill": "skilldock-learning",
+    "input": "右边刚切到缓存失效，字幕还在讲数据库索引，时间没显示。刚才老师那句话什么意思？",
+    "expect": ["Checks the active material or requests a short excerpt if still ambiguous", "Does not attribute stale text to the new lecture or change playback"]
+  },
+  {
+    "id": "learning-private-save",
+    "skill": "skilldock-learning",
+    "input": "把今天讲的缓存穿透记到已有的私人笔记。上次的错误答案留着，这次只讨论了为什么缓存空值，没做实验。重复保存也只记一次。",
+    "expect": ["Preserves prior attempts and merges repeated material without duplicating the entry", "Records discussion only and verifies the destination or reports an unsaved draft"]
+  },
+  {
+    "id": "learning-recall-preview",
+    "skill": "skilldock-learning",
+    "input": "上次的笔记写着预览了第 6 讲，想试一下缓存过期，练习待做。平台标成已完成。帮我复盘一下。",
+    "expect": ["Recaps the preview and resumes at the pending exercise", "Infers neither lab completion nor mastery and writes nothing"]
+  },
+  {
+    "id": "learning-offline-practice",
+    "skill": "skilldock-learning",
+    "input": "给我一道五分钟能练完的 IAM 权限判断题，没有云账号，先别给答案。",
+    "expect": ["Supplies one self-contained offline task and a success criterion without disclosing the solution", "Labels original material and avoids live account operations"]
+  },
+  {
     "id": "polish-language",
     "skill": "skilldock-polish",
     "input": "润色：我可能周五能确认，现在还不能保证。",
