@@ -4,17 +4,17 @@ The optional [third-party catalog](../integrations/README.md) is declarative sou
 
 ## Action selection
 
-Learning, English, Job Search and Property Search use a short menu for bare invocations and neutral starter prompts. Explicit requests go directly to the chosen action. Menu display has no storage or network dependency. Writing workflows still perform the requested edit or draft.
+Learning, English, Job Search and Property Search use a short menu for bare invocations and neutral starter prompts. Explicit requests go directly to the chosen action. Menu display has no storage or network dependency. Writing workflows perform the requested edit or draft. Each skill uses an Always, Modes, Settings and References structure. Shared rules, Help catalogue commands and the product handoff block are generated from project sources.
 
 ## Learning Copilot
 
-Both learning skills share a private repository binding and pending draft directory. They use authorized host access on demand, compare pending edits with the remote revision and require an explicit sync request.
+Both learning skills share a private repository binding, pending draft directory and generated Study Hub procedure. They use authorized host access on demand, compare pending edits with the remote revision and require an explicit sync request.
 
 The [study workflow](../skills/skilldock-learning/SKILL.md) uses host-visible course material and private Markdown notes. The optional learning index links existing study files. Note edits rely on the host's file access and cooperative checks. English lesson archives have their own storage.
 
 ## Job discovery
 
-[Job Search](../skills/skilldock-job-search/SKILL.md) separates broad, date-bounded discovery from deeper verification. One set of numbered leads feeds a short brief and the complete list. Each lead separates recommendation, listing evidence and application-route status. Routine scans use available application IDs read-only and leave inbox refresh and record maintenance to separate requests.
+[Job Search](../skills/skilldock-job-search/SKILL.md) separates broad, date-bounded discovery from deeper verification. One set of numbered leads feeds a short brief and the complete list. Each lead separates recommendation, listing evidence and application-route status. The Direction cell uses one fixed label, and unsearched or out-of-scope groups are recorded as coverage gaps. Routine scans use available application IDs read-only and leave inbox refresh and record maintenance to separate requests.
 
 ## Responsibility map
 
@@ -44,22 +44,25 @@ The host supplies the language model, web access and account permissions. Skills
 
 ## Agent handoff
 
-[Agent Handoff](../skills/skilldock-agent-handoff/SKILL.md) saves a concise project checkpoint and resumes it in another conversation, including within the same AI app. Project entry instructions and README workflow pointers determine the records to use. Partial workflows receive only missing continuation context; inaccessible records and unresolved conflicting authorities do not trigger a competing default. Existing task, queue and review records keep their project-defined ownership and authority; short relay prompts point to them. Projects without such a workflow use a selected private `handoff.md` snapshot, with previous revisions preserved separately and optional named topics. Each conversation retains its last-read baseline so an old chat does not silently restore a superseded decision. File-editing rules detect observed stale changes and preserve divergent candidates; no runtime lock, automatic synchronization or cross-app delivery is implemented. Shared folder access must exist in each receiving session; otherwise use a file attachment or inline handoff. Live handoffs belong outside public source, not inside the installed skill. The handoff document stays readable without a native skill loader; host-specific discovery is separate. Attached snapshots carry source/version and artifact-access limits, and code checkpoints distinguish commit identity from uncommitted work.
+[Agent Handoff](../skills/skilldock-agent-handoff/SKILL.md) defaults to an inline checkpoint that the receiving chat can read without a skill loader. It reads project entry instructions and relevant README workflow pointers for an authorized write into an existing project record. Partial workflows retain their authoritative sections and use a private checkpoint only for missing context. Report inaccessible or conflicting records before writing.
+
+Saved standalone checkpoints preserve prior revisions and the chat’s last-read baseline. The history procedure handles observed conflicts and divergent candidates. These are cooperative editing rules. Use an authorized attachment or inline text when the receiving chat lacks shared access. Attachments carry source, revision and access limits. Coding handoffs identify uncommitted work separately from the commit.
 
 ## Code and data boundaries
 
 | Location | Purpose | Public? |
 | --- | --- | --- |
-| `skills/<name>` | Ten standalone task workflows | Yes |
+| `skills/<name>` | Eleven standalone task workflows and Help | Yes |
 | `plugins/skilldock-english/skills/skilldock-english` | Single canonical English skill and helpers | Yes |
 | `.agents/plugins/marketplace.json` | Local plugin discovery catalog | Yes |
-| `scripts/catalog.ts` | Canonical installation catalog | Yes |
+| `scripts/catalog.ts` | Canonical installation catalogue, Help descriptions and starter prompts | Yes |
 | `scripts/install-skills.ts` | Preview/install/update with backups and installation receipts | Yes |
 | `perth-property-intelligence/` | Optional local research CLI, fictional examples and tests | Yes |
 | `plugins/skilldock-updates` | Canonical Update skill and optional session-start checker plugin | Yes |
 | `updates/manifest.json` | Published per-skill content hashes and suite version | Yes |
 | `<destination>.skilldock-state` | Installation baselines and receipt history | No |
-| `evals/cases.json` | Synthetic behavioral regression prompts | Yes |
+| `evals/cases.json` | Synthetic behavioral cases and optional per-case fixtures | Yes |
+| `evals/rewrite-maps/` | Rule maps and AI-scored source-guided comparisons | Yes |
 | `plugins/skilldock-english/learning-records/plans/<plan-id>` | Explicitly published, curated Markdown learning materials and progress, separated by selected plan | Yes |
 | `CODEX_HOME/extension-profiles` | Personal defaults | No |
 | `CODEX_HOME/extension-data` | Learning and research records | No |
@@ -69,12 +72,12 @@ The host supplies the language model, web access and account permissions. Skills
 
 ## Helper boundaries
 
-- `store.ts` validates state, locks local writes, checks expected revision, retains document history and performs atomic replacement. It rejects conflicting imports rather than resolving by timestamps. A substantive Markdown revision resets default reading status; an explicit status may reflect known user feedback.
+- `store.ts` validates state, locks local writes, checks expected revision, retains document history and performs atomic replacement. It rejects conflicting imports. Reimporting identical documents and audio preserves the archive revision. A substantive Markdown revision resets default reading status; an explicit status may reflect known user feedback.
 - `audio.ts` uses an installed macOS Australian voice, validates nonempty PCM WAV, checks content identity and caches voice/rate variants. It does not download engines or call a paid provider.
 - `learning.ts` exposes commands and readable/portable export. Selected exports load media only for selected lessons. Export validates total JSON byte size and each audio base64 length against shared import limits before creating files. JSON archives include those lessons' histories; Markdown/HTML expose current text. HTML escapes lesson content and embeds generated audio, without executing imported markup.
 - `install-skills.ts` uses a sibling install lock and backs up differing folders outside the discovery tree. Replacement is recoverable per skill, not a transaction across the selected skills. Staged files live outside the discovery directory to avoid transient duplicate skills.
-- The installer CLI requires a client target. The default skill selection is computed per client and omits the standalone Update skill when that client's user-level configuration enables the Updates plugin. Protected updates report the specific reason a copy cannot be replaced.
-- `runtime/fragments/` holds shared prompt wording. The runtime sync script expands inline rules and generates self-contained Hub references. The [prompt style checks](prompt-style.md) report existing gaps and reject regressions outside the recorded allowances.
+- Plain installs require an explicit client target. The 0.6.1 managed-only command can infer a host only at a recognized canonical discovery path. The default skill selection is computed per client and omits the standalone Update skill when that client's user-level configuration enables the Updates plugin. Protected updates report the specific reason a copy cannot be replaced.
+- `runtime/fragments/` holds shared prompt wording. The runtime sync script expands inline rules and generates self-contained Hub references, including a Git content check for Unicode file names. Discovery, UX and Tech share one handoff block with source revision, scope, constraints, evidence and acceptance. The [prompt style checks](prompt-style.md) verify generated content and enforce regular limits.
 
 ## Portability and evolution
 
@@ -82,11 +85,11 @@ The optional property CLI stores manually imported observations in an append-onl
 
 Manual export/import works without sharing model accounts. Public English plugin `learning-records/` Markdown is a separate, opt-in path for sharing curated notes through Git; it is not the helper archive and is not imported or synchronized automatically. Pull a current base, inspect concurrent edits and resolve conflicts explicitly before publishing. Neither approach automatically relays phone changes or synchronizes live folders. A future remote access layer should reuse the data rules and add explicit identity, authorization and conflict semantics; plugin packaging alone cannot provide that.
 
-No TypeScript compiler, package dependency resolver or backend has been added. CI runs existing checks on Node.js 24 and parses metadata using Ruby's bundled YAML support. Hosted CI success is a separate fact from local validation.
+The repository runs strict TypeScript checking with pinned Node 24 declarations. The compiler and declarations are development tools. Installed helpers use Node built-ins and the client still owns model and service access. CI also runs the Node tests, metadata checks and full Ruby YAML parsing on Linux and macOS.
 
 ## Published update checks
 
-The optional update plugin performs bounded public GitHub checks with a 24-hour success cache and a ten-minute failure retry. Safe error categories and offline diagnostics expose check state without claiming host hook activation. The hook separately offers managed updates and optional catalog additions; discovery notices are deduplicated per host/destination and published catalog/version. It never installs skills. The Update workflow offers review, then uses a pinned checkout and receipt-protected installation after consent. Receipt writes share the installer lock; the check cache has its own lock. Task skills remain independently usable. See [update design and release procedure](updates.md).
+The optional update plugin performs bounded public GitHub checks with a 24-hour success cache and a ten-minute failure retry. Offline doctor separates local information and items needing attention. It leaves host hook activation unverified. Automatic notices mention installed updates only. An explicit inventory can still list missing optional skills. It never installs skills. The Update workflow offers review, then uses a pinned checkout and receipt-protected installation after consent. Receipt writes share the installer lock; the check cache has its own lock. Task skills remain independently usable. See [update design and release procedure](updates.md).
 
 The local `scripts/message-links.ts` formatter and validator use only Node built-ins. They check reference lines and the selected compact PR format in supplied artifacts, with shared fenced-code exclusion for link and structure checks. HTTP method/path expressions remain prose, while other resource references are checked. Global chat-output interception is supplied by the host and is not configured here. Writing preferences live outside the public source under `extension-profiles/writing.md`.
 

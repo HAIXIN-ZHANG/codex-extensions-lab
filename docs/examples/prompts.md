@@ -215,6 +215,8 @@ List the facts I should verify before choosing.
 
 ## Product and engineering
 
+Use the same stage handoff block for Discovery, UX and Tech. Paste the previous block and say which stage you want. Keep its source revision, evidence status and open decisions. [Handoff fields](../../runtime/fragments/product-handoff.md).
+
 ### Product Discovery
 
 <!-- skilldock:example -->
@@ -259,7 +261,7 @@ Users can name a filter, reuse it and delete it. Include empty and error states.
 
 **First reply** A scoped flow with states and acceptance scenarios.
 
-**Next message** `Show what should happen if saving fails and the user retries.`
+**Next message** `Show the recovery when saving times out and we do not know whether it completed. Include one proposed usability check.`
 
 ### Tech Design
 
@@ -307,7 +309,7 @@ API response includes filters. Check how the page initializes its state next.
 ```
 <!-- /skilldock:example -->
 
-**First reply** A handoff with the objective, evidence, open issue and next action.
+**First reply** A copyable handoff in chat with the objective, evidence, open issue and next action.
 
 **Next message** `Add the repository, branch and commit so a fresh chat can pick it up.` For a real handoff, verify the source revision and include the location of any uncommitted changes. See [how to check versions and resume a task](../cross-agent.md#verify-a-version-and-resume-a-task).
 
@@ -327,7 +329,7 @@ $skilldock-help Which skill should I use to prepare for an English technical int
 ```
 <!-- /skilldock:example -->
 
-**First reply** Suggested workflows with ready-to-send examples.
+**First reply** Suggested workflows and copyable commands for the supplied client.
 
 **Next message** Copy the example for the skill you choose.
 
@@ -353,7 +355,7 @@ $skilldock-update Diagnose this client’s local SkillDock installation offline.
 ```
 <!-- /skilldock:example -->
 
-**First reply** With local command access and Node.js 24, the diagnostic reports the selected destination, runtime and cached information. Hook activation needs separate verification.
+**First reply** With local command access and Node.js 24, the offline diagnostic reports the runtime, selected destination and cached information separately from issues. Hook activation needs separate verification.
 
 **Next message** `Check published SkillDock updates for Codex now. Show eligible skills before applying anything.` An online check looks up the fixed public SkillDock repository. Review the update list before installing. In Claude Code, select the Claude host instead.
 

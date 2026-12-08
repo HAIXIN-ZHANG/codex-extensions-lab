@@ -25,6 +25,6 @@ Aim for 8 KiB per `SKILL.md`, including frontmatter, and at most 400 Unicode cha
 
 `node scripts/check.ts` checks the title and four section headings, byte and description budgets, prose length, known patch-history phrasing and generated content. It measures wrapped prose as a paragraph and skips fenced examples and Markdown tables for prose checks. The checks do not establish whether each mode has adequate examples or whether a model follows the rules.
 
-`scripts/prompt-style-baseline.json` records existing gaps from Phase 0. Missing sections, size limits, paragraph counts and maximum lengths are bounded per skill, and each grandfathered history phrase can occur only as often as recorded. New skills must meet the regular limits. Tighten or remove the baseline entry when a skill is rewritten. Use the printed gaps to guide the rewrite rather than adding allowances for regressions.
+`scripts/prompt-style-baseline.json` is empty after the 0.8.0 rewrites. It previously recorded Phase 0 gaps. Missing sections, size limits, paragraph counts and maximum lengths are bounded per skill, and each grandfathered history phrase can occur only as often as recorded. New skills must meet the regular limits. Tighten or remove the baseline entry when a skill is rewritten. Use the printed gaps to guide the rewrite rather than adding allowances for regressions.
 
 After a prompt changes, review the safety rules against the previous revision and compare the same supplied-input cases. Record model results separately from static checks.

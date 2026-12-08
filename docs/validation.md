@@ -1,5 +1,15 @@
 # Validation history
 
+## 0.8.0 release candidate · 2026-12-08
+
+All 14 SkillDock prompts pass the regular size and style limits. The static checker verifies the generated Help catalogue, shared fragments, host examples and 0.8.0 release manifest. On macOS 15.8.3 with Node.js 24.14.1, the repository checker, full Ruby YAML parsing, strict TypeScript check, whitespace check and all 94 automated tests passed. The preceding engineering commit `165dde9` also passed the GitHub Actions macOS and Linux jobs. The candidate's exact revision is the WP9 commit containing this record.
+
+The regression tests replay the 0.6.1 updater command with a synthetic receipt, check custom-destination refusal and installed-only notices, and test the offline doctor's information and attention groups. Other focused tests cover Unicode Hub paths, identical archive import without a revision bump, stale revision refusal, per-case fixture paths and private scored summaries. The 157-case corpus was validated as data. Details of the engineering run are available from [GitHub Actions](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/actions/runs/48079948035).
+
+The release evaluated 42 synthetic review cases, three per skill. Each case ran twice against the original body and twice against the final candidate in a fresh, ephemeral, read-only Codex CLI session. The client was `0.174.0-alpha.17` and the model was `gpt-6.2-sol` at medium reasoning. All 84 final candidate runs passed. AI scoring used each case's expectations and applicable rules; earlier candidate failures and fixes are recorded with the [rule maps and fingerprints](development/current.md#upgrade-progress). Raw replies and traces stay outside the repository.
+
+These are AI-scored, source-guided responses. The sessions used the supplied body and synthetic case context, without reference loading, native invocation or external actions. WP8 and WP9 did not rewrite skill bodies. Their checks were executable tests, artifact validation and strict type checking. Actual client discovery and invocation, SessionStart trust and delivery, and real cross-device private Hub sync remain to be verified. No live job or property search ran.
+
 ## Job Search Phase 1 grade gate follow-up
 
 The revised skill distinguishes a material discount on comparable pay, a change in core stack, and the candidate's individual eligibility. The original five case hashes match. The [pilot walkthrough](../evals/job-search-pilot.md#grade-gate-follow-up) covers those cases and three targeted scenarios, including a new personal eligibility fixture.
@@ -249,6 +259,6 @@ This records the initial v0.1 run. The [v0.1.1 review](reviews/2026-11-16-v01-re
 
 ## Limits
 
-The checks use Node.js 24's runtime TypeScript support and built-in test runner; there is no TypeScript compiler/type-checking dependency or full upstream JSON/YAML schema validator. Skill behavior still needs real usage feedback. We did not run live job/property searches, perform customer research or claim teaching effectiveness from static checks. Source links in the resource guide are starting points; availability is checked when a lesson uses them.
+This earlier run used Node.js 24 runtime TypeScript support and the built-in test runner. It predated compiler checking and did not perform full upstream JSON/YAML schema validation. Skill behavior still needs real usage feedback. We did not run live job/property searches, perform customer research or claim teaching effectiveness from static checks. Source links in the resource guide are starting points; availability is checked when a lesson uses them.
 
 No paid API calls, microphone collection, cloud deployment, cross-device automatic sync or sign-out/sign-in account migration was tested. Plugin marketplace/package format is provided for compatible clients; successful local installation does not prove mobile or cloud support. Manual exports/imports, not automatic sync, are the implemented portability mechanism.

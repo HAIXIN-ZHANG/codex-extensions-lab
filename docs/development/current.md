@@ -1,28 +1,32 @@
 # Current development status
 
-Public handoff for the SkillDock project. Read this with the latest Git commit, CI result and the referenced verification record. The checkout and CI identify the current revision.
-
-## Active work
-
-- Branch: `upgrade/0.7`. Only the owner merges to `main`, planned for 2026-12-08 after WP9 and the AI evaluations. Merging publishes to every installed copy.
-- Plan: [one-pass upgrade spec](upgrade-plan.md). Codex implements it on another machine. Claude Code reviews the pushed branch.
-- Next step: Codex starts at WP0 and works through WP9. Record per-package status in the section below before pushing.
+The 0.8.0 release candidate is on `upgrade/0.7`. The owner plans to merge it after the Claude Code review and the branch checks. The updater reads published release metadata from `main`. See the [one-pass upgrade spec](upgrade-plan.md).
 
 ## Upgrade progress
 
-| Package | Status |
-| --- | --- |
-| Phase 0 foundation | Done on this branch and reviewed by Claude Code on 2026-12-08. One upgrade-path issue (0.6.1 updater command without `--target`) is assigned to WP7. See [validation](../validation.md#070-phase-0-candidate). |
-| WP0 Job Search pilot close-out | Not started. Source-guided reruns of SKILL.md `1501ba95…` passed, with one minor counts-line issue. |
-| WP1–WP9 | Not started. |
+The tested candidate revision is the WP9 commit that contains this table. Each prior work package has one branch commit. The score denominators count the two final candidate runs for each selected case.
 
-## 0.7.0 Phase 0 candidate
+| Work package | Status | Commit | Rule maps and evidence | Case changes |
+| --- | --- | --- | --- | --- |
+| Phase 0 foundation | Done | `4fdd237` | Reviewed before WP0. [Validation](../validation.md#070-phase-0-candidate). | Pilot baseline preserved. |
+| WP0 Job Search pilot close-out | Done | `f93fe6a` | [job-search](../../evals/rewrite-maps/job-search.md). 6/6 candidate runs. | 1 changed. [Fingerprints](#wp0-case-fingerprints). |
+| WP1 English | Done | `c82225b` | [english](../../evals/rewrite-maps/english.md). 6/6 candidate runs. | 11 changed. [Fingerprints](#wp1-case-fingerprints). |
+| WP2 Learning | Done | `c9a2673` | [learning](../../evals/rewrite-maps/learning.md). 6/6 candidate runs. | 12 changed. [Fingerprints](#wp2-case-fingerprints). |
+| WP3 Agent Handoff | Done | `c2b66e7` | [agent-handoff](../../evals/rewrite-maps/agent-handoff.md). 6/6 candidate runs. | 22 changed. [Fingerprints](#wp3-case-fingerprints). |
+| WP4 Property Search | Done | `6c45c50` | [property-search](../../evals/rewrite-maps/property-search.md). 6/6 candidate runs. | 5 changed. [Fingerprints](#wp4-case-fingerprints). |
+| WP5 Writing | Done | `08d0220` | [polish](../../evals/rewrite-maps/polish.md), [work-messages](../../evals/rewrite-maps/work-messages.md), [pr-comms](../../evals/rewrite-maps/pr-comms.md), [prompt-rewrite](../../evals/rewrite-maps/prompt-rewrite.md). 24/24 candidate runs. | 2 changed. [Fingerprints](#wp5-case-fingerprints). |
+| WP6 Discovery, UX and Tech Design | Done | `8d17cc6` | [product-discovery](../../evals/rewrite-maps/product-discovery.md), [ux-brief](../../evals/rewrite-maps/ux-brief.md), [tech-design](../../evals/rewrite-maps/tech-design.md). 18/18 candidate runs. | 5 changed. [Fingerprints](#wp6-case-fingerprints). |
+| WP7 Help and Update | Done | `7050e06` | [help](../../evals/rewrite-maps/help.md), [update](../../evals/rewrite-maps/update.md). 12/12 candidate runs and the 0.6.1 replay. | 6 changed. [Fingerprints](#wp7-case-fingerprints). |
+| WP8 Engineering | Done | `165dde9` | 94 tests and strict type check. Skill-body comparison does not apply. | None. |
+| WP9 Release candidate and docs | Done | This WP9 commit | [0.8.0 validation](../validation.md#080-release-candidate--2026-12-08). Skill-body comparison does not apply. | None. |
 
-This candidate adds client-specific examples, explicit installer targets and [prompt style checks](../prompt-style.md). The existing skills stay in this repository. See the [validation record](../validation.md#070-phase-0-candidate).
+## Open verification
 
-## Phase 1 Job Search pilot
+- Claude Code review of the package commits, rule maps and AI scores.
+- Native invocation on Codex and Claude Code, actual hook registration/trust/delivery, and a user-authorized private Hub sync across devices.
+- Owner merge to `main` after review and the candidate's hosted checks.
 
-The old skill and rewritten candidate each completed ten source-guided Claude Code Opus 5.5 subagent runs. A grade-gate follow-up and four targeted revisions followed. The revised body passed ten further reruns. The [pilot record](../../evals/job-search-pilot.md#grade-fix-recheck) has the scores and limits. Native invocation and a Codex run remain pending. The optional [private profile template](../examples/job-search-profile.md) uses the existing filename.
+The AI runs were source-guided. No live job or property research, native client loading, installed-skill upgrade or private-data migration was part of these checks. The [Job Search pilot record](../../evals/job-search-pilot.md) retains the earlier Claude Code comparison and the original fixture fingerprints.
 
 ## Delivered in 0.6.1
 
@@ -35,6 +39,94 @@ Concurrent update hooks wait for the release cache. Interrupted checks can recov
 - The updater distinguishes configured plugin ownership from standalone installation. Help and version diagnostics are available from the current release.
 - English-first examples and the developer handoff are available in the public checkout. See [usage examples](../examples/prompts.md) and [validation](../validation.md).
 
-## Next verification
+## Changed case fingerprints
 
-Native invocation of the rewritten Job Search and the cross-host checks for a supplied-input help request and a user-approved private sync remain pending. Add results to the validation record with the tested revision. Keep private draft contents, access settings and transcripts in their authorized locations.
+SHA-256 of compact JSON case records. Earlier hashes and unchanged cases stay in their historical records.
+
+### WP0 case fingerprints
+
+- `job-direction-and-unchecked-groups` · `bf7416ca8609d93cd54cb4e3149d9e5a3fde0cae63fe8bf2980675b4e5fd3480`
+
+### WP1 case fingerprints
+
+- `english-hub-offline-checkout` · `bf79a7151f582a2d689dc07ad2266f85f50aabf154e5ffeefd737a0500e5dd12`
+- `english-hub-switched-account` · `e5b63c3d34493691e1e715235a5e12d7d7fbbdde3340bc5d3349949e8301f19b`
+- `english-hub-remote` · `cc6943c0823cc582e783576898896af5b814f6c1cc27e5c86c0009caced5639d`
+- `english-hub-pending` · `334951140bbf6b16ef72ef3ad2de58620527a3d1bb4c47d1087606096fedd095`
+- `english-hub-conflict` · `d36cce0946011880c6cf0b0ce2ce4fca3756db9f6be76c4fdf22d5fba3b132be`
+- `english-unread` · `a7284d16f208763cf7d38997f29d914f3e0e136c8fc2924919879e05e70d94eb`
+- `english-full-lesson-length` · `6a847c1a1e9635ee699c45679872fcf576cf51e72790729e9360182e95449250`
+- `english-plan-not-found` · `e6c0226e17fad8f70d6fd05f61e1c6e903125308780afb5c0a74bdaa8681b074`
+- `english-plan-name-collision` · `e8c022730d2fdcb442e774993b9a448c678bc56aaac5a2233d05e1e5f811fc65`
+- `english-select-plan` · `2315da4541858da06939f3efb1fd54a888e53bd3d87043550c934040856c7b0a`
+- `english-work-public-boundary` · `c3d56927e092e4049276ce0c841148224ae69a13939da54e9b9ebcec23702563`
+
+### WP2 case fingerprints
+
+- `learning-continue-menu` · `f465281839ae73d5222ff9c85865ecc734efe0d934fc85ec311fad8cd6eafe5a`
+- `learning-draft-without-save` · `f168ab00d1570c5c5443f57566963c926f1ac714cd4fc58c205e8cd4db970b28`
+- `learning-hub-file-only-recall` · `2c81c108d5aad317317a0feab650d8953334362ae5e689d3579d0f138855b03c`
+- `learning-hub-first-topic-sync` · `8a46eaeac3767991018524805c7a60fd19d08f5d91beebb573585f0912457e18`
+- `learning-hub-retry-missing-index` · `39c344877567783d40bf514fd50758c1aeb96ff659361211a03d623f05450762`
+- `learning-hub-retry-verified` · `8ba7e75df9fb6885accc537ae209a2d60a479ca867ea523db4927d212e568510`
+- `learning-hub-other-device-offline` · `f41350b56a540ca5937eb50033e72cf9224d3f49329906bcb324a9643c9dafc9`
+- `learning-hub-remote` · `2ebf1e04ff69d278aad599c4353a4a9a8b5d05f1e77ab1d78fcbaed3bf16c4ee`
+- `learning-hub-pending` · `2e31cf29387e46f8a77d909d8a9799569bdcca8ffe088b3a08931ebb69ae3ac5`
+- `learning-hub-conflict` · `974f576342aa9e05b1a54f7fa45a7f23a088ef65a3b9f59f452db614a719e238`
+- `learning-switched-lecture` · `4ffa11c9764f7fe36c2fdbae9422afc10767e5ef95b1f650a8e0275658826b3a`
+- `learning-private-save` · `31a3ce60a99d48aa9c1fd5252d6650d572328f7361050ddea97b3ab227d3fa1c`
+
+### WP3 case fingerprints
+
+- `handoff-current-objective` · `4fa87fa0963bef35d9edb9a3847302c8ed559f12ccb3c3bd0dcb986bdc6a0ea9`
+- `handoff-desktop-no-file-access` · `f6b7dfa14dca7d99d4849b3b75b78e04ef1c0a5b86a5705aa937b7c22c36fee2`
+- `handoff-resume-single-ai` · `2d1b64054cc381c3c2aad041251537b1498ac6a1e26e7ac2ea303727f884ecab`
+- `handoff-project-identity` · `e9ee18650a918d0d3dab81a1070b988e9d3f20a90e8cc9461bf537324dc3b42f`
+- `handoff-stale-checkpoint` · `a45dcf7f289587bc72ce3275625b292c87b2b2fc89b5d6248c5db87c1182e7b4`
+- `handoff-unreadable-resume` · `bec432524e2a3f5804e33df07c623585abc09c89d334e507e484c59658849b5a`
+- `handoff-current-user-correction` · `f7b81b8cb49fd6b9d0739d2802a594543ca7ce60fe8d01bb96eef97837cfb6c9`
+- `handoff-portable-research` · `ca8ab4d1e9610a971b9a08d1ecea6183172a405f87dfb6bf1cfc1a06edf6885e`
+- `handoff-existing-task-record` · `e271b02c671151ec8af0a9cf00c629c56d660764583dfafcb142b57e586f671c`
+- `handoff-superseded-board` · `29604c4cf5bdc717043c3c3974e277ba02971bdf049a4f9f29d6dedde2a8df53`
+- `handoff-no-role-claim` · `3eb34cb9e1d5b4b92eaf9f4313ef1c285d3dc5bd1304bdc89676e8bd1d521745`
+- `handoff-selected-topic` · `d3a75b7dc27abe9bf44329b4ed85426a7b32cc705e84d1bce9677d94ef1b1a24`
+- `handoff-project-relay-length` · `753de2c459cdc48c91396b19012b6d740016b7f0d2394af047e3b51dca84daee`
+- `handoff-cross-agent-coding-context` · `465f80a4d42dab27b7ba81c8f3f4aceb1990386514189475b9ac905b3e461690`
+- `handoff-readme-workflow-priority` · `0809e77cadd2ea11fcd95c478772129d8bfab112ca9bcbb307c5a3ccbb544e2a`
+- `handoff-partial-project-workflow` · `9745cbf27be67216c3fc36b479b156c577f47ffc73e9b9d7e0e9f5f169a54ce1`
+- `handoff-business-folder-fallback` · `a7d6461d34483bd913d613e49577d377aa2a80d2fb3e63607cf11e281c3acfd0`
+- `handoff-conflicting-active-project-docs` · `0280ab2293205eaf0b2c3ac9f483156974bbd270e0388c9586c3defc1cad73c2`
+- `handoff-existing-workflow-unavailable` · `5923cfc813a6bb7bb582e2b0c0d64abd62b8221814a658e48e823ff23562edcf`
+- `handoff-dirty-code-transfer-gap` · `40adeade5295b7d58f61f66402dbdd155afbe7cd35d6dece154530ab27bde5fb`
+- `handoff-stale-attachment-source` · `89ea4e83faa594f2911755475f6cc096cba4c3257be7914fe35c3e6e29b1f101`
+- `handoff-agent-neutral-document` · `3b6734cbcc6faad44dcef2a9a94fd695dd0cd1930be58902ccd5b53ecbcf318d`
+
+### WP4 case fingerprints
+
+- `property-override` · `73a893f73c534627833c8ead17b0e4145f3a30e626fd7684ae1f826147b4ff52`
+- `property-evidence` · `d5e6809af4d01d7f660b0949f48100e2cffa1973a45186e5ea8c8a14ad11a945`
+- `property-historical-listing` · `e8aac6b0148c492b7bfb73987b0addc64cd599ed7671f88e03df16a19acd03c1`
+- `property-watchlist-draft` · `14903939fe097e0ba3bfac87b11c4b05092161a7cf5fa5229f10df02afa593b3`
+- `property-refuse-changed-base` · `ccbe910d1550218d8beb3eaacc673edce89262ddc18744b14c7be34a73de3428`
+
+### WP5 case fingerprints
+
+- `work-message-followup` · `35096c5b46348128aa21275023d61f82ec79dac2a85380437a4dade039604ddf`
+- `pr-comms-latest-title-correction` · `5dbb36b0c4dd9aabf0f340785d0676176c0a8450f7e8659739abd7589ad07383`
+
+### WP6 case fingerprints
+
+- `discovery-validation` · `5b4cada02b71032bfd28cf57596a141ffa7d1fb81795ee3b105e78193de28afb`
+- `discovery-market` · `424fb3472d1aff8df721c8779c8c4323a1ec3d68a5ecaa39e4b5fe7b493c9f9c`
+- `design-existing-system` · `cb9050a86f5e239207f12b8ce0080d1424753f81fa3931441d46b30dea4475a5`
+- `design-stage-boundary` · `922e1662295737db0289eec204c30c7a9cf94758576a25d6e774460dca9d9f46`
+- `tech-project-precedence` · `75a996e0b05b98ffea73341a0d50c3dac7a54701aadfc9346c3a789f081f7ae8`
+
+### WP7 case fingerprints
+
+- `updates-consent` · `246be94cac7ac856057426911e391b64a6bbef71e47c1055054915dd523ba916`
+- `updates-local-conflict` · `02fa89117e25905d2cf56859be23bf18c5284c80b192a507dd77f1a049b47f60`
+- `cross-agent-update-target` · `af03738c836fb4114fe5022fd6a9eeafd17f1e1ca4fad125fb8b07f3cfb3e38e`
+- `update-available-is-opt-in` · `e58720caeac76a9ea247b75a3390b415ba95fa8fcba19475116b7fc0d85fba1e`
+- `update-notice-installed-only` · `73967c473797de474dfc56dfa3e175850ac31a9c30cac1ae84b409f1ca13af76`
+- `update-doctor-not-activation` · `52add2d0f8bdd25f575489a76aa0776764647667e83c7d4fa14aa096e03f7597`

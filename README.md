@@ -30,7 +30,7 @@ Select the English skill and send `Show my English learning options.` for langua
 
 ## Skill library
 
-Twelve task skills, Help and Update.
+Twelve task skills, Help and Update. The 0.8.0 workflows share a prompt structure and keep personal settings outside installed skill folders. [Current status](docs/development/current.md).
 
 ### Study and practice
 
@@ -67,8 +67,8 @@ Twelve task skills, Help and Update.
 
 | Skill | Use it for | First prompt |
 | --- | --- | --- |
-| [Agent Handoff](skills/skilldock-agent-handoff/SKILL.md) | Pass the current goal, evidence and next action to another chat. | [Draft a handoff](docs/examples/prompts.md#agent-handoff) |
-| [Help](skills/skilldock-help/SKILL.md) | Find a skill and see what to say first. | [Choose a skill](docs/examples/prompts.md#help) |
+| [Agent Handoff](skills/skilldock-agent-handoff/SKILL.md) | Copy the current goal, evidence and next action into another chat. | [Draft a handoff](docs/examples/prompts.md#agent-handoff) |
+| [Help](skills/skilldock-help/SKILL.md) | Find a skill and copy the command for your client. | [Choose a skill](docs/examples/prompts.md#help) |
 | [Update](plugins/skilldock-updates/skills/skilldock-update/SKILL.md) | Inspect installed copies and review available updates. | [Diagnose locally](docs/examples/prompts.md#update) |
 
 See the [prompt examples](docs/examples/prompts.md) for more workflows, the [message-writing guide](docs/message-writing.md) for writing cases and the [product workflow](docs/product-workflow.md) for product work.
@@ -86,7 +86,7 @@ Use `--target claude` for Claude Code. Then send the [first prompt](#try-your-fi
 
 Install individual skills or choose the full catalog. Preview with `--dry-run`, use `--update` to replace differing installed copies with a backup, and use `--dest` for an explicit discovery directory. Legacy folder migration is opt-in. See [setup](docs/setup.md) and [naming and compatibility](docs/naming.md).
 
-For automatic release checks, [enable the updater once per client](docs/updates.md#set-up-automatic-checks-once-per-client). Run `npm run doctor` after a new session to inspect the last hook invocation.
+For automatic notices about installed skills, enable the updater once per client. Use an explicit check to see optional additions. The Update skill can diagnose local files and cached status offline. [Update setup](docs/updates.md#set-up-automatic-checks-once-per-client).
 
 [Australian English](plugins/skilldock-english/README.md) and [Update notices](docs/updates.md) also have optional local plugins. Choose one installation route for each skill to avoid duplicate entries. Hook execution and local audio depend on the client and runtime. See [Codex and Claude Code packaging](docs/cross-agent.md).
 
@@ -100,16 +100,21 @@ Learning Copilot and Australian English can read a verified private Learning Hub
 
 Job Search and Property Search can also read explicitly linked private archives. Career Hub carries a dated summary. Property Hub carries selected observations, watchlist entries and decisions. See [archive setup](docs/setup.md#career-and-property-archives).
 
-When switching clients, check which commit and skill artifact each client uses, then give the receiving chat the task checkpoint. See [version checks and task handoff](docs/cross-agent.md#verify-a-version-and-resume-a-task).
+When switching clients, use an inline handoff by default. For code work, include the actual branch, commit and where to find relevant uncommitted changes. See [version checks and task handoff](docs/cross-agent.md#verify-a-version-and-resume-a-task).
 
 ## Development
 
 ```sh
+npm ci
+npm run prepare:typecheck
+npm run typecheck
 node scripts/check.ts
 ruby scripts/check-yaml.rb
 npm test
 git diff --check
 ```
+
+TypeScript is the sole declared dev dependency. The typecheck preparation command adds pinned Node 24 declarations to the development checkout without changing the dependency manifest. Installed skills run on Node.js 24 without package dependencies.
 
 The CI matrix uses Node.js 24 on Linux and macOS. See [validation history](docs/validation.md), [behavioral scenarios](evals/README.md) and [historical reviews](docs/reviews/). See [product requirements](docs/PRD-SkillDock.md) and [roadmap](docs/roadmap.md) for release targets.
 

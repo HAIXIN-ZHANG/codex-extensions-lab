@@ -1,6 +1,6 @@
 {
   "name": "skilldock-updates",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Check published SkillDock releases at session start and offer consent-based skill updates.",
   "author": {
     "name": "Jar & Prince Explore the World"
