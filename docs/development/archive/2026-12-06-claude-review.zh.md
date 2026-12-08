@@ -1,5 +1,7 @@
 # SkillDock 独立评审（Claude Code）
 
+本文保留评审时的 Linux 和 macOS CI 记录。当前配置见[验证文档](../../validation.md#current-ci-and-local-handoff)。
+
 - 评审对象：`HAIXIN-ZHANG/codex-extensions-lab`，`main` @ `89614ec`（0.6.1），与 `origin/main` 一致，工作区干净。
 - 评审日期：2026-12-06。评审者：Claude（Sonnet 5.5），在 Claude Code 桌面版中完成。
 - 语言：正文为中文，便于阅读；末尾「Codex 执行任务清单」为英文，便于直接交给 Codex（符合仓库 English-first 约定）。

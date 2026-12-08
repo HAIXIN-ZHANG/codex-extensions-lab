@@ -85,7 +85,7 @@ The optional property CLI stores manually imported observations in an append-onl
 
 Manual export/import works without sharing model accounts. Public English plugin `learning-records/` Markdown is a separate, opt-in path for sharing curated notes through Git; it is not the helper archive and is not imported or synchronized automatically. Pull a current base, inspect concurrent edits and resolve conflicts explicitly before publishing. Neither approach automatically relays phone changes or synchronizes live folders. A future remote access layer should reuse the data rules and add explicit identity, authorization and conflict semantics; plugin packaging alone cannot provide that.
 
-The repository runs strict TypeScript checking with pinned Node 24 declarations. The compiler and declarations are development tools. Installed helpers use Node built-ins and the client still owns model and service access. CI also runs the Node tests, metadata checks and full Ruby YAML parsing on Linux and macOS.
+The repository runs strict TypeScript checking with pinned Node 24 declarations. The compiler and declarations are development tools. Installed helpers use Node built-ins and the client still owns model and service access. GitHub Actions runs the tests, metadata checks and full Ruby YAML parsing on Ubuntu. The local handoff checks run on macOS before pushing.
 
 ## Published update checks
 

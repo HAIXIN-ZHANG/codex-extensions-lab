@@ -1,5 +1,13 @@
 # Validation history
 
+## Current CI and local handoff
+
+GitHub Actions runs one `ubuntu-latest` job on pushes to `main`, pull requests targeting `main` and manual dispatch. A new run cancels an older run of the same workflow on the same ref. The job uses SHA-pinned actions, caches npm downloads and installs locked development dependencies with `npm ci --ignore-scripts`. Its first shell step reports the Node.js, npm, Ruby and TypeScript versions.
+
+After type checking, metadata and YAML validation, and tests, CI compares `HEAD` with Git's empty tree for whitespace errors across all tracked files. It then requires empty `git status --porcelain` output to catch tracked changes and untracked files left by the checks. The local [handoff checklist](development/upgrade-plan.md#validation-before-handing-back) still runs on macOS before pushing.
+
+Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
+
 ## 0.8.0 candidate review fixes
 
 A clean `npm ci` installs TypeScript, the Node 24 declarations and transitive `undici-types` from the integrity-checked lockfile. `npm run typecheck` uses that installation. The compiler and declarations are development-only. All 101 automated tests and the full handoff validation list passed locally.
@@ -11,7 +19,7 @@ A clean `npm ci` installs TypeScript, the Node 24 declarations and transitive `u
 
 ## 0.8.0 release candidate · 2026-12-08
 
-All 14 SkillDock prompts pass the regular size and style limits. The static checker verifies the generated Help catalogue, shared fragments, host examples and 0.8.0 release manifest. On macOS 15.8.3 with Node.js 24.14.1, the repository checker, full Ruby YAML parsing, strict TypeScript check, whitespace check and all 94 automated tests passed. The preceding engineering commit `165dde9` also passed the GitHub Actions macOS and Linux jobs. The candidate's exact revision is the WP9 commit containing this record.
+All 14 SkillDock prompts pass the regular size and style limits. The static checker verifies the generated Help catalogue, shared fragments, host examples and 0.8.0 release manifest. On macOS 15.8.3 with Node.js 24.14.1, the repository checker, full Ruby YAML parsing, strict TypeScript check, whitespace check and all 94 automated tests passed. The preceding engineering commit `165dde9` also passed both of the GitHub Actions jobs configured at the time, macOS and Linux. The candidate's exact revision is the WP9 commit containing this record.
 
 The regression tests replay the 0.6.1 updater command with a synthetic receipt, check custom-destination refusal and installed-only notices, and test the offline doctor's information and attention groups. Other focused tests cover Unicode Hub paths, identical archive import without a revision bump, stale revision refusal, per-case fixture paths and private scored summaries. The 157-case corpus was validated as data. Details of the engineering run are available from [GitHub Actions](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/actions/runs/48079948035).
 
@@ -149,7 +157,7 @@ Before publication, origin/main advanced to c3653c2 with export limits, writing-
 
 Baseline: source v0.1.5 (c203067), eleven skills and 68 prepared behavior cases. Implemented explicit Codex/Claude/all installation, self-contained artifacts and native plugin metadata, shared update engine with separate host adapters, opt-in SKILLDOCK_HOME and unchanged legacy defaults. No real personal profiles or learning archives were read, migrated or imported by the implementation; no MCP, host installation, model API call, live search or publication was performed.
 
-Local environment: macOS, Node.js v26.5.0. All 51 executable tests pass, together with metadata/links, source/runtime metadata synchronization, release artifact consistency, full Ruby YAML parsing and diff whitespace checks. The configured Linux/macOS CI matrix uses Node 24; it has not run for this uncommitted change. Local results do not establish Node 24 execution. New tests cover target conflict preflight, aliases, independent receipts, partial failure/rollback, contained package execution outside the checkout, actual hook CLI payloads without network, shared-cache host isolation, legacy configuration, no implicit data migration, duplicate discovery and unrun evaluation preparation. The corpus now has 71 synthetic cases; none is scored as a cross-agent model benchmark.
+Local environment: macOS, Node.js v26.5.0. All 51 executable tests pass, together with metadata/links, source/runtime metadata synchronization, release artifact consistency, full Ruby YAML parsing and diff whitespace checks. At the time, CI was configured for Node 24 on Linux and macOS. That workflow had yet to run for this uncommitted change. Local results do not establish Node 24 execution. New tests cover target conflict preflight, aliases, independent receipts, partial failure/rollback, contained package execution outside the checkout, actual hook CLI payloads without network, shared-cache host isolation, legacy configuration, no implicit data migration, duplicate discovery and unrun evaluation preparation. The corpus now has 71 synthetic cases; none is scored as a cross-agent model benchmark.
 
 An independent read-only review reproduced two issues: stdin-import entry guards threw on the dash argv, and installer/updater discovery predicates disagreed on prefixed notes files. Shared entry/discovery helpers and regression tests fixed both; re-review found no remaining concrete blocker in the reviewed core. Generated English and Updates packages and the Claude marketplace all passed `claude plugin validate --strict` using Claude Code 2.1.193 with no warnings. These native manifest results do not prove actual skill loading, permissions, hook trust or notification delivery. Codex host installation, real SessionStart execution in either host, model behavior and published upgrade flows remain manual verification items. See [cross-agent setup](cross-agent.md) and [the initial audit](reviews/2026-11-27-cross-agent-plan.md).
 

@@ -39,47 +39,47 @@ These are reference examples derived from the supplied evidence, calibrated to t
 
 ### 1 · Coverage and mirrors
 
-> 跳槽候选 1 条。Applied AI 1 条，Product 无独立新增条目。兼职两个方向均因来源受限未覆盖。  
+> 跳槽候选 1 条。Applied AI 1 条，Product 无独立新增条目。兼职两个方向均因来源受限未覆盖。\
 > **1 · Halcyon Sample Systems · HS-17 · B（入口待核实）**。样本首发 6 月 16 日，接受新西兰远程，NZD 91,000 年基本薪。检索与评测是主要职责，TypeScript UI 也符合 Product，两个平台广告只算一条。薪资低于软偏好，保留。先核实是否有针对 HS-17 的申请入口。
 
 Relevant rules are requisition-based deduplication, cross-referencing without extra counts, and unknown versus zero coverage. A generic careers button does not confirm the route.
 
 ### 2 · Default AI coverage across both purposes
 
-> 跳槽：Product 1 条，Applied AI 1 条。兼职：Product 0 条，Applied AI 工程 1 条。另有按任务计费的评分机会 1 条。  
-> **Lantern R2 · Product**。React 界面交付是主责，Copilot 只是工作工具。  
-> **Quay R1 · Applied AI**。负责检索效果与模型评测。薪资未给，简历是否能证明生产 AI 经验待确认。  
-> **Cedar R3 · Applied AI 兼职**。实际做 MCP 工具和工具调用评测，NZD 70/计费小时，每周 5 小时。候选人有晚间时间，先确认交付安排与固定沟通是否兼容。  
+> 跳槽：Product 1 条，Applied AI 1 条。兼职：Product 0 条，Applied AI 工程 1 条。另有按任务计费的评分机会 1 条。\
+> **Lantern R2 · Product**。React 界面交付是主责，Copilot 只是工作工具。\
+> **Quay R1 · Applied AI**。负责检索效果与模型评测。薪资未给，简历是否能证明生产 AI 经验待确认。\
+> **Cedar R3 · Applied AI 兼职**。实际做 MCP 工具和工具调用评测，NZD 70/计费小时，每周 5 小时。候选人有晚间时间，先确认交付安排与固定沟通是否兼容。\
 > **Finch R4 · 评分任务**。每项验收后 NZD 4，任务量无保证，入口也仅为通用页面。与工程项目分开看。
 
 The duties resolve the misleading job titles. Coverage evidence permits zero for product side work. The sample supports neither a claim of candidate AI production experience nor assured side income.
 
 ### 3 · First-posting cutoff
 
-> 4 月 20 日跑批，窗口从 4 月 6 日起（含当天）。保留 **A · AT-1 · B（入口待核实）**，首发刚好 14 天。雇主页面可见，跳转到通用招聘页，是否有 AT-1 专属入口待确认。  
+> 4 月 20 日跑批，窗口从 4 月 6 日起（含当天）。保留 **A · AT-1 · B（入口待核实）**，首发刚好 14 天。雇主页面可见，跳转到通用招聘页，是否有 AT-1 专属入口待确认。\
 > 共排除 3 条：超窗 1 条（刷新不重置首发日期）、原始日期无法核实 1 条、已关闭 1 条。
 
 Use the original date for B. The relative date for C is insufficient after the provided check, and D is closed. The older sample preference never expands the window. Listing visibility alone does not establish an application entry point.
 
 ### 4 · Full list with distinct requisitions
 
-> 跳槽 4 条，兼职 1 条。先看 **Alpha AL-1**，远程且职责覆盖候选人已交付过的 TypeScript/React 和 API。其次看 **Gamma GA-4**，先问薪资。  
-> **完整清单**（均为 6 月 15 日首发，接受新西兰远程）  
-> 1. **Alpha AL-1 · A**，NZD 120,000 年基本薪，岗位专属表单。适合先申请。  
-> 2. **Gamma GA-4 · A**，React UI 匹配，岗位专属表单，薪资未知。先问预算。  
-> 3. **Beta BE-3 · B**，NZD 87,000 年基本薪，职责匹配且有专属表单。年基本薪明显低于另一条可比的优先岗位。  
-> 4. **Delta DE-5 · B**，NZD 60/计费小时，有专属表单。先问每周最低工时和固定会议时间。  
-> 5. **Alpha AL-2 · C**，NZD 100,000 年基本薪，有专属表单，但主要用 Ruby。保留作转栈备选。  
+> 跳槽 4 条，兼职 1 条。先看 **Alpha AL-1**，远程且职责覆盖候选人已交付过的 TypeScript/React 和 API。其次看 **Gamma GA-4**，先问薪资。\
+> **完整清单**（均为 6 月 15 日首发，接受新西兰远程）\
+> 1. **Alpha AL-1 · A**，NZD 120,000 年基本薪，岗位专属表单。适合先申请。\
+> 2. **Gamma GA-4 · A**，React UI 匹配，岗位专属表单，薪资未知。先问预算。\
+> 3. **Beta BE-3 · B**，NZD 87,000 年基本薪，职责匹配且有专属表单。年基本薪明显低于另一条可比的优先岗位。\
+> 4. **Delta DE-5 · B**，NZD 60/计费小时，有专属表单。先问每周最低工时和固定会议时间。\
+> 5. **Alpha AL-2 · C**，NZD 100,000 年基本薪，有专属表单，但主要用 Ruby。保留作转栈备选。\
 > 镜像 1 条已去重，已申请 1 条已排除。没有此前批次记录，无法确认哪些是首次发现。
 
 Both Alpha requisitions survive because they have distinct official IDs. Exclude the confirmed Zeta application using the supplied tracker excerpt. BE-3 is B when its lower comparable pay is a material tradeoff. The fixture supplies no explicit pay threshold that makes it a fallback. The two B rows may swap places if the verdict supports it. The brief must use the IDs from that run's complete table.
 
 ### 5 · Thin-segment search plan
 
-> 先保持 6 月 2 日至 16 日的首发窗口，第二个招聘平台标记为访问受限。  
-> 1. 先翻第一个平台剩余的近期页面，并到雇主官网和 ATS 补 Auckland 混合办公及可从新西兰远程的岗位。  
-> 2. 对 AI 跳槽单独查检索、模型评测、工具调用、客户落地等职责型关键词，同时试普通 Software Engineer / Integration Engineer 标题。  
-> 3. 在项目平台和招聘方渠道查产品维护、部分工时和 MCP/集成的付费项目，核对工作地点、工时和开会要求。  
+> 先保持 6 月 2 日至 16 日的首发窗口，第二个招聘平台标记为访问受限。\
+> 1. 先翻第一个平台剩余的近期页面，并到雇主官网和 ATS 补 Auckland 混合办公及可从新西兰远程的岗位。\
+> 2. 对 AI 跳槽单独查检索、模型评测、工具调用、客户落地等职责型关键词，同时试普通 Software Engineer / Integration Engineer 标题。\
+> 3. 在项目平台和招聘方渠道查产品维护、部分工时和 MCP/集成的付费项目，核对工作地点、工时和开会要求。\
 > 4. 每段记下已看渠道、页面和阻塞。以雇主首发日期与招聘编号去重。现有样本只覆盖首轮，无法判断市场有多少机会。
 
 This request calls for a plan, so neither a search nor new results are needed. Thin observed coverage does not justify broadening the date window.

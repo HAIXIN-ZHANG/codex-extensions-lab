@@ -115,7 +115,7 @@ git diff --check
 
 TypeScript and the Node 24 declarations are development dependencies pinned in the lockfile. Installed skills run on Node.js 24 without package dependencies.
 
-The CI matrix uses Node.js 24 on Linux and macOS. See [validation history](docs/validation.md), [behavioral scenarios](evals/README.md) and [historical reviews](docs/reviews/). See [product requirements](docs/PRD-SkillDock.md) and [roadmap](docs/roadmap.md) for release targets.
+GitHub Actions runs a single Ubuntu job with Node.js 24 on pushes to `main`, pull requests targeting `main` and manual dispatch. CI checks whitespace across all tracked files and requires a clean working tree after validation. Run the local handoff checks on macOS before pushing. See [validation history](docs/validation.md), [behavioral scenarios](evals/README.md) and [historical reviews](docs/reviews/). See [product requirements](docs/PRD-SkillDock.md) and [roadmap](docs/roadmap.md) for release targets.
 
 ## Contributing and license
 

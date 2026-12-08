@@ -26,7 +26,7 @@ For each lead connect a documented candidate example to a requirement, name a ma
 
 The first line gives a few decisions from the numbered table. Keep it to one phone screen, with at most three short actions by ID. Show counts and limited coverage once. When only one lead remains, give the counts and single row without a duplicate brief entry.
 
-> Replacement Product 2 · side Applied AI 1 · rating 1 · Product side work checked, 0  
+> Replacement Product 2 · side Applied AI 1 · rating 1 · Product side work checked, 0\
 > #1 apply · #2 ask about overlap
 
 | # | Purpose | Direction | Role / source | First post / age | Location / mode | Pay / basis | Evidence / grade | Verdict / next action |

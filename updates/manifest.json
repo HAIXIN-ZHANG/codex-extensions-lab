@@ -70,10 +70,10 @@
     {
       "name": "skilldock-job-search",
       "path": "skills/skilldock-job-search",
-      "hash": "81685163f0d51a032c2e5c290c7b3d40ddb936843a6ea80794a626894d523b31",
+      "hash": "41f6dd76e5a6eea6ac917d03f6c7e3c402c32242f814a1f6abf889beaff56255",
       "artifacts": {
-        "codex": "7220d4083189e35ec486eede0920cbd490c4380b6c618ca7ffceac9dc2461d7d",
-        "claude": "7220d4083189e35ec486eede0920cbd490c4380b6c618ca7ffceac9dc2461d7d"
+        "codex": "7afa8a0bfc43e01a470a69213176ff9873133fbd706271badedcaed6e9d96b67",
+        "claude": "7afa8a0bfc43e01a470a69213176ff9873133fbd706271badedcaed6e9d96b67"
       }
     },
     {

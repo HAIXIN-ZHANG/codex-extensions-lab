@@ -1,24 +1,48 @@
 name: Validate skills and helpers
 on:
   push:
+    branches: [main]
   pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   check:
-    strategy:
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+      - name: Check out source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
-      - run: npm ci
-      - run: npm run typecheck
-      - run: node scripts/check.ts
-      - run: ruby scripts/check-yaml.rb
-      - run: node --test tests/*.test.ts perth-property-intelligence/tests/*.test.ts
-      - run: git diff --check
+          cache: npm
+      - name: Install and report tools
+        run: |
+          node --version
+          npm --version
+          ruby --version
+          npm ci --ignore-scripts
+          ./node_modules/.bin/tsc --version
+      - name: Check types
+        run: npm run typecheck
+      - name: Check skill metadata
+        run: node scripts/check.ts
+      - name: Check skill YAML
+        run: ruby scripts/check-yaml.rb
+      - name: Run tests
+        run: node --test tests/*.test.ts perth-property-intelligence/tests/*.test.ts
+      - name: Check tracked whitespace
+        run: git diff --check 4b825dc642cb6eb9a060e54bf8d69288fbee4904 HEAD
+      - name: Check working tree
+        run: |
+          changes="$(git status --porcelain)"
+          if [ -n "$changes" ]; then
+            printf '%s\n' "$changes"
+            exit 1
+          fi
