@@ -190,3 +190,17 @@ test('English CLI identifies the failing request field', async (t) => {
   assert.match(result.stderr, /read\.id.*string/);
   assert.deepEqual(await readdir(home), []);
 });
+
+test('identical English archive imports preserve the revision and reject stale writers', async (t) => {
+  const source = await root();
+  const destination = await root();
+  t.after(() => Promise.all([source, destination].map(folder => rm(folder, { recursive: true, force: true }))));
+  await save(source, lesson());
+  const archive = await bundle(source);
+  const first = await importBundle(destination, { expectedRevision: 0, bundle: archive });
+  const files = await readdir(destination);
+  const again = await importBundle(destination, { expectedRevision: first.revision, bundle: archive });
+  assert.equal(again.revision, first.revision);
+  assert.deepEqual(await readdir(destination), files);
+  await assert.rejects(importBundle(destination, { expectedRevision: 0, bundle: archive }), /Revision conflict/);
+});

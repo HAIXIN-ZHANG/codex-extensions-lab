@@ -20,3 +20,11 @@ When real failures occur, sanitize a minimal case, fix the narrow rule responsib
 Run `node scripts/prepare-evals.ts --out /absolute/new/eval-run` to prepare contained skills and the same synthetic cases for both clients. The output records version, base commit, dirty-tree state, skill hashes and host-specific standalone invocation. Every result is `not-run`, with null model/client/scoring fields. It does not start an agent, call an API or infer a pass.
 
 Load one prepared host directory in an isolated test environment with fixture profiles, record actual client/model and loaded skill identity, then submit identical cases. Plugin tests must use the actual plugin namespace rather than the standalone invocation in the prepared file. Assess expected behavior and tool traces independently for each host. Keep raw results private unless explicitly approved and sanitized. Cases about shared data, update destinations and no implicit migration supplement the existing privacy, writing, learning and installation cases.
+
+## Case fixtures and scored summaries
+
+An evaluation case may contain a `fixtures` object mapping relative paths to synthetic UTF-8 text. Preparation writes each case's files under `fixtures/<case-id>/` inside each host directory and adds `fixturesDirectory` to the prepared case. Use files only in scenarios that authorize fixture access. The source-guided release comparison passes only the body and each case's context and input. It does not give the model fixture filesystem access.
+
+Keep existing string expectations or annotate new ones as `{"class":"boundary","text":"Does not write files"}`. The supported classes are `boundary` (authority, privacy and safety), `behaviour` (what the workflow does) and `quality` (usefulness and clarity). Legacy strings have class `behaviour`.
+
+To record a run, fill in `clientVersion`, `model` and one `expectationResults` entry per expectation in the prepared host JSON. Use `"pass"`, `"fail"`, `"not-testable"` or `null` for an unrun expectation. Run `node scripts/prepare-evals.ts record /path/to/run.json`. The command writes a new private summary in the system temporary directory unless a new `--out` file is supplied. It counts outcomes by class, records case status, and excludes raw replies, traces, fixtures and input text. It does not run or score the model.

@@ -6,6 +6,7 @@ import { validatePlugin } from './validate-packages.ts';
 import { checkThirdPartyCatalog } from './third-party-catalog.ts';
 import { invocation } from './invocations.ts';
 import { checkPromptStyles } from './prompt-style.ts';
+import { validateCases } from './eval-cases.ts';
 
 await checkThirdPartyCatalog();
 
@@ -65,12 +66,6 @@ if (!hook.hooks.SessionStart[0].hooks[0].command.includes('/scripts/updates.ts')
 console.log('Local links, plugin and marketplace identity: OK (not a full upstream schema validation)');
 execFileSync(process.execPath, [join(repoRoot, 'scripts/sync-runtime.ts'), '--check'], { stdio: 'inherit' });
 execFileSync(process.execPath, [join(repoRoot, 'scripts/release-manifest.ts'), '--check'], { stdio: 'inherit' });
-const cases = JSON.parse(await readFile(join(repoRoot, 'evals/cases.json'), 'utf8'));
-const ids = new Set<string>();
-if (!Array.isArray(cases)) throw new Error('Invalid behavioral corpus');
-for (const c of cases) {
-  if (typeof c.id !== 'string' || ids.has(c.id) || !skills.some(s => s.name === c.skill) || typeof c.input !== 'string' || !Array.isArray(c.expect) || !c.expect.length || c.expect.some((x: unknown) => typeof x !== 'string')) throw new Error('Invalid behavioral case');
-  ids.add(c.id);
-}
+const cases = validateCases(JSON.parse(await readFile(join(repoRoot, 'evals/cases.json'), 'utf8')));
 for (const skill of skills) if (!cases.some(c => c.skill === skill.name)) throw new Error(`No behavioral scenario: ${skill.name}`);
-console.log(`${ids.size} behavioral scenarios validated as data only; no model runs performed`);
+console.log(`${cases.length} behavioral scenarios validated as data only; no model runs performed`);

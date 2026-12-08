@@ -1,3 +1,4 @@
+import type { PathLike } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs, { mkdtemp, mkdir, writeFile, readFile, readdir, symlink } from 'node:fs/promises';
@@ -62,7 +63,7 @@ test('partial target failure rolls back that skill and reports completed targets
  const targets=[{host:'codex' as const,destination:a},{host:'claude' as const,destination:b}];
  await installTargets(targets,[name]);
  for(const dest of [a,b]) {await writeFile(join(dest,name,'SKILL.md'),'managed old');const r=await readReceipts(dest);r[name].hash=await hashTree(join(dest,name));await atomicJSON(dest+'.skilldock-state/receipts.json',r);}
- const rename=fs.rename;const mocked=t.mock.method(fs,'rename',async(from,to)=>{if(String(to)===b+'.skilldock-state/receipts.json')throw new Error('receipt blocked');return rename(from,to);});syncBuiltinESMExports();
+ const rename=fs.rename;const mocked=t.mock.method(fs,'rename',async(from: PathLike,to: PathLike)=>{if(String(to)===b+'.skilldock-state/receipts.json')throw new Error('receipt blocked');return rename(from,to);});syncBuiltinESMExports();
  try{await assert.rejects(installTargets(targets,[name],true,false,false,true),/completed targets: codex/);}finally{mocked.mock.restore();syncBuiltinESMExports();}
  assert.equal(await readFile(join(b,name,'SKILL.md'),'utf8'),'managed old');
  assert.notEqual(await readFile(join(a,name,'SKILL.md'),'utf8'),'managed old');

@@ -16,6 +16,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
+      - run: npm ci
+      - run: npm run prepare:typecheck
+      - run: npm run typecheck
       - run: node scripts/check.ts
       - run: ruby scripts/check-yaml.rb
       - run: node --test tests/*.test.ts perth-property-intelligence/tests/*.test.ts

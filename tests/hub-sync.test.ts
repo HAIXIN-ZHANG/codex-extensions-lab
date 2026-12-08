@@ -40,3 +40,25 @@ test('Hub baseline permits an unrelated commit and detects changed selected byte
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('Hub capture, compare and verify accept non-ASCII repository paths', () => {
+  const root = mkdtempSync(join(tmpdir(), 'skilldock-hub-unicode-'));
+  const git = (...args: string[]) => execFileSync('git', [
+    '-C', root, '-c', 'user.name=Fixture', '-c', 'user.email=test@example.org', ...args,
+  ], { stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim();
+  const name = '学习 笔记 📘.md';
+  try {
+    git('init', '-q');
+    git('remote', 'add', 'origin', 'git@github.com:example/private-hub.git');
+    writeFileSync(join(root, name), '第一节\n');
+    git('add', '--', name);
+    git('commit', '-qm', 'Unicode fixture');
+    const base = git('rev-parse', 'HEAD');
+    const state = capture(root, base, '887', [name]);
+    assert.deepEqual(compare(root, base, state, '887').changed, []);
+    assert.deepEqual(Object.keys(verify(root, base, state, '887', { [name]: Buffer.from('第一节\n') }).files), [name]);
+    assert.throws(() => capture(root, base, '887', ['../' + name]), /relative/);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

@@ -2,7 +2,7 @@
   "schema": 1,
   "repository": "HAIXIN-ZHANG/codex-extensions-lab",
   "version": "0.7.0",
-  "updaterHash": "ab884673177cca2a02347a039badd75eea5efac1f4adb57d41db052a1cc7e806",
+  "updaterHash": "7b0d6dab98fe160ef69b22c9ca65ad91ef8d0fff294c476c9f4eb01c9584e0ec",
   "skills": [
     {
       "name": "skilldock-polish",
@@ -52,10 +52,10 @@
     {
       "name": "skilldock-learning",
       "path": "skills/skilldock-learning",
-      "hash": "2cce144fec4a097ff748eaa6d8eaffb8a83749cd50785e0ecde2d1150973df5a",
+      "hash": "2c8a189673feaa0b3c74681d3d857c0fd72017d70a396e783914730163f83e25",
       "artifacts": {
-        "codex": "ff8e90d22887e41602095488549aa9bfcb442ffcbb5c94a6d4f102adbd40f950",
-        "claude": "ff8e90d22887e41602095488549aa9bfcb442ffcbb5c94a6d4f102adbd40f950"
+        "codex": "d24c52dfea5e947b021c3b88f527ba6b8a699741b7f99f11fe3a9eef57dc34bf",
+        "claude": "d24c52dfea5e947b021c3b88f527ba6b8a699741b7f99f11fe3a9eef57dc34bf"
       }
     },
     {
@@ -70,19 +70,19 @@
     {
       "name": "skilldock-job-search",
       "path": "skills/skilldock-job-search",
-      "hash": "56dc74874684880420a19d7cef706656bc376cb8daca13a59bfc2b5a44efca66",
+      "hash": "81685163f0d51a032c2e5c290c7b3d40ddb936843a6ea80794a626894d523b31",
       "artifacts": {
-        "codex": "94aec76c6fda6255fd1b2b31242b9b10d405467f696972e96bdd3cd735205cde",
-        "claude": "94aec76c6fda6255fd1b2b31242b9b10d405467f696972e96bdd3cd735205cde"
+        "codex": "7220d4083189e35ec486eede0920cbd490c4380b6c618ca7ffceac9dc2461d7d",
+        "claude": "7220d4083189e35ec486eede0920cbd490c4380b6c618ca7ffceac9dc2461d7d"
       }
     },
     {
       "name": "skilldock-property-search",
       "path": "skills/skilldock-property-search",
-      "hash": "8f674b78de4a3cb705ca5a9e4f3273760f5fcd5aaacc342d7a8d151df52a67d0",
+      "hash": "f5889a1c456c2bfb62a93cdaf32119ca40d7fa483653a59de60970f3b14a9b9d",
       "artifacts": {
-        "codex": "abe7204f802f1331af6a6027c474e3d232c31759182ab53daa52b0063704e926",
-        "claude": "abe7204f802f1331af6a6027c474e3d232c31759182ab53daa52b0063704e926"
+        "codex": "1db61ebeb02e5452ecf002755fc683a8fcfa4555a634011edbed21d096240604",
+        "claude": "1db61ebeb02e5452ecf002755fc683a8fcfa4555a634011edbed21d096240604"
       }
     },
     {
@@ -115,37 +115,37 @@
     {
       "name": "skilldock-english",
       "path": "plugins/skilldock-english/skills/skilldock-english",
-      "hash": "d1331586d76152f4e8e6e35a5e0abadde65a8a5b36650941fb656094183878a2",
+      "hash": "325bdd81bed73d728da1bf7941a92f1aca8fb323f5468d6113e124a0e6821f4a",
       "artifacts": {
-        "codex": "40f7c524a58d4217ffb5132cafcfcf35862615192de64552326e1adb2428c8c7",
-        "claude": "40f7c524a58d4217ffb5132cafcfcf35862615192de64552326e1adb2428c8c7"
+        "codex": "7dfb770a7078b54d9013c1de749470f87a430c73b5afec74f527ce3db64ae26e",
+        "claude": "7dfb770a7078b54d9013c1de749470f87a430c73b5afec74f527ce3db64ae26e"
       }
     },
     {
       "name": "skilldock-update",
       "path": "plugins/skilldock-updates/skills/skilldock-update",
-      "hash": "2f2dc4b0a0bf0be60c65b96a9fd356ff0e49244a05d5c19d9214af8253cc57c1",
+      "hash": "92e55b6f0b5258dc20d16abc33b75b4da33e9d63a687955dcbee7ed3648e54b8",
       "artifacts": {
-        "codex": "f225d20e3e8384769213df352ca62d0925fe25782d65815eb738ffcc9bd0a824",
-        "claude": "f225d20e3e8384769213df352ca62d0925fe25782d65815eb738ffcc9bd0a824"
+        "codex": "3b8f973afdfdcf64cedd85092db6e2c027b8c01b1dc05a89c604931752972942",
+        "claude": "3b8f973afdfdcf64cedd85092db6e2c027b8c01b1dc05a89c604931752972942"
       }
     }
   ],
   "plugins": {
     "skilldock-english": {
       "version": "0.7.0",
-      "hash": "23073e88b98376765b3929298c6da5fa2e7f30519d864a461df3acf859bc8fd0",
+      "hash": "6eb0a0f43529ec403090618702401d999d94d0de949b30689414562b6ad950a7",
       "artifacts": {
-        "codex": "f3db0cce4a09379064fefa69a4c3899e1732518ac4bc6763c52adab36842a847",
-        "claude": "f3db0cce4a09379064fefa69a4c3899e1732518ac4bc6763c52adab36842a847"
+        "codex": "25475f32e9f1cb75b1182a220d5489439db057596ad38d108505803c41269feb",
+        "claude": "25475f32e9f1cb75b1182a220d5489439db057596ad38d108505803c41269feb"
       }
     },
     "skilldock-updates": {
       "version": "0.7.0",
-      "hash": "ab884673177cca2a02347a039badd75eea5efac1f4adb57d41db052a1cc7e806",
+      "hash": "7b0d6dab98fe160ef69b22c9ca65ad91ef8d0fff294c476c9f4eb01c9584e0ec",
       "artifacts": {
-        "codex": "2e8bfd6e2bff87752ffa34e03ce9b627f43601b22f68820ee14adabc95355517",
-        "claude": "2e8bfd6e2bff87752ffa34e03ce9b627f43601b22f68820ee14adabc95355517"
+        "codex": "108a329f6e75e38423813befdc418c5aa3b16c9d52765cabc635ef35b4cf1e3e",
+        "claude": "108a329f6e75e38423813befdc418c5aa3b16c9d52765cabc635ef35b4cf1e3e"
       }
     }
   }

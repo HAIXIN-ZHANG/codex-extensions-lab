@@ -1,3 +1,4 @@
+import type { PathLike } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -87,7 +88,7 @@ test('receipt write failure restores the managed baseline and permits a protecte
   await atomicJSON(dest + '.skilldock-state/receipts.json', receipts);
   const baseline = await readFile(dest + '.skilldock-state/receipts.json', 'utf8');
   const rename = fs.rename;
-  const mocked = t.mock.method(fs, 'rename', async (from, to) => {
+  const mocked = t.mock.method(fs, 'rename', async (from: PathLike, to: PathLike) => {
     if (String(to) === dest + '.skilldock-state/receipts.json') throw new Error('simulated receipt failure');
     return rename(from, to);
   });

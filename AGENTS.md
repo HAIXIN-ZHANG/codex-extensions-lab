@@ -22,7 +22,7 @@ For job searches in this project, use [the current Job Search workflow](skills/s
 ## Repository conventions
 
 - Standalone skills live in `skills/<name>`. English's canonical skill is `plugins/skilldock-english/skills/skilldock-english`; Update's is `plugins/skilldock-updates/skills/skilldock-update`. Do not create duplicate source copies under root `skills/`.
-- Code helpers use TypeScript and Node.js 24 runtime support. There are no third-party runtime packages. Do not add an application framework or external service without a concrete need and applicable authorization.
+- Code helpers use TypeScript and Node.js 24 runtime support. There are no third-party runtime packages. TypeScript and the Node declarations are used only for local and CI type checking. Do not add an application framework or external service without a concrete need and applicable authorization.
 - Add/update `scripts/catalog.ts` for a new skill, keep name/folder/frontmatter/UI metadata consistent, and retain third-party attribution and licenses for adapted content.
 - Use `skilldock-<purpose>` for public skill identity and `SkillDock · Purpose` for display. Follow [naming](docs/naming.md). Private data/profile keys are compatibility identifiers; do not rename them as a branding cleanup. Migrate installed legacy names only with the explicit migration option and backups.
 - Installation is separate from editing source. `--dry-run` previews; `--update` backs up differing installed files. Installed private profiles are not source-code fixtures. A skill's local installation does not prove plugin-host, phone or cloud support.
@@ -39,7 +39,7 @@ node --test tests/*.test.ts perth-property-intelligence/tests/*.test.ts
 git diff --check
 ```
 
-Ruby checks full YAML parsing; Node checks repository metadata/links and runtime tests. Neither provides TypeScript compiler checking. Add behavioral regression cases in `evals/cases.json` when a skill's decisions change; these need real model runs and human review and are not passed by the static checker.
+Ruby checks full YAML parsing; Node checks repository metadata/links and runtime tests. Install the compiler with `npm ci` and the pinned Node 24 declarations with `npm run prepare:typecheck` before running the separate compiler check. Add behavioral regression cases in `evals/cases.json` when a skill's decisions change; these need real model runs and human review and are not passed by the static checker.
 
 Use isolated temporary folders for helper tests. New persistence changes must preserve history, reject stale writes and avoid silent import conflict resolution. Test speech with mocks unless a real local audio check is warranted; never infer useful audio from a successful process exit alone. Record actual environment and limitations.
 
