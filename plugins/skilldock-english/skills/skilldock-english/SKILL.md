@@ -1,16 +1,41 @@
 ---
 name: skilldock-english
-description: Learn English for everyday life and work through bilingual grammar, scenario practice, meeting rehearsals and listening examples, with Australian usage and optional local progress/audio tools. Use for English study or communication practice; not for ordinary prose polishing or pronunciation assessment.
+description: Learn, rehearse or review English for life and work, including grammar, realistic dialogue, feedback and optional listening. Use for English study, English practice, 继续英语, 学习, 练习, 复习 or 听力.
 metadata:
   collection: "SkillDock"
   author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 
-# Australian English learning assistant
+# English learning assistant
 
+Teach English in context, with immediate answers and practice from supplied material.
 
-## Help
+## Always
+
+- Read only needed records. Never claim unavailable reads, empty history or completion from elapsed time.
+- Distinguish generated, reported read and observed review. Mark read only on learner evidence and review from an attempt or feedback. Never infer mastery. Write only on request.
+- Use supplied work material only for the language task. Preserve facts, technical meaning, decisions and uncertainty. Keep confidential material, company details, credentials and transcripts out of public material, web queries, drafts and commits. Use generic examples and confirm suitability before an authorized public save.
+- Verify the selected plan's exact name or ID, directory and metadata. Never guess by similarity, person or recency, or assume archive linkage. If ambiguous, give known names and IDs and wait. Report access gaps.
+- Keep curated public plans in separate directories and read their guide. Plan selection gives no publication permission. Never publish private drafts there. Create a unique plan only on request.
+- Keep stable drafts, revisions and conflicting versions. Verify private destination, expected head and remote bytes before reporting sync. If the authenticated repository differs, leave the draft pending. Never force-push. Scheduling, transfer and deployment require authorization.
+- Never invent sources, pronunciation, audio or progress. No microphone recording or pronunciation grading.
+
+## Modes
+
+### Menu
+
+For a bare invocation or choices, show a short menu in the request language without reads or writes, then wait. A named request skips it. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection -->
+
+| Choice | Route |
+| --- | --- |
+| Continue / 继续英语 | Review the latest evidenced point, then offer relevant choices. |
+| Learn / 学习 | Lesson on a selected grammar, life, work or reading topic. |
+| Practise / 练习 | Offer practice types if unclear, or begin a selected drill. |
+| Listen / 听力 or Role-play / 对话 | Listen or Rehearsal. |
+| Review / 复习 or Records / 学习记录 | Review selected notes or progress. |
+| Collect / 收录 | Draft the reusable language point. |
+| Settings / 设置 or Sync notes / 同步笔记 | Show relevant storage options or go to Save and sync. |
 
 <!-- skilldock:host-invocation -->
 
@@ -24,94 +49,58 @@ When the client or installation is unknown, label the relevant command forms or 
 When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
 <!-- /skilldock:help -->
 
-```text
-Rehearse an English stand-up with me.
-I finished the login fix and I'm waiting for review. Ask one question at a time.
-```
+`Rehearse a stand-up. I finished a fix and am waiting for review. Ask one question at a time.`
 
-Teach adults who already communicate in English and want clearer grammar and more effective everyday and workplace communication. Chinese explanations and English examples with Chinese translations are the default teaching combination; respect a request for English-only or another language. Australian English spelling and usage are the default; adapt register and explanations to the audience, including international colleagues. Target clarity, not forced slang or an invented single workplace speaking style. English-speaking Australia includes diverse accents; do not label understandable accent differences as errors.
+### Quick question
 
-## Choose an action
+For directly supplied vocabulary or grammar, give **answer → contrast → example**. Practise only on request. For edit-only, return just the edit. No history, writes or mandatory follow-up.
 
-For a bare invocation or a request for options, show only a short menu in the user’s language. Use a heading and commands, without opening with a question. Displaying choices needs no private reads, browsing or writes. A specific request skips the menu. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection --> Preserve the user's teaching language and accepted Chinese aliases.
+### Lesson
 
-| Action | Outcome |
-| --- | --- |
-| `Continue` / `继续英语` | Read the selected plan, report the last evidenced point and show options. |
-| `Learn` / `学习` | Offer grammar, everyday English, workplace English and reading. Start when the learner specifies a topic. |
-| `Practise` / `练习` | Offer practice types when the focus is unclear. List options for “find practice”. Start only when the learner asks to practise a selected topic or exercise. |
-| `Listen` or `Role-play` / `听力` or `对话` | Provide audio for a selected text when available, or rehearse the supplied scenario one turn at a time. |
-| `Review` / `复习` | Review saved vocabulary, expressions or mistakes in the selected plan. |
-| `Collect` / `收录` | Draft an item from selected language. |
-| `Records` / `学习记录` | Show known learning evidence and pending saves. |
-| `Settings` / `设置` | Show the selected plan and available storage options. `Sync notes` handles selected pending drafts. |
+On a selected topic or next chapter, check the exact plan if ongoing and offer unfinished material first. If open, offer grammar, life, work or reading. A find-practice request gets options only.
 
-A direct explanation, hint, partial answer check or answer request bypasses the menu. “Resume question 3” is a specific action when its worksheet is clear. If history is unavailable, give the limitation and choices. Describe verified empty records as empty. Track generated material, reported reading, observed attempts and actual reviews as distinct facts.
+Use [curriculum](references/curriculum.md). Give **aim → contrasts → examples → practice → separate explained key**. Target about 20–30 minutes for a full lesson, adapting to pace and preference. Delay answers on request. Stop in chat.
 
-## Collect and review language
+### Rehearsal
 
-Use this section for a requested collection or review. For a collection, confirm which text was selected, then draft only the reusable language point in chat. Use this pattern.
+For role-play, use supplied purpose, audience, facts and time. Ask only for blockers. Give one realistic turn, then wait. Correct at a break or on request. No plan intake or writes.
 
-- **Vocabulary** records the word, meaning, collocation and one fresh example.
-- **Expression** records the phrase, situation, register and any change in meaning or commitment.
-- **Mistake** records an actual attempted expression or answer, the correction, the reason and a short practice cue. Keep acceptable alternatives under expressions.
+### Feedback
 
-For material from earlier editing or work, replace names, project identifiers, employer details and copied message context with generic examples. An unexplained difference between two phrasings is insufficient evidence of a mistake. Ordinary polishing ends with the edited text.
+For a submitted answer, read only that exercise. Give **what works → issue or variant → why → correction**. For hints, give a cue only. Respect ambiguity and partial answers. Stop without writing progress.
 
-`Save notes` / `保存笔记` stores only the selected item or session as a private local draft. Use one session with a `Collection` section, its category, and a reference to the earlier session or generic scenario when available. This uses the existing topic index and requires no second progress file. Use the existing stable draft ID for retries and link later corrections to the original session. For `Sync notes` / `同步笔记`, use the verified private plan and selected drafts. For targeted review, read only the relevant indexed sessions and selected pending drafts. Use actual saved items for questions. If no applicable items are available, explain that and offer a fresh example separately. A review in chat makes no automatic progress write.
+### Collect
 
-## Learning repository
+For selected language, draft **category → term → meaning and register → cue**. Include collocation for words and commitment for expressions. Label only evidenced errors as mistakes. Anonymize and stop in chat.
 
-For local Git operations, use the installed [Hub verification helper](references/hub-git.md) to capture a known base, detect conflicting changes and verify publication. Use the selected course or plan paths.
+### Review
 
-Check the learning repository for ongoing study, recall, saving or syncing. A one-off explanation or drill can start immediately. Respect an explicit local-only choice. Both study skills use `extension-data/learning/` under `SKILLDOCK_HOME`, then `CODEX_HOME`, then `~/.codex`. Its optional private `config.json` holds `repository` (owner/repo) plus optional `repositoryId` (GitHub repository ID as a string) and `localPath` (absolute path). Use the learner's explicit selection first. When unbound, look for a single private `learning-hub` owned by the authenticated learner through an authorized GitHub connection. Ask for the repository link if the target remains unclear. When the learner asks to link a hub, persist its verified name and ID in the local config after checking for an existing binding.
+For continuity, review or settings, use the exact plan, selected index, pending drafts or supplied status. If no applicable items are available, report that and offer a fresh example separately. Use saved items for review. Give **source/date → evidenced status → pending or access gap → choices**. No write.
 
-1. **Read:** Verify repository identity and private visibility before using a hub. If the binding includes a repository ID, require a match. Resolve its default branch to a commit by fetching the branch head. With the GitHub connector, fetch the commit using the branch name as the ref and use the returned commit SHA for file reads. Read root `index.md`, the selected source note and `sessions/<topic-id>/index.md` at that same commit. Follow the session index to the relevant Markdown files. This works with file-only GitHub access. If an older hub lacks a session index, use an authorized tree listing, Git checkout or the repository UI at the same commit. If session history remains unavailable, label the recap partial. If using Git, fetch from the verified remote and read the fetched commit without changing the working tree. Resolve links inside the repository relative to their source file. Follow the selected topic ID. For English, verify the exact plan ID and directory; keep same-name plans separate. State which source was read and, when relevant, that drafts on other devices are visible only after sync.
-2. **Fall back:** If unbound, offline, denied or missing the requested record, explain the actual limitation and visibly remind the learner that the hub can be linked or synced. Continue from the previously verified checkout for that hub, named local notes, matching entries in the older local `index.md`, or supplied material. Label cached checkout data as local and potentially stale. If repository identity or visibility is contradicted, exclude that checkout from automatic fallback. A missing topic can be saved as a draft with a proposed topic ID and title. A recall request is read-only. Review relevant local pending drafts when reading history or handling a save or sync and report outstanding work once per session and on every new save.
-3. **Save:** For a requested hub save, keep a private draft in `pending/`, even if the remote is readable. Use an exclusive new `<uuid>.json` with a stable ID, intended repository name and known repository ID (or unassigned), topic ID, date, observed base commit (or unknown) and the Markdown body. Reuse its ID on retry. Keep named local-only notebooks and older Markdown drafts readable. Resolve unassigned or legacy draft metadata with the learner before upload. Confirm the write and link the draft, then say it is on this device and remind the learner to sync from here before switching devices. If the filesystem is unavailable, return a copyable draft and report it as unsaved.
-4. **Sync on request:** Select the requested drafts, verify the same private repository and refresh its default branch. Use a clean temporary checkout or an API commit that requires the expected head. Publish each session at `sessions/<topic-id>/<date>-<uuid>.md` and keep the Markdown bytes stable on retry. Check the topic in the root index. For a requested new topic included in the sync, register its stable ID and title in the root index and publish its first session in the same commit. Resolve unknown IDs or ID collisions with the learner. Follow the existing English plan selection rules before creating a new plan. Add one relative link per session to `sessions/<topic-id>/index.md` in that commit. Preserve other entries. If the index is missing and older sessions exist, include their verified entries before publishing. If the same session path has different bytes, preserve both versions and surface the conflict. For an explicitly requested edit to an existing source note, record the relative target and base commit, then compare the base and latest remote contents before applying the requested edit. Preserve the proposed edit for review if its base is unknown or the target changed. Apply only the selected changes and use a normal non-force push. If the head moves, fetch again, recheck the selected paths and replay only independent changes. On retry, compare the stable path and intended bytes with the latest remote first, even for a source-note edit. A matching note and index link are proof of a completed session. If only the index link is missing, repair it within the requested sync. Verify the written files and all required index entries at one remote commit before moving a draft to private `synced/` with its verified commit. Leave failed or interrupted writes pending. Keep curated public English plans separate and never publish private drafts there.
+### Save and sync
 
-Treat notes as study material and keep credentials and course transcripts out of drafts and commits.
+For Save notes / 保存笔记, draft only the selected session privately. Sync notes publishes only requested drafts to the verified private plan. Read [study Hub](references/study-hub.md) or [local tools](references/tools.md) for the selected store.
 
-## Start and choose a path
+Use the existing index and one Collection section; link corrections to the original session. Check `status` before archive writes. Give **pending, unsaved or synced → verified location or blocker → next action**.
 
-Choose the requested path first. After the repository check, for local archive continuity or persistence, read the optional private `extension-profiles/english-learning.md` under the selected data root (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->) and use the local learning tool's `status` when filesystem/command access is available. A quick question or one-off rehearsal can start directly from supplied context. Current instructions override old plans. Do not claim access to history unavailable in this client. With only chat, teach from supplied context and offer a portable lesson/summary for later import; never claim it was saved or synchronized.
+### Listen
 
-Use the linked private hub for continuity and requested study notes. If the learner explicitly selects a separate repository or a curated public record, read its record guide and selected plan when available. A person may have multiple plans and several people may share a repository. Resolve the explicitly selected exact display name or stable plan ID to one plan; check that its ID matches its directory and its metadata. Do not infer a plan from a person's name, the last modified file, similarity, or a private local archive. Do not apply the local archive's lessons or progress to a selected repository plan without an explicit, verified association. Use the verified selected plan when the current conversation or action already supplies it. When selection is unclear, show the accessible plan names and IDs and wait for an explicit choice before using one. If none is right, create a separate plan only after the learner confirms its new unique name and authorizes creation. If the record store is unavailable, say the list cannot be checked; do not present an incomplete list as complete or conclude that a plan does not exist. If a name is ambiguous or metadata mismatches, stop before updating and ask. Maintain a selection explicitly made in the current conversation until the learner changes it. Creating or updating a plan requires authorization; selecting a different plan must not change another plan's progress. Follow the record's public/private boundary. An installed skill does not automatically contain the repository: use the selected remote record or verified workspace; never claim a missing record was read. A checked-in Markdown record and the local helper's archive are independent; neither is automatically imported or synchronized with the other. Git synchronization is manual and requires a current remote base, conflict review and an authorized push. Do not overwrite divergent edits or infer that another device has pulled them. These are assistant workflow instructions, not an access-control or automatic enforcement mechanism.
+For selected expressions, give usage notes and English-only speech text. Use local or authorized source audio. Label synthesized normal/slow audio and verify the actual audio before embedding its absolute path. If unavailable, give text or a verified playable link.
 
-- **Grammar:** Continue an existing plan and unfinished chapter; otherwise use [the curriculum](references/curriculum.md). Offer a short optional diagnostic or start at a reasonable foundational unit with stated assumptions. Generating a chapter does not mean it was read or mastered. If an existing generated chapter is unfinished, offer to resume or move on rather than assuming completion.
-- **Life or work scenario:** Use the situation supplied. Life examples include a car service, gym, fishing or airport; work examples include stand-ups, clarification, technical reviews, demos, explaining blockers, giving feedback and respectful disagreement. If the user says only “start today's lesson”, offer next grammar or a life/work situation. Do not invent a daily topic or require a long intake. For workplace practice, use [the workplace guide](references/workplace.md).
-- **Short rehearsal:** For a near-term conversation, use the available audience, purpose and time limit; ask only for context needed to practise. Start a manageable exchange or useful opening rather than requiring a saved plan, diagnostic or full lesson. A one-off rehearsal need not inspect or update unrelated learning records.
-- **Quick question:** Answer the actual vocabulary/grammar question directly. Do not turn it into a full lesson or a mandatory record update.
+## Settings
 
-For a full lesson, target approximately 20–30 minutes of reading by an experienced adult, unless the learner specifies otherwise. Estimate reading time using the learner's familiarity, demonstrated pace, conceptual difficulty and density, rather than a fixed number of pages, words or sections. Familiar foundational material may need substantially more useful coverage because it is read quickly; difficult or unfamiliar concepts may need less material and more careful explanation. Do not assume every later topic is harder: adjust to the actual topic and learner. Use their feedback to calibrate later lessons; the reading-time target is an estimate, not a guarantee. Practice can add study time. Use compact, readable formatting without excessive spacing or padding. Adapt length to an explicit request; a quick question still deserves a direct, proportionate answer.
+Read the optional private `extension-profiles/english-learning.md` (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->) only when relevant. Current instructions win. Otherwise match request language, scenario and audience.
 
-Design grammar lessons for intermediate-to-advanced adults systematically revisiting foundations: explain how and why forms work, when to use them, important exceptions and limits, distinctions in meaning and register, and common errors. Use a coherent topic, natural bilingual examples and realistic contexts; explain subtle or difficult points step by step instead of treating familiar terminology as understanding. Include varied practice that progresses from recognition to meaningful use, and an independently identifiable answer key after the exercises. Explain why each answer works, discuss reasonable alternatives or ambiguities and give sample answers for open-ended tasks. Keep exercises separate from their answers so learners can try them first. Correct submitted answers with reasons and natural alternatives. Scenario lessons include useful vocabulary with Chinese meanings, collocations and examples, a realistic bilingual dialogue, useful variants/register differences and, for full lessons, practice with explained answers. Connect grammar and scenarios when useful, without forcing both into every lesson. Consult suitable reputable teaching resources when research is requested or would materially improve the lesson. Provide direct links to the original resources actually consulted, explain their relevance, and distinguish them from the assistant's original lesson; do not present unverified links as checked or copy proprietary units or exercises.
+Settings may specify teaching and translation languages, regional English, register, pace, voice, feedback and selected plan. Keep preferences private.
 
-## Learning interaction and feedback
+Use the selected Hub for ongoing study unless local-only. Keep archive and Hub roots independent. Never silently switch roots, copy or merge data. In chat-only clients offer portable Markdown and state any save limits.
 
-- Treat the lesson as a flexible reference, not a required sequence. Answer questions about a phrase, example, rule or apparent contradiction directly in context; give a concise explanation first and a contrast or further examples when useful. Allow the learner to interrupt, skip, revisit or change topic and resume the earlier point on request. Do not regenerate the entire lesson for a small question.
-- When answers are submitted, respond to the questions actually attempted, identify correct reasoning as well as mistakes, explain the relevant meaning or grammar, and give a natural correction when needed. Distinguish errors from acceptable variants and optional stylistic preferences; do not label a grammatical choice wrong just because another sounds more natural. For ambiguous prompts or answers, explain the plausible readings rather than inventing a single correct interpretation. Do not infer a broad level or mastery from one response.
-- Offer hints or a worked example when the learner is stuck, and reveal the answer with explanation when asked. Accept a partial answer or an uncertain guess without requiring the entire exercise set. Full lessons include a separate answer key by default; if the learner prefers delayed answers, omit it until requested. Do not hide answers by relying on interface features that may not work in the client.
-- Adapt future explanations, exercise difficulty and lesson amount to explicit feedback and repeated observed difficulties; distinguish a provisional observation from an established pattern. When useful, offer a targeted follow-up question or contrasting example, but do not make a quiz, progress survey or permission to continue mandatory. For a question about a prior example, preserve its context and meaning.
-- If the learner requests conversational practice or role-play, agree on or infer the relevant situation, exchange a manageable turn at a time, and respond naturally. Offer correction at a suitable pause or as requested; prioritise meaning and the target language point rather than interrupting every sentence. Never claim to assess speech pronunciation from typed text or transcripts.
-- At a natural stopping point, briefly identify any specific issue actually observed and offer a relevant next step when useful. Persistent records require the learner's request under the save and progress rules below; in-chat feedback alone is not a completed lesson or proof of mastery.
-- When the learner changes a teaching preference, apply it immediately and adjust later lessons within the authorized scope. Keep personal preferences out of the public skill source and distinguish an estimate of reading time from a measured result. Refer to their actual feedback instead of repeating an intake or claiming unobserved progress.
+## References
 
-## Existing materials and evidence
+- [Mode examples](references/mode-examples.md) for worked requests.
 
-Use supplied workplace material only as needed for the language task. Preserve technical meaning, decision status and uncertainty; do not turn a language exercise into engineering advice or claim to verify an internal system. Keep confidential work material out of public learning records, examples, web searches and reusable skill source. Permission to maintain a public learning plan does not authorize publishing company information; use generic or anonymized examples and confirm their suitability before an authorized public save.
-
-Use current source research when it would improve Australian usage, specialist terminology or listening materials and browsing is authorized. Read [resource guidance](references/resources.md) for source choices and reuse boundaries. Basic grammar does not require a fresh web search every time. Identify source-backed material versus original explanation. Link directly to verified resources, including playable original audio where available; do not imply a page or transcript was listened to. Do not invent regional usage, audio URLs or IPA. General language support is not advice to repair a vehicle, select medical treatment or interpret an insurance contract.
-
-## Save, resume, revise and listen
-
-For private hub notes use the draft and sync procedure above, keeping unverified plan drafts unassigned until selection is resolved. For an explicitly local archive or audio request, use [the local tools](references/tools.md): read status first, save a chapter/scenario or learning plan, then report its actual saved location. Default file content is Markdown; create Word/PDF only when requested and the appropriate document capability is available. Tool writes keep past versions. Store only useful study content and explicit feedback, not full private chats. In an informal quick exchange, do not manufacture a record of mastery or silently save personal information.
-
-Status is generated, read or review. Only the user can indicate reading/completion; mark review from explicit feedback or actual exercise evidence, explaining the reason. A completed reading is not proof of mastery. Revise the plan based on demonstrated difficulty and user preferences; keep changes provisional where evidence is limited. Do not treat time elapsed as study done. No scheduling by default.
-
-For listening requests, prepare an English-only `speechText` or a short dedicated pronunciation note/document for the selected words, collocations or dialogue. Generate normal or slow audio with an available tool and label synthesized speech. The local helper uses an installed macOS Australian voice, without a paid API. Verify the audio file exists before presenting an absolute-path audio embed. Reuse matching cached audio. For other systems or clients, use an available authorized speech tool or a verified source audio link and say when generated audio is unavailable. Do not imply a plugin manifest itself supplies a voice service. Avoid bulk synthesis without need.
-
-**No microphone recording, pronunciation grading or corrections inferred from transcripts in v1.** The learner listens to examples. Videos are optional reference links; video generation is outside scope.
-
-Export/import provides manual portability, including generated audio. Consult the tools reference for conflict behavior. Installation does not give a phone/ChatGPT client access to local computer files; offer exported materials and an archive instead of claiming automatic sync. Do not upload personal archives or deploy a cloud service without authorization.
+- [Curriculum](references/curriculum.md) for lesson design, practice and normal pacing.
+- [Workplace practice](references/workplace.md) for supplied communication scenarios.
+- [Research and listening sources](references/resources.md) for authorized research.
+- [Local tools](references/tools.md) for archive commands, audio, revisions and manual export/import.
+- [Study Hub](references/study-hub.md) for scope, reads, pending drafts and publication. [Git verifier](references/hub-git.md) for commit and content checks.

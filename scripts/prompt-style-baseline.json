@@ -142,19 +142,6 @@
     "longestParagraph": 681,
     "historyPhrases": []
   },
-  "skilldock-english": {
-    "missingSections": [
-      "Always",
-      "Modes",
-      "Settings",
-      "References"
-    ],
-    "bytes": 24359,
-    "descriptionChars": 303,
-    "longParagraphs": 22,
-    "longestParagraph": 2061,
-    "historyPhrases": []
-  },
   "skilldock-update": {
     "missingSections": [
       "Always",

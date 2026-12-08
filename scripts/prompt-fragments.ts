@@ -16,7 +16,7 @@ const marker = (name: string) => new RegExp(
 
 export async function syncPromptFragments(check: boolean) {
   const fragments = new Map<string, string>();
-  for (const name of ['help', 'host-invocation', 'menu-selection', 'data-root', 'hub-git']) {
+  for (const name of ['help', 'host-invocation', 'menu-selection', 'data-root', 'hub-git', 'study-hub']) {
     fragments.set(name, (await readFile(join(repoRoot, 'runtime/fragments', name + '.md'), 'utf8')).trimEnd());
   }
   async function apply(file: string, actual: string, expected: string) {
@@ -46,6 +46,11 @@ export async function syncPromptFragments(check: boolean) {
       expected = expected.replace(pattern, () => '<!-- skilldock:' + name + ' -->' + value + '<!-- /skilldock:' + name + ' -->');
     }
     await apply(file, actual, expected);
+    if (short === 'english') {
+      const reference = join(skill.path, 'references/study-hub.md');
+      await apply(reference, check ? await readFile(reference, 'utf8') : '',
+        '<!-- Generated from runtime/fragments/study-hub.md by scripts/sync-runtime.ts. -->\n\n' + fragments.get('study-hub') + '\n');
+    }
     if (menuSkills.has(short)) {
       const reference = join(skill.path, 'references/hub-git.md');
       await apply(reference, await readFile(reference, 'utf8'),
