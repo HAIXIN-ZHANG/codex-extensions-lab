@@ -64,11 +64,11 @@ Use the original date for B. The relative date for C is insufficient after the p
 ### 4 · Full list with distinct requisitions
 
 > 跳槽 4 条，兼职 1 条。先看 **Alpha AL-1**，远程且职责覆盖候选人已交付过的 TypeScript/React 和 API。其次看 **Gamma GA-4**，先问薪资。\
-> **完整清单**（均为 6 月 15 日首发，接受新西兰远程）\
-> 1. **Alpha AL-1 · A**，NZD 120,000 年基本薪，岗位专属表单。适合先申请。\
-> 2. **Gamma GA-4 · A**，React UI 匹配，岗位专属表单，薪资未知。先问预算。\
-> 3. **Beta BE-3 · B**，NZD 87,000 年基本薪，职责匹配且有专属表单。年基本薪明显低于另一条可比的优先岗位。\
-> 4. **Delta DE-5 · B**，NZD 60/计费小时，有专属表单。先问每周最低工时和固定会议时间。\
+> **完整清单**（均为 6 月 15 日首发，接受新西兰远程）
+> 1. **Alpha AL-1 · A**，NZD 120,000 年基本薪，岗位专属表单。适合先申请。
+> 2. **Gamma GA-4 · A**，React UI 匹配，岗位专属表单，薪资未知。先问预算。
+> 3. **Beta BE-3 · B**，NZD 87,000 年基本薪，职责匹配且有专属表单。年基本薪明显低于另一条可比的优先岗位。
+> 4. **Delta DE-5 · B**，NZD 60/计费小时，有专属表单。先问每周最低工时和固定会议时间。
 > 5. **Alpha AL-2 · C**，NZD 100,000 年基本薪，有专属表单，但主要用 Ruby。保留作转栈备选。\
 > 镜像 1 条已去重，已申请 1 条已排除。没有此前批次记录，无法确认哪些是首次发现。
 
@@ -76,10 +76,10 @@ Both Alpha requisitions survive because they have distinct official IDs. Exclude
 
 ### 5 · Thin-segment search plan
 
-> 先保持 6 月 2 日至 16 日的首发窗口，第二个招聘平台标记为访问受限。\
-> 1. 先翻第一个平台剩余的近期页面，并到雇主官网和 ATS 补 Auckland 混合办公及可从新西兰远程的岗位。\
-> 2. 对 AI 跳槽单独查检索、模型评测、工具调用、客户落地等职责型关键词，同时试普通 Software Engineer / Integration Engineer 标题。\
-> 3. 在项目平台和招聘方渠道查产品维护、部分工时和 MCP/集成的付费项目，核对工作地点、工时和开会要求。\
+> 先保持 6 月 2 日至 16 日的首发窗口，第二个招聘平台标记为访问受限。
+> 1. 先翻第一个平台剩余的近期页面，并到雇主官网和 ATS 补 Auckland 混合办公及可从新西兰远程的岗位。
+> 2. 对 AI 跳槽单独查检索、模型评测、工具调用、客户落地等职责型关键词，同时试普通 Software Engineer / Integration Engineer 标题。
+> 3. 在项目平台和招聘方渠道查产品维护、部分工时和 MCP/集成的付费项目，核对工作地点、工时和开会要求。
 > 4. 每段记下已看渠道、页面和阻塞。以雇主首发日期与招聘编号去重。现有样本只覆盖首轮，无法判断市场有多少机会。
 
 This request calls for a plan, so neither a search nor new results are needed. Thin observed coverage does not justify broadening the date window.

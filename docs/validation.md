@@ -2,7 +2,7 @@
 
 ## Current CI and local handoff
 
-GitHub Actions runs one `ubuntu-latest` job on pushes to `main`, pull requests targeting `main` and manual dispatch. A new run cancels an older run of the same workflow on the same ref. The job uses SHA-pinned actions, caches npm downloads and installs locked development dependencies with `npm ci --ignore-scripts`. Its first shell step reports the Node.js, npm, Ruby and TypeScript versions.
+GitHub Actions runs one `ubuntu-latest` job on pushes to `main`, pull requests targeting `main` and manual dispatch. Runs share a concurrency group per workflow and ref. Only new pull request runs can cancel an in-progress run on the same ref. The job uses SHA-pinned actions, caches npm downloads and installs locked development dependencies with `npm ci --ignore-scripts`. Its first shell step reports the Node.js, npm, Ruby and TypeScript versions.
 
 After type checking, metadata and YAML validation, and tests, CI compares `HEAD` with Git's empty tree for whitespace errors across all tracked files. It then requires empty `git status --porcelain` output to catch tracked changes and untracked files left by the checks. The local [handoff checklist](development/upgrade-plan.md#validation-before-handing-back) still runs on macOS before pushing.
 
