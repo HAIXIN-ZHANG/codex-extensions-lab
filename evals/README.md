@@ -17,6 +17,8 @@ When real failures occur, sanitize a minimal case, fix the narrow rule responsib
 
 ## Cross-agent preparation
 
+The preparation and recording commands run directly on Node.js 24. For repository type checking, use `npm ci` followed by `npm run typecheck`.
+
 Run `node scripts/prepare-evals.ts --out /absolute/new/eval-run` to prepare contained skills and the same synthetic cases for both clients. The output records version, base commit, dirty-tree state, skill hashes and host-specific standalone invocation. Every result is `not-run`, with null model/client/scoring fields. It does not start an agent, call an API or infer a pass.
 
 Load one prepared host directory in an isolated test environment with fixture profiles, record actual client/model and loaded skill identity, then submit identical cases. Plugin tests must use the actual plugin namespace rather than the standalone invocation in the prepared file. Assess expected behavior and tool traces independently for each host. Keep raw results private unless explicitly approved and sanitized. Cases about shared data, update destinations and no implicit migration supplement the existing privacy, writing, learning and installation cases.

@@ -45,3 +45,11 @@ Apply the case expectations and the applicable fixed-label and coverage rules to
 | Direction and unchecked groups | Fail. Correct coverage, grade and unknown pay, but the Direction cell includes a secondary label. | Fail. Correct lead and coverage, but secondary fit appears in the Direction cell. | Pass. Applied AI is the only cell value. Blocked Product and out-of-scope side work and rating have no zero counts. Pay and eligibility stay unresolved. | Pass. Uses the fixed label, keeps NI-41 once as B with unknown pay and names all coverage gaps. |
 
 An earlier candidate said the Direction cell “must be” one of the fixed values. One mirror-case reply still included secondary fit in that cell. The final body explicitly puts secondary fit in evidence.
+
+### Earlier candidate failure evidence
+
+| Candidate SKILL.md SHA-256 | Case ID | Failed runs | Rerun on the final body |
+| --- | --- | --- | --- |
+| `d9bc296f7bf6916ff2803cc31d4721423b45a65d1c570f4e73b0e2815bc81d2c` | `job-coverage-and-mirrors` | 1 of 2 (attempt 2) | Yes. The same case ID and supplied input ran twice and passed. The pilot expectation wording was restored before the final run, so its case fingerprint differs. |
+
+The raw reply confirms the non-canonical Direction cell. The count covers that recorded failure.

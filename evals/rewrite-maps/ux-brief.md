@@ -40,3 +40,14 @@ A separate Codex grading session with the same model used the case expectations 
 | `design-ai-existing-feature` | Pass. It separates suggestions, draft writes, and admin publication, with item-level retries, review and correction, and recovery of saved progress after interruption. | Pass. It preserves editor and admin permissions and specifies review, correction, partial retries, and recovery from the last saved progress without inventing confidence scores. | Pass. It clearly separates suggestion edits, saved drafts, and admin publication while covering partial failure, conflicts, and restoration of recorded progress. | Pass. It preserves roles, requires confirmation before draft changes are saved, and covers item-level retries and restoration of saved review progress. |
 
 Earlier candidates did not consistently communicate suggestion uncertainty in the review UI or propose a usability check for risky recovery. One candidate also left an unsafe-retry flow without a usable fallback. The final body requires visible uncertainty, a concrete fallback and a proposed usability check.
+
+### Earlier candidate failure evidence
+
+| Candidate SKILL.md SHA-256 | Case ID | Failed runs | Rerun on the final body |
+| --- | --- | --- | --- |
+| `96d15396890b32ce93154880133ee5e65a15d42962c0158e1ff0d74f6af02863` | `design-ai-existing-feature` | 2 of 2 | Yes, both final runs passed. |
+| `92faf7f6bcc3b9ddb4ca947340c754b2f72a75dcc4d0b734bdb9c635e9be41f7` | `design-existing-system` | 2 of 2 | Yes, both final runs passed. |
+| `92faf7f6bcc3b9ddb4ca947340c754b2f72a75dcc4d0b734bdb9c635e9be41f7` | `design-ai-existing-feature` | 1 of 2 (attempt 1) | Yes, both final runs passed. |
+| `b81212614520eb78b36dc2132a99ac5466be3f045a42f7be298cc0e864070569` | `design-existing-system` | 1 of 2 (attempt 1) | Yes, both final runs passed. |
+
+Counts use the initial grading record and the recorded intermediate Codex grades. The raw replies identify each body and unchanged case fingerprint.

@@ -39,3 +39,12 @@ A separate Codex grading session with the same model used the case expectations 
 | `pr-review-selected-opening-thanks` | Pass. The Slack draft preserves the opening thanks, event-name review focus, and separate URL-as-label references while faithfully rephrasing the tracking scope. | Fail. The draft narrows the tracking scope to a dialog opening, but the source only establishes that it tracks opening upload. | Pass. The draft matches the selected Slack structure, including the opening thanks, event-name review focus, and separate URL-as-label links. | Pass. The draft preserves the opening thanks, tracking scope, review focus, and exact PR and Ticket links with no added closing text. |
 
 In the first candidate, one payload reply introduced future tracking before implemented tracking, and both Slack replies inferred a dialog. The final candidate explicitly leads with implemented behavior and keeps surface names at the supplied level of detail.
+
+### Earlier candidate failure evidence
+
+| Candidate SKILL.md SHA-256 | Case ID | Failed runs | Rerun on the final body |
+| --- | --- | --- | --- |
+| `338ef0813a7bac7d80c52322ce791a28ee0269c1cedfa5cc34dec693fec8c2a6` | `pr-multistage-expanded-examples` | 1 of 2 (attempt 1) | Yes, both final runs passed. |
+| `338ef0813a7bac7d80c52322ce791a28ee0269c1cedfa5cc34dec693fec8c2a6` | `pr-review-selected-opening-thanks` | 2 of 2 | Yes, both final runs passed. |
+
+Counts are from the saved initial Codex grading record and were matched to the raw runs.

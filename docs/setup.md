@@ -13,6 +13,8 @@ git clone https://github.com/HAIXIN-ZHANG/codex-extensions-lab.git
 cd codex-extensions-lab
 ```
 
+For development checks, run `npm ci` to install the locked compiler and Node 24 declarations, then run `npm run typecheck`. Skill installation and the installed helpers only need the Node.js runtime.
+
 The repository's VS Code workspace settings allow the Chinese full-width colon in Markdown, where it is intentional punctuation. Unicode highlighting for other ambiguous or invisible characters remains enabled according to the editor's existing settings. This does not change global editor preferences or source-code punctuation.
 
 With Node.js 24+, preview installation with `node scripts/install-skills.ts --target codex --dry-run`, then install task skills plus Help and the standalone Update skill with `node scripts/install-skills.ts --target codex`. Add one or more names for a subset. Select `--target codex` or `--target claude` when installing. Codex uses an existing legacy SkillDock directory under `CODEX_HOME/skills` or the native `~/.agents/skills`. Claude Code respects `CLAUDE_CONFIG_DIR` and otherwise uses `~/.claude/skills`. Use `--dest /absolute/path/to/skills` to select a specific discovery directory for one host. With no skill names, the installer skips the standalone Update skill on clients with the SkillDock Updates plugin enabled. It refuses differing existing folders unless you pass `--update`; updates back up old folders under `<destination>.backups` outside the discovery directory before replacement. Inspect backups before removing them. Updates never touch private profiles or history. Run the same command after pulling source changes to update installed copies.

@@ -33,13 +33,16 @@ For job searches in this project, use [the current Job Search workflow](skills/s
 Run these checks after affected changes:
 
 ```sh
+node scripts/sync-runtime.ts --check
+npm ci
+npm run typecheck
 node scripts/check.ts
 ruby scripts/check-yaml.rb
 node --test tests/*.test.ts perth-property-intelligence/tests/*.test.ts
 git diff --check
 ```
 
-Ruby checks full YAML parsing; Node checks repository metadata/links and runtime tests. Install the compiler with `npm ci` and the pinned Node 24 declarations with `npm run prepare:typecheck` before running the separate compiler check. Add behavioral regression cases in `evals/cases.json` when a skill's decisions change; these need real model runs and human review and are not passed by the static checker.
+Ruby checks full YAML parsing. Node checks repository metadata, links and runtime behavior. `npm ci` installs the locked development dependencies for `npm run typecheck`. Add behavioral regression cases in `evals/cases.json` when a skill's decisions change; these need real model runs and human review and are not passed by the static checker.
 
 Use isolated temporary folders for helper tests. New persistence changes must preserve history, reject stale writes and avoid silent import conflict resolution. Test speech with mocks unless a real local audio check is warranted; never infer useful audio from a successful process exit alone. Record actual environment and limitations.
 

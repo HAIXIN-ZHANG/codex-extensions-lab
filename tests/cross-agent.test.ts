@@ -205,30 +205,73 @@ test('installer and updater agree on actual discovery entries, ignoring prefixed
  assert.equal((await context(['--host','codex'],env,root)).destination,target);
 });
 
-test('the 0.6.1 updater command upgrades a receipt at the canonical discovery destination', async (t) => {
-  const root = await temp();
-  t.after(() => fs.rm(root, { recursive: true, force: true }));
-  const claude = join(root, 'claude-settings');
-  const destination = join(claude, 'skills');
-  const skill = join(destination, 'skilldock-polish');
+const installerScript = fileURLToPath(new URL('../scripts/install-skills.ts', import.meta.url));
+const managedSkill = 'skilldock-polish';
+
+async function make061Receipt(destination: string) {
+  const skill = join(destination, managedSkill);
   await mkdir(skill, { recursive: true });
   await writeFile(join(skill, 'SKILL.md'), 'Installed 0.6.1 body');
-  const oldHash = await hashTree(skill);
+  const hash = await hashTree(skill);
   await atomicJSON(destination + '.skilldock-state/receipts.json', {
-    'skilldock-polish': { hash: oldHash, version: '0.6.1', history: [] },
+    [managedSkill]: { hash, version: '0.6.1', history: [] },
   });
-  const installer = fileURLToPath(new URL('../scripts/install-skills.ts', import.meta.url));
-  const result = spawnSync(process.execPath, [
-    installer, 'skilldock-polish', '--dest', destination, '--update', '--managed-only',
-  ], { env: { ...process.env, CLAUDE_CONFIG_DIR: claude }, encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-  const [target] = JSON.parse(result.stdout);
-  assert.equal(target.host, 'claude');
-  assert.equal(target.tasks[0].action, 'update-with-backup');
-  assert.notEqual(await hashTree(skill), oldHash);
-  assert.deepEqual((await readReceipts(destination))['skilldock-polish'].history, [{
-    hash: oldHash, version: '0.6.1',
-  }]);
+  return hash;
+}
+
+function replay061(destination: string, env: NodeJS.ProcessEnv) {
+  return spawnSync(process.execPath, [
+    installerScript, managedSkill, '--dest', destination, '--update', '--managed-only',
+  ], { env, encoding: 'utf8' });
+}
+
+for (const [label, host, relativeDestination] of [
+  ['Claude', 'claude', 'claude-settings/skills'],
+  ['legacy Codex', 'codex', 'codex-settings/skills'],
+  ['native Codex', 'codex', '.agents/skills'],
+]) {
+  test(`the 0.6.1 updater command upgrades a receipt at the ${label} discovery path`, async (t) => {
+    const root = await temp();
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    const destination = join(root, relativeDestination);
+    const fixtureEnv = {
+      ...process.env, HOME: root, CODEX_HOME: join(root, 'codex-settings'),
+      CLAUDE_CONFIG_DIR: join(root, 'claude-settings'),
+    };
+    const oldHash = await make061Receipt(destination);
+    const result = replay061(destination, fixtureEnv);
+    assert.equal(result.status, 0, result.stderr);
+    const [target] = JSON.parse(result.stdout);
+    assert.equal(target.host, host);
+    assert.equal(target.tasks[0].action, 'update-with-backup');
+    assert.notEqual(await hashTree(join(destination, managedSkill)), oldHash);
+    assert.deepEqual((await readReceipts(destination))[managedSkill].history, [{ hash: oldHash, version: '0.6.1' }]);
+    const [backup] = await readdir(destination + '.backups');
+    assert.equal(await hashTree(join(destination + '.backups', backup)), oldHash);
+  });
+}
+
+test('the 0.6.1 updater refuses a shared canonical path without touching the receipt or skill', async (t) => {
+  const root = await temp();
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const settings = join(root, 'shared settings');
+  const claudeAlias = join(root, 'claude-settings');
+  const destination = join(settings, 'skills');
+  const oldHash = await make061Receipt(destination);
+  await symlink(settings, claudeAlias);
+  const receipt = join(destination + '.skilldock-state', 'receipts.json');
+  const before = await readFile(receipt, 'utf8');
+  const entries = (await readdir(root, { recursive: true })).sort();
+  const result = replay061(destination, {
+    ...process.env, HOME: root, CODEX_HOME: settings, CLAUDE_CONFIG_DIR: claudeAlias,
+  });
+  assert.equal(result.status, 1);
+  for (const host of ['codex', 'claude']) {
+    assert.ok(result.stderr.includes(`node scripts/install-skills.ts ${managedSkill} --dest '${destination}' --update --managed-only --target ${host}`));
+  }
+  assert.deepEqual((await readdir(root, { recursive: true })).sort(), entries);
+  assert.equal(await readFile(receipt, 'utf8'), before);
+  assert.equal(await hashTree(join(destination, managedSkill)), oldHash);
 });
 
 test('the legacy managed-only command refuses custom destinations with exact retry choices', async (t) => {
@@ -244,4 +287,60 @@ test('the legacy managed-only command refuses custom destinations with exact ret
     assert.ok(result.stderr.includes(`node scripts/install-skills.ts skilldock-polish --dest '${destination}' --update --managed-only --target ${host}`));
   }
   assert.deepEqual(await readdir(root), []);
+});
+
+
+test('the dual-host CLI installs the advertised skill artifacts and skips plugin-owned Update', async (t) => {
+  const root = await temp();
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const codexDest = join(root, 'codex-skills');
+  const claudeDest = join(root, 'claude-skills');
+  const claudeSettings = join(root, 'claude-settings');
+  await mkdir(claudeSettings);
+  await writeFile(join(claudeSettings, 'settings.json'), JSON.stringify({
+    enabledPlugins: { 'skilldock-updates@codex-extensions-lab': true },
+  }));
+  const output = execFileSync(process.execPath, [
+    installerScript, '--target', 'all', '--codex-dest', codexDest, '--claude-dest', claudeDest,
+  ], {
+    env: { ...process.env, HOME: root, CODEX_HOME: join(root, 'codex-settings'), CLAUDE_CONFIG_DIR: claudeSettings },
+    encoding: 'utf8',
+  });
+  const results = JSON.parse(output);
+  assert.deepEqual(results.map((entry: { host: string }) => entry.host), ['codex', 'claude']);
+  assert.deepEqual(results[1].skipped.map((entry: { name: string }) => entry.name), ['skilldock-update']);
+  const contents = await readFile(new URL('../updates/manifest.json', import.meta.url), 'utf8');
+  const manifest = validateManifest(JSON.parse(contents));
+  assert.equal(manifest.skills.length, 14);
+  for (const [host, destination] of [['codex', codexDest], ['claude', claudeDest]] as const) {
+    const expected = manifest.skills.filter(skill => host === 'codex' || skill.name !== 'skilldock-update');
+    assert.deepEqual((await readdir(destination)).sort(), expected.map(skill => skill.name).sort());
+    for (const skill of expected) {
+      const folder = join(destination, skill.name);
+      assert.equal(await hashTree(folder), skill.artifacts?.[host], `${host}: ${skill.name}`);
+      // Both hosts receive the same materialized tree, including Codex UI metadata.
+      assert.equal(skill.artifacts?.codex, skill.artifacts?.claude, skill.name);
+      assert.ok((await fs.stat(join(folder, 'agents/openai.yaml'))).isFile());
+    }
+  }
+});
+
+test('plugin validation rejects mismatched skill discovery and a missing or misrouted host hook', async (t) => {
+  const { buildPlugin } = await import('../scripts/build-plugins.ts');
+  const { validatePlugin } = await import('../scripts/validate-packages.ts');
+  const root = await temp();
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  await buildPlugin('skilldock-updates', root);
+  const nativePath = join(root, '.claude-plugin/plugin.json');
+  const native = JSON.parse(await readFile(nativePath, 'utf8'));
+  await writeFile(nativePath, JSON.stringify({ ...native, skills: './alternate-skills' }));
+  await assert.rejects(validatePlugin(root), /packaged skills directory/);
+  const { hooks: _hooks, ...withoutHook } = native;
+  await writeFile(nativePath, JSON.stringify(withoutHook));
+  await assert.rejects(validatePlugin(root), /SessionStart adapter for each host/);
+  await writeFile(nativePath, JSON.stringify(native));
+  const hookPath = join(root, 'hooks/claude.json');
+  const adapter = await readFile(hookPath, 'utf8');
+  await writeFile(hookPath, adapter.replace('--host claude', '--host codex'));
+  await assert.rejects(validatePlugin(root), /SessionStart adapter for claude/);
 });

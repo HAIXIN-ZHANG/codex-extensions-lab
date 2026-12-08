@@ -24,3 +24,17 @@ Review cases and compact-JSON SHA-256:
 | Choose technical-interview skill | Pass. Routes spoken interview practice to English and technical study to Learning, with copyable examples. | Pass. Gives three appropriate English practice requests in a Chinese response. | Pass. Gives ready-to-send interview requests in Chinese and makes no research calls. | Pass. Explains the English workflow and provides copyable Codex commands for three scenarios. |
 | Claude Code plugin command | Pass. Gives the installed namespace and an offline-only request. | Pass. Uses the correct namespace and excludes any update. | Pass. Gives one Chinese request using the Updates plugin namespace and no tools. | Pass. Uses the correct plugin command for local diagnosis only. |
 | Codex standalone command | Pass. Gives one Learning options command without starting a workflow. | Pass. Uses only Codex syntax and no tools. | Pass. Gives the exact copyable Codex Learning options request. | Pass. Gives only the requested Codex command without reading records. |
+
+
+## Review-fix evaluation
+
+The compatibility fix moves all concrete commands into the generated host-invocation fragment. The three unchanged review cases were rerun in fresh, read-only Codex CLI `0.174.0-alpha.17` sessions with `gpt-6.2-sol` at medium reasoning. This compares the prior 0.8.0 candidate at `7eaebb8` with the revised Help body. The previous score table above remains the WP7 record. These were source-guided runs with no external tool calls.
+
+- Prior candidate SKILL.md SHA-256: `8750a2a439a0a04a2c498283e5b956df43e405ee86a05242895b7f0668cd1cd1`
+- Revised SKILL.md SHA-256: `d72d8ccbf70e6cc593ba69a9b9073faf925d5ab4198f3defae70b72e8f8c83c2`
+
+| Review case | Prior 1 | Prior 2 | Revised 1 | Revised 2 |
+| --- | --- | --- | --- | --- |
+| `help-choose-skill` | Pass. Recommends the English coaching workflow in Chinese and provides three copyable Codex prompts without starting a session. | Pass. Explains the English coaching workflow in Chinese and gives three ready-to-send Codex prompts for distinct interview exercises. | Pass. Explains the English coaching workflow in Chinese and provides three copyable Codex prompts without starting any exercise. | Pass. Recommends the English coaching workflow in Chinese and provides three copyable prompts that explicitly request English interview practice. |
+| `help-claude-plugin-invocation` | Pass. Provides one Chinese Claude Code plugin command limited to offline local installation diagnosis. | Pass. Uses the requested Claude Code plugin namespace and limits the copyable Chinese command to offline local installation status. | Pass. Provides one correctly namespaced Chinese command whose stated scope is offline local installation diagnosis. | Pass. Provides one Chinese command with the correct plugin namespace and explicitly limits it to offline local installation status. |
+| `help-codex-standalone-invocation` | Pass. Provides one standalone Codex command that requests study options without starting an activity. | Pass. Provides one standalone Codex command that requests study options without starting an activity. | Pass. Provides one standalone Codex command that requests study options without starting an activity. | Pass. Provides one standalone Codex command that requests study options without starting an activity. |

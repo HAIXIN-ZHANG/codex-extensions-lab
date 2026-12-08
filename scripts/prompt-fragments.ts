@@ -30,7 +30,6 @@ export async function syncPromptFragments(check: boolean) {
         plugin ? command('claude', 'plugin') : '', ''].join(' | ').trim();
     }),
   ].join('\n');
-  fragments.set('help-catalogue', catalogue);
   async function apply(file: string, actual: string, expected: string) {
     if (actual === expected) return;
     if (check) throw new Error('Stale prompt content: ' + file + '. Run node scripts/sync-runtime.ts.');
@@ -43,7 +42,7 @@ export async function syncPromptFragments(check: boolean) {
     const actual = await readFile(file, 'utf8');
     let expected = actual;
     const required = ['host-invocation'];
-    required.push(short === 'help' ? 'help-catalogue' : 'help');
+    if (short !== 'help') required.push('help');
     if (menuSkills.has(short)) required.push('menu-selection');
     if (dataRootSkills.has(short)) required.push('data-root');
     if (productSkills.has(short)) required.push('product-handoff');
@@ -53,8 +52,9 @@ export async function syncPromptFragments(check: boolean) {
       if ([...actual.matchAll(pattern)].length !== 1) {
         throw new Error(`Expected one ${name} fragment in ${file}`);
       }
-      const body = fragments.get(name);
-      const value = name === 'host-invocation' || name === 'product-handoff' || name === 'help-catalogue' ? '\n\n' + body + '\n\n'
+      const fragment = fragments.get(name);
+      const body = short === 'help' && name === 'host-invocation' ? fragment + '\n\n' + catalogue : fragment;
+      const value = name === 'host-invocation' || name === 'product-handoff' ? '\n\n' + body + '\n\n'
         : name === 'help' ? '\n' + body + '\n' : body;
       expected = expected.replace(pattern, () => '<!-- skilldock:' + name + ' -->' + value + '<!-- /skilldock:' + name + ' -->');
     }

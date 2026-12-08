@@ -106,7 +106,6 @@ When switching clients, use an inline handoff by default. For code work, include
 
 ```sh
 npm ci
-npm run prepare:typecheck
 npm run typecheck
 node scripts/check.ts
 ruby scripts/check-yaml.rb
@@ -114,7 +113,7 @@ npm test
 git diff --check
 ```
 
-TypeScript is the sole declared dev dependency. The typecheck preparation command adds pinned Node 24 declarations to the development checkout without changing the dependency manifest. Installed skills run on Node.js 24 without package dependencies.
+TypeScript and the Node 24 declarations are development dependencies pinned in the lockfile. Installed skills run on Node.js 24 without package dependencies.
 
 The CI matrix uses Node.js 24 on Linux and macOS. See [validation history](docs/validation.md), [behavioral scenarios](evals/README.md) and [historical reviews](docs/reviews/). See [product requirements](docs/PRD-SkillDock.md) and [roadmap](docs/roadmap.md) for release targets.
 

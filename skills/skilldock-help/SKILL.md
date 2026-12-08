@@ -27,15 +27,7 @@ For a bare invocation or an overview request, use the full generated catalogue b
 
 For a goal or how-to, select one or two relevant skills. Give **name → what it returns → copyable request**. Adapt the request to the user goal. For a single-command request, supply exactly one appropriate command and stop.
 
-Example: in Codex, “Help me practise an English interview” can use `$skilldock-english Rehearse a technical interview in English, one question at a time.` Do not begin the rehearsal.
-
-<!-- skilldock:host-invocation -->
-
-Show the invocation for the known client and installation. In Codex, use `$<skill-name>`. In Claude Code, use `/<skill-name>` for standalone skills. For plugin installs in Claude Code, use `/skilldock-english:skilldock-english` or `/skilldock-updates:skilldock-update` for the skill supplied by that plugin. Use the command exposed by the client if it differs.
-
-When the client or installation is unknown, label the relevant command forms or provide the request text to send after selecting the skill. Do not infer installation status or inspect local state to answer a help request.
-
-<!-- /skilldock:host-invocation -->
+Example: for English interview practice, recommend the English skill and offer “Rehearse a technical interview in English, one question at a time.” Do not begin the rehearsal.
 
 ## Settings
 
@@ -45,7 +37,11 @@ Use the supplied host and installation form. When those are unknown, show labell
 
 The following catalogue and sample commands are generated from the SkillDock source catalogue. Use the plugin column only for the corresponding Claude Code installation.
 
-<!-- skilldock:help-catalogue -->
+<!-- skilldock:host-invocation -->
+
+Show the invocation for the known client and installation. In Codex, use `$<skill-name>`. In Claude Code, use `/<skill-name>` for standalone skills. For plugin installs in Claude Code, use `/skilldock-english:skilldock-english` or `/skilldock-updates:skilldock-update` for the skill supplied by that plugin. Use the command exposed by the client if it differs.
+
+When the client or installation is unknown, label the relevant command forms or provide the request text to send after selecting the skill. Do not infer installation status or inspect local state to answer a help request.
 
 | Skill | Use it for | Codex | Claude Code | Claude Code plugin |
 | --- | --- | --- | --- | --- |
@@ -64,4 +60,4 @@ The following catalogue and sample commands are generated from the SkillDock sou
 | `skilldock-english` | Practise spoken or written English. | `$skilldock-english Rehearse a technical interview in English, one question at a time.` | `/skilldock-english Rehearse a technical interview in English, one question at a time.` | `/skilldock-english:skilldock-english Rehearse a technical interview in English, one question at a time.` |
 | `skilldock-update` | Check release or installation status. | `$skilldock-update Diagnose this client’s local SkillDock installation offline.` | `/skilldock-update Diagnose this client’s local SkillDock installation offline.` | `/skilldock-updates:skilldock-update Diagnose this client’s local SkillDock installation offline.` |
 
-<!-- /skilldock:help-catalogue -->
+<!-- /skilldock:host-invocation -->

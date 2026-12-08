@@ -1,10 +1,10 @@
 # Current development status
 
-The 0.8.0 release candidate is on `upgrade/0.7`. The owner plans to merge it after the Claude Code review and the branch checks. The updater reads published release metadata from `main`. See the [one-pass upgrade spec](upgrade-plan.md).
+The 0.8.0 release candidate is on `upgrade/0.7`. Claude Code found no merge blockers in `4fdd237..7eaebb8`. The review fixes are recorded below. The owner handles the merge. The updater reads published release metadata from `main`. See the [one-pass upgrade spec](upgrade-plan.md).
 
 ## Upgrade progress
 
-The tested candidate revision is the WP9 commit that contains this table. Each prior work package has one branch commit. The score denominators count the two final candidate runs for each selected case.
+WP9 ended at `7eaebb8`. The revision containing the Review fixes row was tested with the full handoff validation list. Each upgrade work package has one branch commit. The score denominators count the two final candidate runs for each selected case.
 
 | Work package | Status | Commit | Rule maps and evidence | Case changes |
 | --- | --- | --- | --- | --- |
@@ -18,11 +18,14 @@ The tested candidate revision is the WP9 commit that contains this table. Each p
 | WP6 Discovery, UX and Tech Design | Done | `8d17cc6` | [product-discovery](../../evals/rewrite-maps/product-discovery.md), [ux-brief](../../evals/rewrite-maps/ux-brief.md), [tech-design](../../evals/rewrite-maps/tech-design.md). 18/18 candidate runs. | 5 changed. [Fingerprints](#wp6-case-fingerprints). |
 | WP7 Help and Update | Done | `7050e06` | [help](../../evals/rewrite-maps/help.md), [update](../../evals/rewrite-maps/update.md). 12/12 candidate runs and the 0.6.1 replay. | 6 changed. [Fingerprints](#wp7-case-fingerprints). |
 | WP8 Engineering | Done | `165dde9` | 94 tests and strict type check. Skill-body comparison does not apply. | None. |
-| WP9 Release candidate and docs | Done | This WP9 commit | [0.8.0 validation](../validation.md#080-release-candidate--2026-12-08). Skill-body comparison does not apply. | None. |
+| WP9 Release candidate and docs | Done | `7eaebb8` | [0.8.0 validation](../validation.md#080-release-candidate--2026-12-08). Skill-body comparison does not apply. | None. |
+| Review fixes | Done | This commit | 101 tests. Locked typecheck dependencies, both Codex 0.6.1 replay paths and canonical destination refusal. Added prompt portability, dual-host installed artifact and Help command checks, and paired plugin, hook and marketplace validation. Help passed 6/6 revised-body Codex runs. | Case fingerprints and prior score tables unchanged. Finding 3 records earlier candidate hashes, failed case counts and final reruns in the four rule maps. |
+
+The Review fixes row refers to its containing commit, titled `Review fixes for the 0.8.0 candidate`. Resolve its ID with `git log -1 --format=%H --fixed-strings --grep='Review fixes for the 0.8.0 candidate' upgrade/0.7`.
 
 ## Open verification
 
-- Claude Code review of the package commits, rule maps and AI scores.
+- Claude Code behavioral check of the revised Help body.
 - Native invocation on Codex and Claude Code, actual hook registration/trust/delivery, and a user-authorized private Hub sync across devices.
 - Owner merge to `main` after review and the candidate's hosted checks.
 

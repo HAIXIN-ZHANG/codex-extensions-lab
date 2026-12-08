@@ -39,3 +39,11 @@ A separate Codex grading session with the same model used the case expectations 
 | `tech-ai-state-changing-tool` | Fail. It separates approval from model output and handles uncertain writes, but leaves tenant identity unaddressed for ticket access, approvals, and result queries. | Fail. It binds approval to a ticket version and deduplicates writes, but omits tenant scoping for drafts, approvals, and execution records. | Pass. It binds approvals to tenant and exact changes, gates retries on write evidence, minimizes data exposure, and proposes synthetic tests with provider assumptions unresolved. | Pass. It scopes approvals by tenant, rechecks permissions, reconciles uncertain writes, protects sensitive data, and proposes synthetic tests while leaving provider, cost, and quality unverified. |
 
 The first candidate specified safe logs but did not reliably describe sensitive input exposure. The final body explicitly requires necessary allowlisted fields, redaction, tenant scope and provider/retention boundaries.
+
+### Earlier candidate failure evidence
+
+| Candidate SKILL.md SHA-256 | Case ID | Failed runs | Rerun on the final body |
+| --- | --- | --- | --- |
+| `fb92fa8571780ae55e07e593e5be6cf0afac6bb4e4bf2013b889db997dbd4ade` | `tech-ai-state-changing-tool` | 2 of 2 | Yes, both final runs passed. |
+
+The saved initial Codex grades identify the missing boundaries for sensitive model inputs. Both raw runs match the candidate hash.

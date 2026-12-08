@@ -1,11 +1,12 @@
 import { readFile, readdir, lstat } from 'node:fs/promises';
 import { join, dirname, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { skills, repoRoot } from './catalog.ts';
+import { helpEntries, skills, repoRoot } from './catalog.ts';
 import { validatePlugin } from './validate-packages.ts';
 import { checkThirdPartyCatalog } from './third-party-catalog.ts';
 import { invocation } from './invocations.ts';
 import { checkPromptStyles } from './prompt-style.ts';
+import { checkSkillPortability } from './prompt-portability.ts';
 import { validateCases } from './eval-cases.ts';
 
 await checkThirdPartyCatalog();
@@ -24,10 +25,7 @@ for (const skill of skills) {
   if (!short || short.length < 25 || short.length > 64 || !starter?.split(/\s+/).includes(invocation(name, 'codex'))) throw new Error(`Invalid OpenAI UI metadata: ${name}`);
   if (!name.startsWith('skilldock-') || !ui.includes('display_name: "SkillDock · ') || !header[1].includes('collection: "SkillDock"')) throw new Error(`Invalid SkillDock namespace: ${name}`);
   if (/\bTODO\b|\[INSERT/.test(content)) throw new Error(`Unfinished scaffold: ${name}`);
-  const help = content.split(/^## (?:Help|Copyable examples)\n/m)[1]?.split(/^## /m)[0] ?? '';
-  if (/^ *(?:\$|\/(?:skilldock-[a-z-]+:)?)skilldock-[a-z-]+(?=\s|$)/m.test(help)) {
-    throw new Error(`Use host-neutral request text in the Help examples for ${name}`);
-  }
+  await checkSkillPortability(skill.path);
   console.log(`${name}: metadata OK`);
 }
 await checkPromptStyles();
@@ -48,22 +46,33 @@ async function checkLinks(directory: string) {
   }
 }
 await checkLinks(repoRoot);
-const manifest = JSON.parse(await readFile(join(repoRoot, 'plugins/skilldock-english/plugin.json'), 'utf8'));
-if (manifest.name !== 'skilldock-english' || !/^\d+\.\d+\.\d+$/.test(manifest.version) || !manifest.$schema) throw new Error('Invalid plugin identity');
+const version = JSON.parse(await readFile(join(repoRoot, 'package.json'), 'utf8')).version;
 const marketplace = JSON.parse(await readFile(join(repoRoot, '.agents/plugins/marketplace.json'), 'utf8'));
-if (marketplace.name !== 'codex-extensions-lab' || marketplace.plugins.length !== 2) throw new Error('Invalid marketplace identity');
-for (const name of ['skilldock-english', 'skilldock-updates']) {
-  const entry = marketplace.plugins.find((p: any) => p.name === name);
-  if (!entry || resolve(repoRoot, entry.source.path) !== join(repoRoot, 'plugins', name)) throw new Error('Invalid marketplace path');
-  const plugin = JSON.parse(await readFile(join(repoRoot, 'plugins', name, 'plugin.json'), 'utf8'));
-  if (plugin.name !== name || !/^\d+\.\d+\.\d+$/.test(plugin.version)) throw new Error('Invalid plugin identity');
-  const version = JSON.parse(await readFile(join(repoRoot, 'package.json'), 'utf8')).version;
-  if (plugin.version !== version) throw new Error('Plugin version differs from suite version');
-  await validatePlugin(join(repoRoot, 'plugins', name));
+const claudeMarketplace = JSON.parse(await readFile(join(repoRoot, '.claude-plugin/marketplace.json'), 'utf8'));
+const pluginNames = ['skilldock-english', 'skilldock-updates'];
+if (marketplace.name !== 'codex-extensions-lab' || marketplace.plugins?.length !== pluginNames.length) {
+  throw new Error('Invalid Codex marketplace identity');
 }
-const hook = JSON.parse(await readFile(join(repoRoot, 'plugins/skilldock-updates/hooks/codex.json'), 'utf8'));
-if (!hook.hooks.SessionStart[0].hooks[0].command.includes('/scripts/updates.ts')) throw new Error('Invalid updater hook');
-console.log('Local links, plugin and marketplace identity: OK (not a full upstream schema validation)');
+if (claudeMarketplace.name !== marketplace.name || claudeMarketplace.metadata?.version !== version
+  || claudeMarketplace.plugins?.length !== pluginNames.length) {
+  throw new Error('Invalid Claude marketplace identity or version');
+}
+for (const name of pluginNames) {
+  const source = join(repoRoot, 'plugins', name);
+  const codexEntry = marketplace.plugins.find((entry: any) => entry.name === name);
+  const claudeEntry = claudeMarketplace.plugins.find((entry: any) => entry.name === name);
+  if (!codexEntry || resolve(repoRoot, codexEntry.source.path) !== source
+    || !claudeEntry || resolve(repoRoot, claudeEntry.source) !== source) {
+    throw new Error('Invalid marketplace path for ' + name);
+  }
+  const plugin = await validatePlugin(source);
+  const expected = helpEntries.filter(entry => entry.plugin === name).map(entry => entry.name).sort();
+  if (plugin.name !== name || plugin.version !== version || !/^\d+\.\d+\.\d+$/.test(plugin.version)
+    || JSON.stringify(plugin.skills.sort()) !== JSON.stringify(expected)) {
+    throw new Error('Invalid plugin identity, version or skills for ' + name);
+  }
+}
+console.log('Local links, host-neutral prompts, plugin and marketplace identity: OK (not a full upstream schema validation)');
 execFileSync(process.execPath, [join(repoRoot, 'scripts/sync-runtime.ts'), '--check'], { stdio: 'inherit' });
 execFileSync(process.execPath, [join(repoRoot, 'scripts/release-manifest.ts'), '--check'], { stdio: 'inherit' });
 const cases = validateCases(JSON.parse(await readFile(join(repoRoot, 'evals/cases.json'), 'utf8')));

@@ -17,7 +17,6 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
-      - run: npm run prepare:typecheck
       - run: npm run typecheck
       - run: node scripts/check.ts
       - run: ruby scripts/check-yaml.rb

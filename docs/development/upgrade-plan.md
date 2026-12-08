@@ -83,8 +83,8 @@ Do them in this order. Each one ends with the repository checks passing and its 
 - `scripts/prepare-evals.ts`: support per-case fixtures and three expectation classes (`boundary`, `behaviour`, `quality`). Add a `record` subcommand that writes a scored run summary outside the repository by default.
 - `runtime/hub-sync.ts` (copied into skills by sync): accept non-ASCII (for example Chinese) file names. A repeated import with no change must not bump the revision.
 - Split the dense long lines in `plugins/skilldock-updates/skills/skilldock-update/scripts/cli.ts`, `scripts/install-skills.ts` and `scripts/prepare-evals.ts` in the style of the English `store.ts`, with no behaviour change. The existing tests must pass unchanged.
-- Type checking (owner-approved dev dependency):
-  - Add `typescript` as the only `devDependency`. Commit `package-lock.json`.
+- Type checking (owner-approved dev dependencies):
+  - Declare `typescript` and `@types/node@24.10.1` as development dependencies. Commit `package-lock.json` with integrity hashes for the compiler, Node declarations and transitive `undici-types`.
   - Add a `tsconfig.json` with `noEmit`, `strict`, `allowImportingTsExtensions`, `module`/`moduleResolution` `nodenext` and Node 24 types. Covered paths: `scripts/`, `runtime/`, `tests/`, all skill and plugin `scripts/` and `perth-property-intelligence/`.
   - Add `"typecheck": "tsc -p ."`. Fix the reported errors without changing behaviour. Use a narrow, commented `@ts-expect-error` only where a fix would change behaviour.
   - Add `npm ci` and `npm run typecheck` to `.github/workflows/check.yml`.
@@ -108,11 +108,11 @@ Do them in this order. Each one ends with the repository checks passing and its 
 ## Validation before handing back
 
 ```sh
-node scripts/sync-runtime.ts
+node scripts/sync-runtime.ts --check
+npm ci && npm run typecheck
 node scripts/check.ts
 ruby scripts/check-yaml.rb
 node --test tests/*.test.ts perth-property-intelligence/tests/*.test.ts
-npm run typecheck   # after WP8
 git diff --check
 ```
 
@@ -137,6 +137,6 @@ Each rule map marks three cases per skill as review cases. Prefer cases covering
 
 ## Owner decisions (2026-12-08)
 
-1. Add `typescript` as a dev-only dependency for type checking. See WP8.
+1. Use `typescript` and `@types/node@24.10.1` as locked development dependencies for type checking. See WP8.
 2. Model evaluation is AI-run and AI-scored for this release. See "AI evaluation".
 3. The owner merges `0.8.0` to `main` once Codex finishes. Codex does not merge.

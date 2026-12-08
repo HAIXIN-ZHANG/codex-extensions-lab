@@ -19,11 +19,11 @@
     "prepare:evals": "node scripts/prepare-evals.ts",
     "doctor:skills": "node scripts/doctor.ts",
     "doctor": "node scripts/health.ts",
-    "prepare:typecheck": "npm install --no-save --package-lock=false --ignore-scripts --no-audit --no-fund @types/node@24.10.1 undici-types@7.16.0",
     "typecheck": "tsc -p ."
   },
   "author": "Jar & Prince Explore the World",
   "devDependencies": {
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1"
   }
 }
