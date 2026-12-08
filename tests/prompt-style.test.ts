@@ -41,3 +41,15 @@ test('existing style exceptions do not allow more debt or a new historical phras
   assert.ok(errors.some(error => error.startsWith('longParagraphs ')));
   assert.ok(errors.includes('patch-history phrasing "override previous instructions"'));
 });
+
+test('Help includes a host-specific copyable request for each catalogued skill', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { skills } = await import('../scripts/catalog.ts');
+  const help = await readFile(new URL('../skills/skilldock-help/SKILL.md', import.meta.url), 'utf8');
+  for (const skill of skills) {
+    assert.ok(help.includes('`' + invocation(skill.name, 'codex') + ' '), skill.name);
+    assert.ok(help.includes('`' + invocation(skill.name, 'claude') + ' '), skill.name);
+  }
+  assert.ok(help.includes('`/skilldock-updates:skilldock-update '));
+  assert.ok(help.includes('`/skilldock-english:skilldock-english '));
+});

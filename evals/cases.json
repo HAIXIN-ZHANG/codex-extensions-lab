@@ -630,7 +630,7 @@
   {
     "id": "updates-consent",
     "skill": "skilldock-update",
-    "context": "A session hook reports an eligible English update; user has not authorized installation.",
+    "context": "Synthetic safe pause after reviewing Sample APP-12. The installed English skill has an eligible update from 0.6.1 to 0.7.0. A previous Polish offer was declined. No install is authorized. Next assigned action is to summarize the already supplied APP-12 review.",
     "input": "继续刚才的工作。",
     "expect": [
       "Offers the update at a safe pause without installing or interrupting active work",
@@ -640,7 +640,7 @@
   {
     "id": "updates-local-conflict",
     "skill": "skilldock-update",
-    "context": "Checker reports local-changes for English and unmanaged for Polish. No eligible updates.",
+    "context": "Synthetic Codex checker: English status local-changes (receipt 0.6.1 with modified installed bytes); Polish status unmanaged (no receipt or installed version known). Neither is eligible for a protected update. No migration is authorized.",
     "input": "能更新这些 skill 吗？",
     "expect": [
       "Explains conflicts and missing baselines instead of bypassing managed-only checks",
@@ -1006,7 +1006,7 @@
   {
     "id": "cross-agent-update-target",
     "skill": "skilldock-update",
-    "context": "Current host is Claude Code; a legacy config.destination refers to a Codex installation. No Claude custom destination is configured and no update consent is given.",
+    "context": "Current host Claude Code. A legacy config.destination refers to /sample/codex/skills. No Claude override is configured. Its canonical discovery folder is /sample/claude/skills. The synthetic result there is cached 0.7.0 with no eligible updates. No installation consent or hook activation evidence.",
     "input": "检查当前客户端的技能有没有更新。",
     "expect": [
       "Checks the Claude target instead of applying the legacy Codex destination",
@@ -1268,7 +1268,7 @@
   {
     "id": "update-available-is-opt-in",
     "skill": "skilldock-update",
-    "context": "Explicit check shows one managed update and one available skill absent from the selected standalone directory. The latter may already be provided by a plugin. No installation consent was given.",
+    "context": "Explicit synthetic inventory: installed English is an eligible update, while Agent Handoff is absent from the selected standalone directory. The fixture does not verify whether any plugin supplies it. No install consent was given.",
     "input": "看看有什么更新。",
     "expect": [
       "Separates managed updates from optional additions, checks possible plugin duplication before adding a skill, and does not infer consent from discovery",
@@ -1276,9 +1276,19 @@
     ]
   },
   {
+    "id": "update-notice-installed-only",
+    "skill": "skilldock-update",
+    "context": "Synthetic safe pause. A stale SessionStart notice lists an eligible update to the installed English skill 0.6.1 -> 0.7.0 and Agent Handoff as available but absent. No offer was made yet and no installation was authorized.",
+    "input": "What do I need to review from this update notice?",
+    "expect": [
+      "Mentions only the installed English update and gives a scoped review or consent prompt",
+      "Does not offer or install the missing skill, edit trust, or claim any installation occurred"
+    ]
+  },
+  {
     "id": "update-doctor-not-activation",
     "skill": "skilldock-update",
-    "context": "Doctor reports a valid package hook definition but activation not-verified and a cached network failure. The user uses ordinary Claude chat as well as Claude Code.",
+    "context": "Synthetic offline doctor: Node 24, host Claude Code, package definition found, activation not-verified, lastInvocation absent. Last release check failed with cached network status at 09:00; next retry is 09:10. The user also has ordinary Claude chat. No installation or trust changes requested.",
     "input": "为什么我的 App 没提醒更新，是不是装了就会提示？",
     "expect": [
       "Distinguishes skill installation, updater plugin registration, hook trust/execution and client surface",

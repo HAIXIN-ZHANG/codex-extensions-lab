@@ -3,7 +3,7 @@ import { mkdir, readFile, cp, rename, lstat, rmdir, rm, mkdtemp } from 'node:fs/
 import { join, resolve, dirname } from 'node:path';
 import { homedir, tmpdir } from 'node:os';
 import { materializeSkill } from './artifacts.ts';
-import { resolveTargets, validateTargets, type Target } from './targets.ts';
+import { inferManagedTarget, resolveTargets, validateTargets, type Target } from './targets.ts';
 import { randomUUID } from 'node:crypto';
 import { skills, repoRoot } from './catalog.ts';
 import { hashTree, readReceipts, atomicJSON, newer } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/protocol.ts';
@@ -149,13 +149,27 @@ export async function installTargets(targets: Target[], names: string[], update 
 }
 if (await isMain(import.meta.url)) {
   try {
-    const args=process.argv.slice(2);
+    const originalArgs = process.argv.slice(2);
+    const args = [...originalArgs];
     function option(flag: string) { const i=args.indexOf(flag); if(i<0)return undefined; if(!args[i+1] || args[i+1].startsWith('--'))throw new Error(flag+' needs a value'); const value=args.splice(i,2)[1]; if(args.includes(flag))throw new Error('Duplicate '+flag); return value; }
     const target=option('--target'), dest=option('--dest'), codexDest=option('--codex-dest'), claudeDest=option('--claude-dest');
     if(args.some(a=>a.startsWith('--') && !['--update','--dry-run','--migrate-legacy','--managed-only'].includes(a)))throw new Error('Unknown option');
-    const targets=await resolveTargets({target,dest,codexDest,claudeDest});
+    const managedOnly = args.includes('--managed-only');
+    let selectedTarget = target;
+    if (!selectedTarget && dest && managedOnly && !codexDest && !claudeDest) {
+      selectedTarget = await inferManagedTarget(dest);
+      if (!selectedTarget) {
+        const quote = (value: string) => /^[a-zA-Z0-9_./:-]+$/.test(value)
+          ? value
+          : "'" + value.replaceAll("'", "'\"'\"'") + "'";
+        const command = ['node', 'scripts/install-skills.ts', ...originalArgs].map(quote).join(' ');
+        throw new Error('Cannot infer the host for this destination. Retry from the checkout with the matching client:\n' +
+          command + ' --target codex\n' + command + ' --target claude');
+      }
+    }
+    const targets=await resolveTargets({target:selectedTarget,dest,codexDest,claudeDest});
     const names=args.filter(a=>!a.startsWith('--'));
-    const result = await installTargets(targets, names, args.includes('--update'), args.includes('--dry-run'), args.includes('--migrate-legacy'), args.includes('--managed-only'));
+    const result = await installTargets(targets, names, args.includes('--update'), args.includes('--dry-run'), args.includes('--migrate-legacy'), managedOnly);
     console.log(JSON.stringify(result,null,2));
   } catch(e) { console.error((e as Error).message); process.exitCode=1; }
 }

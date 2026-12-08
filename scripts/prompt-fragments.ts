@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { repoRoot, skills } from './catalog.ts';
-import { invocationExamples } from './invocations.ts';
+import { helpEntries, repoRoot, skills } from './catalog.ts';
+import { invocation, invocationExamples } from './invocations.ts';
 
 const menuSkills = new Set(['english', 'job-search', 'learning', 'property-search']);
 const productSkills = new Set(['product-discovery', 'ux-brief', 'tech-design']);
@@ -20,6 +20,17 @@ export async function syncPromptFragments(check: boolean) {
   for (const name of ['help', 'host-invocation', 'menu-selection', 'data-root', 'hub-git', 'study-hub', 'product-handoff']) {
     fragments.set(name, (await readFile(join(repoRoot, 'runtime/fragments', name + '.md'), 'utf8')).trimEnd());
   }
+  const catalogue = [
+    '| Skill | Use it for | Codex | Claude Code | Claude Code plugin |',
+    '| --- | --- | --- | --- | --- |',
+    ...helpEntries.map(({ name, purpose, example, plugin }) => {
+      const command = (host: 'codex' | 'claude', installation: 'standalone' | 'plugin' = 'standalone') =>
+        '`' + invocation(name, host, installation) + ' ' + example + '`';
+      return ['', '`' + name + '`', purpose, command('codex'), command('claude'),
+        plugin ? command('claude', 'plugin') : '', ''].join(' | ').trim();
+    }),
+  ].join('\n');
+  fragments.set('help-catalogue', catalogue);
   async function apply(file: string, actual: string, expected: string) {
     if (actual === expected) return;
     if (check) throw new Error('Stale prompt content: ' + file + '. Run node scripts/sync-runtime.ts.');
@@ -32,7 +43,7 @@ export async function syncPromptFragments(check: boolean) {
     const actual = await readFile(file, 'utf8');
     let expected = actual;
     const required = ['host-invocation'];
-    if (short !== 'help') required.push('help');
+    required.push(short === 'help' ? 'help-catalogue' : 'help');
     if (menuSkills.has(short)) required.push('menu-selection');
     if (dataRootSkills.has(short)) required.push('data-root');
     if (productSkills.has(short)) required.push('product-handoff');
@@ -43,7 +54,7 @@ export async function syncPromptFragments(check: boolean) {
         throw new Error(`Expected one ${name} fragment in ${file}`);
       }
       const body = fragments.get(name);
-      const value = name === 'host-invocation' || name === 'product-handoff' ? '\n\n' + body + '\n\n'
+      const value = name === 'host-invocation' || name === 'product-handoff' || name === 'help-catalogue' ? '\n\n' + body + '\n\n'
         : name === 'help' ? '\n' + body + '\n' : body;
       expected = expected.replace(pattern, () => '<!-- skilldock:' + name + ' -->' + value + '<!-- /skilldock:' + name + ' -->');
     }

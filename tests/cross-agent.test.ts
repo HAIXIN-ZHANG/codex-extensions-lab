@@ -203,3 +203,44 @@ test('installer and updater agree on actual discovery entries, ignoring prefixed
  const target=(await resolveTargets({target:'codex',env,home:root}))[0].destination;
  assert.equal((await context(['--host','codex'],env,root)).destination,target);
 });
+
+test('the 0.6.1 updater command upgrades a receipt at the canonical discovery destination', async (t) => {
+  const root = await temp();
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const claude = join(root, 'claude-settings');
+  const destination = join(claude, 'skills');
+  const skill = join(destination, 'skilldock-polish');
+  await mkdir(skill, { recursive: true });
+  await writeFile(join(skill, 'SKILL.md'), 'Installed 0.6.1 body');
+  const oldHash = await hashTree(skill);
+  await atomicJSON(destination + '.skilldock-state/receipts.json', {
+    'skilldock-polish': { hash: oldHash, version: '0.6.1', history: [] },
+  });
+  const installer = fileURLToPath(new URL('../scripts/install-skills.ts', import.meta.url));
+  const result = spawnSync(process.execPath, [
+    installer, 'skilldock-polish', '--dest', destination, '--update', '--managed-only',
+  ], { env: { ...process.env, CLAUDE_CONFIG_DIR: claude }, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  const [target] = JSON.parse(result.stdout);
+  assert.equal(target.host, 'claude');
+  assert.equal(target.tasks[0].action, 'update-with-backup');
+  assert.notEqual(await hashTree(skill), oldHash);
+  assert.deepEqual((await readReceipts(destination))['skilldock-polish'].history, [{
+    hash: oldHash, version: '0.6.1',
+  }]);
+});
+
+test('the legacy managed-only command refuses custom destinations with exact retry choices', async (t) => {
+  const root = await temp();
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const destination = join(root, 'custom skills');
+  const installer = fileURLToPath(new URL('../scripts/install-skills.ts', import.meta.url));
+  const result = spawnSync(process.execPath, [
+    installer, 'skilldock-polish', '--dest', destination, '--update', '--managed-only',
+  ], { env: { ...process.env, CLAUDE_CONFIG_DIR: join(root, 'claude-settings') }, encoding: 'utf8' });
+  assert.equal(result.status, 1);
+  for (const host of ['codex', 'claude']) {
+    assert.ok(result.stderr.includes(`node scripts/install-skills.ts skilldock-polish --dest '${destination}' --update --managed-only --target ${host}`));
+  }
+  assert.deepEqual(await readdir(root), []);
+});

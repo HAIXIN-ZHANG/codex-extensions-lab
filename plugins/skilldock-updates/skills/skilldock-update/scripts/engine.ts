@@ -81,7 +81,7 @@ export async function plan(destination: string, manifest: Manifest, host: 'codex
         continue;
       }
       entries.push({ name: e.name, status: 'available', installedVersion: null, latestVersion: manifest.version,
-        guidance: 'Not installed. Offer this skill separately; adding it requires an explicit request and a reviewed source install.' });
+        guidance: 'Not installed. An addition requires a separate explicit request and a reviewed source install.' });
       continue;
     }
     const hash = await hashTree(target), receipt = receipts[e.name];
@@ -105,15 +105,25 @@ export async function diagnose(options: { destination: string; data: string; hos
   const now = options.now ?? Date.now();
   const nextCheckAt = checkedAt === null ? null : checkedAt > now ? now : checkedAt + (cache.unavailable ? retryDelay : day);
   const lastInvocation = await readJSON(hookRecord(options.data, options.host, options.destination), null);
+  const supported = Number(process.versions.node.split('.')[0]) >= 24;
+  const definitionFound = Boolean(definition?.hooks?.SessionStart);
+  const information = ['Ran offline using local files and cached release data.'];
+  if (definitionFound) information.push('Bundled SessionStart definition found. Client activation is unverified.');
+  if (lastInvocation) information.push('A local hook command result is recorded. It does not prove session delivery.');
+  const needsAttention: string[] = [];
+  if (!supported) needsAttention.push('Node.js 24 or later is required.');
+  if (cache?.unavailable) needsAttention.push('The previous release check failed. Review the retry time or explicitly run a fresh check.');
+  if (options.pluginRoot && !definitionFound) needsAttention.push('The plugin package has no SessionStart definition for this host.');
   return {
     status: 'diagnostic', host: options.host, destination: options.destination,
-    runtime: { node: process.version, supported: Number(process.versions.node.split('.')[0]) >= 24 },
+    offline: true, information, needsAttention,
+    runtime: { node: process.version, supported },
     managedSkills: Object.keys(receipts).sort(),
     check: { status: !cache ? 'not-checked' : cache.unavailable ? 'unavailable' : 'cached-release', checkedAt, nextCheckAt,
       retryDue: nextCheckAt === null || now >= nextCheckAt,
       failure: cache?.unavailable ? cache.failure ?? { code: 'previous-check-failed', message: 'Run check --force for a fresh result.' } : null,
       version: cache?.manifest?.version ?? null },
-    hook: { lastInvocation, packageMetadataFound: !!options.pluginRoot, definitionFound: !!definition?.hooks?.SessionStart,
+    hook: { lastInvocation, packageMetadataFound: !!options.pluginRoot, definitionFound,
       activation: 'not-verified', guidance: 'Package files do not prove host registration, hook trust or execution. Inspect the plugin and hooks in this client; ordinary chat skill uploads do not register a Claude Code hook.' },
   };
 }
@@ -156,18 +166,12 @@ export async function check(options: { destination: string; data: string; sessio
       if (!entries.some(e => e.name === 'skilldock-update' && e.status === 'plugin-review') && plugin?.name === 'skilldock-updates' && newer(version, plugin.version) && await hashTree(options.pluginRoot) !== expectedHash) entries.push({ name: 'skilldock-updates', status: 'plugin-review', installedVersion: plugin.version, latestVersion: version });
     }
     const updates = entries.filter(e => ['update', 'plugin-review'].includes(e.status));
-    const available = entries.filter(e => e.status === 'available');
-    if (cache.availableNotified !== undefined && (!Array.isArray(cache.availableNotified) || cache.availableNotified.some((s: unknown) => typeof s !== 'string'))) throw new Error('Invalid discovery notice cache');
-    const availableKey = JSON.stringify([options.host ?? 'codex', destination, cache.manifest.version, cache.manifest.skills.map((e: any) => e.name).sort()]);
-    const notifyUpdates = !!session && !!updates.length && !cache.notified.includes(sessionKey);
-    const notifyAvailable = !!session && !!available.length && !(cache.availableNotified ?? []).includes(availableKey);
-    const notify = notifyUpdates || notifyAvailable;
+    const notify = !!session && !!updates.length && !cache.notified.includes(sessionKey);
     if (notify) {
-      if (notifyUpdates) cache.notified = [...cache.notified, sessionKey].slice(-100);
-      if (notifyAvailable) cache.availableNotified = [...cache.availableNotified ?? [], availableKey].slice(-100);
+      cache.notified = [...cache.notified, sessionKey].slice(-100);
       await atomicJSON(cacheFile, cache);
     }
     return { status: 'ok', commit: cache.commit, version: cache.manifest.version, entries, notify,
-      noticeEntries: [...notifyUpdates ? updates : [], ...notifyAvailable ? available : []], diagnostics };
+      noticeEntries: notify ? updates : [], diagnostics };
   } finally { await releaseLock(); }
 }

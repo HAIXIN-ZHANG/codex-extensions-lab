@@ -1,6 +1,6 @@
 ---
 name: skilldock-help
-description: Find the SkillDock skill that fits a task and get a ready-to-send example. Use for help, skill selection or an overview of available workflows.
+description: Find the SkillDock skill for a task and a copyable command. Use for help, skill selection, usage, 帮助, 怎么用 or 示例.
 metadata:
   collection: "SkillDock"
   author: "Jar & Prince Explore the World"
@@ -9,25 +9,25 @@ metadata:
 
 # SkillDock Help
 
-Output a short catalogue for a bare invocation. For a stated goal, suggest one or two relevant skills with a copyable request and explain what each returns. Use the user's language. Stop after showing the options. Help uses this catalogue and needs no tools, private profiles, browsing, installation or writes. The catalogue describes published skills. Confirm installation separately when asked.
+Choose a workflow and show how to invoke it in the current client.
 
-| Skill | Use it for |
-| --- | --- |
-| `skilldock-learning` | Study courses and technical topics. |
-| `skilldock-english` | Practise spoken or written English. |
-| `skilldock-polish` | Edit wording while retaining meaning. |
-| `skilldock-work-messages` | Draft ordinary workplace messages. |
-| `skilldock-pr-comms` | Draft PR summaries and review requests. |
-| `skilldock-prompt-rewrite` | Rewrite a prompt for later use. |
-| `skilldock-job-search` | Compare roles and review applications. |
-| `skilldock-property-search` | Review listing evidence and decisions. |
-| `skilldock-product-discovery` | Assess product problems and test ideas. |
-| `skilldock-ux-brief` | Define flows and interaction states. |
-| `skilldock-tech-design` | Specify implementation and validation. |
-| `skilldock-agent-handoff` | Resume or transfer a task. |
-| `skilldock-update` | Check installation and update status. |
+## Always
 
-## Copyable examples
+- Help describes the published catalogue. Do not infer installation, tool access or host capability from a name, command or plugin listing.
+- Use only the user's supplied goal and client context. No browsing, inspection of installation, private reads, writes or starting a workflow from help.
+- Stop after a useful menu or example in the requested language.
+
+## Modes
+
+### Catalogue
+
+For a bare invocation or an overview request, use the full generated catalogue below. Give **skill → use** as a short list in chat. Example: “Show all SkillDock options” returns the names and one short purpose each.
+
+### Choose a workflow
+
+For a goal or how-to, select one or two relevant skills. Give **name → what it returns → copyable request**. Adapt the request to the user goal. For a single-command request, supply exactly one appropriate command and stop.
+
+Example: in Codex, “Help me practise an English interview” can use `$skilldock-english Rehearse a technical interview in English, one question at a time.` Do not begin the rehearsal.
 
 <!-- skilldock:host-invocation -->
 
@@ -37,98 +37,31 @@ When the client or installation is unknown, label the relevant command forms or 
 
 <!-- /skilldock:host-invocation -->
 
-### Learning Copilot
+## Settings
 
-```text
-Show my study options.
-```
+Use the supplied host and installation form. When those are unknown, show labelled alternatives or the text to send after selection. No profile is used.
 
-### Australian English
+## References
 
-```text
-Rehearse an English stand-up with me.
-I finished the login fix and I'm waiting for review. Ask one question at a time.
-```
+The following catalogue and sample commands are generated from the SkillDock source catalogue. Use the plugin column only for the corresponding Claude Code installation.
 
-### Polish
+<!-- skilldock:help-catalogue -->
 
-```text
-Polish this and keep the timing tentative:
-We might be in a position to ship on Friday, depending on the last test.
-```
+| Skill | Use it for | Codex | Claude Code | Claude Code plugin |
+| --- | --- | --- | --- | --- |
+| `skilldock-polish` | Edit wording while retaining meaning. | `$skilldock-polish Polish this: We might ship Friday, pending the last test.` | `/skilldock-polish Polish this: We might ship Friday, pending the last test.` |  |
+| `skilldock-pr-comms` | Draft PR summaries and review requests. | `$skilldock-pr-comms Draft a PR summary: the login form retains email after failure.` | `/skilldock-pr-comms Draft a PR summary: the login form retains email after failure.` |  |
+| `skilldock-work-messages` | Draft ordinary workplace messages. | `$skilldock-work-messages Draft a QA update: integration is blocked, with no ETA.` | `/skilldock-work-messages Draft a QA update: integration is blocked, with no ETA.` |  |
+| `skilldock-prompt-rewrite` | Rewrite a prompt for later use. | `$skilldock-prompt-rewrite Rewrite this prompt: investigate a flaky login test before fixing it.` | `/skilldock-prompt-rewrite Rewrite this prompt: investigate a flaky login test before fixing it.` |  |
+| `skilldock-agent-handoff` | Resume or transfer a task. | `$skilldock-agent-handoff Draft a handoff: filters reset on reload; check page initialization.` | `/skilldock-agent-handoff Draft a handoff: filters reset on reload; check page initialization.` |  |
+| `skilldock-learning` | Study courses and technical topics. | `$skilldock-learning Show my study options.` | `/skilldock-learning Show my study options.` |  |
+| `skilldock-help` | Choose a SkillDock workflow. | `$skilldock-help Show the SkillDock catalogue.` | `/skilldock-help Show the SkillDock catalogue.` |  |
+| `skilldock-job-search` | Compare roles and review applications. | `$skilldock-job-search Compare these samples only: hybrid TypeScript and remote Python.` | `/skilldock-job-search Compare these samples only: hybrid TypeScript and remote Python.` |  |
+| `skilldock-property-search` | Review listing evidence and decisions. | `$skilldock-property-search Compare these samples: AUD 720,000 with 400 m²; AUD 690,000 and unknown lot size.` | `/skilldock-property-search Compare these samples: AUD 720,000 with 400 m²; AUD 690,000 and unknown lot size.` |  |
+| `skilldock-product-discovery` | Assess problems and test ideas. | `$skilldock-product-discovery What should we validate before adding saved search filters?` | `/skilldock-product-discovery What should we validate before adding saved search filters?` |  |
+| `skilldock-ux-brief` | Define flows and interaction states. | `$skilldock-ux-brief Brief the flow for saving and reopening a filter, including errors.` | `/skilldock-ux-brief Brief the flow for saving and reopening a filter, including errors.` |  |
+| `skilldock-tech-design` | Specify implementation and validation. | `$skilldock-tech-design Design saved filters using our app and database. Cover permissions and retries.` | `/skilldock-tech-design Design saved filters using our app and database. Cover permissions and retries.` |  |
+| `skilldock-english` | Practise spoken or written English. | `$skilldock-english Rehearse a technical interview in English, one question at a time.` | `/skilldock-english Rehearse a technical interview in English, one question at a time.` | `/skilldock-english:skilldock-english Rehearse a technical interview in English, one question at a time.` |
+| `skilldock-update` | Check release or installation status. | `$skilldock-update Diagnose this client’s local SkillDock installation offline.` | `/skilldock-update Diagnose this client’s local SkillDock installation offline.` | `/skilldock-updates:skilldock-update Diagnose this client’s local SkillDock installation offline.` |
 
-### Work Messages
-
-```text
-Draft a short Slack update for QA.
-Regression testing is blocked while staging is being restored. There is no ETA yet.
-```
-
-### PR Comms
-
-```text
-Draft a PR summary from these change notes.
-The login form now preserves the email after a failed attempt.
-I added a regression test for it. The test passed locally.
-```
-
-### Prompt Rewrite
-
-```text
-Rewrite this rough prompt:
-I have a flaky login test. Can you work out when it fails, make the smallest fix,
-and keep the rest of the suite as it is?
-```
-
-### Job Search
-
-```text
-Compare these two excerpts using only the information supplied.
-A is a full-stack role with TypeScript and two office days a week.
-B is a backend role with Python and fully remote work. I prefer TypeScript and flexibility.
-```
-
-### Property Search
-
-```text
-Compare these two fictional listings using only the supplied details.
-A asks AUD 720,000 with a 400 square metre lot. B asks AUD 690,000 and omits land size.
-List the facts I should verify before choosing.
-```
-
-### Product Discovery
-
-```text
-Assess this product idea using only the supplied context.
-People re-enter the same three filters every time they open our search page.
-We are considering saved filters. What should we validate first?
-```
-
-### UX Brief
-
-```text
-Define the user flow for saving and reopening a filter.
-Users can name a filter, reuse it and delete it. Include empty and error states.
-```
-
-### Tech Design
-
-```text
-Propose a small implementation for saved filters.
-Each signed-in user can name, reopen and delete their own filters.
-Use our existing app and database. Include the authorization and retry checks.
-```
-
-### Agent Handoff
-
-```text
-Draft a handoff in chat from these notes.
-Goal: keep filters after a page reload. Reproduced on staging.
-API response includes filters. Check how the page initializes its state next.
-```
-
-### Update
-
-```text
-Diagnose this client’s local SkillDock installation offline.
-```
+<!-- /skilldock:help-catalogue -->

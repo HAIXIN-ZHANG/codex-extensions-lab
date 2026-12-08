@@ -11,6 +11,23 @@ export async function validateTargets(targets: Target[]) {
 async function canonical(p: string): Promise<string> {
   try { return await realpath(p); } catch(e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; return join(await canonical(dirname(p)), basename(p)); }
 }
+export async function inferManagedTarget(
+  destination: string,
+  env = process.env,
+  home = homedir(),
+): Promise<Host | undefined> {
+  const resolved = await canonical(resolve(destination));
+  const legacy = join(legacyHome(env, home), 'skills');
+  const [codex, claude, oldCodex] = await Promise.all([
+    canonical(discovery('codex', env, home)),
+    canonical(discovery('claude', env, home)),
+    canonical(legacy),
+  ]);
+  const matchesCodex = resolved === codex || (resolved === oldCodex && await hasSkillDock(legacy));
+  const matchesClaude = resolved === claude;
+  if (matchesCodex === matchesClaude) return undefined;
+  return matchesCodex ? 'codex' : 'claude';
+}
 export async function resolveTargets(options: { target?: string; dest?: string; codexDest?: string; claudeDest?: string; env?: NodeJS.ProcessEnv; home?: string }): Promise<Target[]> {
   const env = options.env ?? process.env, home = options.home ?? homedir();
   if (!options.target) throw new Error('Specify --target codex, --target claude, or --target all. Use --dry-run to preview the selected destination.');
