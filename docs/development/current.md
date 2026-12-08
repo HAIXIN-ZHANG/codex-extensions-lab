@@ -4,7 +4,7 @@ Public handoff for the SkillDock project. Read this with the latest Git commit, 
 
 ## Active work
 
-- Branch: `upgrade/0.7`. Do not merge to `main` until the owner approves the review.
+- Branch: `upgrade/0.7`. Only the owner merges to `main`, planned for 2026-12-08 after WP9 and the AI evaluations. Merging publishes to every installed copy.
 - Plan: [one-pass upgrade spec](upgrade-plan.md). Codex implements it on another machine. Claude Code reviews the pushed branch.
 - Next step: Codex starts at WP0 and works through WP9. Record per-package status in the section below before pushing.
 

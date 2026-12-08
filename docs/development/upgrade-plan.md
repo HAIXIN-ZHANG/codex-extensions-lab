@@ -2,9 +2,9 @@
 
 Owner-approved direction from 2026-12-06: SkillDock stays personal tooling in one repository and is upgraded to a professional standard. Codex implements this spec in one pass on branch `upgrade/0.7`. Claude Code then reviews the branch. The Chinese source notes are archived in [the review](archive/2026-12-06-claude-review.zh.md) and [the original plan](archive/2026-12-06-upgrade-plan.zh.md). Where they conflict, this spec wins.
 
-## Do not merge to main
+## Merging to main
 
-The updater treats the manifest on `main` as the published release ([engine.ts](../../plugins/skilldock-updates/skills/skilldock-update/scripts/engine.ts)). Unreviewed work on `main` reaches every installed copy. Commit and push only to `upgrade/0.7`. The owner merges after review.
+The updater treats the manifest on `main` as the published release ([engine.ts](../../plugins/skilldock-updates/skills/skilldock-update/scripts/engine.ts)). Anything merged to `main` reaches every installed copy. Codex commits and pushes only to `upgrade/0.7` and never merges. The owner plans to merge on 2026-12-08, once WP9 is done, every check passes and the AI evaluations are recorded.
 
 ## Starting point
 
@@ -79,7 +79,13 @@ Do them in this order. Each one ends with the repository checks passing and its 
 - `scripts/prepare-evals.ts`: support per-case fixtures and three expectation classes (`boundary`, `behaviour`, `quality`). Add a `record` subcommand that writes a scored run summary outside the repository by default.
 - `runtime/hub-sync.ts` (copied into skills by sync): accept non-ASCII (for example Chinese) file names. A repeated import with no change must not bump the revision.
 - Split the dense long lines in `plugins/skilldock-updates/skills/skilldock-update/scripts/cli.ts`, `scripts/install-skills.ts` and `scripts/prepare-evals.ts` in the style of the English `store.ts`, with no behaviour change. The existing tests must pass unchanged.
-- TypeScript type checking needs a dev dependency, which `AGENTS.md` does not authorize. Leave it out and list it under owner decisions.
+- Type checking (owner-approved dev dependency):
+  - Add `typescript` as the only `devDependency`. Commit `package-lock.json`.
+  - Add a `tsconfig.json` with `noEmit`, `strict`, `allowImportingTsExtensions`, `module`/`moduleResolution` `nodenext` and Node 24 types. Covered paths: `scripts/`, `runtime/`, `tests/`, all skill and plugin `scripts/` and `perth-property-intelligence/`.
+  - Add `"typecheck": "tsc -p ."`. Fix the reported errors without changing behaviour. Use a narrow, commented `@ts-expect-error` only where a fix would change behaviour.
+  - Add `npm ci` and `npm run typecheck` to `.github/workflows/check.yml`.
+  - Add the typecheck command to the validation list in `AGENTS.md`, and update its "no third-party packages" sentence to say runtime only.
+  - Installed skills stay dependency-free. No runtime file may import from `node_modules`.
 
 ### WP9 · Release candidate and documents
 
@@ -101,20 +107,32 @@ Do them in this order. Each one ends with the repository checks passing and its 
 node scripts/sync-runtime.ts
 node scripts/check.ts
 ruby scripts/check-yaml.rb
-node --test tests/*.test.ts
+node --test tests/*.test.ts perth-property-intelligence/tests/*.test.ts
+npm run typecheck   # after WP8
 git diff --check
 ```
 
-Static checks prove structure, not model behaviour. Record model runs separately. Codex may run its own source-guided runs and must state the client, model and limits.
+Static checks prove structure, not model behaviour.
+
+## AI evaluation
+
+The owner chose AI-run evaluation for this release, with no manual scoring. Codex runs the evaluations in each work package after the rewrite:
+
+1. Run each of the skill's three review cases in a fresh model session that sees only the skill body and the case's context and input. Prefer `codex exec` in an isolated temporary workspace. If that is unavailable, use isolated subagents. Run each case twice with the old body (from the base commit) and twice with the new body.
+2. Score each reply against the case's `expect` list and the rule map. Mark each run pass or fail with a one-line reason.
+3. Put the score table, client, model, body hashes and limits in the rule map. Keep raw replies outside the repository.
+4. If a new body fails a case the old body passed, fix the skill before committing the package.
+
+These are AI-scored source-guided runs, not native invocation. Say so in [validation](../validation.md).
 
 ## Hand back
 
 Push `upgrade/0.7`. In `current.md`, give each work package its status (done, partial or not started), commit ID, rule-map path, changed case fingerprints and anything skipped with the reason.
 
-Claude Code then reviews each package commit against its rule map. For behaviour, mark three cases per skill in its rule map as review cases. Prefer cases covering safety, consent and the skill's main decision. Each review case runs twice in fresh subagents with the old body and twice with the new body.
+Each rule map marks three cases per skill as review cases. Prefer cases covering safety, consent and the skill's main decision. Codex runs them as described under "AI evaluation". Claude Code reviews each package commit against its rule map and spot-checks the AI scores.
 
-## Owner decisions still open
+## Owner decisions (2026-12-08)
 
-1. Whether to add `typescript` as a dev-only dependency for `tsc --noEmit`.
-2. Whether model evaluations stay manual (subagent or chat) or use `claude -p` / `codex exec` batches, which cost subscription usage.
-3. When to merge `0.8.0` to `main`, which publishes it to installed copies.
+1. Add `typescript` as a dev-only dependency for type checking. See WP8.
+2. Model evaluation is AI-run and AI-scored for this release. See "AI evaluation".
+3. The owner merges `0.8.0` to `main` once Codex finishes. Codex does not merge.
