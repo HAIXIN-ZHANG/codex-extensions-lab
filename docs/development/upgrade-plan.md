@@ -22,12 +22,12 @@ The updater treats the manifest on `main` as the published release ([engine.ts](
 4. Each mode has a trigger, its reads and writes, its steps, its output template and its stop point. Include one worked example per mode, inline or in a reference.
 5. Personal values (directions, regions, pay, style, teaching preferences) live only in the private profile. Each skill with settings gets a blank public template under `docs/examples/<skill>-profile.md`, like [the Job Search template](../examples/job-search-profile.md). Private filenames and data keys do not change.
 6. The skill's entry in `scripts/prompt-style-baseline.json` is removed. The skill passes the regular limits.
-7. A rule map exists at `evals/rewrite-maps/<skill>.md`. It lists every rule of the old body and where it now lives (inline, reference, profile template or deliberately dropped with a reason). Nothing safety-related is dropped.
+7. A rule map exists at `evals/rewrite-maps/<skill>.md`. It lists every rule of the old body and where it now lives (inline, reference, profile template or deliberately dropped with a reason). Nothing safety-related is dropped. It also names the three review cases described under "Hand back".
 8. Every `evals/cases.json` case for the skill contains the data its expectations refer to. Where a context lacks it, add synthetic data to the context without changing what the case tests. Record the new case fingerprint in the rule map.
 
 ## Work packages
 
-Do them in this order. Each one ends with the four repository checks passing.
+Do them in this order. Each one ends with the repository checks passing and its own commit. Start the message with the package ID, for example `WP1 English: rewrite to skeleton`. Never combine two packages in one commit, so each one can be reviewed or reverted alone. Push after each commit.
 
 ### WP0 · Close the Job Search pilot
 
@@ -109,7 +109,9 @@ Static checks prove structure, not model behaviour. Record model runs separately
 
 ## Hand back
 
-Push `upgrade/0.7`. In `current.md` list, for each work package: done, partial or not started; the rule-map path; the changed case fingerprints; and anything skipped with its reason. Claude Code then reviews each rewritten skill against its rule map. The review re-runs the first five cases of each skill twice in fresh subagents with the old and new bodies.
+Push `upgrade/0.7`. In `current.md`, give each work package its status (done, partial or not started), commit ID, rule-map path, changed case fingerprints and anything skipped with the reason.
+
+Claude Code then reviews each package commit against its rule map. For behaviour, mark three cases per skill in its rule map as review cases. Prefer cases covering safety, consent and the skill's main decision. Each review case runs twice in fresh subagents with the old body and twice with the new body.
 
 ## Owner decisions still open
 
