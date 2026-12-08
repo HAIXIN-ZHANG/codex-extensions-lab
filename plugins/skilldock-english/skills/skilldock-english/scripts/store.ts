@@ -103,7 +103,11 @@ export async function atomic(path: string, data: string | Buffer) {
   try { await writeFile(temp, data, { mode: 0o600, flag: 'wx' }); await rename(temp, path); }
   finally { await unlink(temp).catch(() => {}); }
 }
-export async function mutate(root: string, expected: unknown, update: (s: State) => Promise<void> | void): Promise<State> {
+export async function mutate(
+  root: string,
+  expected: unknown,
+  update: (s: State) => Promise<void | false> | void | false,
+): Promise<State> {
   requireValue(Number.isSafeInteger(expected) && Number(expected) >= 0, 'expectedRevision from status is required');
   await noSymlink(root); await mkdir(root, { recursive: true, mode: 0o700 });
   const lock = join(root, '.write-lock');
@@ -114,7 +118,7 @@ export async function mutate(root: string, expected: unknown, update: (s: State)
   try {
     const state = await load(root);
     requireValue(state.revision === expected, 'Revision conflict: reread status before updating');
-    await update(state);
+    if (await update(state) === false) return state;
     state.revision++;
     const clean = validateState(state);
     const previous = await readFile(join(root, 'state.json')).catch((e) => {
@@ -191,11 +195,26 @@ export async function importBundle(root: string, input: Record<string, unknown>)
   for (const d of Object.values(incoming.documents)) for (const a of d.audio) requireValue(files.has(a.filename), 'Archive missing audio');
   return mutate(root, input.expectedRevision, async state => {
     // Conflict checking precedes any writes. Never pick a winner by clock time.
+    const newDocuments: [string, Document][] = [];
     for (const [key, value] of Object.entries(incoming.documents)) {
       if (state.documents[key]) requireValue(JSON.stringify(state.documents[key]) === JSON.stringify(value), `Import conflict for ${key}; choose which version to retain or give the incoming lesson a new id`);
+      else newDocuments.push([key, value]);
     }
-    await noSymlink(join(root, 'audio')); await mkdir(join(root, 'audio'), { recursive: true, mode: 0o700 });
-    for (const [filename, bytes] of files) await atomic(join(root, 'audio', filename), bytes);
-    for (const [key, value] of Object.entries(incoming.documents)) state.documents[key] = value;
+    const audioDirectory = join(root, 'audio');
+    const changedAudio: [string, Buffer][] = [];
+    await noSymlink(audioDirectory);
+    for (const [filename, bytes] of files) {
+      const path = join(audioDirectory, filename);
+      await noSymlink(path);
+      const existing = await readFile(path).catch((error: NodeJS.ErrnoException) => {
+        if (error.code === 'ENOENT') return undefined;
+        throw error;
+      });
+      if (!existing?.equals(bytes)) changedAudio.push([path, bytes]);
+    }
+    if (!newDocuments.length && !changedAudio.length) return false;
+    await mkdir(audioDirectory, { recursive: true, mode: 0o700 });
+    for (const [path, bytes] of changedAudio) await atomic(path, bytes);
+    for (const [key, value] of newDocuments) state.documents[key] = value;
   });
 }

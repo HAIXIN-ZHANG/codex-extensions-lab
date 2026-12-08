@@ -1,9 +1,11 @@
+import type { PathLike } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs, { mkdtemp, mkdir, writeFile, readFile, readdir, symlink } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { syncBuiltinESMExports } from 'node:module';
 import { learningHome, dataHome } from '../runtime/paths.ts';
 import { resolveTargets } from '../scripts/targets.ts';
@@ -25,9 +27,9 @@ test('shared data is opt-in and never creates or merges legacy data',async()=>{
  assert.equal(learningHome({ENGLISH_LEARNING_HOME:'relative-english'},home),resolve('relative-english'));
  assert.deepEqual(await readdir(home),[]);
 });
-test('native target resolution preserves legacy commands and existing installations',async()=>{
+test('target resolution requires an explicit host and preserves existing installations',async()=>{
  const home=await temp(),env={CODEX_HOME:join(home,'old')};
- assert.equal((await resolveTargets({home,env}))[0].destination,join(home,'old/skills'));
+ await assert.rejects(resolveTargets({home,env}), /Specify --target codex/);
  assert.equal((await resolveTargets({target:'codex',home,env}))[0].destination,join(home,'.agents/skills'));
  assert.equal((await resolveTargets({target:'claude',home,env}))[0].destination,join(home,'.claude/skills'));
  await install(join(home,'old/skills'),['skilldock-polish']);
@@ -61,7 +63,7 @@ test('partial target failure rolls back that skill and reports completed targets
  const targets=[{host:'codex' as const,destination:a},{host:'claude' as const,destination:b}];
  await installTargets(targets,[name]);
  for(const dest of [a,b]) {await writeFile(join(dest,name,'SKILL.md'),'managed old');const r=await readReceipts(dest);r[name].hash=await hashTree(join(dest,name));await atomicJSON(dest+'.skilldock-state/receipts.json',r);}
- const rename=fs.rename;const mocked=t.mock.method(fs,'rename',async(from,to)=>{if(String(to)===b+'.skilldock-state/receipts.json')throw new Error('receipt blocked');return rename(from,to);});syncBuiltinESMExports();
+ const rename=fs.rename;const mocked=t.mock.method(fs,'rename',async(from: PathLike,to: PathLike)=>{if(String(to)===b+'.skilldock-state/receipts.json')throw new Error('receipt blocked');return rename(from,to);});syncBuiltinESMExports();
  try{await assert.rejects(installTargets(targets,[name],true,false,false,true),/completed targets: codex/);}finally{mocked.mock.restore();syncBuiltinESMExports();}
  assert.equal(await readFile(join(b,name,'SKILL.md'),'utf8'),'managed old');
  assert.notEqual(await readFile(join(a,name,'SKILL.md'),'utf8'),'managed old');
@@ -138,10 +140,48 @@ test('both packaged hook adapters run in isolation without duplicate notices or 
  assert.equal(await hashTree(codex),beforeCodex);assert.equal(await hashTree(claude),beforeClaude);
 });
 test('all-target CLI preserves custom destination flags and dry-run output',async()=>{
- const {fileURLToPath}=await import('node:url');const root=await temp();
+ const root=await temp();
  const script=fileURLToPath(new URL('../scripts/install-skills.ts',import.meta.url));
  const output=JSON.parse(execFileSync(process.execPath,[script,'skilldock-job-search','--target','all','--codex-dest',join(root,'codex'),'--claude-dest',join(root,'claude'),'--dry-run'],{encoding:'utf8'}));
  assert.deepEqual(output.map((x:any)=>x.host),['codex','claude']);assert.deepEqual(await readdir(root),[]);
+});
+test('installer CLI refuses a missing target before creating any files', async () => {
+  const root = await temp();
+  const script = fileURLToPath(new URL('../scripts/install-skills.ts', import.meta.url));
+  for (const flags of [[], ['--dry-run'], ['--dest', join(root, 'custom')]]) {
+    const result = spawnSync(process.execPath, [script, 'skilldock-help', ...flags], {
+      encoding: 'utf8', env: { ...process.env, HOME: root, CODEX_HOME: join(root, 'old') },
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Specify --target codex, --target claude, or --target all/);
+  }
+  assert.deepEqual(await readdir(root), []);
+});
+
+test('a full install plan skips only the host-owned standalone Update skill', async () => {
+  const root = await temp();
+  const claude = join(root, 'claude-settings');
+  const codex = join(root, 'codex');
+  const script = fileURLToPath(new URL('../scripts/install-skills.ts', import.meta.url));
+  const id = 'skilldock-updates@codex-extensions-lab';
+  await mkdir(claude);
+  await writeFile(join(claude, 'settings.json'), JSON.stringify({ enabledPlugins: { [id]: true } }));
+  const env = { ...process.env, HOME: root, CLAUDE_CONFIG_DIR: claude, CODEX_HOME: join(root, 'codex-settings') };
+  function cli(args: string[]) {
+    return JSON.parse(execFileSync(process.execPath, [script, ...args], { env, encoding: 'utf8' }));
+  }
+  const [codexPlan, claudePlan] = cli(['--target', 'all', '--codex-dest', codex, '--dry-run']);
+  assert.ok(codexPlan.tasks.some((task: { name: string }) => task.name === 'skilldock-update'));
+  assert.ok(!claudePlan.tasks.some((task: { name: string }) => task.name === 'skilldock-update'));
+  assert.deepEqual(claudePlan.skipped.map((task: { name: string }) => task.name), ['skilldock-update']);
+  assert.deepEqual(await readdir(claude), ['settings.json']);
+  cli(['--target', 'claude']);
+  const [managed] = cli(['--target', 'claude', '--update', '--managed-only', '--dry-run']);
+  assert.equal(managed.tasks.length, codexPlan.tasks.length - 1);
+  assert.ok(managed.tasks.every((task: { action: string }) => task.action === 'unchanged'));
+  const [explicit] = cli(['skilldock-update', '--target', 'claude', '--dry-run']);
+  assert.equal(explicit.tasks[0].action, 'install');
+  assert.ok(!(await readdir(join(claude, 'skills'))).includes('skilldock-update'));
 });
 test('cross-agent evaluation preparation records unrun cases and preserves existing output',async()=>{
  const {prepareEvals}=await import('../scripts/prepare-evals.ts');const root=await temp(),out=join(root,'evals');
@@ -163,4 +203,144 @@ test('installer and updater agree on actual discovery entries, ignoring prefixed
  await install(join(root,'.agents/skills'),['skilldock-polish']);
  const target=(await resolveTargets({target:'codex',env,home:root}))[0].destination;
  assert.equal((await context(['--host','codex'],env,root)).destination,target);
+});
+
+const installerScript = fileURLToPath(new URL('../scripts/install-skills.ts', import.meta.url));
+const managedSkill = 'skilldock-polish';
+
+async function make061Receipt(destination: string) {
+  const skill = join(destination, managedSkill);
+  await mkdir(skill, { recursive: true });
+  await writeFile(join(skill, 'SKILL.md'), 'Installed 0.6.1 body');
+  const hash = await hashTree(skill);
+  await atomicJSON(destination + '.skilldock-state/receipts.json', {
+    [managedSkill]: { hash, version: '0.6.1', history: [] },
+  });
+  return hash;
+}
+
+function replay061(destination: string, env: NodeJS.ProcessEnv) {
+  return spawnSync(process.execPath, [
+    installerScript, managedSkill, '--dest', destination, '--update', '--managed-only',
+  ], { env, encoding: 'utf8' });
+}
+
+for (const [label, host, relativeDestination] of [
+  ['Claude', 'claude', 'claude-settings/skills'],
+  ['legacy Codex', 'codex', 'codex-settings/skills'],
+  ['native Codex', 'codex', '.agents/skills'],
+]) {
+  test(`the 0.6.1 updater command upgrades a receipt at the ${label} discovery path`, async (t) => {
+    const root = await temp();
+    t.after(() => fs.rm(root, { recursive: true, force: true }));
+    const destination = join(root, relativeDestination);
+    const fixtureEnv = {
+      ...process.env, HOME: root, CODEX_HOME: join(root, 'codex-settings'),
+      CLAUDE_CONFIG_DIR: join(root, 'claude-settings'),
+    };
+    const oldHash = await make061Receipt(destination);
+    const result = replay061(destination, fixtureEnv);
+    assert.equal(result.status, 0, result.stderr);
+    const [target] = JSON.parse(result.stdout);
+    assert.equal(target.host, host);
+    assert.equal(target.tasks[0].action, 'update-with-backup');
+    assert.notEqual(await hashTree(join(destination, managedSkill)), oldHash);
+    assert.deepEqual((await readReceipts(destination))[managedSkill].history, [{ hash: oldHash, version: '0.6.1' }]);
+    const [backup] = await readdir(destination + '.backups');
+    assert.equal(await hashTree(join(destination + '.backups', backup)), oldHash);
+  });
+}
+
+test('the 0.6.1 updater refuses a shared canonical path without touching the receipt or skill', async (t) => {
+  const root = await temp();
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const settings = join(root, 'shared settings');
+  const claudeAlias = join(root, 'claude-settings');
+  const destination = join(settings, 'skills');
+  const oldHash = await make061Receipt(destination);
+  await symlink(settings, claudeAlias);
+  const receipt = join(destination + '.skilldock-state', 'receipts.json');
+  const before = await readFile(receipt, 'utf8');
+  const entries = (await readdir(root, { recursive: true })).sort();
+  const result = replay061(destination, {
+    ...process.env, HOME: root, CODEX_HOME: settings, CLAUDE_CONFIG_DIR: claudeAlias,
+  });
+  assert.equal(result.status, 1);
+  for (const host of ['codex', 'claude']) {
+    assert.ok(result.stderr.includes(`node scripts/install-skills.ts ${managedSkill} --dest '${destination}' --update --managed-only --target ${host}`));
+  }
+  assert.deepEqual((await readdir(root, { recursive: true })).sort(), entries);
+  assert.equal(await readFile(receipt, 'utf8'), before);
+  assert.equal(await hashTree(join(destination, managedSkill)), oldHash);
+});
+
+test('the legacy managed-only command refuses custom destinations with exact retry choices', async (t) => {
+  const root = await temp();
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const destination = join(root, 'custom skills');
+  const installer = fileURLToPath(new URL('../scripts/install-skills.ts', import.meta.url));
+  const result = spawnSync(process.execPath, [
+    installer, 'skilldock-polish', '--dest', destination, '--update', '--managed-only',
+  ], { env: { ...process.env, CLAUDE_CONFIG_DIR: join(root, 'claude-settings') }, encoding: 'utf8' });
+  assert.equal(result.status, 1);
+  for (const host of ['codex', 'claude']) {
+    assert.ok(result.stderr.includes(`node scripts/install-skills.ts skilldock-polish --dest '${destination}' --update --managed-only --target ${host}`));
+  }
+  assert.deepEqual(await readdir(root), []);
+});
+
+
+test('the dual-host CLI installs the advertised skill artifacts and skips plugin-owned Update', async (t) => {
+  const root = await temp();
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  const codexDest = join(root, 'codex-skills');
+  const claudeDest = join(root, 'claude-skills');
+  const claudeSettings = join(root, 'claude-settings');
+  await mkdir(claudeSettings);
+  await writeFile(join(claudeSettings, 'settings.json'), JSON.stringify({
+    enabledPlugins: { 'skilldock-updates@codex-extensions-lab': true },
+  }));
+  const output = execFileSync(process.execPath, [
+    installerScript, '--target', 'all', '--codex-dest', codexDest, '--claude-dest', claudeDest,
+  ], {
+    env: { ...process.env, HOME: root, CODEX_HOME: join(root, 'codex-settings'), CLAUDE_CONFIG_DIR: claudeSettings },
+    encoding: 'utf8',
+  });
+  const results = JSON.parse(output);
+  assert.deepEqual(results.map((entry: { host: string }) => entry.host), ['codex', 'claude']);
+  assert.deepEqual(results[1].skipped.map((entry: { name: string }) => entry.name), ['skilldock-update']);
+  const contents = await readFile(new URL('../updates/manifest.json', import.meta.url), 'utf8');
+  const manifest = validateManifest(JSON.parse(contents));
+  assert.equal(manifest.skills.length, 14);
+  for (const [host, destination] of [['codex', codexDest], ['claude', claudeDest]] as const) {
+    const expected = manifest.skills.filter(skill => host === 'codex' || skill.name !== 'skilldock-update');
+    assert.deepEqual((await readdir(destination)).sort(), expected.map(skill => skill.name).sort());
+    for (const skill of expected) {
+      const folder = join(destination, skill.name);
+      assert.equal(await hashTree(folder), skill.artifacts?.[host], `${host}: ${skill.name}`);
+      // Both hosts receive the same materialized tree, including Codex UI metadata.
+      assert.equal(skill.artifacts?.codex, skill.artifacts?.claude, skill.name);
+      assert.ok((await fs.stat(join(folder, 'agents/openai.yaml'))).isFile());
+    }
+  }
+});
+
+test('plugin validation rejects mismatched skill discovery and a missing or misrouted host hook', async (t) => {
+  const { buildPlugin } = await import('../scripts/build-plugins.ts');
+  const { validatePlugin } = await import('../scripts/validate-packages.ts');
+  const root = await temp();
+  t.after(() => fs.rm(root, { recursive: true, force: true }));
+  await buildPlugin('skilldock-updates', root);
+  const nativePath = join(root, '.claude-plugin/plugin.json');
+  const native = JSON.parse(await readFile(nativePath, 'utf8'));
+  await writeFile(nativePath, JSON.stringify({ ...native, skills: './alternate-skills' }));
+  await assert.rejects(validatePlugin(root), /packaged skills directory/);
+  const { hooks: _hooks, ...withoutHook } = native;
+  await writeFile(nativePath, JSON.stringify(withoutHook));
+  await assert.rejects(validatePlugin(root), /SessionStart adapter for each host/);
+  await writeFile(nativePath, JSON.stringify(native));
+  const hookPath = join(root, 'hooks/claude.json');
+  const adapter = await readFile(hookPath, 'utf8');
+  await writeFile(hookPath, adapter.replace('--host claude', '--host codex'));
+  await assert.rejects(validatePlugin(root), /SessionStart adapter for claude/);
 });

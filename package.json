@@ -1,6 +1,6 @@
 {
   "name": "skilldock",
-  "version": "0.6.1",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -18,7 +18,12 @@
     "check:runtime": "node scripts/sync-runtime.ts --check",
     "prepare:evals": "node scripts/prepare-evals.ts",
     "doctor:skills": "node scripts/doctor.ts",
-    "doctor": "node scripts/health.ts"
+    "doctor": "node scripts/health.ts",
+    "typecheck": "tsc -p ."
   },
-  "author": "Jar & Prince Explore the World"
+  "author": "Jar & Prince Explore the World",
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "@types/node": "24.10.1"
+  }
 }

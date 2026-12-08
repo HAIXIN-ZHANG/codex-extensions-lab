@@ -1,6 +1,7 @@
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { repoRoot } from './catalog.ts';
+import { syncPromptFragments } from './prompt-fragments.ts';
 export const runtimeCopies = ['plugins/skilldock-english/skills/skilldock-english/scripts/_shared/paths.ts', 'plugins/skilldock-updates/skills/skilldock-update/scripts/_shared/paths.ts'];
 const content = '// Generated from runtime/paths.ts by scripts/sync-runtime.ts. Do not edit.\n' + await readFile(join(repoRoot,'runtime/paths.ts'),'utf8');
 for(const path of runtimeCopies) {
@@ -44,3 +45,4 @@ const claudeMarket={name:codexMarket.name,owner:{name:suite.author || 'SkillDock
 const marketFile=join(repoRoot,'.claude-plugin/marketplace.json'),marketContent=JSON.stringify(claudeMarket,null,2)+'\n';
 if(process.argv.includes('--check')) {if(await readFile(marketFile,'utf8')!==marketContent)throw new Error('Stale generated Claude marketplace');}
 else {await mkdir(join(marketFile,'..'),{recursive:true});await writeFile(marketFile,marketContent);}
+await syncPromptFragments(process.argv.includes('--check'));

@@ -8,6 +8,22 @@ import { learningHome } from './_shared/paths.ts';
 export function dataRoot() {
   return learningHome();
 }
+
+const help = `Usage: node scripts/learning.ts [command] [--help]
+
+Commands and JSON stdin fields
+  status    Show the archive revision and document index (default).
+  read      id
+  save      expectedRevision, id, kind, title, markdown
+            Optional: speechText, vocabulary, sources, grammarUnit, status
+  progress  expectedRevision, id, status (generated, read or review)
+  speak     expectedRevision, id. Optional: voice, rate
+  export    output. Optional: ids
+  import    file, expectedRevision
+
+Pass a JSON object on stdin for commands other than status.
+Get expectedRevision from status before updating an archive.
+`;
 const escape = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
 async function exportFiles(root: string, output: unknown, ids: unknown) {
   const prefix = resolve(text(output, 'output prefix', 4000));
@@ -35,9 +51,11 @@ export async function run(command: string, input: Record<string, unknown> = {}, 
   switch (command) {
     case 'status': return { root, ...summary(await load(root)) };
     case 'read': {
+      requireValue(typeof input.id === 'string' && input.id.length > 0, 'read.id must be a non-empty string');
       const state = await load(root);
-      const doc = typeof input.id === 'string' && Object.hasOwn(state.documents, input.id) ? state.documents[input.id] : undefined;
-      requireValue(doc, 'Document not found'); return doc;
+      const doc = Object.hasOwn(state.documents, input.id) ? state.documents[input.id] : undefined;
+      requireValue(doc, 'read.id: Document not found');
+      return doc;
     }
     case 'save': return summary(await save(root, input));
     case 'progress': return summary(await progress(root, input));
@@ -48,18 +66,30 @@ export async function run(command: string, input: Record<string, unknown> = {}, 
       requireValue((await stat(filename)).size <= MAX_ARCHIVE_BYTES, 'Archive exceeds 40 MB');
       return summary(await importBundle(root, { expectedRevision: input.expectedRevision, bundle: JSON.parse(await readFile(filename, 'utf8')) }));
     }
-    default: throw new Error('Commands: status, read, save, progress, speak, export, import. Supply JSON on stdin except for status.');
+    default: throw new Error('Unknown learning command. Run with --help for commands and fields.');
   }
 }
 if (await isMain(import.meta.url)) {
   try {
-    const command = process.argv[2] || 'status';
-    let payload = '';
-    if (command !== 'status') for await (const chunk of process.stdin) {
-      payload += chunk; requireValue(payload.length <= 1_000_000, 'Request exceeds 1 MB');
+    const [command = 'status', option] = process.argv.slice(2);
+    if (command === '--help' || option === '--help') {
+      process.stdout.write(help);
+    } else {
+      let payload = '';
+      if (command !== 'status') for await (const chunk of process.stdin) {
+        payload += chunk;
+        requireValue(payload.length <= 1_000_000, `${command}: JSON input exceeds 1 MB`);
+      }
+      let input: unknown = {};
+      if (payload.trim()) {
+        try {
+          input = JSON.parse(payload);
+        } catch {
+          throw new Error(`${command}: invalid JSON on stdin`);
+        }
+      }
+      requireValue(input && typeof input === 'object' && !Array.isArray(input), `${command}: expected a JSON object on stdin`);
+      process.stdout.write(JSON.stringify(await run(command, input as Record<string, unknown>), null, 2) + '\n');
     }
-    const input = payload.trim() ? JSON.parse(payload) : {};
-    requireValue(input && typeof input === 'object' && !Array.isArray(input), 'Expected a JSON object');
-    process.stdout.write(JSON.stringify(await run(command, input), null, 2) + '\n');
   } catch (e) { process.stderr.write((e as Error).message + '\n'); process.exitCode = 1; }
 }

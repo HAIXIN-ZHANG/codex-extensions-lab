@@ -1,56 +1,93 @@
 ---
 name: skilldock-ux-brief
-description: Translate product discovery into a UX/UI brief, user journeys, feature boundaries, states and acceptance scenarios ready for design or technical handoff. Use to define a product experience before visual design or engineering; not to validate market demand or implement an app.
+description: Define a user experience brief with flows, states, accessibility and acceptance. Use before visual design or implementation, for a UX brief, 用户流程 or 交互方案.
 metadata:
   collection: "SkillDock"
   author: "Jar & Prince Explore the World"
   repository: "https://github.com/HAIXIN-ZHANG/codex-extensions-lab"
 ---
 
-# Product design brief
+# UX brief
 
+Describe how people complete a selected task and recover from common failures. Work from supplied requirements or the discovery handoff. Stop at an actionable brief.
 
-## Help
+## Always
 
+- Preserve existing roles, permissions, design system and scope unless the user authorizes a change. Recognize distinction between hypotheses, agreed requirements, proposed UX and actual usability evidence.
+- Keep private inputs within the authorized workspace. Read only relevant material. Data collection, outreach, recruitment, publication, code generation and changes to product systems require authorization.
+- For AI UX, distinguish suggested, edited, confirmed, committed and published states. Never invent model confidence, measured accuracy or tested usability. Keep the existing role gates, with review, correction and recovery before consequential actions.
+- State open decisions instead of deciding product, architecture or market scope. A brief or a handoff grants no authority to implement, publish or test it.
+
+## Modes
+
+### Define the experience
+
+Use for a feature/journey brief, existing-flow change or supplied discovery handoff. Read the relevant source revision and actual user, task, system and platform constraints. A discovery report is optional. Ask up to three consequential questions or make labelled assumptions. Preserve stated scope and design priorities.
+
+Give **user outcome → entry and primary flow → meaningful states and recovery → in/later/out → acceptance and open decisions**. Include the user's current alternative. Use existing navigation and components where applicable. Define only meaningful states and the smallest new surfaces needed.
+
+Cover labels, content, forms, feedback, responsive priorities, keyboard and accessibility requirements. Address loading, empty, success, validation, permissions, dependency failure and unsaved or conflicting work where applicable. Use user-facing behavior, avoiding implementation detail unless it affects the decision.
+
+If a submission outcome is unknown and retry cannot be made safe, give a concrete fallback such as status checking, account recovery or a support route. Label an unverified recovery path as a dependency.
+
+For a risky flow, include one proposed usability check in the brief. Give a task and a success signal for understanding an error, an uncertain outcome or what has actually been saved or published. Do not present the check as completed.
+
+For AI suggestions, tell the user in the review UI that generated suggestions can be wrong. Show per-item partial failure and retry, the operator's corrections and a useful resume point after leaving. Saving a draft or a suggestion must not publish it. Preserve the current roles and permissions.
+
+Example: saved articles uses Save, a saved list and reopening an item. Show empty and save-error states. Acceptance: an item appears once after saving and can be reopened. Account changes and production code are outside this brief.
+
+### Test plan or visual handoff
+
+Propose a small usability check tied to a risky assumption, with a task, observation and success signal. Discuss interviews or recruitment only as planned activities. Visual explorations, rendered audits or prototypes may use an appropriate available design workflow only when requested. No tool installation or publication by default.
+
+Example: ask whether a keyboard-only user can recognize an invalid field, correct it and retry while typed values remain. The brief does not report that this test ran.
+
+### Deliver or hand off
+
+Return a proportionate brief in the user's language. Save Markdown only when requested or assigned. Include relevant overrides, actual design references and unresolved visual choices without exposing the full preference profile.
+
+Accept the discovery-stage block and carry its evidence status forward. Emit the shared block for Tech with key flows, role/data needs, constraints, acceptance scenarios, quality and open decisions. Example: forward the current editor/publisher boundary and a proposed partial retry, with accuracy unmeasured. No implementation follows.
+
+### Help
+
+<!-- skilldock:host-invocation -->
+
+Show the invocation for the known client and installation. In Codex, use `$<skill-name>`. In Claude Code, use `/<skill-name>` for standalone skills. For plugin installs in Claude Code, use `/skilldock-english:skilldock-english` or `/skilldock-updates:skilldock-update` for the skill supplied by that plugin. Use the command exposed by the client if it differs.
+
+When the client or installation is unknown, label the relevant command forms or provide the request text to send after selecting the skill. Do not infer installation status or inspect local state to answer a help request.
+
+<!-- /skilldock:host-invocation -->
+
+<!-- skilldock:help -->
 When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+<!-- /skilldock:help -->
+
+`Define the flow for reopening a saved article. Include an empty list and an interrupted save. Keep our existing design system.`
+
+## Settings
+
+Use relevant private `extension-profiles/product-workflow.md` (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->). Apply current request, project requirements and design system, then confirmed personal preferences. Relevant settings include platform, style, interaction/accessibility and component constraints. Do not infer taste from an installed plugin.
+
+State relevant defaults once and reuse earlier intake. Proceed on requested defaults or labelled optional gaps. Update only selected future-default fields on an explicit request. Keep profile values private, do not edit global memory and label unavailable preferences.
+
+## References
+
+- [Worked examples](references/examples.md) for design brief, proposal and technical handoff.
+- Shared handoff format below for receiving Discovery and passing to Tech.
+
+<!-- skilldock:product-handoff -->
+
+Use this block when receiving or handing off a stage. Keep each field short. Preserve evidence status and source revision, and leave unknowns visible. The block grants no permission to advance.
 
 ```text
-$skilldock-ux-brief Define the user flow for saving and reopening a filter.
-Users can name a filter, reuse it and delete it. Include empty and error states.
+Stage: [Discovery, UX or Tech]
+Source and revision: [links/version or supplied context]
+User and outcome: [who, task and successful result]
+Scope: [in / later / out]
+Constraints and permissions: [platform, rules and authorized actions]
+Decisions and evidence: [confirmed / observed / proposed / open]
+Acceptance and verification: [scenarios, evidence and gaps]
+Artifacts and next decision: [links, owner when known and what is still needed]
 ```
 
-Define how the proposed product helps people complete their tasks. Produce an actionable experience specification, and prepare a handoff to visual design or engineering. A brief is not a rendered, tested or approved UI.
-
-## Personal defaults and task overrides
-
-Read the optional private `extension-profiles/product-workflow.md` under the selected data root (`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`), if available. It supplies preferences, not permission to perform additional work. Apply the current request, applicable project requirements/design system and then confirmed personal preferences; use generic workflow guidance for gaps. Flag material project conflicts rather than silently replacing a design system. Do not treat an installed design plugin's visual defaults as the user's own taste. Proposed and unset values are not confirmed preferences.
-
-Briefly state the relevant defaults in use and invite updates during the compact intake: visual references/style, interaction/accessibility priorities and platform/component constraints as applicable. Reuse answers already established in this task. If asked to use defaults, proceed without another approval gate. With no optional updates, retain known defaults and surface unknowns; ask only when a consequential unresolved decision prevents useful work.
-
-Treat changes as task-specific unless the user explicitly asks to change future defaults. Update only the relevant private profile entries if authorized, preserving other content; do not write global memory or publish private preference data. If unavailable, use supplied context and explain the limitation without claiming personalization. Distinguish workflow fallback recommendations from personal choices.
-
-## Inputs and scope
-
-Read the provided discovery report and existing product/design constraints when available. An upstream report is useful but not required. Resolve the user, primary task, MVP boundary and platform from available context; ask up to three important missing questions together or proceed with stated assumptions when the user permits. Do not silently turn an unvalidated business hypothesis into an approved product requirement.
-
-Separate this request's overrides from durable defaults. Identify any existing design system, accessibility requirements and implementation constraints, without selecting a new stack by default.
-
-## Shape the experience
-
-- Describe the primary journey from entry through successful outcome, including the user's current alternative. Address the most important failure/recovery paths and where onboarding or help is genuinely needed.
-- Organize capabilities around user outcomes rather than a long list of screens. Prioritize essential, later and excluded behavior; explain tradeoffs when changing discovery scope.
-- Specify information architecture, navigation and necessary screens or surfaces. Describe meaningful UI states: loading, empty, success, validation/error, permissions, unavailable dependencies and unsaved/conflicting changes where relevant. Do not add states irrelevant to the flow.
-- Define labels, content hierarchy, forms, feedback, keyboard/accessibility behavior and responsive priorities sufficiently for a designer or engineer to act. Keep implementation details out of user-facing copy unless they affect a user decision.
-- Use concrete acceptance scenarios, such as a new user completing the primary task, recovering from an invalid input, or resuming interrupted work. Do not claim usability without an actual test.
-- For an existing feature, anchor the brief to current behavior and the requested change; include affected roles and partial failure or interrupted-work recovery where relevant. For AI-assisted flows, make proposed versus committed actions clear and specify user-visible uncertainty, review, correction and recovery when they affect the task. Do not invent AI confidence scores or claim accuracy without evidence.
-- Propose lightweight usability checks tied to risky assumptions. Interviews, test recruitment and publication are proposed activities unless explicitly authorized.
-
-## Visual design and deliverables
-
-Respond in the user's language. Default to a concise brief with the user outcome, flows, screen/state requirements, MVP boundary, acceptance scenarios and open decisions. Save a durable Markdown brief only when requested or part of the assignment; use the source report's revision and preserve uncertainty.
-
-Record the applied design preferences, any task-specific overrides and unresolved visual choices briefly in the brief; include only what the recipient needs. A component library preference is a constraint for discussion, not proof that a particular visual solution is usable.
-
-For actual UI/UX exploration, visual concepts, prototypes or rendered-flow audits, an available Product Design plugin can complement this brief. Use its relevant current workflow when the user requests that work; do not assume it is installed or make it a dependency of this skill. Existing supplied designs and design systems take precedence. Do not generate production code or publish a prototype merely because the brief is ready.
-
-For technical design, pass the current brief/design references, key flows, data and permission needs, functional acceptance scenarios, quality requirements, in/out boundary and unresolved decisions. Distinguish proposed, user-confirmed and actually tested behavior. Identify decisions that need to return to discovery. Handoff does not itself authorize the next stage.
+<!-- /skilldock:product-handoff -->

@@ -88,7 +88,7 @@ test('installer rejects edits after preview and preserves baseline history', asy
   const original = await readFile(join(f.dest, 'skilldock-polish/SKILL.md'));
   await install(f.dest, ['skilldock-polish'], true, true, false, true);
   await writeFile(join(f.dest, 'skilldock-polish/SKILL.md'), 'changed after preview');
-  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /Refusing/);
+  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /installed files differ from the receipt/);
   assert.equal(await readFile(join(f.dest, 'skilldock-polish/SKILL.md'), 'utf8'), 'changed after preview');
   await writeFile(join(f.dest, 'skilldock-polish/SKILL.md'), original);
   const receipts = await readReceipts(f.dest), old = receipts['skilldock-polish'];
@@ -103,9 +103,9 @@ test('same-version local installs cannot disguise a downgrade or unmanaged updat
   const f = await fixture(), receipts = await readReceipts(f.dest);
   receipts['skilldock-polish'].version = '99.0.0';
   await atomicJSON(f.dest + '.skilldock-state/receipts.json', receipts);
-  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /Refusing/);
+  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /installed version 99\.0\.0 is newer/);
   await atomicJSON(f.dest + '.skilldock-state/receipts.json', {});
-  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /Refusing/);
+  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /missing installation receipt/);
 });
 test('corrupt receipts are preserved and symlinked skill contents are rejected', async () => {
   const f = await fixture(), file = f.dest + '.skilldock-state/receipts.json';
@@ -185,19 +185,18 @@ test('remote checks use a lightweight branch ref and pin the manifest to its com
   await assert.rejects(fetchRelease((async () => new Response('not found', { status: 404 })) as typeof fetch), /HTTP 404/);
 });
 
-test('missing skills are separate opt-in discoveries, deduplicated across sessions without installing', async () => {
+test('missing skills remain in an explicit inventory but never trigger a session notice', async () => {
   const f = await fixture();
   f.manifest.skills.push({ name: 'skilldock-agent-handoff', path: 'skills/skilldock-agent-handoff', hash: 'd'.repeat(64) });
   f.manifest.skills[0].hash = await hashTree(join(f.dest, 'skilldock-polish'));
-  const before = await readdir(f.dest), opts = { destination: f.dest, data: f.data, host: 'codex' as const, fetcher: f.fetcher, now: 1000 };
+  const before = await readdir(f.dest);
+  const opts = { destination: f.dest, data: f.data, host: 'codex' as const, fetcher: f.fetcher, now: 1000 };
+  const inventory = await check(opts);
+  assert.equal(inventory.entries?.find(e => e.name === 'skilldock-agent-handoff')?.status, 'available');
   const first = await check({ ...opts, session: 'one' });
-  assert.equal(first.entries?.find(e => e.name === 'skilldock-agent-handoff')?.status, 'available');
-  assert.equal(first.notify, true);
-  assert.match(hookOutput('codex', first).hookSpecificOutput.additionalContext, /available to add: skilldock-agent-handoff/);
-  assert.equal((await check({ ...opts, session: 'two' })).notify, false);
-  assert.equal((await check({ ...opts, host: 'claude', session: 'two' })).notify, true);
-  f.manifest.version = '9.0.1';
-  assert.equal((await check({ ...opts, force: true, session: 'three' })).notify, true);
+  assert.equal(first.notify, false);
+  assert.deepEqual(first.noticeEntries, []);
+  assert.equal((await check({ ...opts, host: 'claude', session: 'two' })).notify, false);
   assert.deepEqual(await readdir(f.dest), before);
 });
 
@@ -232,6 +231,8 @@ test('HTTP, timeout and invalid release failures have bounded diagnostic codes',
   await atomicJSON(join(f.data, 'check.json'), cache);
   const legacy = await check({ destination: f.dest, data: f.data, now: 1001 });
   assert.equal(legacy.failure?.code, 'previous-check-failed');
+  const diagnostic = await diagnose({ host: 'codex', destination: f.dest, data: f.data, now: 1001 });
+  assert.match(diagnostic.needsAttention.join(' '), /previous release check/i);
 });
 
 test('doctor is offline and read-only and never infers hook activation from package metadata', async () => {
@@ -249,6 +250,9 @@ test('doctor is offline and read-only and never infers hook activation from pack
   const output = JSON.parse(execFileSync(process.execPath, [script.pathname, 'doctor', '--host', 'codex', '--dest', f.dest], { env: { ...process.env, SKILLDOCK_HOME: join(f.root, 'empty-home') }, encoding: 'utf8' }));
   assert.equal(output.hook.activation, 'not-verified');
   assert.equal(output.check.status, 'not-checked');
+  assert.equal(output.offline, true);
+  assert.ok(output.information.some((entry: string) => /offline/i.test(entry)));
+  assert.deepEqual(output.needsAttention, []);
   assert.deepEqual(await readdir(f.root), before);
 });
 
@@ -269,6 +273,7 @@ test('hook notices retain consent and the pinned commit within the host context 
     assert.match(text, /Consent is required/);
     assert.ok(text.includes(result.commit));
     assert.match(text, /\+9 more/);
+    assert.doesNotMatch(text, /available to add/);
   }
 });
 

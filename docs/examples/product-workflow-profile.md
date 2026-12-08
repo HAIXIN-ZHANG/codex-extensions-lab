@@ -1,13 +1,13 @@
 # Product workflow profile template
 
-Optional private file: `extension-profiles/product-workflow.md` under `CODEX_HOME`, or `~/.codex/extension-profiles/product-workflow.md` when unset. This public template contains no user's preferences. Copy it outside the public repository and fill in only explicit choices. Installation of a skill does not create or replace a personal profile.
+Optional private file: `extension-profiles/product-workflow.md` under `SKILLDOCK_HOME` when set, otherwise legacy `CODEX_HOME` or `~/.codex`. This public template contains no user's preferences. Copy it outside the public repository and fill in only explicit choices. Installation of a skill does not create or replace a personal profile.
 
-Use `confirmed`, `proposed` or `unset` labels; include scope so a project-specific choice does not become universal. Free-form Markdown is intentional: no parser or dependency is required. Remove irrelevant sections.
+Use `confirmed`, `proposed` or `unset` labels; include scope so a project-specific choice does not become universal. Free-form Markdown is intentional: no parser or dependency is required. Remove irrelevant sections. The three stage skills use the same handoff fields, with proposed and confirmed decisions kept separate.
 
 ## Shared workflow
 
 - [unset] Working/report language:
-- [unset] Preferred stages and handoff conventions:
+- [unset] Preferred stages and supplementary handoff notes:
 - [unset] Typical research depth and deliverable format:
 - [unset] Question/confirmation style:
 

@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { mkdtemp, readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -162,4 +164,43 @@ test('exports reject single audio above the import limit before writing files', 
   await attachAudio(home, { id: 'test-lesson', expectedRevision: 1 }, { filename, voice: 'fixture', rate: 175, textHash: hash(lesson().speechText) });
   await assert.rejects(run('export', { output: join(output, 'oversized') }, home), /Audio exceeds.*shorten/);
   assert.deepEqual(await readdir(output), []);
+});
+
+const learningCli = fileURLToPath(new URL('../plugins/skilldock-english/skills/skilldock-english/scripts/learning.ts', import.meta.url));
+
+test('English CLI help lists required fields without reading JSON or the archive', () => {
+  const result = spawnSync(process.execPath, [learningCli, '--help'], {
+    input: 'invalid JSON',
+    encoding: 'utf8',
+  });
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /save.*expectedRevision.*id.*kind.*title.*markdown/);
+  assert.match(result.stdout, /import.*file.*expectedRevision/);
+});
+
+test('English CLI identifies the failing request field', async (t) => {
+  const home = await root();
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const result = spawnSync(process.execPath, [learningCli, 'read'], {
+    input: JSON.stringify({ id: 123 }),
+    env: { ...process.env, ENGLISH_LEARNING_HOME: home },
+    encoding: 'utf8',
+  });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /read\.id.*string/);
+  assert.deepEqual(await readdir(home), []);
+});
+
+test('identical English archive imports preserve the revision and reject stale writers', async (t) => {
+  const source = await root();
+  const destination = await root();
+  t.after(() => Promise.all([source, destination].map(folder => rm(folder, { recursive: true, force: true }))));
+  await save(source, lesson());
+  const archive = await bundle(source);
+  const first = await importBundle(destination, { expectedRevision: 0, bundle: archive });
+  const files = await readdir(destination);
+  const again = await importBundle(destination, { expectedRevision: first.revision, bundle: archive });
+  assert.equal(again.revision, first.revision);
+  assert.deepEqual(await readdir(destination), files);
+  await assert.rejects(importBundle(destination, { expectedRevision: 0, bundle: archive }), /Revision conflict/);
 });

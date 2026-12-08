@@ -1,3 +1,4 @@
+import type { PathLike } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
@@ -32,6 +33,32 @@ test('a second installer cannot replace files while an update is active', async 
   assert.ok(!(await readdir(home)).includes('skills'));
 });
 
+test('protected updates distinguish missing, unmanaged, modified and newer installs', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'skill-install-managed-'));
+  const dest = join(root, 'skills');
+  const name = 'skilldock-polish';
+  const target = join(dest, name);
+  const protectedUpdate = () => install(dest, [name], true, false, false, true);
+  await assert.rejects(protectedUpdate(), /skilldock-polish.*skill is not installed/);
+  await install(dest, [name]);
+  const receiptsFile = dest + '.skilldock-state/receipts.json';
+  const receipts = await readReceipts(dest);
+  await atomicJSON(receiptsFile, {});
+  await assert.rejects(protectedUpdate(), /skilldock-polish.*missing installation receipt/);
+  await atomicJSON(receiptsFile, receipts);
+  const skillFile = join(target, 'SKILL.md');
+  const original = await readFile(skillFile);
+  await writeFile(skillFile, 'local change');
+  await assert.rejects(protectedUpdate(), /skilldock-polish.*installed files differ from the receipt/);
+  assert.equal(await readFile(skillFile, 'utf8'), 'local change');
+  await writeFile(skillFile, original);
+  receipts[name].version = '99.0.0';
+  await atomicJSON(receiptsFile, receipts);
+  await assert.rejects(protectedUpdate(), /skilldock-polish.*installed version 99\.0\.0 is newer/);
+  assert.deepEqual(await readFile(skillFile), original);
+  assert.equal((await readReceipts(dest))[name].version, '99.0.0');
+});
+
 test('renaming is opt-in, previews accurately and preserves legacy edits in backups', async () => {
   const home = await mkdtemp(join(tmpdir(), 'skill-rename-test-'));
   const dest = join(home, 'skills');
@@ -61,7 +88,7 @@ test('receipt write failure restores the managed baseline and permits a protecte
   await atomicJSON(dest + '.skilldock-state/receipts.json', receipts);
   const baseline = await readFile(dest + '.skilldock-state/receipts.json', 'utf8');
   const rename = fs.rename;
-  const mocked = t.mock.method(fs, 'rename', async (from, to) => {
+  const mocked = t.mock.method(fs, 'rename', async (from: PathLike, to: PathLike) => {
     if (String(to) === dest + '.skilldock-state/receipts.json') throw new Error('simulated receipt failure');
     return rename(from, to);
   });

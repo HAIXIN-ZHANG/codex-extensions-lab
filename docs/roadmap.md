@@ -10,6 +10,8 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 
 ## Release priorities
 
+SkillDock remains personal tooling in one repository. The 0.8.0 candidate applies the Job Search pilot approach across the skills, with host-aware Help, shared Hub and product handoffs, and regular prompt style limits. Candidate checks and open verification are recorded in the [development handoff](development/current.md).
+
 The [product requirements](PRD-SkillDock.md) describe the 0.3 experience update and the Career and Property continuity milestones through 0.5. Current support includes a private Career summary and selected Property observations. Evaluate repeated refreshes, larger archives and device-specific access before expanding the data models. Shared tooling follows demonstrated reuse.
 
 ## Current foundation
@@ -26,14 +28,14 @@ Twelve independent task skills, including PR communication and workplace message
 
 Reference-line formatting and compact PR-summary validation have a local deterministic helper with shared fenced-code exclusion and HTTP endpoint handling. English exports check total archive and per-audio import limits before writing. Explicit update checks explain migration for installations without receipts. Host-wide automatic output interception remains unimplemented.
 
-The [Agent Handoff workflow](../skills/skilldock-agent-handoff/SKILL.md) supports user-triggered save/resume through existing project task records and relay prompts, or private checkpoints and attachments for simple projects, including business-research folders without Git. Defaults fill gaps without rewriting existing README, brief or review conventions. It does not start agents or continuously merge chat histories. Validate actual Codex/Claude desktop file access and checkpoint quality before adding a connector or transport service. Future AI clients can be evaluated against the same Markdown handoff; no Gemini adapter or native skill support is implemented or verified.
+The [Agent Handoff workflow](../skills/skilldock-agent-handoff/SKILL.md) defaults to inline transfer. On request it can use existing project records, relay prompts or a private checkpoint, including for non-code work. Defaults fill gaps without rewriting existing README, brief or review conventions. It does not start agents or continuously merge chat histories. Validate actual Codex/Claude desktop file access and checkpoint quality before adding a connector or transport service. Future AI clients can be evaluated against the same Markdown handoff; no Gemini adapter or native skill support is implemented or verified.
 
 ## Next: confidence and daily usability
 
-1. Run the [behavioral scenarios](../evals/README.md) with actual clients, preserving model/version, loaded skill revision, outputs and human assessment. Compare with no-skill baselines for representative tasks. Do not infer quality from longer prompts or passing metadata checks.
+1. Test representative [behavioral scenarios](../evals/README.md) through native invocation, preserving the loaded revision, client/model and actual access. The release already has AI-scored source-guided comparisons. Compare with no-skill baselines for representative tasks. Do not infer quality from longer prompts or passing metadata checks.
 2. Add more examples from sanitized real feedback, especially mixed-language Polish, trailing notes, per-run geographic overrides and research claims without sources. Keep private originals out of the public corpus.
 3. Improve reading/export presentation and offer explicit archive recovery/backup inspection. Confirm desktop discovery and audio playback in the user's actual clients before expanding compatibility claims.
-4. If TypeScript helpers grow, add an approved dev-only compiler/type-checking setup and pinned dependency metadata. Runtime tests do not replace static types.
+4. Maintain strict type checking alongside runtime tests. Keep additional engineering tools outside installed skill artifacts.
 
 ## Learning: useful extensions
 
@@ -63,7 +65,7 @@ Hosted components and API audio are opt-in integrations with applicable costs an
 
 ## Update confidence
 
-Exercise a published-release-to-trusted-hook flow on each actual client. Local fixture tests cover update planning and installation protections, but do not prove hook trust, desktop delivery or cross-device rollout. Safe check diagnostics, shorter failure retries and separate optional-new-skill notices are implemented. Snooze settings and signed release manifests remain optional future work, not implemented promises.
+Exercise a published-release-to-trusted-hook flow on each actual client. Local fixture tests cover update planning and installation protections, but do not prove hook trust, desktop delivery or cross-device rollout. Offline diagnostics distinguish information from items needing attention. Automatic notices cover installed updates, with optional additions visible in explicit checks. Snooze settings and signed release manifests remain optional future work, not implemented promises.
 
 ## v0.2.0 follow-up verification
 

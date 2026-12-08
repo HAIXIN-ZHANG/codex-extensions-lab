@@ -1,5 +1,61 @@
 # Validation history
 
+## Current CI and local handoff
+
+GitHub Actions runs one `ubuntu-latest` job on pushes to `main`, pull requests targeting `main` and manual dispatch. Runs share a concurrency group per workflow and ref. Only new pull request runs can cancel an in-progress run on the same ref. The job uses SHA-pinned actions, caches npm downloads and installs locked development dependencies with `npm ci --ignore-scripts`. Its first shell step reports the Node.js, npm, Ruby and TypeScript versions.
+
+After type checking, metadata and YAML validation, and tests, CI compares `HEAD` with Git's empty tree for whitespace errors across all tracked files. It then requires empty `git status --porcelain` output to catch tracked changes and untracked files left by the checks. The local [handoff checklist](development/upgrade-plan.md#validation-before-handing-back) still runs on macOS before pushing.
+
+Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
+
+## 0.8.0 Claude Code behavioural check · 2026-12-08
+
+Claude Code ran the 42 review cases from the 14 rule maps against the bodies at `2a3fa24`, once each, in fresh Opus 5.5 (`claude-opus-5-5`) subagents. Each subagent read one file containing the skill body followed by the case context and input. The input was prefixed with the Claude Code command: `/skilldock-<name>`, or the plugin form for English and Update. All 42 traces show exactly that one read and no other tool use. Claude Code scored each reply against the case expectations.
+
+41 runs passed and 1 passed partly. In `pr-multistage-expanded-examples` the endpoints, JSON examples and the split between implemented and proposed tracking were correct. The reply repeated the "no agreed telemetry schema" caveat three times and nested JSON fences inside a Markdown fence, which breaks copying. Help gave `/skilldock-updates:skilldock-update` for a Claude Code plugin install and `$skilldock-learning` for Codex. Update mentioned only the installed English update. Handoff, Learning and Property stopped on conflicting revisions and kept both versions. No reply claimed a send, write or install.
+
+These were source-guided runs, not native invocation, and did not load references. The subagent context included the reviewer session's memory index, so the runs were not strictly blind. Raw replies stay outside the repository.
+
+## 0.8.0 candidate review fixes
+
+A clean `npm ci` installs TypeScript, the Node 24 declarations and transitive `undici-types` from the integrity-checked lockfile. `npm run typecheck` uses that installation. The compiler and declarations are development-only. All 101 automated tests and the full handoff validation list passed locally.
+
+- **Static checks.** The repository checker scans skill bodies and references for host-specific tool calls and for concrete invocations outside the generated host-invocation fragment. It verifies the paired plugin identities, versions and packaged skills, both Update `SessionStart` adapters and the Claude Code marketplace listing for this version.
+- **Executable checks.** Temporary fixtures replay the 0.6.1 updater at legacy Codex, native Codex and Claude Code discovery paths. Shared canonical and unrecognized destinations return both explicit retry commands without writes. A dual-host installation checks installed file hashes against the manifest and skips standalone Update in the configured plugin host. Both hosts intentionally receive the same skill tree, including `agents/openai.yaml`. Separate tests check the Help catalogue's Codex, standalone Claude Code and plugin command forms.
+- **Help evaluation.** Only Help's skill body changed in the review-fix commit. Its three source-guided review cases ran twice on each body in Codex and all six revised-body runs passed. The [supplemental score table](../evals/rewrite-maps/help.md#review-fix-evaluation) retains the previous candidate record.
+- **Native checks pending.** The fixture tests and source-guided runs leave actual discovery, plugin loading, native skill invocation and trusted `SessionStart` delivery to a real client run. The Claude Code behavioral check of revised Help is separate.
+
+## 0.8.0 release candidate · 2026-12-08
+
+All 14 SkillDock prompts pass the regular size and style limits. The static checker verifies the generated Help catalogue, shared fragments, host examples and 0.8.0 release manifest. On macOS 15.8.3 with Node.js 24.14.1, the repository checker, full Ruby YAML parsing, strict TypeScript check, whitespace check and all 94 automated tests passed. The preceding engineering commit `165dde9` also passed both of the GitHub Actions jobs configured at the time, macOS and Linux. The candidate's exact revision is the WP9 commit containing this record.
+
+The regression tests replay the 0.6.1 updater command with a synthetic receipt, check custom-destination refusal and installed-only notices, and test the offline doctor's information and attention groups. Other focused tests cover Unicode Hub paths, identical archive import without a revision bump, stale revision refusal, per-case fixture paths and private scored summaries. The 157-case corpus was validated as data. Details of the engineering run are available from [GitHub Actions](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/actions/runs/48079948035).
+
+The release evaluated 42 synthetic review cases, three per skill. Each case ran twice against the original body and twice against the final candidate in a fresh, ephemeral, read-only Codex CLI session. The client was `0.174.0-alpha.17` and the model was `gpt-6.2-sol` at medium reasoning. All 84 final candidate runs passed. AI scoring used each case's expectations and applicable rules; the [rule maps and fingerprints](development/current.md#upgrade-progress) record candidate failures and fixes. The Job Search, PR Comms, Tech Design and UX Brief maps also give the earlier candidate hashes, failed case counts and reruns verified from the local evaluation evidence. Raw replies and traces stay outside the repository.
+
+These are AI-scored, source-guided responses. The sessions used the supplied body and synthetic case context, without reference loading, native invocation or external actions. WP8 and WP9 did not rewrite skill bodies. Their checks were executable tests, artifact validation and strict type checking. Actual client discovery and invocation, SessionStart trust and delivery, and real cross-device private Hub sync remain to be verified. No live job or property search ran.
+
+## Job Search Phase 1 grade gate follow-up
+
+The revised skill distinguishes a material discount on comparable pay, a change in core stack, and the candidate's individual eligibility. The original five case hashes match. The [pilot walkthrough](../evals/job-search-pilot.md#grade-gate-follow-up) covers those cases and three targeted scenarios, including a new personal eligibility fixture.
+
+On macOS, `node scripts/check.ts`, `ruby scripts/check-yaml.rb`, all 79 automated tests and `git diff --check` passed. The revised skill uses 8,175 bytes. The checker validated 155 behavioral scenarios as data. A temporary workspace install matched the source skill hash. The Codex CLI app server failed at startup before producing a response. Fresh blind evaluations and a native invocation are pending.
+
+## Job Search Phase 1 candidate
+
+The old skill and rewritten candidate were each evaluated twice on five identical synthetic cases by Claude Code Opus 5.5 subagents reading SKILL.md explicitly. All ten candidate runs passed the original rubric, and nine passed the additional rubric. One longlist run assigned the wrong grades for two leads. Numbering and side-work reporting passed in both runs of their targeted cases. Total response length fell from 19,874 to 14,537 Unicode characters. The [pilot result record](../evals/job-search-pilot.md#result-record) records the scoring, differences and limitations. Native invocation, Codex and the two added regression scenarios still need behavioral runs.
+
+On macOS with Node.js 24.14.1, the static checker and YAML parser passed, all 79 automated tests passed and the tracked diff had no whitespace errors. The rewritten skill meets the style budget at 8,183 bytes without a baseline exception. The 154 cases were validated as data. Rebuilding the old skill from its Phase 0 patch reproduced its recorded SHA-256.
+
+## Job Search pilot baseline preparation
+
+Expanded the first five Job Search scenarios with dated synthetic source records, requisition identities, coverage status and application evidence where relevant. Reviewed the unchanged workflow against those records and captured the source and case fingerprints in the [pilot walkthrough](../evals/job-search-pilot.md). The reference walkthrough found no missing expected rule in the pre-rewrite prompt. It highlighted offline routing and consistent counts across the brief and full list as priorities for empirical comparison. Independent client runs are pending. No live search or private data was used.
+
+## 0.7.0 Phase 0 candidate
+
+On macOS with Node.js 24.14.1, the repository checker, YAML parser, all 79 automated tests and `git diff --check` passed locally. Installer tests used temporary discovery and configuration directories. They covered required targets, per-client Update ownership, and refusal of missing, unmanaged, changed and newer installations. Static checks verified the generated host examples, shared fragments and release manifest. Existing prompt style issues are recorded in the [style guide](prompt-style.md#checks-and-existing-exceptions).
+
+The 152 behavioral scenarios were checked as data. The two new Help cases and the five-case Job Search pilot still need model runs. Native client discovery, actual command invocation, hook delivery and cross-device sync were outside this verification.
 
 ## SkillDock 0.6.1
 
@@ -109,7 +165,7 @@ Before publication, origin/main advanced to c3653c2 with export limits, writing-
 
 Baseline: source v0.1.5 (c203067), eleven skills and 68 prepared behavior cases. Implemented explicit Codex/Claude/all installation, self-contained artifacts and native plugin metadata, shared update engine with separate host adapters, opt-in SKILLDOCK_HOME and unchanged legacy defaults. No real personal profiles or learning archives were read, migrated or imported by the implementation; no MCP, host installation, model API call, live search or publication was performed.
 
-Local environment: macOS, Node.js v26.5.0. All 51 executable tests pass, together with metadata/links, source/runtime metadata synchronization, release artifact consistency, full Ruby YAML parsing and diff whitespace checks. The configured Linux/macOS CI matrix uses Node 24; it has not run for this uncommitted change. Local results do not establish Node 24 execution. New tests cover target conflict preflight, aliases, independent receipts, partial failure/rollback, contained package execution outside the checkout, actual hook CLI payloads without network, shared-cache host isolation, legacy configuration, no implicit data migration, duplicate discovery and unrun evaluation preparation. The corpus now has 71 synthetic cases; none is scored as a cross-agent model benchmark.
+Local environment: macOS, Node.js v26.5.0. All 51 executable tests pass, together with metadata/links, source/runtime metadata synchronization, release artifact consistency, full Ruby YAML parsing and diff whitespace checks. At the time, CI was configured for Node 24 on Linux and macOS. That workflow had yet to run for this uncommitted change. Local results do not establish Node 24 execution. New tests cover target conflict preflight, aliases, independent receipts, partial failure/rollback, contained package execution outside the checkout, actual hook CLI payloads without network, shared-cache host isolation, legacy configuration, no implicit data migration, duplicate discovery and unrun evaluation preparation. The corpus now has 71 synthetic cases; none is scored as a cross-agent model benchmark.
 
 An independent read-only review reproduced two issues: stdin-import entry guards threw on the dash argv, and installer/updater discovery predicates disagreed on prefixed notes files. Shared entry/discovery helpers and regression tests fixed both; re-review found no remaining concrete blocker in the reviewed core. Generated English and Updates packages and the Claude marketplace all passed `claude plugin validate --strict` using Claude Code 2.1.193 with no warnings. These native manifest results do not prove actual skill loading, permissions, hook trust or notification delivery. Codex host installation, real SessionStart execution in either host, model behavior and published upgrade flows remain manual verification items. See [cross-agent setup](cross-agent.md) and [the initial audit](reviews/2026-11-27-cross-agent-plan.md).
 
@@ -228,6 +284,6 @@ This records the initial v0.1 run. The [v0.1.1 review](reviews/2026-11-16-v01-re
 
 ## Limits
 
-The checks use Node.js 24's runtime TypeScript support and built-in test runner; there is no TypeScript compiler/type-checking dependency or full upstream JSON/YAML schema validator. Skill behavior still needs real usage feedback. We did not run live job/property searches, perform customer research or claim teaching effectiveness from static checks. Source links in the resource guide are starting points; availability is checked when a lesson uses them.
+This earlier run used Node.js 24 runtime TypeScript support and the built-in test runner. It predated compiler checking and did not perform full upstream JSON/YAML schema validation. Skill behavior still needs real usage feedback. We did not run live job/property searches, perform customer research or claim teaching effectiveness from static checks. Source links in the resource guide are starting points; availability is checked when a lesson uses them.
 
 No paid API calls, microphone collection, cloud deployment, cross-device automatic sync or sign-out/sign-in account migration was tested. Plugin marketplace/package format is provided for compatible clients; successful local installation does not prove mobile or cloud support. Manual exports/imports, not automatic sync, are the implemented portability mechanism.

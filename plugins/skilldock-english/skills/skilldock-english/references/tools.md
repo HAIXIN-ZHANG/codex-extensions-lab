@@ -11,6 +11,8 @@ The optional `ENGLISH_LEARNING_HOME` points at an absolute private data director
 
 ## Requests
 
+Run `node /absolute/path/to/skilldock-english/scripts/learning.ts --help` for commands and required request fields without opening the archive.
+
 `status` returns the archive revision and document index. Read it before any mutation. `read` accepts `{"id":"grammar-01"}` and returns content, status, past versions and audio metadata.
 
 `save` creates or revises a lesson, note or plan. Required fields: expectedRevision from status; stable kebab-case id; kind (`grammar`, `scenario`, `plan`, `note`); title; markdown. Optional speechText (English examples only), vocabulary (strings), grammarUnit, sources and status. Save is a full content replacement: when revising, first read and retain fields/sources that remain relevant. Past content is retained in history; changing speechText invalidates the current audio references. Changing Markdown resets status to generated unless an explicit status reflects known user feedback. Do not blindly carry the old read status into a new chapter revision.

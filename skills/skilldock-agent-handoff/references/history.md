@@ -1,0 +1,9 @@
+# Standalone checkpoint history and revisions
+
+Choose the exact existing checkpoint when supplied. For an authorized save in a project with no defined handoff location, prefer `<project>/.private/handoff/handoff.md` only after verifying Git ignores the path or the destination is outside a public repository. If no authorized private destination is writable, return an inline checkpoint. Do not create a second authoritative record or a new repository. Use a named topic file only for genuinely independent work; one conversation needs no index.
+
+Record a unique revision ID, its parent, identity and capture time. Keep the chat's last-read baseline distinct from the current parent revision. When the baseline is unknown, say so. Absorb changes since the prior read before applying the new work. Old proposals are not evidence of current authorization. Preserve unresolved decisions and disagreements.
+
+Before replacing a standalone checkpoint, preserve the previous bytes at `history/<revision>.md`. Reuse an existing identical history entry. Hold the update if that path has differing content. Re-read the current record just before writing. Any revision or byte difference means stop the replacement and reconcile; never use last-writer-wins. Use actual atomic or conditional writes when supported. With an active writer or a divergent update, keep a uniquely named candidate and leave the current record in place. These instructions alone supply no mechanical concurrency guarantee.
+
+Use the established revision and history convention for existing project records instead of moving or replacing an entire task file. Preserve rework rounds in their owning section. Verify the resulting file by reading it back. A later switch reuses the same selected record and checks its current revision again.

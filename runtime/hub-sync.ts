@@ -25,7 +25,7 @@ function commit(checkout: string, ref: string) {
 
 function paths(input: string[]) {
   if (!input.length || new Set(input).size !== input.length || input.some(p =>
-    !/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(p) || p.split('/').some(part => !part || part === '.' || part === '..'))) {
+    !p.isWellFormed() || /[\\:\p{Cc}]/u.test(p) || p.split('/').some(part => !part || part === '.' || part === '..'))) {
     throw new Error('Expected unique, repository-relative file paths');
   }
   return input;
@@ -33,9 +33,9 @@ function paths(input: string[]) {
 
 function snapshots(checkout: string, ref: string, selected: string[]): Files {
   return Object.fromEntries(paths(selected).map(path => {
-    const entry = git(checkout, ['--literal-pathspecs', 'ls-tree', '--full-tree', ref, '--', path]).toString();
+    const entry = git(checkout, ['--literal-pathspecs', 'ls-tree', '-z', '--full-tree', ref, '--', path]).toString();
     if (!entry) return [path, null];
-    const match = entry.match(/^100(?:644|755) blob ([0-9a-f]{40})\t[^\n]+\n$/);
+    const match = entry.match(/^100(?:644|755) blob ([0-9a-f]{40})\t[^\0]+\0$/);
     if (!match) throw new Error('Expected a regular Git file at ' + path);
     return [path, digest(git(checkout, ['cat-file', 'blob', match[1]]))];
   }));

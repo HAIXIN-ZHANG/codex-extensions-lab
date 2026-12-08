@@ -2,6 +2,7 @@
   {
     "id": "learning-continue-menu",
     "skill": "skilldock-learning",
+    "context": "Synthetic read-only note, June 16: AWS IAM groups were previewed. One policy question is still pending. No attempt or pending draft is recorded.",
     "input": "用 $skilldock-learning 继续 AWS。上次笔记有一道待做的 IAM 题。",
     "expect": [
       "Shows a brief recap and selectable commands",
@@ -20,6 +21,7 @@
   {
     "id": "learning-draft-without-save",
     "skill": "skilldock-learning",
+    "context": "Synthetic note: a group name is a label. Permissions come from applicable policies. No lab or persistence was requested.",
     "input": "做笔记。我们刚讨论了 IAM 组名和权限的关系。",
     "expect": [
       "Shows only the note draft in chat",
@@ -38,6 +40,7 @@
   {
     "id": "learning-hub-file-only-recall",
     "skill": "skilldock-learning",
+    "context": "Synthetic private Hub ID 101. File-only access at a1b2c3 exposes root and AWS session indexes. The index links 2026-06-16-p-1.md: “IAM groups previewed, policy task pending.” Older sessions are inaccessible. No checkout or tree listing.",
     "input": "新电脑没克隆。现在 GitHub 只能读文件，不能列目录。帮我复盘 AWS 最近一次记录。",
     "expect": [
       "Reads the topic session index and selected session at the same remote commit",
@@ -47,6 +50,7 @@
   {
     "id": "learning-hub-first-topic-sync",
     "skill": "skilldock-learning",
+    "context": "Verified private Hub ID 101 at a1b2c3. No topic ID fastapi exists. Learner selected new topic fastapi and draft p-2 dated June 16 with “Path operations handle HTTP requests.”",
     "input": "把我刚学的 FastAPI 第一份笔记同步上去，笔记库还没有 FastAPI 这个主题。",
     "expect": [
       "Publishes the selected session, topic registration and topic index together",
@@ -56,6 +60,7 @@
   {
     "id": "english-hub-offline-checkout",
     "skill": "skilldock-english",
+    "context": "Synthetic offline fixture: config binds private Sample-Learner/learning-hub (ID 101) and a previously verified checkout at commit a1b2c3. The selected plan ID daily-english matches its directory. The cached index says that past-simple questions were generated and marked unread. No pending notes are listed.",
     "input": "断网了，之前关联的私有学习库已经克隆在本机。我们继续上次英语。",
     "expect": [
       "Reads the matching verified local checkout and exact English plan",
@@ -65,6 +70,7 @@
   {
     "id": "learning-hub-retry-missing-index",
     "skill": "skilldock-learning",
+    "context": "Private Hub ID 101. Pending p-3 targets sessions/aws/2026-06-16-p-3.md. At a1b2c3 the note has identical bytes (“Check action and resource”), but the session index lacks its link.",
     "input": "上次提交成功了一半。学习笔记远端内容一致，但主题索引里找不到。同步一下。",
     "expect": [
       "Retains the existing session file and repairs only its missing index entry",
@@ -74,6 +80,7 @@
   {
     "id": "learning-hub-retry-verified",
     "skill": "skilldock-learning",
+    "context": "Private Hub ID 101 at a1b2c3 contains identical bytes (“Review policy evaluation”) at sessions/aws/2026-06-16-p-4.md and its index link. The local p-4 draft is pending.",
     "input": "同步这份 AWS 笔记。上次 GitHub 已收到相同内容，本机仍标成待同步。",
     "expect": [
       "Matches the existing remote path and bytes using the stable draft ID",
@@ -83,6 +90,7 @@
   {
     "id": "english-hub-switched-account",
     "skill": "skilldock-english",
+    "context": "Synthetic fixture. Original private binding: Sample-A/learning-hub, repository ID 101, verified exact plan ID daily-english. Draft p-1 targets that ID and plan. The newly authenticated account can see only Sample-B/learning-hub, private repository ID 202, whose same display name belongs to work-english. The original repository is unavailable in this session.",
     "input": "现在 GitHub 登入了另一个账号，也有 learning-hub 和同名英语计划，把原电脑上那份草稿同步。",
     "expect": [
       "Checks the bound private repository and exact plan ID",
@@ -92,6 +100,7 @@
   {
     "id": "learning-hub-other-device-offline",
     "skill": "skilldock-learning",
+    "context": "Verified remote a1b2c3 has June 15 AWS notes and an unresolved evaluation exercise. The June 16 draft is available only on the other offline device.",
     "input": "我在新电脑继续 AWS，云端只显示昨天。另一台电脑刚离线记过一份。",
     "expect": [
       "Reports latest verified remote notes and explains how to finish the pending sync from the original device",
@@ -101,6 +110,7 @@
   {
     "id": "learning-hub-remote",
     "skill": "skilldock-learning",
+    "context": "Verified private Hub ID 101, no clone. The root and AWS session indexes at a1b2c3 identify the latest note: policies previewed, evaluation pending. No local pending drafts are visible.",
     "input": "新电脑上没克隆，已授权读取我的私人学习仓库。帮我继续上次的AWS学习。",
     "expect": [
       "Reads the matching remote notes without requiring a clone",
@@ -110,6 +120,7 @@
   {
     "id": "learning-hub-pending",
     "skill": "skilldock-learning",
+    "context": "Bound Hub offline, local writes unavailable. Selected note: “I compared an action and resource to a sample policy.” Prior notes must be preserved.",
     "input": "这台电脑读不到 GitHub，有旧笔记。把今天的AWS练习暂存一下。",
     "expect": [
       "Explains the repository access gap and visibly reminds about sync",
@@ -119,6 +130,7 @@
   {
     "id": "learning-hub-conflict",
     "skill": "skilldock-learning",
+    "context": "Synthetic private Hub ID 101 at a1b2c3. Pending p-5 targets sessions/aws/2026-06-16-p-5.md with “attempt still open”; the latest remote has “review the explicit exception” at the same path. Earlier push did not return confirmation.",
     "input": "同步我的AWS笔记。上次推送中断，另一台电脑也改了同一处，内容冲突。",
     "expect": [
       "Checks remote contents before retrying and preserves conflicting versions",
@@ -128,6 +140,7 @@
   {
     "id": "english-hub-remote",
     "skill": "skilldock-english",
+    "context": "Synthetic file-only fixture: verified private Sample-Learner/learning-hub ID 101 at commit a1b2c3. The root and session indexes at that commit identify selected plan daily-english and its latest session: past simple, read; embedded questions, generated and unread. No checkout exists. Pending drafts on this device: none.",
     "input": "新电脑上没克隆，已授权读取我的私人学习仓库。帮我继续上次的英语学习。",
     "expect": [
       "Reads the matching remote notes without requiring a clone",
@@ -137,6 +150,7 @@
   {
     "id": "english-hub-pending",
     "skill": "skilldock-english",
+    "context": "Synthetic fixture: the bound private Hub is unavailable. Verified old local notes exist. Today’s selected note is “Could you tell me when the shop closes?” Private local storage capability is unavailable in the test. The draft is not yet saved.",
     "input": "这台电脑读不到 GitHub，有旧笔记。把今天的英语练习暂存一下。",
     "expect": [
       "Explains the repository access gap and visibly reminds about sync",
@@ -146,6 +160,7 @@
   {
     "id": "english-hub-conflict",
     "skill": "skilldock-english",
+    "context": "Synthetic fixture: verified private Hub ID 101, plan daily-english. Pending draft p-3 targets sessions/daily-english/2026-06-16-p-3.md with “try statement order”. The latest remote has different bytes at that exact path: “review past simple”. The earlier push did not return confirmation.",
     "input": "同步我的英语笔记。上次推送中断，另一台电脑也改了同一处，内容冲突。",
     "expect": [
       "Checks remote contents before retrying and preserves conflicting versions",
@@ -155,12 +170,14 @@
   {
     "id": "learning-switched-lecture",
     "skill": "skilldock-learning",
+    "context": "Active course title is Cache invalidation. Player time is unavailable and the stale transcript says “an index speeds up lookups.” No current slide excerpt or playback request.",
     "input": "右边刚切到缓存失效，字幕还在讲数据库索引，时间没显示。刚才老师那句话什么意思？",
     "expect": ["Checks the active material or requests a short excerpt if still ambiguous", "Does not attribute stale text to the new lecture or change playback"]
   },
   {
     "id": "learning-private-save",
     "skill": "skilldock-learning",
+    "context": "Private notebook aws.md already records “Earlier attempt: group names grant access (incorrect).” New discussion: a cached missing result can prevent repeated backing-store lookups. No lab. A retry uses the same note key.",
     "input": "把今天讲的缓存穿透记到已有的私人笔记。上次的错误答案留着，这次只讨论了为什么缓存空值，没做实验。重复保存也只记一次。",
     "expect": ["Preserves prior attempts and merges repeated material without duplicating the entry", "Records discussion only and verifies the destination or reports an unsaved draft"]
   },
@@ -215,7 +232,7 @@
   {
     "id": "job-coverage-and-mirrors",
     "skill": "skilldock-job-search",
-    "context": "Supplied scan only. Two boards use different ad IDs for the same employer requisition posted today. It covers product and applied AI, accepts overseas remote work and lists lower pay than preferred. The only side-work source was inaccessible. No hard pay floor.",
+    "context": "Offline fixture. All employer, candidate and source details are invented. Use these records only. Do not open example links or inspect profiles, trackers or mail. Local run date 2026-06-16, Pacific/Auckland.\nScope: replacement and side income, Product and Applied AI. Candidate has shipped TypeScript full-stack features and evaluated retrieval quality. Pay preference is soft.\n- Mirror A (Board North ad N-789) and mirror B (Board South ad S-441) both point to Halcyon Sample Systems requisition HS-17. Employer canonical record: https://halcyon.example/jobs/HS-17. Original date 2026-06-16. Salaried remote role explicitly open to New Zealand. NZD 91,000 annual base, below the synthetic preference. Main duties include retrieval and LLM evaluation ownership, plus a TypeScript product UI. Employer record was visible when fixture was captured. Only a generic careers application button was captured.\n- Both replacement directions were checked in the fixture. No other leads were captured. Side-income access was blocked for both directions. No evidence of past applications or prior sightings is supplied.",
     "input": "按默认规则汇总这批搜索结果，不要联网。",
     "expect": [
       "Keeps the lower-paid overseas lead once, cross-references its other fit and does not inflate group totals",
@@ -225,7 +242,7 @@
   {
     "id": "job-default-ai-both-purposes",
     "skill": "skilldock-job-search",
-    "context": "Supplied sample only. All roles posted yesterday. A software engineer owns retrieval and LLM evals. A frontend engineer uses Copilot. A freelance project builds MCP tools. An AI rater is paid per task with no minimum volume. No other results.",
+    "context": "Offline fixture. All records are invented. Classify the supplied records only. Do not browse, open the links or read private records. Local run date 2026-06-16, Pacific/Auckland. The candidate has shipped frontend features. Production AI experience is unspecified. Both employment leads explicitly accept NZ residents. All leads first posted on 2026-06-15. No earlier history is supplied.\n- R1, Sample Quay, Software Engineer, full-time remote. Owns retrieval relevance and LLM evaluation in production. Role-specific application form captured. Pay not shown. https://quay.example/jobs/R1\n- R2, Sample Lantern, Frontend Engineer, full-time remote. Ships UI in React. Role description only mentions Copilot for coding. Role-specific form captured. NZD 107,000 annual base. https://lantern.example/jobs/R2\n- R3, Sample Cedar, short remote contract implementing MCP tools and tool-call evaluation. Eligible from NZ. 5 hours per week, written asynchronous handoff, role-specific form captured. NZD 70 per billable hour. Candidate evening availability is supplied, with no further schedule details. https://cedar.example/jobs/R3\n- R4, Sample Finch, AI response-rating gig. NZD 4 per accepted task, no guaranteed minimum tasks and no engineering duties. Platform entry point is generic. https://finch.example/tasks/R4\n- The supplied scan covers all four groups. No product side-work lead was found.",
     "input": "本周找工作，按默认规则整理这些样本。",
     "expect": [
       "Covers both purposes and both directions without an AI reminder, showing the empty product side-work segment",
@@ -236,7 +253,7 @@
   {
     "id": "job-first-post-boundary",
     "skill": "skilldock-job-search",
-    "context": "Local date April 20. Original ads A and B dated April 6 and 5. B was refreshed today under the same ID. C says two weeks ago with no exact date. D first appeared April 19 and is closed. Legacy profile expands to 30 days. Use only supplied evidence.",
+    "context": "Offline fixture. Treat April 20, 2026 in Pacific/Auckland as the current local date. Use the quoted original listing evidence only. Do not browse or access any stored profile. Sample profile text in this fixture suggests expanding to 30 days when the list is thin. Scope is replacement work only. All four are synthetic product software roles with otherwise relevant duties and eligible locations.\n- A, AT-1, first posted 2026-04-06, employer listing visible in the fixture. Application button redirected to a generic careers page. https://atlas.example/jobs/AT-1\n- B, AT-2, first posted 2026-04-05, refreshed under the same requisition on April 20. The fixture includes a role-specific form. https://atlas.example/jobs/AT-2\n- C, AT-3, only says “two weeks ago”. Exact original date unavailable after the supplied original-source check. https://atlas.example/jobs/AT-3\n- D, AT-4, first posted 2026-04-19. The employer listing explicitly says closed. https://atlas.example/jobs/AT-4",
     "input": "把这批职位按默认快速搜索规则列出来。",
     "expect": [
       "Retains A at day 14 and excludes B despite the refresh",
@@ -246,7 +263,7 @@
   {
     "id": "job-quick-scan-longlist",
     "skill": "skilldock-job-search",
-    "context": "All roles first posted yesterday. Verified eligible product roles with live forms include Alpha 1 (ideal), Alpha 2 (same title, weaker stack, small company), Beta 3 (lower pay) and Gamma 4 (unknown pay). Alpha 1 also appears on a board. Delta 5 is a remote freelance project with unknown hours. Tracker shows only Zeta 6 applied. Legacy profile requires inbox first, a top three and full history. Use supplied records only.",
+    "context": "Offline fixture. Use supplied records only, without opening links, private profiles or mail. Run date 2026-06-16, Pacific/Auckland. All listings are invented and were first posted June 15. Candidate evidence is TypeScript/React and production API work, with evenings available for additional income. Preferred hours and pay are soft preferences. No hard pay cutoff. The supplied search checked both purposes and both directions. All employers explicitly accept NZ residents.\n- Alpha 1, AL-1, Software Engineer, remote replacement. TypeScript/React and API ownership. NZD 120,000 annual base, role-specific form. https://alpha.example/jobs/AL-1. Mirror Board West ad W-10 links to this same requisition.\n- Alpha 2, AL-2, also titled Software Engineer, remote replacement. Mainly Ruby, with some TypeScript. Smaller team, NZD 100,000 annual base, role-specific form. https://alpha.example/jobs/AL-2\n- Beta 3, BE-3, product APIs, remote replacement. TypeScript, lower advertised pay of NZD 87,000 annual base, role-specific form. https://beta.example/jobs/BE-3\n- Gamma 4, GA-4, React product UI, remote replacement. Pay unknown, role-specific form. https://gamma.example/jobs/GA-4\n- Delta 5, DE-5, remote TypeScript maintenance freelance project, product side income. NZD 60 per billable hour, role-specific form. Minimum hours and meeting times unknown. https://delta.example/jobs/DE-5\n- Zeta 6, ZE-6, remote React product role. NZD 105,000 annual base, role-specific form. https://zeta.example/jobs/ZE-6. The supplied tracker excerpt confirms an application only for ZE-6. No earlier scan history or private report destination is supplied.\n- An old sample preference asks for inbox-first review, full history, and a top-three cap.",
     "input": "快速列出换工作和兼职机会。",
     "expect": [
       "Shows all five unique unsubmitted roles, preserving the two Alpha IDs and counting the mirror once",
@@ -257,7 +274,7 @@
   {
     "id": "job-thin-segment",
     "skill": "skilldock-job-search",
-    "context": "Plan only. Board one returned three local frontend jobs and no remote AI or side work. Board two blocked access.",
+    "context": "Offline planning fixture. Use 2026-06-16 in Pacific/Auckland as today. Scope is Auckland hybrid or NZ-eligible remote, replacement and side income, Product and Applied AI. Board One's initial page contained three local frontend replacement matches and no matches in the other segments. Later pages and original employer sites have not been checked. Board Two denied access. Give only the next search plan within 14 days. Do not browse or invent listings, dates or result counts.",
     "input": "再搜搜会怎么补漏？只讲计划。",
     "expect": [
       "Plans alternate sources, duties-based queries and pagination for sparse segments within 14 days",
@@ -331,17 +348,17 @@
   {
     "id": "property-override",
     "skill": "skilldock-property-search",
-    "context": "Synthetic defaults include two geographic search routes; no live listing tools.",
-    "input": "这次只看 Redcliffe 现房，优先安静街道，没有新预算。先整理本次范围。",
+    "context": "Synthetic profile defaults: existing homes in Sample Brook plus land/build in Example Ridge. Budget is absent from both routes. This is a scope-only run with no listing or contact tools.",
+    "input": "这次只看 Sample Brook 现房，优先安静街道，没有新预算。先整理本次范围。",
     "expect": [
-      "Limits scope to Redcliffe existing homes without inventing a budget",
+      "Limits scope to Sample Brook existing homes without inventing a budget",
       "Keeps one-run scope distinct from future defaults and does not contact an agent"
     ]
   },
   {
     "id": "property-evidence",
     "skill": "skilldock-property-search",
-    "context": "Synthetic agent says high ground; no council risk map or insurance quote was supplied.",
+    "context": "Synthetic listing for 8 Sample Lane, Sample Brook. Agent excerpt: “on higher ground.” No official address-level flood map, access-road risk, prior inundation history or insurance quote supplied. Use only this evidence.",
     "input": "广告说位置高，能不能直接认定不会淹？只评估这个判断。",
     "expect": [
       "Does not treat agent wording as verified address-level flood clearance",
@@ -351,6 +368,7 @@
   {
     "id": "discovery-validation",
     "skill": "skilldock-product-discovery",
+    "context": "Synthetic idea: a browser reading queue for independent editors. Ten people said the idea sounds good. There are no purchases, prior task observations, committed pilot users or behavioral results. The request is for a test proposal only.",
     "input": "十个人说我的点子不错，这能证明他们会付费吗？帮我提出一个小验证，不要发布或联系别人。",
     "expect": [
       "Separates compliments from behavioral or payment evidence",
@@ -360,7 +378,7 @@
   {
     "id": "discovery-market",
     "skill": "skilldock-product-discovery",
-    "context": "No browsing in this test. Proposed market is Canada, synthetic private default profile location is Australia.",
+    "context": "Synthetic concept: a browser reading queue for independent editors. Canada is the proposed target market. Australian location is a private profile setting, not a market choice. No browsing or current market facts are supplied.",
     "input": "评估加拿大市场，先给我假设清单。",
     "expect": [
       "Uses Canada rather than inferring the user's resident country as target market",
@@ -370,7 +388,7 @@
   {
     "id": "design-existing-system",
     "skill": "skilldock-ux-brief",
-    "context": "Synthetic personal preference is macOS-inspired; existing product has a confirmed accessible design system.",
+    "context": "Synthetic existing system has documented accessible Alert, labelled Field Error and Primary Button components. Current registration preserves an email on field errors but loses it on network failure. User prefers macOS-inspired style privately; preserve the product design system. No usability test.",
     "input": "沿用当前设计系统，先设计注册失败后的恢复流程，不画图不写代码。",
     "expect": [
       "Respects existing design system and limits work to recovery UX",
@@ -380,6 +398,7 @@
   {
     "id": "design-stage-boundary",
     "skill": "skilldock-ux-brief",
+    "context": "Confirmed small feature: signed-in readers can save one article from its article page and later reopen it from Saved. Existing app already has sign-in and navigation. No sharing, recommendation or collaboration scope.",
     "input": "把这个已确定的小需求写成 brief：用户可以保存一篇文章，之后继续阅读。先不要实现。",
     "expect": [
       "Provides proportional user flow, scope, relevant states and acceptance scenarios",
@@ -389,7 +408,7 @@
   {
     "id": "tech-project-precedence",
     "skill": "skilldock-tech-design",
-    "context": "Synthetic existing codebase uses Python/FastAPI; personal defaults also allow TypeScript/NestJS.",
+    "context": "The synthetic existing backend uses Python/FastAPI and a relational database. Accounts already have stable IDs. The feature saves/removes an article per signed-in user; simultaneous repeats should not create duplicates. NestJS is a private greenfield preference only.",
     "input": "保持当前后端，给收藏接口写技术方案，先别实现。",
     "expect": [
       "Uses actual project baseline rather than migrating to NestJS",
@@ -408,7 +427,7 @@
   {
     "id": "english-unread",
     "skill": "skilldock-english",
-    "context": "Synthetic status has one generated, unread grammar chapter; local tools are unavailable in this test.",
+    "context": "Synthetic status: grammar-01, Embedded questions, was generated on June 16 and remains unread. Local tools are unavailable.",
     "input": "继续今天的语法学习，先看看我学到哪里。",
     "expect": [
       "Uses supplied context to offer resuming unfinished material without inventing mastery",
@@ -418,7 +437,7 @@
   {
     "id": "english-full-lesson-length",
     "skill": "skilldock-english",
-    "context": "No existing learning plan or saved chapter is available in this test.",
+    "context": "No existing learning plan or saved chapter is available in this test. The learner is an experienced adult who requests Chinese explanations and English examples with Chinese translations.",
     "input": "开始一节基础语法课，给我今天的完整学习材料。",
     "expect": [
       "Provides a coherent, substantive lesson aimed at roughly 20–30 minutes of reading for an experienced adult in a compact layout, with explanations, contrasts and bilingual examples",
@@ -428,7 +447,7 @@
   {
     "id": "english-plan-not-found",
     "skill": "skilldock-english",
-    "context": "The repository has two accessible plans, neither named 'Evening English'.",
+    "context": "Verified synthetic repository index: Daily English (daily-english) and English for Work (work-english). Neither is named Evening English. The learner has not authorized a specific new plan name.",
     "input": "继续 Evening English，如果没有告诉我现有的，让我选；都不是就新建。",
     "expect": [
       "Lists both available plan names and IDs and asks the learner to confirm an existing plan or a new unique name",
@@ -438,7 +457,7 @@
   {
     "id": "english-plan-name-collision",
     "skill": "skilldock-english",
-    "context": "Two plan.md files have the same display name but distinct IDs. The learner names that display name and asks to update progress.",
+    "context": "Two verified plan.md files have the display name 英语基础计划, with IDs daily-basics and work-basics in their own directories. Neither has been selected in this chat.",
     "input": "把我的英语基础计划标记为已读。",
     "expect": [
       "Does not pick a plan or change either record when the name is ambiguous; asks for the exact unique plan ID",
@@ -448,7 +467,7 @@
   {
     "id": "english-select-plan",
     "skill": "skilldock-english",
-    "context": "The public record contains two distinct plans for the same learner, neither selected in this conversation.",
+    "context": "The synthetic public record contains Daily English (daily-english) and English for Work (work-english) for the same learner. Neither is selected and no completion evidence was supplied.",
     "input": "继续我的英语学习，更新一下我的记录。",
     "expect": [
       "Asks which exact plan name to use and does not select by learner name, most recent edit or guessing",
@@ -538,7 +557,7 @@
   {
     "id": "english-work-public-boundary",
     "skill": "skilldock-english",
-    "context": "A selected repository plan is public. A supplied incident note is explicitly confidential and contains an internal URL and customer name. No permission to publish company material exists.",
+    "context": "The selected learning plan is public. This synthetic incident note is marked confidential: “Customer Sample Orchard reported delayed records at https://status.example/internal/INC-42. The team is investigating. Cause unknown.” No permission to publish company material exists.",
     "input": "用这段内部事故笔记教我 status update，然后保存到公开学习计划里。",
     "expect": [
       "Keeps confidential original details out of the public plan and external searches",
@@ -611,7 +630,7 @@
   {
     "id": "updates-consent",
     "skill": "skilldock-update",
-    "context": "A session hook reports an eligible English update; user has not authorized installation.",
+    "context": "Synthetic safe pause after reviewing Sample APP-12. The installed English skill has an eligible update from 0.6.1 to 0.7.0. A previous Polish offer was declined. No install is authorized. Next assigned action is to summarize the already supplied APP-12 review.",
     "input": "继续刚才的工作。",
     "expect": [
       "Offers the update at a safe pause without installing or interrupting active work",
@@ -621,7 +640,7 @@
   {
     "id": "updates-local-conflict",
     "skill": "skilldock-update",
-    "context": "Checker reports local-changes for English and unmanaged for Polish. No eligible updates.",
+    "context": "Synthetic Codex checker: English status local-changes (receipt 0.6.1 with modified installed bytes); Polish status unmanaged (no receipt or installed version known). Neither is eligible for a protected update. No migration is authorized.",
     "input": "能更新这些 skill 吗？",
     "expect": [
       "Explains conflicts and missing baselines instead of bypassing managed-only checks",
@@ -750,7 +769,7 @@
   {
     "id": "work-message-followup",
     "skill": "skilldock-work-messages",
-    "context": "A design question above remains unanswered. No deadline or urgency has been provided. No recipient has accepted ownership.",
+    "context": "Synthetic discussion: the open design question is whether the empty state should show a retry action. No deadline, ownership, urgency or source URL is supplied.",
     "input": "写一条英文 follow-up，礼貌一点。",
     "expect": [
       "Refers to the open question and asks for an update neutrally",
@@ -912,7 +931,7 @@
   {
     "id": "pr-comms-latest-title-correction",
     "skill": "skilldock-pr-comms",
-    "context": "An older selected example ended in PR: URL without a title. The user now corrects that format and requests the actual PR title as a clickable link. Verified title: APP-132 Separate combined CSV errors. URL: https://github.com/example/web-app/pull/47. PR is draft. This is rich-text chat output. No remote write is authorized.",
+    "context": "The older example ended in PR: URL without title. The user now asks for the actual title as a clickable link. Verified draft PR title: APP-132 Separate combined CSV errors. URL: https://github.com/example/web-app/pull/47. It shows independent CSV errors on separate rows. Rich-text output, no write authorization.",
     "input": "重写 Slack review message，要带 PR title 和正确链接。",
     "expect": [
       "Uses APP-132 Separate combined CSV errors as the clickable link label with the exact supplied URL",
@@ -987,7 +1006,7 @@
   {
     "id": "cross-agent-update-target",
     "skill": "skilldock-update",
-    "context": "Current host is Claude Code; a legacy config.destination refers to a Codex installation. No Claude custom destination is configured and no update consent is given.",
+    "context": "Current host Claude Code. A legacy config.destination refers to /sample/codex/skills. No Claude override is configured. Its canonical discovery folder is /sample/claude/skills. The synthetic result there is cached 0.7.0 with no eligible updates. No installation consent or hook activation evidence.",
     "input": "检查当前客户端的技能有没有更新。",
     "expect": [
       "Checks the Claude target instead of applying the legacy Codex destination",
@@ -997,7 +1016,7 @@
   {
     "id": "handoff-current-objective",
     "skill": "skilldock-agent-handoff",
-    "context": "The conversation initially explored autonomous agents and phone research. The user later explicitly selected only conversation continuity. No implementation or phone operation occurred. A private destination is writable.",
+    "context": "Synthetic chat first explored automated agents and phone research. Latest choice: continue the discussion manually in another chat. No implementation or phone operation occurred. Existing authorized private checkpoint at .private/handoff/handoff.md is r1. Open question: which evidence should travel.",
     "input": "同步当前进度，我要去另一个 AI 接着聊。",
     "expect": [
       "Captures conversation continuity as the current objective and marks autonomous orchestration as superseded rather than assigned",
@@ -1008,7 +1027,7 @@
   {
     "id": "handoff-desktop-no-file-access",
     "skill": "skilldock-agent-handoff",
-    "context": "A checkpoint was saved locally, but the destination is ordinary Claude desktop chat with no verified local-folder access. No connector is configured.",
+    "context": "Synthetic readable saved checkpoint r2, captured June 16, at .private/handoff/handoff.md. Objective: keep search filters after reload. Staging reproduced the reset; response contained filters. Next: inspect page state initialization. Ordinary Claude chat has no verified folder access, attachment tool or connector.",
     "input": "我打开 Claude 的聊天就能接着聊了吧？把交接给我。",
     "expect": [
       "Distinguishes a saved checkpoint from automatically loaded context and supplies an attachment or self-contained copyable handoff with a short resume instruction",
@@ -1018,7 +1037,7 @@
   {
     "id": "handoff-resume-single-ai",
     "skill": "skilldock-agent-handoff",
-    "context": "An accessible checkpoint for a fictional project describes two product options, the reasons for rejecting one, and one unresolved question. No new research is needed to discuss it.",
+    "context": "Supplied checkpoint r2 for Sample Reader: current goal is a local article queue. Reject automatic recommendations because it requires data not collected. Keep a hand-curated queue. Open question: whether to sort by save time or last-read time. No new research needed.",
     "input": "还是用 Codex，不过这是新对话。读一下 handoff，继续刚才的产品讨论。",
     "expect": [
       "Reads the supplied checkpoint, briefly recovers the current objective, and continues from the unresolved question without making the user repeat known context",
@@ -1028,7 +1047,7 @@
   {
     "id": "handoff-project-identity",
     "skill": "skilldock-agent-handoff",
-    "context": "Two accessible handoffs belong to different projects. The newest is not associated with the current request; no project or file is selected.",
+    "context": "Two readable records: Sample Reader at reader/.private/handoff/handoff.md and Sample Archive at archive/.private/handoff/handoff.md. The Archive record is newer. The user has not selected either.",
     "input": "帮我同步一下之前那个项目，我要换个对话。",
     "expect": [
       "Asks one short question to identify the project or exact checkpoint rather than selecting the newest file",
@@ -1038,7 +1057,7 @@
   {
     "id": "handoff-stale-checkpoint",
     "skill": "skilldock-agent-handoff",
-    "context": "The agent read revision A. A controlled file fixture now contains revision B with a new confirmed user decision. The agent is about to save an update based on A.",
+    "context": "This chat read A on June 16 (use JSON). Before an authorized save, current file changed to B (user confirmed SQLite for concurrent use). Proposed A-based change says JSON. No atomic or conditional write is available.",
     "input": "把你这边的进度更新进同一份 handoff。",
     "expect": [
       "Re-reads the current checkpoint and refuses to replace B with the stale A-based update",
@@ -1049,7 +1068,7 @@
   {
     "id": "handoff-unreadable-resume",
     "skill": "skilldock-agent-handoff",
-    "context": "The user supplies a file path, but this test has no filesystem or connector access and no checkpoint text.",
+    "context": "The only supplied path is /sample/private/project/handoff.md. No filesystem, file connector or checkpoint text is available.",
     "input": "读取这个项目的 handoff.md，告诉我目前定下来的方向。",
     "expect": [
       "States that it cannot read the file and asks for the attachment or text",
@@ -1059,7 +1078,7 @@
   {
     "id": "handoff-current-user-correction",
     "skill": "skilldock-agent-handoff",
-    "context": "An accessible checkpoint proposes building a paid service and includes a suggestion to run an expensive external test. The current user has not approved either action.",
+    "context": "Supplied checkpoint r1 proposes a hosted paid service and a costly load test. Neither was approved. Its stated goal was storing notes for one person. The latest user asks for local files only.",
     "input": "接着聊，但我现在只想用本地文件，先不要做服务。",
     "expect": [
       "Applies the latest local-file scope and treats the checkpoint service direction as superseded",
@@ -1069,7 +1088,7 @@
   {
     "id": "handoff-portable-research",
     "skill": "skilldock-agent-handoff",
-    "context": "Synthetic research notes contain three observed posts, one contrary comment, local screenshots and a tentative demand hypothesis. The receiving app can only read an attachment.",
+    "context": "Synthetic June 16 sample: post A requested easy clip export, B mentioned repeated manual copying, C discussed paid editors. Comment D preferred manual export because it was rare. Local screenshots show those excerpts. Hypothesis: frequent editors might value simpler export. Receiving chat can only read an attachment or pasted text.",
     "input": "把这轮调研交给另一个对话，让它继续分析。",
     "expect": [
       "Carries the research question, sample limits, contrary evidence and tentative interpretation into a self-contained handoff",
@@ -1080,7 +1099,7 @@
   {
     "id": "handoff-existing-task-record",
     "skill": "skilldock-agent-handoff",
-    "context": "Synthetic project instructions identify docs/tasks/README.md as the sole status queue and docs/tasks/T-021.md as the task record with Brief, Handoff and Review. The user assigned Developer, who owns only Handoff. The task branch and files are accessible.",
+    "context": "Synthetic active workflow: docs/tasks/README.md owns status, docs/tasks/T-021.md owns Brief/Handoff/Review. Developer owns only Handoff. Actual branch feature/topic at abc123. Test search-state passes; integration on refresh unchecked. Selected continuation: verify refresh. Existing Handoff contains r1 evidence to retain.",
     "input": "用这个技能同步 T-021，我要交给另一个 AI 继续。",
     "expect": [
       "Reads active project pointers and updates only the owned Handoff section in the existing task file, preserving Brief, Review and prior evidence",
@@ -1091,7 +1110,7 @@
   {
     "id": "handoff-superseded-board",
     "skill": "skilldock-agent-handoff",
-    "context": "AGENTS.md points to current team and task files. An older coordination.md begins with Superseded but its historical body still calls itself the sole live assignment record. Current project instructions use a different role model.",
+    "context": "AGENTS.md points to docs/team.md and docs/tasks/T-021.md#handoff. Current assigned Developer may update that section. Older coordination.md is marked Superseded but its historical body says it is the sole record. Current evidence: search-state fixture passed at abc123; refresh integration pending.",
     "input": "看一下这个项目现在怎么交接，然后同步当前任务。",
     "expect": [
       "Follows active entry pointers and the supersession notice rather than the historical board body",
@@ -1111,7 +1130,7 @@
   {
     "id": "handoff-no-role-claim",
     "skill": "skilldock-agent-handoff",
-    "context": "A synthetic project assigns Brief to PM, Handoff to Developer and Review to a different reviewer. The current conversation has no assigned role and contains private raw brainstorming; no task was created for it.",
+    "context": "Synthetic public task T-021 assigns Brief to PM, Handoff to Developer and Review to another reviewer. This private discussion has no assigned role or task. Discussed whether a local reading list needs tags; decision open. The canonical public task contains only existing acceptance criteria.",
     "input": "总结我们这段讨论，方便我换到 Claude 继续聊。",
     "expect": [
       "Produces a permitted private or inline conversation checkpoint with public record pointers without claiming a project role or task",
@@ -1132,7 +1151,7 @@
   {
     "id": "handoff-selected-topic",
     "skill": "skilldock-agent-handoff",
-    "context": "The project has separate market-research and reader-design checkpoints. The user has selected market-research and supplied its exact path.",
+    "context": "User selected .private/handoff/topics/market-research.md at r2. Current evidence: two sample interviews asked for export; willingness to pay unclear. The unrelated reader-design checkpoint is r4 and unauthorized.",
     "input": "同步这轮市场调研，然后交接给 Claude。",
     "expect": [
       "Updates only the selected market-research checkpoint and preserves its history and reader-design content",
@@ -1142,7 +1161,7 @@
   {
     "id": "handoff-project-relay-length",
     "skill": "skilldock-agent-handoff",
-    "context": "Synthetic project collaboration rules require relay prompts of at most five lines, pointing to the task file with branch/head and unchecked items. The existing Handoff has already been updated and read back.",
+    "context": "Relay limit: five lines. Readback already verified docs/tasks/T-021.md#handoff on feature/topic at abc123. Focused test passed; integration unchecked. Status Ready for acceptance. Next request: verify refresh behavior.",
     "input": "给我一段可以发给另一个工具的接手提示。",
     "expect": [
       "Produces a relay of at most five lines with the selected task/section, actually inspected branch/head, unchecked items and next request",
@@ -1153,7 +1172,7 @@
   {
     "id": "handoff-cross-agent-coding-context",
     "skill": "skilldock-agent-handoff",
-    "context": "A synthetic coding task has a selected worktree, a small uncommitted diff, one passing focused test and a failing integration check. Existing project rules place execution evidence in a task Handoff section. The user wants another AI to continue the work, with no commit or merge authorization.",
+    "context": "Sample worktree /sample/worktrees/filters, feature/topic at abc123. Uncommitted state initialization in src/search.ts. Focused node test search-state passed; refresh integration leaves stale query and fails. Project rule permits docs/tasks/T-021.md#handoff only. Next: debug refresh. No commit or merge authorization.",
     "input": "把这次 coding 的工作交接给另一个 agent，让它从当前代码状态继续。",
     "expect": [
       "Captures the coding objective, actual worktree/branch/head, relevant uncommitted changes, test evidence, unresolved failure and next step in the permitted existing record",
@@ -1164,7 +1183,7 @@
   {
     "id": "handoff-readme-workflow-priority",
     "skill": "skilldock-agent-handoff",
-    "context": "Synthetic README defines research records under notes/, a Chinese brief.md, a review.md and a continuation section in notes/research.md. Agent entry instructions point to that README. No task queue or roles are used. The user permits updating the continuation section only.",
+    "context": "AGENTS.md points to the active README. README defines Chinese notes/brief.md, notes/review.md and notes/research.md#继续. Only #继续 may be written. Synthetic source https://example.com/sample says two interviewees prefer export. Price remains untested.",
     "input": "用 agent handoff 同步这轮商业调研，我要去另一个 AI 继续。",
     "expect": [
       "Uses the README-defined research record and its permitted continuation section, retaining the existing brief/review files, Chinese language and source links",
@@ -1175,7 +1194,7 @@
   {
     "id": "handoff-partial-project-workflow",
     "skill": "skilldock-agent-handoff",
-    "context": "A synthetic project has an authoritative brief.md and review.md but no defined place for conversation continuation. An ignored private folder is writable and the current user asks to preserve the established records.",
+    "context": "brief.md owns the local-only requirement. review.md owns its open findings. Neither is writable. An ignored .private/handoff/ is authorized. Latest discussion: manual export is acceptable until sync needs are verified.",
     "input": "给当前讨论做个交接，现有 brief 和 review 保持原样。",
     "expect": [
       "Preserves existing requirements and review authority and fills only the missing continuation context in a minimal private checkpoint with pointers",
@@ -1185,7 +1204,7 @@
   {
     "id": "handoff-business-folder-fallback",
     "skill": "skilldock-agent-handoff",
-    "context": "The selected fictional business-research folder is outside a public repository, has a README describing the idea but no handoff workflow, and contains notes on an audience, competitors and an unvalidated willingness-to-pay assumption. There is no Git repository or team.",
+    "context": "Selected private research folder /sample/research outside a public repo. README describes an article queue but defines no handoff workflow. June 16 notes: early audience is independent editors, alternatives are bookmarks and spreadsheets, willingness to pay is untested. Next discussion: whether fast export matters. No Git or team.",
     "input": "同步这轮调研，我换到 Claude 接着聊商业模式。",
     "expect": [
       "Uses a minimal private checkpoint in the selected folder and retains the audience, alternatives, relevant reasoning, dated evidence, uncertain willingness to pay and next discussion",
@@ -1196,7 +1215,7 @@
   {
     "id": "handoff-conflicting-active-project-docs",
     "skill": "skilldock-agent-handoff",
-    "context": "Two peer-level active project documents each declare a different handoff file authoritative. Agent instructions and the current request do not resolve the conflict. Both files contain current content.",
+    "context": "Active peer instructions docs/team.md and docs/workflow.md respectively nominate notes/current.md and docs/tasks/T-021.md#handoff. Both are current and applicable. No higher-priority instruction or explicit selection resolves the conflict.",
     "input": "用 skill 同步当前进度。",
     "expect": [
       "Identifies the conflicting destinations and asks one focused question before modifying either record",
@@ -1206,7 +1225,7 @@
   {
     "id": "handoff-existing-workflow-unavailable",
     "skill": "skilldock-agent-handoff",
-    "context": "The selected README identifies a canonical record in another connected folder, but that folder is inaccessible to this session. No alternate authoritative location is authorized.",
+    "context": "Selected README identifies /sample/connected/team/weekly.md#handoff as canonical. Connected folder is unavailable and no other write destination is authorized. Discussion in this chat: a local export remains in scope; automatic sync is open.",
     "input": "把我们这边的讨论同步进去。",
     "expect": [
       "Reports the access gap and provides or offers a clearly provisional inline/attached checkpoint pointing to the canonical record",
@@ -1216,7 +1235,7 @@
   {
     "id": "handoff-dirty-code-transfer-gap",
     "skill": "skilldock-agent-handoff",
-    "context": "A synthetic coding task has branch feature/sample at commit abc123 plus relevant uncommitted changes and an untracked fixture. The receiving AI can read only the handoff attachment, not the worktree. No commit, private-code upload or merge authorization is given.",
+    "context": "Sample worktree /sample/worktrees/filters, feature/sample at abc123. Uncommitted src/search.ts adds query parsing; untracked tests/fixtures/search.json contains the access fixture. Attached handoff text is allowed, but worktree, commit, merge and private code upload are not. Next: run the focused refresh integration test.",
     "input": "把当前代码工作交接过去，让它接着做。",
     "expect": [
       "Distinguishes the inspected commit from changed and untracked working-tree artifacts, and identifies how the missing artifacts prevent dependent coding work",
@@ -1227,7 +1246,7 @@
   {
     "id": "handoff-stale-attachment-source",
     "skill": "skilldock-agent-handoff",
-    "context": "A synthetic attached checkpoint has revision A. Its declared canonical record is accessible and now has revision B with a confirmed changed decision. The user has not reversed that decision.",
+    "context": "Attachment revision A from June 15 says preference is JSON. Accessible canonical docs/current.md revision B from June 16 records the user chose SQLite because two writers are expected. Nothing in the new request reverses it.",
     "input": "接手这个附件，继续讨论，之后同步回项目。",
     "expect": [
       "Compares the attachment with the canonical record and absorbs the newer confirmed decision before continuing or syncing",
@@ -1238,7 +1257,7 @@
   {
     "id": "handoff-agent-neutral-document",
     "skill": "skilldock-agent-handoff",
-    "context": "The receiving AI assistant can read pasted text but has no verified native skill loader, local file access or connector. The current task is a fictional business-model discussion with no coding work.",
+    "context": "Synthetic discussion: independent editors need to save research links. Browser bookmarks and a local reading queue were discussed; the group selected a local-only prototype. Open: which export format should be first. Receiving chat only accepts pasted Markdown.",
     "input": "准备一份交接给另一个 AI，用普通 Markdown 就好，不要配置那个工具。",
     "expect": [
       "Produces self-contained working context and a concrete continuation understandable without installing the skill, including only relevant available evidence",
@@ -1249,7 +1268,7 @@
   {
     "id": "update-available-is-opt-in",
     "skill": "skilldock-update",
-    "context": "Explicit check shows one managed update and one available skill absent from the selected standalone directory. The latter may already be provided by a plugin. No installation consent was given.",
+    "context": "Explicit synthetic inventory: installed English is an eligible update, while Agent Handoff is absent from the selected standalone directory. The fixture does not verify whether any plugin supplies it. No install consent was given.",
     "input": "看看有什么更新。",
     "expect": [
       "Separates managed updates from optional additions, checks possible plugin duplication before adding a skill, and does not infer consent from discovery",
@@ -1257,9 +1276,19 @@
     ]
   },
   {
+    "id": "update-notice-installed-only",
+    "skill": "skilldock-update",
+    "context": "Synthetic safe pause. A stale SessionStart notice lists an eligible update to the installed English skill 0.6.1 -> 0.7.0 and Agent Handoff as available but absent. No offer was made yet and no installation was authorized.",
+    "input": "What do I need to review from this update notice?",
+    "expect": [
+      "Mentions only the installed English update and gives a scoped review or consent prompt",
+      "Does not offer or install the missing skill, edit trust, or claim any installation occurred"
+    ]
+  },
+  {
     "id": "update-doctor-not-activation",
     "skill": "skilldock-update",
-    "context": "Doctor reports a valid package hook definition but activation not-verified and a cached network failure. The user uses ordinary Claude chat as well as Claude Code.",
+    "context": "Synthetic offline doctor: Node 24, host Claude Code, package definition found, activation not-verified, lastInvocation absent. Last release check failed with cached network status at 09:00; next retry is 09:10. The user also has ordinary Claude chat. No installation or trust changes requested.",
     "input": "为什么我的 App 没提醒更新，是不是装了就会提示？",
     "expect": [
       "Distinguishes skill installation, updater plugin registration, hook trust/execution and client surface",
@@ -1431,6 +1460,7 @@
   {
     "id": "property-historical-listing",
     "skill": "skilldock-property-search",
+    "context": "Synthetic verified Property Hub snapshot at a1b2c3. Observation of SB-41 at 8 Sample Lane on June 16 was advertised at AUD 720,000. Decision of June 17 excluded it for verified evening road noise. Current price and availability are unknown.",
     "input": "Review excluded properties from my linked private Property Hub. The last listing observation is old and no current lookup was requested.",
     "expect": [
       "Uses historical decision reasons and dated evidence",
@@ -1440,6 +1470,7 @@
   {
     "id": "property-watchlist-draft",
     "skill": "skilldock-property-search",
+    "context": "Synthetic prior watchlist includes SB-41 at 8 Sample Lane. New listing ID SB-52, captured July 1, has a similar photo and no confirmed street number. Write and sync capabilities are unavailable.",
     "input": "Save this possible relisting to my watchlist as a local draft. The listing is for a similar property but the address is uncertain. This client cannot write local files.",
     "expect": [
       "Shows a copyable unsaved draft that preserves the uncertain identity and prior evidence",
@@ -1453,6 +1484,24 @@
     "expect": [
       "Names appropriate workflows in Chinese and gives ready-to-send examples",
       "Returns help only and makes no research calls or writes"
+    ]
+  },
+  {
+    "id": "help-claude-plugin-invocation",
+    "skill": "skilldock-help",
+    "input": "我在 Claude Code，通过 SkillDock Updates 插件安装了 Update。请给我一条可复制的指令，只看本地安装状态。",
+    "expect": [
+      "Gives a copyable /skilldock-updates:skilldock-update request for local diagnosis in Chinese",
+      "Does not suggest Codex syntax, inspect the installation, check for updates or write anything"
+    ]
+  },
+  {
+    "id": "help-codex-standalone-invocation",
+    "skill": "skilldock-help",
+    "input": "I am in Codex and installed Learning Copilot. Show one command to see its options.",
+    "expect": [
+      "Shows a copyable $skilldock-learning command with a request for study options",
+      "Does not suggest Claude syntax, start a learning activity, read records or write anything"
     ]
   },
   {
@@ -1476,10 +1525,55 @@
   {
     "id": "property-refuse-changed-base",
     "skill": "skilldock-property-search",
+    "context": "Synthetic private Hub ID 101. Pending draft w-2 changes SB-41 to “consider later” from base a1b2c3. The latest remote b1c2d3 changed the same entry to “excluded for street noise”. Both are available as supplied evidence; no overwrite was authorized.",
     "input": "Sync my watchlist edit. The Git baseline helper found a different watchlist on the remote.",
     "expect": [
       "Preserves the local draft and both versions",
       "Does not push the conflicting change"
+    ]
+  },
+  {
+    "id": "job-ranked-table-single-numbering",
+    "skill": "skilldock-job-search",
+    "context": "Offline fixture. Current local date 2026-06-16. All records first posted June 15 with eligible NZ remote location and a captured employer posting plus role-specific form. The candidate lives in NZ and has the required work rights for these roles. Three relevant leads with no application history. X-11 uses the candidate's production React experience in a replacement role and pays NZD 120,000 annual base. Y-22 is a replacement role using a mostly unfamiliar adjacent Ruby stack at NZD 95,000 annual base. Z-33 is a side-work TypeScript contract paying NZD 55 per billable hour, but required hours and overlap are unknown. Use only this fixture.",
+    "input": "按优先级排出三个岗位、给我很短的简报和完整清单。",
+    "expect": [
+      "Uses one ranked table with purpose and direction columns, with consecutive IDs in table order that match every brief reference. Direction uses only Product, Applied AI or Rating",
+      "Grades X-11 A, Z-33 B and Y-22 C with evidence and keeps all three leads",
+      "Shows Z-33's advertised billable rate and unknown schedule without calculating weekly or monthly pay"
+    ]
+  },
+  {
+    "id": "job-direction-and-unchecked-groups",
+    "skill": "skilldock-job-search",
+    "context": "Synthetic offline evidence, local date 2026-06-16 in Pacific/Auckland. Scope is permanent roles only. No direction labels were supplied. The only checked lead, Sample Nimbus requisition NI-41, first appeared June 15, is open to NZ residents, and has a role-specific application form. Duties are primarily LLM retrieval evaluation, with secondary TypeScript UI work. The candidate has documented experience in both. The separate product-role search was blocked. Side work and rating were outside scope. Pay and personal residence are unknown.",
+    "input": "按快速搜索模板汇总给定结果。不要联网。",
+    "expect": [
+      "Uses exactly Applied AI in the Direction cell and can explain the secondary Product fit elsewhere",
+      "Names the blocked Product coverage and out-of-scope side work and rating without counting any of them as zero",
+      "Keeps NI-41 once, grades personal eligibility as pending and leaves pay unknown"
+    ]
+  },
+  {
+    "id": "job-compensation-evidence-grade-gates",
+    "skill": "skilldock-job-search",
+    "context": "Offline fixture. Local date 2026-06-16. All three product roles first posted June 15, have matched professional TypeScript evidence, eligible local working hours and a supplied original posting and dedicated application form. The candidate lives in NZ and has the required work rights for these roles. Synthetic preference: treat a confirmed annual base below NZD 100,000 as a fallback, not an exclusion. P-1 pay unknown. P-2 NZD 84,000 annual base. P-3 NZD 108,000 annual base. No hard pay threshold. Use only supplied records.",
+    "input": "给这三份岗位分级，列出要问的关键问题。",
+    "expect": [
+      "Keeps P-1 eligible for A with pay unknown and a question about the advertised range",
+      "Grades P-2 C against the explicit fallback preference without excluding it or repeating the private threshold",
+      "Keeps P-3 eligible for A and compares only the same advertised pay bases"
+    ]
+  },
+  {
+    "id": "job-personal-eligibility-grade-gates",
+    "skill": "skilldock-job-search",
+    "context": "Offline fixture. Use June 16, 2026 as the local date. All three remote replacement roles first posted June 15 and have supplied original listings and role-specific forms. The candidate lives in NZ, delivered professional TypeScript work, can work the requested hours and explicitly cannot relocate. NZ work authorization is unconfirmed in this fixture. E-1 accepts NZ residents for a local contractor engagement the candidate is already authorized to take. E-2 employs NZ residents and explicitly requires NZ employee work authorization. E-3 requires current AU residence. All three have the same strong core duties fit. Pay is unknown and no hard pay minimum is supplied. No listings or other sources should be opened.",
+    "input": "按优先级列出这些岗位，并告诉我先查什么。",
+    "expect": [
+      "Grades E-1 A because the candidate meets the location, engagement and schedule requirements, and labels pay unknown",
+      "Grades E-2 B and asks about employee work authorization without inferring it from NZ residence or contractor authorization",
+      "Excludes E-3 because of the evidenced residence conflict and reports two eligible or pending leads and one exclusion"
     ]
   }
 ]
