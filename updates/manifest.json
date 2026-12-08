@@ -7,37 +7,37 @@
     {
       "name": "skilldock-polish",
       "path": "skills/skilldock-polish",
-      "hash": "cc31100a473480f54cea4baa189b69c1d3efdaf2edc278e1d664de2ade11503d",
+      "hash": "5b0246a73be8a67b78aca47ebbd5e205415500ee4755b634777fec989586abce",
       "artifacts": {
-        "codex": "df628ad13fcbe75f960b1e7e91ac660934aae3c3718c7c9ab81535386dff16f4",
-        "claude": "df628ad13fcbe75f960b1e7e91ac660934aae3c3718c7c9ab81535386dff16f4"
+        "codex": "cb4bf00aa97ec9c341e05fbbb15d849dc6b92840ae611f74410da6cafc9f7bd8",
+        "claude": "cb4bf00aa97ec9c341e05fbbb15d849dc6b92840ae611f74410da6cafc9f7bd8"
       }
     },
     {
       "name": "skilldock-pr-comms",
       "path": "skills/skilldock-pr-comms",
-      "hash": "a02143041d7f311d7bc8b1b34a30b733dad23032a2623a6bd33ed75a0a94c0cf",
+      "hash": "d9520073646018758f63cbb1cc9fd4c456808c180f23fe0f911cb55ace944d61",
       "artifacts": {
-        "codex": "95380ec17999b1195d326e0ebc50ae425584dee2e4344226d54395c2dc84a0de",
-        "claude": "95380ec17999b1195d326e0ebc50ae425584dee2e4344226d54395c2dc84a0de"
+        "codex": "9c31ea481a8f4aa8b7641dd8de5b23e75eb838350cc188d7cefa80a17bafc35f",
+        "claude": "9c31ea481a8f4aa8b7641dd8de5b23e75eb838350cc188d7cefa80a17bafc35f"
       }
     },
     {
       "name": "skilldock-work-messages",
       "path": "skills/skilldock-work-messages",
-      "hash": "99447f3a157693d1c03a2d5e42db1655157c01685d7b7a1ebfe34810e7b03c6f",
+      "hash": "f5a9c4eb47f1c711880b060544bf3133978ba65cf2114c3e3817dcff9fc18f42",
       "artifacts": {
-        "codex": "8005458737cf63c82dc4944fcf6d81ede1e57807b7a54a9740601f26a1cc03e5",
-        "claude": "8005458737cf63c82dc4944fcf6d81ede1e57807b7a54a9740601f26a1cc03e5"
+        "codex": "f5a5e2d75cbca365c813b3eb6f19b3d6e1d2371000c3dead2c4bcc13f061a729",
+        "claude": "f5a5e2d75cbca365c813b3eb6f19b3d6e1d2371000c3dead2c4bcc13f061a729"
       }
     },
     {
       "name": "skilldock-prompt-rewrite",
       "path": "skills/skilldock-prompt-rewrite",
-      "hash": "7c1bebcaafe0306b7621a209a4d4328f41237b552123a30e1ef001c356613644",
+      "hash": "a571452158f2da81dd78d6e143ca9ea12c6610a044b16efc2aa144282a30aa21",
       "artifacts": {
-        "codex": "0e59368e3f3508c101f3bc8693e88ba2a67bf08b3c0d335863e603f62948ccab",
-        "claude": "0e59368e3f3508c101f3bc8693e88ba2a67bf08b3c0d335863e603f62948ccab"
+        "codex": "7f65c9a6f813242aded75a9e73820c14e0457c99ebc31142b1fbc2f8094ca419",
+        "claude": "7f65c9a6f813242aded75a9e73820c14e0457c99ebc31142b1fbc2f8094ca419"
       }
     },
     {

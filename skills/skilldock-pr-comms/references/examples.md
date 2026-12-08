@@ -133,3 +133,11 @@ Example API response body
 ````
 
 Use actual response semantics from the owning code. An expected count supports a different claim from an observed committed count. Only include the latter when the implementation provides it reliably.
+
+## Verify a saved draft or edit a selected section
+
+If `check-pr summary.md` flags an empty Screenshots heading, report that result. If the user authorized replacing the current Summary, inspect the PR and write only that section. Preserve a separately existing Migration warning, read the updated body back, and report the observed result. If the connector is unavailable, return the intended body as unapplied.
+
+## Screenshot note with differing sources
+
+**Before:** issue attachment, 1280 px viewport. **After:** local fixture, 1440 px viewport. Keep the page header and complete dialog visible in both. The environments and widths differ, so this records the visual change without asserting a matched comparison.

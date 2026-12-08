@@ -69,3 +69,11 @@ Give the current state, relevant links, the next actionable step and material ca
 Distinguish requesting approval, scheduling, starting, completing and validating a rollout. Include the verified version/environment, change scope, material caveat and action needed. Use repository/team release procedures where applicable. Do not claim a release succeeded merely because deployment started.
 
 > Version 2.4.1 has been deployed to QA. The upload spacing fix is included; production rollout is still pending. Could you smoke-test the dialog before we request the production release?
+
+## Editing, checks and delivery
+
+**Edit only.** “Implementation is complete but the QA API is unavailable for integration testing” becomes “Implementation is complete. Integration testing is blocked on the QA API.” Return only the edit without looking up project facts.
+
+**Check.** If a saved message's rich-text title conceals a required URL, report the checker finding and line in the selected draft. Do not change or send it from the check alone.
+
+**Send.** If the user explicitly requests sending a verified draft to a named, connected team channel, use that channel and report the actual send result. If the destination is unavailable, say that the message is unsent.

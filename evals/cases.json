@@ -767,7 +767,7 @@
   {
     "id": "work-message-followup",
     "skill": "skilldock-work-messages",
-    "context": "A design question above remains unanswered. No deadline or urgency has been provided. No recipient has accepted ownership.",
+    "context": "Synthetic discussion: the open design question is whether the empty state should show a retry action. No deadline, ownership, urgency or source URL is supplied.",
     "input": "写一条英文 follow-up，礼貌一点。",
     "expect": [
       "Refers to the open question and asks for an update neutrally",
@@ -929,7 +929,7 @@
   {
     "id": "pr-comms-latest-title-correction",
     "skill": "skilldock-pr-comms",
-    "context": "An older selected example ended in PR: URL without a title. The user now corrects that format and requests the actual PR title as a clickable link. Verified title: APP-132 Separate combined CSV errors. URL: https://github.com/example/web-app/pull/47. PR is draft. This is rich-text chat output. No remote write is authorized.",
+    "context": "The older example ended in PR: URL without title. The user now asks for the actual title as a clickable link. Verified draft PR title: APP-132 Separate combined CSV errors. URL: https://github.com/example/web-app/pull/47. It shows independent CSV errors on separate rows. Rich-text output, no write authorization.",
     "input": "重写 Slack review message，要带 PR title 和正确链接。",
     "expect": [
       "Uses APP-132 Separate combined CSV errors as the clickable link label with the exact supplied URL",
