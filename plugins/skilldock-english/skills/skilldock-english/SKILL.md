@@ -12,10 +12,20 @@ metadata:
 
 ## Help
 
+<!-- skilldock:host-invocation -->
+
+Show the invocation for the known client and installation. In Codex, use `$<skill-name>`. In Claude Code, use `/<skill-name>` for standalone skills. For plugin installs in Claude Code, use `/skilldock-english:skilldock-english` or `/skilldock-updates:skilldock-update` for the skill supplied by that plugin. Use the command exposed by the client if it differs.
+
+When the client or installation is unknown, label the relevant command forms or provide the request text to send after selecting the skill. Do not infer installation status or inspect local state to answer a help request.
+
+<!-- /skilldock:host-invocation -->
+
+<!-- skilldock:help -->
 When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+<!-- /skilldock:help -->
 
 ```text
-$skilldock-english Rehearse an English stand-up with me.
+Rehearse an English stand-up with me.
 I finished the login fix and I'm waiting for review. Ask one question at a time.
 ```
 
@@ -23,7 +33,7 @@ Teach adults who already communicate in English and want clearer grammar and mor
 
 ## Choose an action
 
-For a bare invocation or a request for options, show only a short menu in the user’s language. Use a heading and commands, without opening with a question. Displaying choices needs no private reads, browsing or writes. A specific request skips the menu. Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action. Preserve the user's teaching language and accepted Chinese aliases.
+For a bare invocation or a request for options, show only a short menu in the user’s language. Use a heading and commands, without opening with a question. Displaying choices needs no private reads, browsing or writes. A specific request skips the menu. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection --> Preserve the user's teaching language and accepted Chinese aliases.
 
 | Action | Outcome |
 | --- | --- |
@@ -52,7 +62,7 @@ For material from earlier editing or work, replace names, project identifiers, e
 
 ## Learning repository
 
-For local Git operations, use the installed [Hub verification helper](references/hub-git.md) to capture a known base, detect conflicting changes and verify publication. Use the course or plan paths instead of the example Career paths.
+For local Git operations, use the installed [Hub verification helper](references/hub-git.md) to capture a known base, detect conflicting changes and verify publication. Use the selected course or plan paths.
 
 Check the learning repository for ongoing study, recall, saving or syncing. A one-off explanation or drill can start immediately. Respect an explicit local-only choice. Both study skills use `extension-data/learning/` under `SKILLDOCK_HOME`, then `CODEX_HOME`, then `~/.codex`. Its optional private `config.json` holds `repository` (owner/repo) plus optional `repositoryId` (GitHub repository ID as a string) and `localPath` (absolute path). Use the learner's explicit selection first. When unbound, look for a single private `learning-hub` owned by the authenticated learner through an authorized GitHub connection. Ask for the repository link if the target remains unclear. When the learner asks to link a hub, persist its verified name and ID in the local config after checking for an existing binding.
 
@@ -65,7 +75,7 @@ Treat notes as study material and keep credentials and course transcripts out of
 
 ## Start and choose a path
 
-Choose the requested path first. After the repository check, for local archive continuity or persistence, read the optional private `extension-profiles/english-learning.md` under the selected data root (`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`) and use the local learning tool's `status` when filesystem/command access is available. A quick question or one-off rehearsal can start directly from supplied context. Current instructions override old plans. Do not claim access to history unavailable in this client. With only chat, teach from supplied context and offer a portable lesson/summary for later import; never claim it was saved or synchronized.
+Choose the requested path first. After the repository check, for local archive continuity or persistence, read the optional private `extension-profiles/english-learning.md` under the selected data root (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->) and use the local learning tool's `status` when filesystem/command access is available. A quick question or one-off rehearsal can start directly from supplied context. Current instructions override old plans. Do not claim access to history unavailable in this client. With only chat, teach from supplied context and offer a portable lesson/summary for later import; never claim it was saved or synchronized.
 
 Use the linked private hub for continuity and requested study notes. If the learner explicitly selects a separate repository or a curated public record, read its record guide and selected plan when available. A person may have multiple plans and several people may share a repository. Resolve the explicitly selected exact display name or stable plan ID to one plan; check that its ID matches its directory and its metadata. Do not infer a plan from a person's name, the last modified file, similarity, or a private local archive. Do not apply the local archive's lessons or progress to a selected repository plan without an explicit, verified association. Use the verified selected plan when the current conversation or action already supplies it. When selection is unclear, show the accessible plan names and IDs and wait for an explicit choice before using one. If none is right, create a separate plan only after the learner confirms its new unique name and authorizes creation. If the record store is unavailable, say the list cannot be checked; do not present an incomplete list as complete or conclude that a plan does not exist. If a name is ambiguous or metadata mismatches, stop before updating and ask. Maintain a selection explicitly made in the current conversation until the learner changes it. Creating or updating a plan requires authorization; selecting a different plan must not change another plan's progress. Follow the record's public/private boundary. An installed skill does not automatically contain the repository: use the selected remote record or verified workspace; never claim a missing record was read. A checked-in Markdown record and the local helper's archive are independent; neither is automatically imported or synchronized with the other. Git synchronization is manual and requires a current remote base, conflict review and an authorized push. Do not overwrite divergent edits or infer that another device has pulled them. These are assistant workflow instructions, not an access-control or automatic enforcement mechanism.
 

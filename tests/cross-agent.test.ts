@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import fs, { mkdtemp, mkdir, writeFile, readFile, readdir, symlink } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { syncBuiltinESMExports } from 'node:module';
 import { learningHome, dataHome } from '../runtime/paths.ts';
 import { resolveTargets } from '../scripts/targets.ts';
@@ -25,9 +26,9 @@ test('shared data is opt-in and never creates or merges legacy data',async()=>{
  assert.equal(learningHome({ENGLISH_LEARNING_HOME:'relative-english'},home),resolve('relative-english'));
  assert.deepEqual(await readdir(home),[]);
 });
-test('native target resolution preserves legacy commands and existing installations',async()=>{
+test('target resolution requires an explicit host and preserves existing installations',async()=>{
  const home=await temp(),env={CODEX_HOME:join(home,'old')};
- assert.equal((await resolveTargets({home,env}))[0].destination,join(home,'old/skills'));
+ await assert.rejects(resolveTargets({home,env}), /Specify --target codex/);
  assert.equal((await resolveTargets({target:'codex',home,env}))[0].destination,join(home,'.agents/skills'));
  assert.equal((await resolveTargets({target:'claude',home,env}))[0].destination,join(home,'.claude/skills'));
  await install(join(home,'old/skills'),['skilldock-polish']);
@@ -138,10 +139,48 @@ test('both packaged hook adapters run in isolation without duplicate notices or 
  assert.equal(await hashTree(codex),beforeCodex);assert.equal(await hashTree(claude),beforeClaude);
 });
 test('all-target CLI preserves custom destination flags and dry-run output',async()=>{
- const {fileURLToPath}=await import('node:url');const root=await temp();
+ const root=await temp();
  const script=fileURLToPath(new URL('../scripts/install-skills.ts',import.meta.url));
  const output=JSON.parse(execFileSync(process.execPath,[script,'skilldock-job-search','--target','all','--codex-dest',join(root,'codex'),'--claude-dest',join(root,'claude'),'--dry-run'],{encoding:'utf8'}));
  assert.deepEqual(output.map((x:any)=>x.host),['codex','claude']);assert.deepEqual(await readdir(root),[]);
+});
+test('installer CLI refuses a missing target before creating any files', async () => {
+  const root = await temp();
+  const script = fileURLToPath(new URL('../scripts/install-skills.ts', import.meta.url));
+  for (const flags of [[], ['--dry-run'], ['--dest', join(root, 'custom')]]) {
+    const result = spawnSync(process.execPath, [script, 'skilldock-help', ...flags], {
+      encoding: 'utf8', env: { ...process.env, HOME: root, CODEX_HOME: join(root, 'old') },
+    });
+    assert.equal(result.status, 1);
+    assert.match(result.stderr, /Specify --target codex, --target claude, or --target all/);
+  }
+  assert.deepEqual(await readdir(root), []);
+});
+
+test('a full install plan skips only the host-owned standalone Update skill', async () => {
+  const root = await temp();
+  const claude = join(root, 'claude-settings');
+  const codex = join(root, 'codex');
+  const script = fileURLToPath(new URL('../scripts/install-skills.ts', import.meta.url));
+  const id = 'skilldock-updates@codex-extensions-lab';
+  await mkdir(claude);
+  await writeFile(join(claude, 'settings.json'), JSON.stringify({ enabledPlugins: { [id]: true } }));
+  const env = { ...process.env, HOME: root, CLAUDE_CONFIG_DIR: claude, CODEX_HOME: join(root, 'codex-settings') };
+  function cli(args: string[]) {
+    return JSON.parse(execFileSync(process.execPath, [script, ...args], { env, encoding: 'utf8' }));
+  }
+  const [codexPlan, claudePlan] = cli(['--target', 'all', '--codex-dest', codex, '--dry-run']);
+  assert.ok(codexPlan.tasks.some((task: { name: string }) => task.name === 'skilldock-update'));
+  assert.ok(!claudePlan.tasks.some((task: { name: string }) => task.name === 'skilldock-update'));
+  assert.deepEqual(claudePlan.skipped.map((task: { name: string }) => task.name), ['skilldock-update']);
+  assert.deepEqual(await readdir(claude), ['settings.json']);
+  cli(['--target', 'claude']);
+  const [managed] = cli(['--target', 'claude', '--update', '--managed-only', '--dry-run']);
+  assert.equal(managed.tasks.length, codexPlan.tasks.length - 1);
+  assert.ok(managed.tasks.every((task: { action: string }) => task.action === 'unchanged'));
+  const [explicit] = cli(['skilldock-update', '--target', 'claude', '--dry-run']);
+  assert.equal(explicit.tasks[0].action, 'install');
+  assert.ok(!(await readdir(join(claude, 'skills'))).includes('skilldock-update'));
 });
 test('cross-agent evaluation preparation records unrun cases and preserves existing output',async()=>{
  const {prepareEvals}=await import('../scripts/prepare-evals.ts');const root=await temp(),out=join(root,'evals');

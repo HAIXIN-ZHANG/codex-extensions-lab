@@ -10,6 +10,8 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 
 ## Release priorities
 
+SkillDock remains personal tooling in one repository. The professionalization plan begins with host-aware onboarding and [prompt style checks](prompt-style.md). The next proposed phase evaluates a Job Search rewrite against the existing prompt before applying the same approach to other skills. See the [development handoff](development/current.md).
+
 The [product requirements](PRD-SkillDock.md) describe the 0.3 experience update and the Career and Property continuity milestones through 0.5. Current support includes a private Career summary and selected Property observations. Evaluate repeated refreshes, larger archives and device-specific access before expanding the data models. Shared tooling follows demonstrated reuse.
 
 ## Current foundation

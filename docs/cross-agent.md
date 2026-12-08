@@ -24,8 +24,6 @@ Node.js 24+ is required by the installer and helpers. No runtime packages are in
 
 ```sh
 # Legacy command and output shape remain supported.
-node scripts/install-skills.ts --dry-run
-
 # Explicit host targets. Remove --dry-run only when installation is wanted.
 node scripts/install-skills.ts --target codex --dry-run
 node scripts/install-skills.ts --target claude --dry-run
@@ -34,7 +32,9 @@ node scripts/install-skills.ts skilldock-job-search --target claude --dest /abso
 node scripts/install-skills.ts --target all --codex-dest /absolute/codex/skills --claude-dest /absolute/claude/skills --dry-run
 ```
 
-Without `--target`, the default remains `CODEX_HOME/skills` or `~/.codex/skills`. Explicit Codex resolution uses an existing legacy SkillDock installation when present, otherwise `~/.agents/skills`. If both contain SkillDock installations, select a destination explicitly after inspecting duplicates. Explicit Claude resolution uses `~/.claude/skills`, respecting `CLAUDE_CONFIG_DIR`. `--dest` is deliberately rejected with `--target all`; each host needs its own destination. Equal, nested or symlink-aliased targets are rejected.
+Every install or preview requires `--target codex`, `--target claude` or `--target all`. Explicit Codex resolution uses an existing legacy SkillDock installation when present, otherwise `~/.agents/skills`. If both contain SkillDock installations, select a destination explicitly after inspecting duplicates. Explicit Claude resolution uses `~/.claude/skills`, respecting `CLAUDE_CONFIG_DIR`. `--dest` is deliberately rejected with `--target all`; each host needs its own destination. Equal, nested or symlink-aliased targets are rejected.
+
+A selection without skill names skips the standalone Update skill for each client with the SkillDock Updates plugin enabled. The preview reports the skipped skill and reason.
 
 All-target installation locks the destinations and preflights every target before writing skills. It is not a cross-target transaction. If a later target fails, the error names completed targets; the failing skill is restored when its receipt write fails. Recheck before a protected retry. Existing `--update`, `--managed-only`, `--migrate-legacy`, backups and receipt history remain available. Legacy name migration concerns only public skill discovery folders, never personal data.
 

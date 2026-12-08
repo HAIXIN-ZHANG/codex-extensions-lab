@@ -88,7 +88,7 @@ test('installer rejects edits after preview and preserves baseline history', asy
   const original = await readFile(join(f.dest, 'skilldock-polish/SKILL.md'));
   await install(f.dest, ['skilldock-polish'], true, true, false, true);
   await writeFile(join(f.dest, 'skilldock-polish/SKILL.md'), 'changed after preview');
-  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /Refusing/);
+  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /installed files differ from the receipt/);
   assert.equal(await readFile(join(f.dest, 'skilldock-polish/SKILL.md'), 'utf8'), 'changed after preview');
   await writeFile(join(f.dest, 'skilldock-polish/SKILL.md'), original);
   const receipts = await readReceipts(f.dest), old = receipts['skilldock-polish'];
@@ -103,9 +103,9 @@ test('same-version local installs cannot disguise a downgrade or unmanaged updat
   const f = await fixture(), receipts = await readReceipts(f.dest);
   receipts['skilldock-polish'].version = '99.0.0';
   await atomicJSON(f.dest + '.skilldock-state/receipts.json', receipts);
-  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /Refusing/);
+  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /installed version 99\.0\.0 is newer/);
   await atomicJSON(f.dest + '.skilldock-state/receipts.json', {});
-  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /Refusing/);
+  await assert.rejects(install(f.dest, ['skilldock-polish'], true, false, false, true), /missing installation receipt/);
 });
 test('corrupt receipts are preserved and symlinked skill contents are rejected', async () => {
   const f = await fixture(), file = f.dest + '.skilldock-state/receipts.json';

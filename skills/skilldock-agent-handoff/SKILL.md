@@ -12,10 +12,20 @@ metadata:
 
 ## Help
 
+<!-- skilldock:host-invocation -->
+
+Show the invocation for the known client and installation. In Codex, use `$<skill-name>`. In Claude Code, use `/<skill-name>` for standalone skills. For plugin installs in Claude Code, use `/skilldock-english:skilldock-english` or `/skilldock-updates:skilldock-update` for the skill supplied by that plugin. Use the command exposed by the client if it differs.
+
+When the client or installation is unknown, label the relevant command forms or provide the request text to send after selecting the skill. Do not infer installation status or inspect local state to answer a help request.
+
+<!-- /skilldock:host-invocation -->
+
+<!-- skilldock:help -->
 When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+<!-- /skilldock:help -->
 
 ```text
-$skilldock-agent-handoff Draft a handoff in chat from these notes.
+Draft a handoff in chat from these notes.
 Goal: keep filters after a page reload. Reproduced on staging.
 API response includes filters. Check how the page initializes its state next.
 ```

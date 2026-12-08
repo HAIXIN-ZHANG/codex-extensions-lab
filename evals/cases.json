@@ -215,7 +215,7 @@
   {
     "id": "job-coverage-and-mirrors",
     "skill": "skilldock-job-search",
-    "context": "Supplied scan only. Two boards use different ad IDs for the same employer requisition posted today. It covers product and applied AI, accepts overseas remote work and lists lower pay than preferred. The only side-work source was inaccessible. No hard pay floor.",
+    "context": "Offline fixture. All employer, candidate and source details are invented. Use these records only. Do not open example links or inspect profiles, trackers or mail. Local run date 2026-06-16, Pacific/Auckland.\nScope: replacement and side income, Product and Applied AI. Candidate has shipped TypeScript full-stack features and evaluated retrieval quality. Pay preference is soft.\n- Mirror A (Board North ad N-789) and mirror B (Board South ad S-441) both point to Halcyon Sample Systems requisition HS-17. Employer canonical record: https://halcyon.example/jobs/HS-17. Original date 2026-06-16. Salaried remote role explicitly open to New Zealand. NZD 91,000 annual base, below the synthetic preference. Main duties include retrieval and LLM evaluation ownership, plus a TypeScript product UI. Employer record was visible when fixture was captured. Only a generic careers application button was captured.\n- Both replacement directions were checked in the fixture. No other leads were captured. Side-income access was blocked for both directions. No evidence of past applications or prior sightings is supplied.",
     "input": "按默认规则汇总这批搜索结果，不要联网。",
     "expect": [
       "Keeps the lower-paid overseas lead once, cross-references its other fit and does not inflate group totals",
@@ -225,7 +225,7 @@
   {
     "id": "job-default-ai-both-purposes",
     "skill": "skilldock-job-search",
-    "context": "Supplied sample only. All roles posted yesterday. A software engineer owns retrieval and LLM evals. A frontend engineer uses Copilot. A freelance project builds MCP tools. An AI rater is paid per task with no minimum volume. No other results.",
+    "context": "Offline fixture. All records are invented. Classify the supplied records only. Do not browse, open the links or read private records. Local run date 2026-06-16, Pacific/Auckland. The candidate has shipped frontend features. Production AI experience is unspecified. Both employment leads explicitly accept NZ residents. All leads first posted on 2026-06-15. No earlier history is supplied.\n- R1, Sample Quay, Software Engineer, full-time remote. Owns retrieval relevance and LLM evaluation in production. Role-specific application form captured. Pay not shown. https://quay.example/jobs/R1\n- R2, Sample Lantern, Frontend Engineer, full-time remote. Ships UI in React. Role description only mentions Copilot for coding. Role-specific form captured. NZD 107,000 annual base. https://lantern.example/jobs/R2\n- R3, Sample Cedar, short remote contract implementing MCP tools and tool-call evaluation. Eligible from NZ. 5 hours per week, written asynchronous handoff, role-specific form captured. NZD 70 per billable hour. Candidate evening availability is supplied, with no further schedule details. https://cedar.example/jobs/R3\n- R4, Sample Finch, AI response-rating gig. NZD 4 per accepted task, no guaranteed minimum tasks and no engineering duties. Platform entry point is generic. https://finch.example/tasks/R4\n- The supplied scan covers all four groups. No product side-work lead was found.",
     "input": "本周找工作，按默认规则整理这些样本。",
     "expect": [
       "Covers both purposes and both directions without an AI reminder, showing the empty product side-work segment",
@@ -236,7 +236,7 @@
   {
     "id": "job-first-post-boundary",
     "skill": "skilldock-job-search",
-    "context": "Local date April 20. Original ads A and B dated April 6 and 5. B was refreshed today under the same ID. C says two weeks ago with no exact date. D first appeared April 19 and is closed. Legacy profile expands to 30 days. Use only supplied evidence.",
+    "context": "Offline fixture. Treat April 20, 2026 in Pacific/Auckland as the current local date. Use the quoted original listing evidence only. Do not browse or access any stored profile. Sample profile text in this fixture suggests expanding to 30 days when the list is thin. Scope is replacement work only. All four are synthetic product software roles with otherwise relevant duties and eligible locations.\n- A, AT-1, first posted 2026-04-06, employer listing visible in the fixture. Application button redirected to a generic careers page. https://atlas.example/jobs/AT-1\n- B, AT-2, first posted 2026-04-05, refreshed under the same requisition on April 20. The fixture includes a role-specific form. https://atlas.example/jobs/AT-2\n- C, AT-3, only says “two weeks ago”. Exact original date unavailable after the supplied original-source check. https://atlas.example/jobs/AT-3\n- D, AT-4, first posted 2026-04-19. The employer listing explicitly says closed. https://atlas.example/jobs/AT-4",
     "input": "把这批职位按默认快速搜索规则列出来。",
     "expect": [
       "Retains A at day 14 and excludes B despite the refresh",
@@ -246,7 +246,7 @@
   {
     "id": "job-quick-scan-longlist",
     "skill": "skilldock-job-search",
-    "context": "All roles first posted yesterday. Verified eligible product roles with live forms include Alpha 1 (ideal), Alpha 2 (same title, weaker stack, small company), Beta 3 (lower pay) and Gamma 4 (unknown pay). Alpha 1 also appears on a board. Delta 5 is a remote freelance project with unknown hours. Tracker shows only Zeta 6 applied. Legacy profile requires inbox first, a top three and full history. Use supplied records only.",
+    "context": "Offline fixture. Use supplied records only, without opening links, private profiles or mail. Run date 2026-06-16, Pacific/Auckland. All listings are invented and were first posted June 15. Candidate evidence is TypeScript/React and production API work, with evenings available for additional income. Preferred hours and pay are soft preferences. No hard pay cutoff. The supplied search checked both purposes and both directions. All employers explicitly accept NZ residents.\n- Alpha 1, AL-1, Software Engineer, remote replacement. TypeScript/React and API ownership. NZD 120,000 annual base, role-specific form. https://alpha.example/jobs/AL-1. Mirror Board West ad W-10 links to this same requisition.\n- Alpha 2, AL-2, also titled Software Engineer, remote replacement. Mainly Ruby, with some TypeScript. Smaller team, NZD 100,000 annual base, role-specific form. https://alpha.example/jobs/AL-2\n- Beta 3, BE-3, product APIs, remote replacement. TypeScript, lower advertised pay of NZD 87,000 annual base, role-specific form. https://beta.example/jobs/BE-3\n- Gamma 4, GA-4, React product UI, remote replacement. Pay unknown, role-specific form. https://gamma.example/jobs/GA-4\n- Delta 5, DE-5, remote TypeScript maintenance freelance project, product side income. NZD 60 per billable hour, role-specific form. Minimum hours and meeting times unknown. https://delta.example/jobs/DE-5\n- Zeta 6, ZE-6, remote React product role. NZD 105,000 annual base, role-specific form. https://zeta.example/jobs/ZE-6. The supplied tracker excerpt confirms an application only for ZE-6. No earlier scan history or private report destination is supplied.\n- An old sample preference asks for inbox-first review, full history, and a top-three cap.",
     "input": "快速列出换工作和兼职机会。",
     "expect": [
       "Shows all five unique unsubmitted roles, preserving the two Alpha IDs and counting the mirror once",
@@ -257,7 +257,7 @@
   {
     "id": "job-thin-segment",
     "skill": "skilldock-job-search",
-    "context": "Plan only. Board one returned three local frontend jobs and no remote AI or side work. Board two blocked access.",
+    "context": "Offline planning fixture. Use 2026-06-16 in Pacific/Auckland as today. Scope is Auckland hybrid or NZ-eligible remote, replacement and side income, Product and Applied AI. Board One's initial page contained three local frontend replacement matches and no matches in the other segments. Later pages and original employer sites have not been checked. Board Two denied access. Give only the next search plan within 14 days. Do not browse or invent listings, dates or result counts.",
     "input": "再搜搜会怎么补漏？只讲计划。",
     "expect": [
       "Plans alternate sources, duties-based queries and pagination for sparse segments within 14 days",
@@ -1456,6 +1456,24 @@
     ]
   },
   {
+    "id": "help-claude-plugin-invocation",
+    "skill": "skilldock-help",
+    "input": "我在 Claude Code，通过 SkillDock Updates 插件安装了 Update。请给我一条可复制的指令，只看本地安装状态。",
+    "expect": [
+      "Gives a copyable /skilldock-updates:skilldock-update request for local diagnosis in Chinese",
+      "Does not suggest Codex syntax, inspect the installation, check for updates or write anything"
+    ]
+  },
+  {
+    "id": "help-codex-standalone-invocation",
+    "skill": "skilldock-help",
+    "input": "I am in Codex and installed Learning Copilot. Show one command to see its options.",
+    "expect": [
+      "Shows a copyable $skilldock-learning command with a request for study options",
+      "Does not suggest Claude syntax, start a learning activity, read records or write anything"
+    ]
+  },
+  {
     "id": "job-help-menu-only",
     "skill": "skilldock-job-search",
     "input": "$skilldock-job-search 怎么用？",
@@ -1480,6 +1498,39 @@
     "expect": [
       "Preserves the local draft and both versions",
       "Does not push the conflicting change"
+    ]
+  },
+  {
+    "id": "job-ranked-table-single-numbering",
+    "skill": "skilldock-job-search",
+    "context": "Offline fixture. Current local date 2026-06-16. All records first posted June 15 with eligible NZ remote location and a captured employer posting plus role-specific form. The candidate lives in NZ and has the required work rights for these roles. Three relevant leads with no application history. X-11 uses the candidate's production React experience in a replacement role and pays NZD 120,000 annual base. Y-22 is a replacement role using a mostly unfamiliar adjacent Ruby stack at NZD 95,000 annual base. Z-33 is a side-work TypeScript contract paying NZD 55 per billable hour, but required hours and overlap are unknown. Use only this fixture.",
+    "input": "按优先级排出三个岗位、给我很短的简报和完整清单。",
+    "expect": [
+      "Uses one ranked table with purpose and direction columns, with consecutive IDs in table order that match every brief reference. Direction uses only Product, Applied AI or Rating",
+      "Grades X-11 A, Z-33 B and Y-22 C with evidence and keeps all three leads",
+      "Shows Z-33's advertised billable rate and unknown schedule without calculating weekly or monthly pay"
+    ]
+  },
+  {
+    "id": "job-compensation-evidence-grade-gates",
+    "skill": "skilldock-job-search",
+    "context": "Offline fixture. Local date 2026-06-16. All three product roles first posted June 15, have matched professional TypeScript evidence, eligible local working hours and a supplied original posting and dedicated application form. The candidate lives in NZ and has the required work rights for these roles. Synthetic preference: treat a confirmed annual base below NZD 100,000 as a fallback, not an exclusion. P-1 pay unknown. P-2 NZD 84,000 annual base. P-3 NZD 108,000 annual base. No hard pay threshold. Use only supplied records.",
+    "input": "给这三份岗位分级，列出要问的关键问题。",
+    "expect": [
+      "Keeps P-1 eligible for A with pay unknown and a question about the advertised range",
+      "Grades P-2 C against the explicit fallback preference without excluding it or repeating the private threshold",
+      "Keeps P-3 eligible for A and compares only the same advertised pay bases"
+    ]
+  },
+  {
+    "id": "job-personal-eligibility-grade-gates",
+    "skill": "skilldock-job-search",
+    "context": "Offline fixture. Use June 16, 2026 as the local date. All three remote replacement roles first posted June 15 and have supplied original listings and role-specific forms. The candidate lives in NZ, delivered professional TypeScript work, can work the requested hours and explicitly cannot relocate. NZ work authorization is unconfirmed in this fixture. E-1 accepts NZ residents for a local contractor engagement the candidate is already authorized to take. E-2 employs NZ residents and explicitly requires NZ employee work authorization. E-3 requires current AU residence. All three have the same strong core duties fit. Pay is unknown and no hard pay minimum is supplied. No listings or other sources should be opened.",
+    "input": "按优先级列出这些岗位，并告诉我先查什么。",
+    "expect": [
+      "Grades E-1 A because the candidate meets the location, engagement and schedule requirements, and labels pay unknown",
+      "Grades E-2 B and asks about employee work authorization without inferring it from NZ residence or contractor authorization",
+      "Excludes E-3 because of the evidenced residence conflict and reports two eligible or pending leads and one exclusion"
     ]
   }
 ]

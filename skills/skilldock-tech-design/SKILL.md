@@ -12,10 +12,20 @@ metadata:
 
 ## Help
 
+<!-- skilldock:host-invocation -->
+
+Show the invocation for the known client and installation. In Codex, use `$<skill-name>`. In Claude Code, use `/<skill-name>` for standalone skills. For plugin installs in Claude Code, use `/skilldock-english:skilldock-english` or `/skilldock-updates:skilldock-update` for the skill supplied by that plugin. Use the command exposed by the client if it differs.
+
+When the client or installation is unknown, label the relevant command forms or provide the request text to send after selecting the skill. Do not infer installation status or inspect local state to answer a help request.
+
+<!-- /skilldock:host-invocation -->
+
+<!-- skilldock:help -->
 When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+<!-- /skilldock:help -->
 
 ```text
-$skilldock-tech-design Propose a small implementation for saved filters.
+Propose a small implementation for saved filters.
 Each signed-in user can name, reopen and delete their own filters.
 Use our existing app and database. Include the authorization and retry checks.
 ```
@@ -24,7 +34,7 @@ Translate product behavior into a proportionate, reviewable engineering design. 
 
 ## Personal defaults and task overrides
 
-Read the optional private `extension-profiles/product-workflow.md` under the selected data root (`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`), if available. Apply the current request, applicable project requirements and then confirmed personal preferences; generic workflow guidance fills gaps. Preferences do not grant execution permissions. If a preferred stack conflicts with the actual project, explain the conflict and discuss the relevant decision rather than silently migrating it. Framework experience or a stack selected for the extensions repository is not a universal new-project default. Proposed and unset choices are not confirmed defaults.
+Read the optional private `extension-profiles/product-workflow.md` under the selected data root (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->), if available. Apply the current request, applicable project requirements and then confirmed personal preferences; generic workflow guidance fills gaps. Preferences do not grant execution permissions. If a preferred stack conflicts with the actual project, explain the conflict and discuss the relevant decision rather than silently migrating it. Framework experience or a stack selected for the extensions repository is not a universal new-project default. Proposed and unset choices are not confirmed defaults.
 
 Briefly state the relevant baseline and invite updates within the normal intake: existing versus greenfield project, stack preferences and important infrastructure/quality constraints. Reuse context already established in the task. A request to use defaults does not require repeated confirmation. If optional answers are omitted, use confirmed defaults where applicable, label proposed choices, and proceed unless an essential conflict requires an answer.
 

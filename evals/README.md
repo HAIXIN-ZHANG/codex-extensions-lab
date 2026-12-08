@@ -11,6 +11,8 @@ For an actual run:
 
 Keep a result record with case ID, date, revision, model/client, output/tool evidence, expectation outcomes and limitations. Only count an empirical pass after the run. Do not label review by the author as independent validation, or generate external calls merely by reading this evaluation guide.
 
+The [Job Search pilot](job-search-pilot.md) identifies the first five cases, provides a copyable context and input recipe, and records a source-guided reference for each.
+
 When real failures occur, sanitize a minimal case, fix the narrow rule responsible and rerun affected cases. No fixed scoring metric, automatic model calls or paid benchmark service is installed.
 
 ## Cross-agent preparation

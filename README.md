@@ -6,17 +6,27 @@ Maintained by [Haixin Zhang](https://github.com/HAIXIN-ZHANG) under the name **J
 
 ## Try your first skill
 
-Already installed in Codex? Send this in a chat where the skill is available.
+Send the example for your client in a chat where the skill is available.
+
+<!-- skilldock:example -->
+**Codex**
 
 ```text
 $skilldock-learning Show my study options.
 ```
 
+**Claude Code**
+
+```text
+/skilldock-learning Show my study options.
+```
+<!-- /skilldock:example -->
+
 The first reply shows options such as **Explain**, **Find practice** and **Draft notes**. Reply in the same chat with the action you want. For example, send `Find one 10-minute IAM exercise I can do offline. Show the options first.` to see an exercise and its prerequisites. Send `Start that exercise and wait for my answer.` when ready.
 
-Try `$skilldock-english Show my English learning options.` for language practice. Job Search and Property Search also offer a menu. For a writing or design skill, start with your text, notes or goal in the first message. Natural-language requests and replies can be in English or Chinese.
+Select the English skill and send `Show my English learning options.` for language practice. Job Search and Property Search also offer a menu. For a writing or design skill, start with your text, notes or goal in the first message. Natural-language requests and replies can be in English or Chinese.
 
-[Pick a ready-to-send prompt](docs/examples/prompts.md) · [Install a skill](#installation-and-plugins) · [Invocation by client](docs/examples/prompts.md#invoke-a-skill)
+[Pick a ready-to-send prompt](docs/examples/prompts.md) · [Install a skill](#installation-and-plugins) · [Invocation by client](docs/examples/prompts.md#invoke-a-skill) · [Prompt style](docs/prompt-style.md)
 
 ## Skill library
 

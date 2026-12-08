@@ -4,6 +4,12 @@ Build portable, focused workflows for the user's actual tasks. Read the relevant
 
 For cross-agent project work, read [current development status](docs/development/current.md) and compare it with the actual branch, commit and working tree.
 
+## Cross-machine work
+
+- `current.md` is the only handoff record. It names the active branch. Start a session with `git fetch` and `git pull` on that branch. End it by updating `current.md`, running the checks and pushing.
+- Never push in-progress work to `main`. The updater publishes the manifest on `main` to every installed copy. The owner merges reviewed work.
+- Keep raw transcripts, private notes and evaluation replies out of the repository. Record only scores, revisions and limitations.
+
 ## Ownership and boundaries
 
 - Work within the concrete user assignment. Preserve user changes and existing private data. Do not activate schedules, deploy services, change access or install dependencies just because a workflow mentions them.

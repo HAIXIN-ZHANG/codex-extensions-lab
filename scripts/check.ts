@@ -4,6 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { skills, repoRoot } from './catalog.ts';
 import { validatePlugin } from './validate-packages.ts';
 import { checkThirdPartyCatalog } from './third-party-catalog.ts';
+import { invocation } from './invocations.ts';
+import { checkPromptStyles } from './prompt-style.ts';
 
 await checkThirdPartyCatalog();
 
@@ -17,14 +19,20 @@ for (const skill of skills) {
   if (name !== skill.name || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(name) || name.length >= 64 || !description) throw new Error(`Invalid metadata: ${skill.name}`);
   const ui = await readFile(join(skill.path, 'agents/openai.yaml'), 'utf8');
   const short = ui.match(/short_description: "(.+)"/)?.[1];
-  if (!short || short.length < 25 || short.length > 64 || !ui.includes('$' + name)) throw new Error(`Invalid UI metadata: ${name}`);
+  const starter = ui.match(/^  default_prompt: "(.+)"$/m)?.[1];
+  if (!short || short.length < 25 || short.length > 64 || !starter?.split(/\s+/).includes(invocation(name, 'codex'))) throw new Error(`Invalid OpenAI UI metadata: ${name}`);
   if (!name.startsWith('skilldock-') || !ui.includes('display_name: "SkillDock · ') || !header[1].includes('collection: "SkillDock"')) throw new Error(`Invalid SkillDock namespace: ${name}`);
   if (/\bTODO\b|\[INSERT/.test(content)) throw new Error(`Unfinished scaffold: ${name}`);
+  const help = content.split(/^## (?:Help|Copyable examples)\n/m)[1]?.split(/^## /m)[0] ?? '';
+  if (/^ *(?:\$|\/(?:skilldock-[a-z-]+:)?)skilldock-[a-z-]+(?=\s|$)/m.test(help)) {
+    throw new Error(`Use host-neutral request text in the Help examples for ${name}`);
+  }
   console.log(`${name}: metadata OK`);
 }
+await checkPromptStyles();
 async function checkLinks(directory: string) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (['.git', 'node_modules', '.agents'].includes(entry.name) || entry.isSymbolicLink()) continue;
+    if (['.git', 'node_modules', '.agents', '.private'].includes(entry.name) || entry.isSymbolicLink()) continue;
     const path = join(directory, entry.name);
     if (entry.isDirectory()) await checkLinks(path);
     else if (entry.name.endsWith('.md')) {

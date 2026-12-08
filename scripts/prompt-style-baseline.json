@@ -1,0 +1,171 @@
+{
+  "skilldock-polish": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 8192,
+    "descriptionChars": 300,
+    "longParagraphs": 2,
+    "longestParagraph": 404,
+    "historyPhrases": []
+  },
+  "skilldock-pr-comms": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 12316,
+    "descriptionChars": 300,
+    "longParagraphs": 8,
+    "longestParagraph": 1162,
+    "historyPhrases": []
+  },
+  "skilldock-work-messages": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 8192,
+    "descriptionChars": 333,
+    "longParagraphs": 4,
+    "longestParagraph": 622,
+    "historyPhrases": []
+  },
+  "skilldock-prompt-rewrite": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 8192,
+    "descriptionChars": 300,
+    "longParagraphs": 1,
+    "longestParagraph": 426,
+    "historyPhrases": []
+  },
+  "skilldock-agent-handoff": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 14766,
+    "descriptionChars": 323,
+    "longParagraphs": 5,
+    "longestParagraph": 626,
+    "historyPhrases": []
+  },
+  "skilldock-learning": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 12880,
+    "descriptionChars": 300,
+    "longParagraphs": 9,
+    "longestParagraph": 1884,
+    "historyPhrases": []
+  },
+  "skilldock-help": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 8192,
+    "descriptionChars": 300,
+    "longParagraphs": 0,
+    "longestParagraph": 400,
+    "historyPhrases": []
+  },
+  "skilldock-property-search": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 8192,
+    "descriptionChars": 300,
+    "longParagraphs": 5,
+    "longestParagraph": 609,
+    "historyPhrases": []
+  },
+  "skilldock-product-discovery": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 9272,
+    "descriptionChars": 300,
+    "longParagraphs": 5,
+    "longestParagraph": 673,
+    "historyPhrases": []
+  },
+  "skilldock-ux-brief": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 8192,
+    "descriptionChars": 300,
+    "longParagraphs": 6,
+    "longestParagraph": 625,
+    "historyPhrases": []
+  },
+  "skilldock-tech-design": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 8192,
+    "descriptionChars": 300,
+    "longParagraphs": 5,
+    "longestParagraph": 681,
+    "historyPhrases": []
+  },
+  "skilldock-english": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 24359,
+    "descriptionChars": 303,
+    "longParagraphs": 22,
+    "longestParagraph": 2061,
+    "historyPhrases": []
+  },
+  "skilldock-update": {
+    "missingSections": [
+      "Always",
+      "Modes",
+      "Settings",
+      "References"
+    ],
+    "bytes": 8822,
+    "descriptionChars": 300,
+    "longParagraphs": 9,
+    "longestParagraph": 1209,
+    "historyPhrases": []
+  }
+}

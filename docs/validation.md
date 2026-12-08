@@ -1,5 +1,26 @@
 # Validation history
 
+## Job Search Phase 1 grade gate follow-up
+
+The revised skill distinguishes a material discount on comparable pay, a change in core stack, and the candidate's individual eligibility. The original five case hashes match. The [pilot walkthrough](../evals/job-search-pilot.md#grade-gate-follow-up) covers those cases and three targeted scenarios, including a new personal eligibility fixture.
+
+On macOS, `node scripts/check.ts`, `ruby scripts/check-yaml.rb`, all 79 automated tests and `git diff --check` passed. The revised skill uses 8,175 bytes. The checker validated 155 behavioral scenarios as data. A temporary workspace install matched the source skill hash. The Codex CLI app server failed at startup before producing a response. Fresh blind evaluations and a native invocation are pending.
+
+## Job Search Phase 1 candidate
+
+The old skill and rewritten candidate were each evaluated twice on five identical synthetic cases by Claude Code Opus 5.5 subagents reading SKILL.md explicitly. All ten candidate runs passed the original rubric, and nine passed the additional rubric. One longlist run assigned the wrong grades for two leads. Numbering and side-work reporting passed in both runs of their targeted cases. Total response length fell from 19,874 to 14,537 Unicode characters. The [pilot result record](../evals/job-search-pilot.md#result-record) records the scoring, differences and limitations. Native invocation, Codex and the two added regression scenarios still need behavioral runs.
+
+On macOS with Node.js 24.14.1, the static checker and YAML parser passed, all 79 automated tests passed and the tracked diff had no whitespace errors. The rewritten skill meets the style budget at 8,183 bytes without a baseline exception. The 154 cases were validated as data. Rebuilding the old skill from its Phase 0 patch reproduced its recorded SHA-256.
+
+## Job Search pilot baseline preparation
+
+Expanded the first five Job Search scenarios with dated synthetic source records, requisition identities, coverage status and application evidence where relevant. Reviewed the unchanged workflow against those records and captured the source and case fingerprints in the [pilot walkthrough](../evals/job-search-pilot.md). The reference walkthrough found no missing expected rule in the pre-rewrite prompt. It highlighted offline routing and consistent counts across the brief and full list as priorities for empirical comparison. Independent client runs are pending. No live search or private data was used.
+
+## 0.7.0 Phase 0 candidate
+
+On macOS with Node.js 24.14.1, the repository checker, YAML parser, all 79 automated tests and `git diff --check` passed locally. Installer tests used temporary discovery and configuration directories. They covered required targets, per-client Update ownership, and refusal of missing, unmanaged, changed and newer installations. Static checks verified the generated host examples, shared fragments and release manifest. Existing prompt style issues are recorded in the [style guide](prompt-style.md#checks-and-existing-exceptions).
+
+The 152 behavioral scenarios were checked as data. The two new Help cases and the five-case Job Search pilot still need model runs. Native client discovery, actual command invocation, hook delivery and cross-device sync were outside this verification.
 
 ## SkillDock 0.6.1
 

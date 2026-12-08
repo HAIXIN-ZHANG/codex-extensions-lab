@@ -2,6 +2,28 @@
 
 Public handoff for the SkillDock project. Read this with the latest Git commit, CI result and the referenced verification record. The checkout and CI identify the current revision.
 
+## Active work
+
+- Branch: `upgrade/0.7`. Do not merge to `main` until the owner approves the review.
+- Plan: [one-pass upgrade spec](upgrade-plan.md). Codex implements it on another machine. Claude Code reviews the pushed branch.
+- Next step: Codex starts at WP0 and works through WP9. Record per-package status in the section below before pushing.
+
+## Upgrade progress
+
+| Package | Status |
+| --- | --- |
+| Phase 0 foundation | Done on this branch. See [validation](../validation.md#070-phase-0-candidate). |
+| WP0 Job Search pilot close-out | Not started. Source-guided reruns of SKILL.md `1501ba95…` passed, with one minor counts-line issue. |
+| WP1–WP9 | Not started. |
+
+## 0.7.0 Phase 0 candidate
+
+This candidate adds client-specific examples, explicit installer targets and [prompt style checks](../prompt-style.md). The existing skills stay in this repository. See the [validation record](../validation.md#070-phase-0-candidate).
+
+## Phase 1 Job Search pilot
+
+The old skill and rewritten candidate each completed ten source-guided Claude Code Opus 5.5 subagent runs. A grade-gate follow-up and four targeted revisions followed. The revised body passed ten further reruns. The [pilot record](../../evals/job-search-pilot.md#grade-fix-recheck) has the scores and limits. Native invocation and a Codex run remain pending. The optional [private profile template](../examples/job-search-profile.md) uses the existing filename.
+
 ## Delivered in 0.6.1
 
 Concurrent update hooks wait for the release cache. Interrupted checks can recover abandoned locks. The doctor reports the latest hook command result per client and destination.
@@ -15,4 +37,4 @@ Concurrent update hooks wait for the release cache. Interrupted checks can recov
 
 ## Next verification
 
-Try a new session in each host with a supplied-input help request and a real user-approved private sync. Add results to the validation record with the tested revision. Keep private draft contents, access settings and transcripts in their authorized locations.
+Native invocation of the rewritten Job Search and the cross-host checks for a supplied-input help request and a user-approved private sync remain pending. Add results to the validation record with the tested revision. Keep private draft contents, access settings and transcripts in their authorized locations.

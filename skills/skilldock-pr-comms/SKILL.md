@@ -12,15 +12,25 @@ metadata:
 
 ## Help
 
+<!-- skilldock:host-invocation -->
+
+Show the invocation for the known client and installation. In Codex, use `$<skill-name>`. In Claude Code, use `/<skill-name>` for standalone skills. For plugin installs in Claude Code, use `/skilldock-english:skilldock-english` or `/skilldock-updates:skilldock-update` for the skill supplied by that plugin. Use the command exposed by the client if it differs.
+
+When the client or installation is unknown, label the relevant command forms or provide the request text to send after selecting the skill. Do not infer installation status or inspect local state to answer a help request.
+
+<!-- /skilldock:host-invocation -->
+
+<!-- skilldock:help -->
 When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+<!-- /skilldock:help -->
 
 ```text
-$skilldock-pr-comms Draft a PR summary from these change notes.
+Draft a PR summary from these change notes.
 The login form now preserves the email after a failed attempt.
 I added a regression test for it. The test passed locally.
 ```
 
-Read the optional private `extension-profiles/writing.md` under the selected data root (`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`) for persistent output preferences. Apply the current request first, then repository requirements and the private profile. Preserve unknown facts as unknown.
+Read the optional private `extension-profiles/writing.md` under the selected data root (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->) for persistent output preferences. Apply the current request first, then repository requirements and the private profile. Preserve unknown facts as unknown.
 
 Write concise, paste-ready PR descriptions and Slack review requests that help a reviewer understand the problem, the resulting behavior and the ask. Produce only the requested deliverable; when both are requested, keep them separate.
 

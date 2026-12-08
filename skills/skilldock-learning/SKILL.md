@@ -12,10 +12,20 @@ metadata:
 
 ## Help
 
+<!-- skilldock:host-invocation -->
+
+Show the invocation for the known client and installation. In Codex, use `$<skill-name>`. In Claude Code, use `/<skill-name>` for standalone skills. For plugin installs in Claude Code, use `/skilldock-english:skilldock-english` or `/skilldock-updates:skilldock-update` for the skill supplied by that plugin. Use the command exposed by the client if it differs.
+
+When the client or installation is unknown, label the relevant command forms or provide the request text to send after selecting the skill. Do not infer installation status or inspect local state to answer a help request.
+
+<!-- /skilldock:host-invocation -->
+
+<!-- skilldock:help -->
 When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+<!-- /skilldock:help -->
 
 ```text
-$skilldock-learning Show my study options.
+Show my study options.
 ```
 
 Let the learner choose the action and topic. Use their language. Treat the commands below as ordinary messages, with or without the skill name. Recognize equivalent requests and parameters such as “Recap AWS IAM” or “Find an IAM exercise for 15 minutes”. A direct technical question is a request to explain it.
@@ -36,7 +46,7 @@ Let the learner choose the action and topic. Use their language. Treat the comma
 | `Save notes` / `保存笔记` | Save selected material locally. |
 | `Sync notes` / `同步笔记` | Publish only selected drafts to the verified private hub. |
 
-- For a bare invocation or a request for options, show only a short menu in the user’s language. It needs no intake, private reads, browsing or writes. A specific request skips the menu. Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action. After a read-only recap, offer the same choices. If the topic is unclear, show known topics or an example such as “Continue AWS IAM”. If history is unavailable, report that and show the choices.
+- For a bare invocation or a request for options, show only a short menu in the user’s language. It needs no intake, private reads, browsing or writes. A specific request skips the menu. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection --> After a read-only recap, offer the same choices. If the topic is unclear, show known topics or an example such as “Continue AWS IAM”. If history is unavailable, report that and show the choices.
 
 - Run only the actions the learner selected. Treat a previously mentioned course, exercise or note as context, not a new request. Reuse the current topic and current exercise when the selection is clear. If multiple topics, exercises or pending notes could match, show the available targets and an example specifying one. A sync with no clear scope shows pending choices and waits for a selection.
 - For a direct command, skip the menu and perform the action. If a required input is missing, state what is needed in one line and keep the selected action. Existing repository reminders still apply to scoped reads and saves.
@@ -49,7 +59,7 @@ Lead with the problem the idea solves. Walk through one concrete example in fami
 
 ## Learning repository
 
-For local Git operations, use the installed [Hub verification helper](references/hub-git.md) to capture a known base, detect conflicting changes and verify publication. Use the course or plan paths instead of the example Career paths.
+For local Git operations, use the installed [Hub verification helper](references/hub-git.md) to capture a known base, detect conflicting changes and verify publication. Use the selected course or plan paths.
 
 Check the learning repository when an action needs ongoing study history, recall, saving or syncing. The menu and one-off explanations or drills can start immediately. Respect an explicit local-only choice. Both study skills use `extension-data/learning/` under `SKILLDOCK_HOME`, then `CODEX_HOME`, then `~/.codex`. Its optional private `config.json` holds `repository` (owner/repo) plus optional `repositoryId` (GitHub repository ID as a string) and `localPath` (absolute path). Use the learner's explicit selection first. When unbound, look for a single private `learning-hub` owned by the authenticated learner through an authorized GitHub connection. Ask for the repository link if the target remains unclear. When the learner asks to link a hub, persist its verified name and ID in the local config after checking for an existing binding.
 

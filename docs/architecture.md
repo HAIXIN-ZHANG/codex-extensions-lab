@@ -73,6 +73,8 @@ The host supplies the language model, web access and account permissions. Skills
 - `audio.ts` uses an installed macOS Australian voice, validates nonempty PCM WAV, checks content identity and caches voice/rate variants. It does not download engines or call a paid provider.
 - `learning.ts` exposes commands and readable/portable export. Selected exports load media only for selected lessons. Export validates total JSON byte size and each audio base64 length against shared import limits before creating files. JSON archives include those lessons' histories; Markdown/HTML expose current text. HTML escapes lesson content and embeds generated audio, without executing imported markup.
 - `install-skills.ts` uses a sibling install lock and backs up differing folders outside the discovery tree. Replacement is recoverable per skill, not a transaction across the selected skills. Staged files live outside the discovery directory to avoid transient duplicate skills.
+- The installer CLI requires a client target. The default skill selection is computed per client and omits the standalone Update skill when that client's user-level configuration enables the Updates plugin. Protected updates report the specific reason a copy cannot be replaced.
+- `runtime/fragments/` holds shared prompt wording. The runtime sync script expands inline rules and generates self-contained Hub references. The [prompt style checks](prompt-style.md) report existing gaps and reject regressions outside the recorded allowances.
 
 ## Portability and evolution
 

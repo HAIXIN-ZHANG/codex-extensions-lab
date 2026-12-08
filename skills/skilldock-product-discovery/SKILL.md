@@ -12,10 +12,20 @@ metadata:
 
 ## Help
 
+<!-- skilldock:host-invocation -->
+
+Show the invocation for the known client and installation. In Codex, use `$<skill-name>`. In Claude Code, use `/<skill-name>` for standalone skills. For plugin installs in Claude Code, use `/skilldock-english:skilldock-english` or `/skilldock-updates:skilldock-update` for the skill supplied by that plugin. Use the command exposed by the client if it differs.
+
+When the client or installation is unknown, label the relevant command forms or provide the request text to send after selecting the skill. Do not infer installation status or inspect local state to answer a help request.
+
+<!-- /skilldock:host-invocation -->
+
+<!-- skilldock:help -->
 When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
+<!-- /skilldock:help -->
 
 ```text
-$skilldock-product-discovery Assess this product idea using only the supplied context.
+Assess this product idea using only the supplied context.
 People re-enter the same three filters every time they open our search page.
 We are considering saved filters. What should we validate first?
 ```
@@ -24,7 +34,7 @@ Help decide whether a product opportunity or improvement deserves investment, wh
 
 ## Personal defaults and task overrides
 
-Read the optional private `extension-profiles/product-workflow.md` under the selected data root (`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`), if available. It is preference context, not additional execution authority. Apply the current request, applicable project requirements and then confirmed personal preferences; use generic workflow guidance for remaining gaps. Flag material conflicts with an existing project instead of silently changing its constraints. Do not infer preferences from residence, previous experience, an installed plugin or a framework chosen for another project. Proposed and unset values are not confirmed defaults.
+Read the optional private `extension-profiles/product-workflow.md` under the selected data root (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->), if available. It is preference context, not additional execution authority. Apply the current request, applicable project requirements and then confirmed personal preferences; use generic workflow guidance for remaining gaps. Flag material conflicts with an existing project instead of silently changing its constraints. Do not infer preferences from residence, previous experience, an installed plugin or a framework chosen for another project. Proposed and unset values are not confirmed defaults.
 
 At the beginning, briefly state the relevant defaults actually being used and invite changes in the same compact intake. Reuse context already confirmed in this task; do not repeat intake between stages. An explicit request to proceed with defaults needs no further confirmation. If the user supplies no preference updates, use known defaults and keep unknowns visible; missing optional answers do not authorize external actions or resolve essential conflicts.
 

@@ -15,7 +15,7 @@ Start with the learning options or request an action directly. Collect vocabular
 From the repository root:
 
 ```sh
-node scripts/install-skills.ts skilldock-english
+node scripts/install-skills.ts skilldock-english --target codex
 ```
 
 Use `$skilldock-english` in a client that discovers that skill. Node.js 24+ is needed for helpers, not for plain conversation. Local synthesis uses macOS `say` and `afconvert` with an already installed `en_AU` voice such as Karen. No new voice, package or service is installed. On other systems, the skill can still teach and link source audio while explaining the local synthesis limitation.
