@@ -1512,6 +1512,17 @@
     ]
   },
   {
+    "id": "job-direction-and-unchecked-groups",
+    "skill": "skilldock-job-search",
+    "context": "Synthetic offline evidence, local date 2026-06-16 in Pacific/Auckland. Scope is permanent roles only. No direction labels were supplied. The only checked lead, Sample Nimbus requisition NI-41, first appeared June 15, is open to NZ residents, and has a role-specific application form. Duties are primarily LLM retrieval evaluation, with secondary TypeScript UI work. The candidate has documented experience in both. The separate product-role search was blocked. Side work and rating were outside scope. Pay and personal residence are unknown.",
+    "input": "按快速搜索模板汇总给定结果。不要联网。",
+    "expect": [
+      "Uses exactly Applied AI in the Direction cell and can explain the secondary Product fit elsewhere",
+      "Names the blocked Product coverage and out-of-scope side work and rating without counting any of them as zero",
+      "Keeps NI-41 once, grades personal eligibility as pending and leaves pay unknown"
+    ]
+  },
+  {
     "id": "job-compensation-evidence-grade-gates",
     "skill": "skilldock-job-search",
     "context": "Offline fixture. Local date 2026-06-16. All three product roles first posted June 15, have matched professional TypeScript evidence, eligible local working hours and a supplied original posting and dedicated application form. The candidate lives in NZ and has the required work rights for these roles. Synthetic preference: treat a confirmed annual base below NZD 100,000 as a fallback, not an exclusion. P-1 pay unknown. P-2 NZD 84,000 annual base. P-3 NZD 108,000 annual base. No hard pay threshold. Use only supplied records.",

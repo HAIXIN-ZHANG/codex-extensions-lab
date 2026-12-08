@@ -9,7 +9,7 @@ metadata:
 
 # Job opportunity search
 
-Rank dated opportunities and turn evidence into next actions. Reply in the user's language.
+Rank dated opportunities in the user's language.
 
 ## Always
 
@@ -34,14 +34,14 @@ Rank dated opportunities and turn evidence into next actions. Reply in the user'
 | Mail review | Explicit request for application replies | Read scoped threads. Give dated replies or access gaps. |
 | Career Hub | Explicit review, link, draft or sync | Use [Career Hub](references/career-hub.md). Verify remote bytes before marking synced. Preserve conflicts and drafts. |
 
-Menu choices: search, compare, applications, replies, history and sync. A specific action skips the menu. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection -->
+Menu choices: search, compare, applications, replies, history and sync. Specific requests skip it. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection -->
 
 ### Scan or coverage plan
 
 Read coverage and verification before live research.
 
 1. State scope and cutoff. Ask only for blockers.
-2. Cover each purpose, direction and region. Fill gaps with alternate sources, duties queries and pagination within the window. Show zero only for checked groups.
+2. Cover each purpose, direction and region. Fill gaps with alternate sources, duties queries and pagination within the window.
 3. Check dates, eligibility, routes and available tracker IDs. Grade offline evidence as of its supplied date.
 4. Classify by duties. Retrieval, model evaluation and MCP delivery can qualify as Applied AI. Coding assistants alone do not. Count rating and annotation separately from engineering. Assign one primary group and cross-reference secondary fits.
 5. Grade, then sort once. Build the brief from the numbered list.
@@ -60,17 +60,17 @@ Exclude hard conflicts. C precedes B. A requires all gates. Employer location po
 
 ### Brief and complete list
 
-Sort by grade, fit, value and feasibility, then freshness. Number rows #1–#N in order. Cite those IDs in the brief. Direction is Product, Applied AI or Rating.
+Sort by grade, fit, value, feasibility, then freshness. Number #1–#N and cite those IDs in the brief. The Direction cell contains exactly one of Product, Applied AI or Rating, even if the fixture gives no label. Put secondary fit in the evidence cell.
 
 Give one counts line and up to three actions by ID. For a single result, give its action only in the row. Keep details in rows.
 
 ```text
-Counts: [checked groups only] · [blocked or unchecked groups as gaps] · [rating separately]
+Counts: [checked group counts] · [name blocked, unchecked or out-of-scope groups as gaps, never zero] · [rating separately]
 Decisions: #1 apply · #2 ask about hours
 | # | Purpose | Direction | Role / source | First posted / age | Location / mode | Pay / basis | Evidence / grade | Verdict / action |
 ```
 
-Keep all eligible leads in an authorized private report or the full chat table. State evidence date, coverage and exclusions once.
+Keep all eligible leads in the full chat table or authorized private report. State dates, coverage and exclusions once.
 
 ### Private history
 
@@ -98,7 +98,7 @@ Compare only these excerpts. A is hybrid TypeScript. B is remote Python. I prefe
 
 Read only relevant preferences from the optional private `extension-profiles/job-opportunity-search.md` (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->). Current requests take precedence within the safety rules.
 
-Default to replacement and extra income across Product and Applied AI. Respect custom scope and hard preferences. Rank by soft preferences. Routine scans keep the full list and skip mail and full history.
+Default to replacement and extra income across Product and Applied AI. Respect scope and hard preferences. Rank by soft preferences. Routine scans skip mail and full history.
 
 For decision-critical pay preferences ask for range/minimum, currency and basis. Label missing context.
 
