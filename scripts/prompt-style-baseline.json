@@ -12,45 +12,6 @@
     "longestParagraph": 400,
     "historyPhrases": []
   },
-  "skilldock-product-discovery": {
-    "missingSections": [
-      "Always",
-      "Modes",
-      "Settings",
-      "References"
-    ],
-    "bytes": 9272,
-    "descriptionChars": 300,
-    "longParagraphs": 5,
-    "longestParagraph": 673,
-    "historyPhrases": []
-  },
-  "skilldock-ux-brief": {
-    "missingSections": [
-      "Always",
-      "Modes",
-      "Settings",
-      "References"
-    ],
-    "bytes": 8192,
-    "descriptionChars": 300,
-    "longParagraphs": 6,
-    "longestParagraph": 625,
-    "historyPhrases": []
-  },
-  "skilldock-tech-design": {
-    "missingSections": [
-      "Always",
-      "Modes",
-      "Settings",
-      "References"
-    ],
-    "bytes": 8192,
-    "descriptionChars": 300,
-    "longParagraphs": 5,
-    "longestParagraph": 681,
-    "historyPhrases": []
-  },
   "skilldock-update": {
     "missingSections": [
       "Always",

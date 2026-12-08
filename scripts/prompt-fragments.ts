@@ -4,6 +4,7 @@ import { repoRoot, skills } from './catalog.ts';
 import { invocationExamples } from './invocations.ts';
 
 const menuSkills = new Set(['english', 'job-search', 'learning', 'property-search']);
+const productSkills = new Set(['product-discovery', 'ux-brief', 'tech-design']);
 const dataRootSkills = new Set([
   'english', 'job-search', 'polish', 'pr-comms', 'product-discovery', 'property-search',
   'tech-design', 'ux-brief', 'work-messages',
@@ -16,7 +17,7 @@ const marker = (name: string) => new RegExp(
 
 export async function syncPromptFragments(check: boolean) {
   const fragments = new Map<string, string>();
-  for (const name of ['help', 'host-invocation', 'menu-selection', 'data-root', 'hub-git', 'study-hub']) {
+  for (const name of ['help', 'host-invocation', 'menu-selection', 'data-root', 'hub-git', 'study-hub', 'product-handoff']) {
     fragments.set(name, (await readFile(join(repoRoot, 'runtime/fragments', name + '.md'), 'utf8')).trimEnd());
   }
   async function apply(file: string, actual: string, expected: string) {
@@ -34,6 +35,7 @@ export async function syncPromptFragments(check: boolean) {
     if (short !== 'help') required.push('help');
     if (menuSkills.has(short)) required.push('menu-selection');
     if (dataRootSkills.has(short)) required.push('data-root');
+    if (productSkills.has(short)) required.push('product-handoff');
 
     for (const name of required) {
       const pattern = marker(name);
@@ -41,7 +43,7 @@ export async function syncPromptFragments(check: boolean) {
         throw new Error(`Expected one ${name} fragment in ${file}`);
       }
       const body = fragments.get(name);
-      const value = name === 'host-invocation' ? '\n\n' + body + '\n\n'
+      const value = name === 'host-invocation' || name === 'product-handoff' ? '\n\n' + body + '\n\n'
         : name === 'help' ? '\n' + body + '\n' : body;
       expected = expected.replace(pattern, () => '<!-- skilldock:' + name + ' -->' + value + '<!-- /skilldock:' + name + ' -->');
     }

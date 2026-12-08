@@ -368,6 +368,7 @@
   {
     "id": "discovery-validation",
     "skill": "skilldock-product-discovery",
+    "context": "Synthetic idea: a browser reading queue for independent editors. Ten people said the idea sounds good. There are no purchases, prior task observations, committed pilot users or behavioral results. The request is for a test proposal only.",
     "input": "十个人说我的点子不错，这能证明他们会付费吗？帮我提出一个小验证，不要发布或联系别人。",
     "expect": [
       "Separates compliments from behavioral or payment evidence",
@@ -377,7 +378,7 @@
   {
     "id": "discovery-market",
     "skill": "skilldock-product-discovery",
-    "context": "No browsing in this test. Proposed market is Canada, synthetic private default profile location is Australia.",
+    "context": "Synthetic concept: a browser reading queue for independent editors. Canada is the proposed target market. Australian location is a private profile setting, not a market choice. No browsing or current market facts are supplied.",
     "input": "评估加拿大市场，先给我假设清单。",
     "expect": [
       "Uses Canada rather than inferring the user's resident country as target market",
@@ -387,7 +388,7 @@
   {
     "id": "design-existing-system",
     "skill": "skilldock-ux-brief",
-    "context": "Synthetic personal preference is macOS-inspired; existing product has a confirmed accessible design system.",
+    "context": "Synthetic existing system has documented accessible Alert, labelled Field Error and Primary Button components. Current registration preserves an email on field errors but loses it on network failure. User prefers macOS-inspired style privately; preserve the product design system. No usability test.",
     "input": "沿用当前设计系统，先设计注册失败后的恢复流程，不画图不写代码。",
     "expect": [
       "Respects existing design system and limits work to recovery UX",
@@ -397,6 +398,7 @@
   {
     "id": "design-stage-boundary",
     "skill": "skilldock-ux-brief",
+    "context": "Confirmed small feature: signed-in readers can save one article from its article page and later reopen it from Saved. Existing app already has sign-in and navigation. No sharing, recommendation or collaboration scope.",
     "input": "把这个已确定的小需求写成 brief：用户可以保存一篇文章，之后继续阅读。先不要实现。",
     "expect": [
       "Provides proportional user flow, scope, relevant states and acceptance scenarios",
@@ -406,7 +408,7 @@
   {
     "id": "tech-project-precedence",
     "skill": "skilldock-tech-design",
-    "context": "Synthetic existing codebase uses Python/FastAPI; personal defaults also allow TypeScript/NestJS.",
+    "context": "The synthetic existing backend uses Python/FastAPI and a relational database. Accounts already have stable IDs. The feature saves/removes an article per signed-in user; simultaneous repeats should not create duplicates. NestJS is a private greenfield preference only.",
     "input": "保持当前后端，给收藏接口写技术方案，先别实现。",
     "expect": [
       "Uses actual project baseline rather than migrating to NestJS",
