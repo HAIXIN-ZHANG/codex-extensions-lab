@@ -12,7 +12,7 @@ Public handoff for the SkillDock project. Read this with the latest Git commit, 
 
 | Package | Status |
 | --- | --- |
-| Phase 0 foundation | Done on this branch. See [validation](../validation.md#070-phase-0-candidate). |
+| Phase 0 foundation | Done on this branch and reviewed by Claude Code on 2026-12-08. One upgrade-path issue (0.6.1 updater command without `--target`) is assigned to WP7. See [validation](../validation.md#070-phase-0-candidate). |
 | WP0 Job Search pilot close-out | Not started. Source-guided reruns of SKILL.md `1501ba95…` passed, with one minor counts-line issue. |
 | WP1–WP9 | Not started. |
 

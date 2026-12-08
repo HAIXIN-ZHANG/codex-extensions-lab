@@ -35,7 +35,7 @@ Run these checks after affected changes:
 ```sh
 node scripts/check.ts
 ruby scripts/check-yaml.rb
-node --test tests/*.test.ts
+node --test tests/*.test.ts perth-property-intelligence/tests/*.test.ts
 git diff --check
 ```
 

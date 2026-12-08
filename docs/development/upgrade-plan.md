@@ -46,7 +46,7 @@ Do them in this order. Each one ends with the repository checks passing and its 
 ### WP2 · Learning
 
 - Target 7 KiB. Share the Hub fragment with English. Keep the existing modes table and add output templates.
-- Fix `references/hub-git.md` so it uses generic example paths, not Career paths. It comes from `runtime/fragments/hub-git.md`, so fix the fragment and re-run sync.
+- `references/hub-git.md` already uses generic paths from `runtime/fragments/hub-git.md`. Leave it unchanged.
 
 ### WP3 · Agent Handoff
 
@@ -73,6 +73,10 @@ Do them in this order. Each one ends with the repository checks passing and its 
 
 - Help: generate the catalogue and examples from `scripts/catalog.ts` per host (`$name` for Codex, `/name` or `/plugin:name` for Claude Code). The check fails if Help drifts from the catalogue.
 - Update (target 8 KiB): notices mention only installed skills. The doctor separates information from items that need attention and says when it ran offline.
+- Upgrade path from 0.6.x (found in the Phase 0 review):
+  - The installed 0.6.1 Update skill tells the agent to run `install-skills.ts <names> --dest <dir> --update --managed-only` without `--target`. Phase 0 made `--target` mandatory, so that command now fails.
+  - Keep `--target` mandatory for plain installs. When `--managed-only` is given with `--dest` and no `--target`, infer the host only when the canonical destination equals the resolved Codex or Claude discovery directory. Receipts do not record a host. Otherwise refuse and print the exact retry command with `--target`.
+  - Add a test that replays the 0.6.1 command against a 0.6.1-style receipt directory.
 
 ### WP8 · Engineering
 
