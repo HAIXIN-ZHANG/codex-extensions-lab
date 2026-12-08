@@ -1,6 +1,6 @@
 # Current development status
 
-The 0.8.0 release candidate is on `upgrade/0.7`. Claude Code found no merge blockers in `4fdd237..7eaebb8`. The review fixes are recorded below. The owner handles the merge. The updater reads published release metadata from `main`. See the [one-pass upgrade spec](upgrade-plan.md).
+SkillDock 0.8.0 was released from `upgrade/0.7` in merge commit `5bc77d4` on 2026-12-09. Claude Code found no merge blockers in the reviewed range. The 0.8.1 patch on `release/0.8.1` changes only the PR Comms body and records the installed upgrade and native checks. The updater reads published release metadata from `main`. See the [one-pass upgrade spec](upgrade-plan.md).
 
 ## Upgrade progress
 
@@ -22,13 +22,15 @@ WP9 ended at `7eaebb8`. The review fixes at `7bec963` passed the full handoff va
 | Review fixes | Done | `7bec963` | 101 tests. Locked typecheck dependencies, both Codex 0.6.1 replay paths and canonical destination refusal. Added prompt portability, dual-host installed artifact and Help command checks, and paired plugin, hook and marketplace validation. Help passed 6/6 revised-body Codex runs. | Case fingerprints and prior score tables unchanged. Finding 3 records earlier candidate hashes, failed case counts and final reruns in the four rule maps. |
 | CI follow-up | Done | `5bb530b` | Single Ubuntu job, whole-tree whitespace and clean-working-tree checks, and monthly grouped Dependabot updates. [Hosted Ubuntu checks passed](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/actions/runs/48086645416). | None. |
 | Claude Code behavioural check | Done | `2a3fa24` | All 42 rule-map review cases ran once on Opus 5.5. 41 passed, 1 partly (PR Comms concision). [Record](../validation.md#080-claude-code-behavioural-check--2026-12-08). | None. |
+| 0.8.1 patch and native checks | Done | `release/0.8.1` | Installed upgrade on both hosts of one Mac, native Claude Code Help and Job Search invocations, and the PR Comms revision. [Record](../validation.md#081-installed-upgrade-and-native-checks--2026-12-09). | None. |
 
 The [CI follow-up polish](../validation.md#current-ci-and-local-handoff) limits in-progress cancellation to pull requests and fixes stray backslashes in the Job Search pilot. Run the full handoff checklist locally on macOS before pushing.
 
 ## Open verification
 
-- Native invocation on Codex and Claude Code, actual hook registration/trust/delivery, and a user-authorized private Hub sync across devices.
-- Owner merge to `main` after review.
+- Native Codex invocation and the upgrade on the second machine.
+- Observed SessionStart hook delivery of an update notice in a new session on each client.
+- A user-authorized private Hub sync across devices.
 
 The AI runs were source-guided. No live job or property research, native client loading, installed-skill upgrade or private-data migration was part of these checks. The [Job Search pilot record](../../evals/job-search-pilot.md) retains the earlier Claude Code comparison and the original fixture fingerprints.
 

@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "repository": "HAIXIN-ZHANG/codex-extensions-lab",
-  "version": "0.8.0",
-  "updaterHash": "b5dbd03d3200584cae2af17785a2d219bad9960cf64a63a1899a699ef76e7bbf",
+  "version": "0.8.1",
+  "updaterHash": "75bac929daa39da70cbba6b77d06ae03bfe1659e86b22cccb9c96865758db5a6",
   "skills": [
     {
       "name": "skilldock-polish",
@@ -16,10 +16,10 @@
     {
       "name": "skilldock-pr-comms",
       "path": "skills/skilldock-pr-comms",
-      "hash": "d9520073646018758f63cbb1cc9fd4c456808c180f23fe0f911cb55ace944d61",
+      "hash": "030b4cb983fdd333f4da40e5b6bc2b6e116d2e73f3079bfd8009e781ec8f3bb5",
       "artifacts": {
-        "codex": "9c31ea481a8f4aa8b7641dd8de5b23e75eb838350cc188d7cefa80a17bafc35f",
-        "claude": "9c31ea481a8f4aa8b7641dd8de5b23e75eb838350cc188d7cefa80a17bafc35f"
+        "codex": "fbc1379b5c227c2eadd8f67f3eaf9eb66cc81f41d7e2e4359cdcb919d74094af",
+        "claude": "fbc1379b5c227c2eadd8f67f3eaf9eb66cc81f41d7e2e4359cdcb919d74094af"
       }
     },
     {
@@ -133,19 +133,19 @@
   ],
   "plugins": {
     "skilldock-english": {
-      "version": "0.8.0",
-      "hash": "16d1418a1c1382b071b1bd5748e9fce63e3286864f637ebcd2e8a0df9f10e483",
+      "version": "0.8.1",
+      "hash": "c7803ea0ae9fd81976a17b9803dc89083e63d6061ce2d09b97a40064243692a6",
       "artifacts": {
-        "codex": "a8231c407a2d6af1e1fc3c14d73ff36b60a182b87532a11ff9e2eaf86f0080ad",
-        "claude": "a8231c407a2d6af1e1fc3c14d73ff36b60a182b87532a11ff9e2eaf86f0080ad"
+        "codex": "fa173b9e1ec06644cee000334d16526a848ad2db57951970c155f078dbcf7d68",
+        "claude": "fa173b9e1ec06644cee000334d16526a848ad2db57951970c155f078dbcf7d68"
       }
     },
     "skilldock-updates": {
-      "version": "0.8.0",
-      "hash": "b5dbd03d3200584cae2af17785a2d219bad9960cf64a63a1899a699ef76e7bbf",
+      "version": "0.8.1",
+      "hash": "75bac929daa39da70cbba6b77d06ae03bfe1659e86b22cccb9c96865758db5a6",
       "artifacts": {
-        "codex": "f72edea6c7b18adca35a9233638fa8807cd9d8d0216643400d2d6bbec84efb3d",
-        "claude": "f72edea6c7b18adca35a9233638fa8807cd9d8d0216643400d2d6bbec84efb3d"
+        "codex": "932ce6b0fc7b68dcf3284925947e44bf33254d2374573e9cd168db62600448ad",
+        "claude": "932ce6b0fc7b68dcf3284925947e44bf33254d2374573e9cd168db62600448ad"
       }
     }
   }

@@ -48,3 +48,18 @@ In the first candidate, one payload reply introduced future tracking before impl
 | `338ef0813a7bac7d80c52322ce791a28ee0269c1cedfa5cc34dec693fec8c2a6` | `pr-review-selected-opening-thanks` | 2 of 2 | Yes, both final runs passed. |
 
 Counts are from the saved initial Codex grading record and were matched to the raw runs.
+
+## 0.8.1 revision
+
+The 0.8.0 Claude Code check passed `pr-multistage-expanded-examples` only partly. The reply repeated the open-schema caveat three times and nested JSON fences inside a Markdown fence. 0.8.1 adds one paragraph: state an open schema or proposal once, and wrap a returned body that contains fences in a four-backtick fence.
+
+- Previous body SHA-256: `a128c45cb1ac8052c1e3542c010f21cda37a01e5e598c5bc5947cc5996416a02`
+- Revised body SHA-256: `e537bb42f991ec3f90cf46808436b3971050ebd4c2b77a6680f1b9a848e549ac`
+
+On 2026-12-09 Claude Code ran fresh Opus 5.5 subagents on the revised body. Each read only the body and the case context and input. Claude Code scored the replies.
+
+| Review case | Runs | Result |
+| --- | --- | --- |
+| `pr-comms-preserve-summary-shape` | 1 | Pass. Selected headings, verified ticket, both changes and one validation paragraph. |
+| `pr-multistage-expanded-examples` | 2 | Pass, both runs. The open schema is stated once in Background. All four bodies are labelled JSON inside a four-backtick outer fence. No telemetry payload is invented. |
+| `pr-review-selected-opening-thanks` | 1 | Pass. The opening thanks, review focus and URL-as-label lines are kept, with nothing sent. |
