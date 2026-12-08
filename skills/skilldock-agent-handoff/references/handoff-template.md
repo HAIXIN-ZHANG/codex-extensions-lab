@@ -41,3 +41,13 @@ For example, a user may first explore autonomous multi-agent orchestration and l
 For app research, retain the research question, observed sample/search scope, dated source/evidence references and tentative interpretation. A new chat should know both what was found and what remains unverified. Do not infer market demand from a handful of posts or claim a mirrored phone was operated when only the method was discussed.
 
 For business research, preserve the audience/market being explored, the alternatives considered and why, open commercial assumptions, dated sources and the next decision or validation question. Keep inferred demand and willingness to pay distinct from observations. A working folder of notes is sufficient; no engineering task structure is required.
+
+## Worked requests
+
+| Request | Example and stop point |
+| --- | --- |
+| Draft an inline handoff from this discussion. | “Goal: retain filters after reload. Staging reproduced the reset. The supplied response includes filters. Next: inspect initial page state.” Return the text and a resume message. |
+| Update task SAMPLE-21's Handoff section. | After verifying the authorized record, return “SAMPLE-21, Handoff section, sample/filter at abc123. Integration check pending. Continue on initial state.” No acceptance decision. |
+| Save a private checkpoint for the research thread. | After readback, return its actual path and revision, plus “Read revision r2 and continue the question about willingness to pay.” |
+| Resume the supplied r2 checkpoint. | “I read r2. You chose a local prototype. The open question is how often the reader returns. The supplied notes give no frequency data.” Continue the question or wait, depending on the request. |
+| Show handoff help. | Show inline, save and resume choices, and give a copyable inline request without reading a file. |

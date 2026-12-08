@@ -43,10 +43,10 @@
     {
       "name": "skilldock-agent-handoff",
       "path": "skills/skilldock-agent-handoff",
-      "hash": "031f78919ee9bb5af242b3c42b4762fe9837c0f86213983b4fe74251896d6247",
+      "hash": "26726d8371b49eafc68f59633a7eeadec2559746a63ce94125add6857f720d63",
       "artifacts": {
-        "codex": "be2a5ad3caf76c873a0dacd41360007c17d49d1a62df9abdc757d60f01e92580",
-        "claude": "be2a5ad3caf76c873a0dacd41360007c17d49d1a62df9abdc757d60f01e92580"
+        "codex": "1f2c64c1064756ba24d3450d6809e22eeb6d7d507f63939bcae2e030d06257d5",
+        "claude": "1f2c64c1064756ba24d3450d6809e22eeb6d7d507f63939bcae2e030d06257d5"
       }
     },
     {

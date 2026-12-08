@@ -51,19 +51,6 @@
     "longestParagraph": 426,
     "historyPhrases": []
   },
-  "skilldock-agent-handoff": {
-    "missingSections": [
-      "Always",
-      "Modes",
-      "Settings",
-      "References"
-    ],
-    "bytes": 14766,
-    "descriptionChars": 323,
-    "longParagraphs": 5,
-    "longestParagraph": 626,
-    "historyPhrases": []
-  },
   "skilldock-help": {
     "missingSections": [
       "Always",

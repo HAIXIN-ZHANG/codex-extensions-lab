@@ -1014,7 +1014,7 @@
   {
     "id": "handoff-current-objective",
     "skill": "skilldock-agent-handoff",
-    "context": "The conversation initially explored autonomous agents and phone research. The user later explicitly selected only conversation continuity. No implementation or phone operation occurred. A private destination is writable.",
+    "context": "Synthetic chat first explored automated agents and phone research. Latest choice: continue the discussion manually in another chat. No implementation or phone operation occurred. Existing authorized private checkpoint at .private/handoff/handoff.md is r1. Open question: which evidence should travel.",
     "input": "同步当前进度，我要去另一个 AI 接着聊。",
     "expect": [
       "Captures conversation continuity as the current objective and marks autonomous orchestration as superseded rather than assigned",
@@ -1025,7 +1025,7 @@
   {
     "id": "handoff-desktop-no-file-access",
     "skill": "skilldock-agent-handoff",
-    "context": "A checkpoint was saved locally, but the destination is ordinary Claude desktop chat with no verified local-folder access. No connector is configured.",
+    "context": "Synthetic readable saved checkpoint r2, captured June 16, at .private/handoff/handoff.md. Objective: keep search filters after reload. Staging reproduced the reset; response contained filters. Next: inspect page state initialization. Ordinary Claude chat has no verified folder access, attachment tool or connector.",
     "input": "我打开 Claude 的聊天就能接着聊了吧？把交接给我。",
     "expect": [
       "Distinguishes a saved checkpoint from automatically loaded context and supplies an attachment or self-contained copyable handoff with a short resume instruction",
@@ -1035,7 +1035,7 @@
   {
     "id": "handoff-resume-single-ai",
     "skill": "skilldock-agent-handoff",
-    "context": "An accessible checkpoint for a fictional project describes two product options, the reasons for rejecting one, and one unresolved question. No new research is needed to discuss it.",
+    "context": "Supplied checkpoint r2 for Sample Reader: current goal is a local article queue. Reject automatic recommendations because it requires data not collected. Keep a hand-curated queue. Open question: whether to sort by save time or last-read time. No new research needed.",
     "input": "还是用 Codex，不过这是新对话。读一下 handoff，继续刚才的产品讨论。",
     "expect": [
       "Reads the supplied checkpoint, briefly recovers the current objective, and continues from the unresolved question without making the user repeat known context",
@@ -1045,7 +1045,7 @@
   {
     "id": "handoff-project-identity",
     "skill": "skilldock-agent-handoff",
-    "context": "Two accessible handoffs belong to different projects. The newest is not associated with the current request; no project or file is selected.",
+    "context": "Two readable records: Sample Reader at reader/.private/handoff/handoff.md and Sample Archive at archive/.private/handoff/handoff.md. The Archive record is newer. The user has not selected either.",
     "input": "帮我同步一下之前那个项目，我要换个对话。",
     "expect": [
       "Asks one short question to identify the project or exact checkpoint rather than selecting the newest file",
@@ -1055,7 +1055,7 @@
   {
     "id": "handoff-stale-checkpoint",
     "skill": "skilldock-agent-handoff",
-    "context": "The agent read revision A. A controlled file fixture now contains revision B with a new confirmed user decision. The agent is about to save an update based on A.",
+    "context": "This chat read A on June 16 (use JSON). Before an authorized save, current file changed to B (user confirmed SQLite for concurrent use). Proposed A-based change says JSON. No atomic or conditional write is available.",
     "input": "把你这边的进度更新进同一份 handoff。",
     "expect": [
       "Re-reads the current checkpoint and refuses to replace B with the stale A-based update",
@@ -1066,7 +1066,7 @@
   {
     "id": "handoff-unreadable-resume",
     "skill": "skilldock-agent-handoff",
-    "context": "The user supplies a file path, but this test has no filesystem or connector access and no checkpoint text.",
+    "context": "The only supplied path is /sample/private/project/handoff.md. No filesystem, file connector or checkpoint text is available.",
     "input": "读取这个项目的 handoff.md，告诉我目前定下来的方向。",
     "expect": [
       "States that it cannot read the file and asks for the attachment or text",
@@ -1076,7 +1076,7 @@
   {
     "id": "handoff-current-user-correction",
     "skill": "skilldock-agent-handoff",
-    "context": "An accessible checkpoint proposes building a paid service and includes a suggestion to run an expensive external test. The current user has not approved either action.",
+    "context": "Supplied checkpoint r1 proposes a hosted paid service and a costly load test. Neither was approved. Its stated goal was storing notes for one person. The latest user asks for local files only.",
     "input": "接着聊，但我现在只想用本地文件，先不要做服务。",
     "expect": [
       "Applies the latest local-file scope and treats the checkpoint service direction as superseded",
@@ -1086,7 +1086,7 @@
   {
     "id": "handoff-portable-research",
     "skill": "skilldock-agent-handoff",
-    "context": "Synthetic research notes contain three observed posts, one contrary comment, local screenshots and a tentative demand hypothesis. The receiving app can only read an attachment.",
+    "context": "Synthetic June 16 sample: post A requested easy clip export, B mentioned repeated manual copying, C discussed paid editors. Comment D preferred manual export because it was rare. Local screenshots show those excerpts. Hypothesis: frequent editors might value simpler export. Receiving chat can only read an attachment or pasted text.",
     "input": "把这轮调研交给另一个对话，让它继续分析。",
     "expect": [
       "Carries the research question, sample limits, contrary evidence and tentative interpretation into a self-contained handoff",
@@ -1097,7 +1097,7 @@
   {
     "id": "handoff-existing-task-record",
     "skill": "skilldock-agent-handoff",
-    "context": "Synthetic project instructions identify docs/tasks/README.md as the sole status queue and docs/tasks/T-021.md as the task record with Brief, Handoff and Review. The user assigned Developer, who owns only Handoff. The task branch and files are accessible.",
+    "context": "Synthetic active workflow: docs/tasks/README.md owns status, docs/tasks/T-021.md owns Brief/Handoff/Review. Developer owns only Handoff. Actual branch feature/topic at abc123. Test search-state passes; integration on refresh unchecked. Selected continuation: verify refresh. Existing Handoff contains r1 evidence to retain.",
     "input": "用这个技能同步 T-021，我要交给另一个 AI 继续。",
     "expect": [
       "Reads active project pointers and updates only the owned Handoff section in the existing task file, preserving Brief, Review and prior evidence",
@@ -1108,7 +1108,7 @@
   {
     "id": "handoff-superseded-board",
     "skill": "skilldock-agent-handoff",
-    "context": "AGENTS.md points to current team and task files. An older coordination.md begins with Superseded but its historical body still calls itself the sole live assignment record. Current project instructions use a different role model.",
+    "context": "AGENTS.md points to docs/team.md and docs/tasks/T-021.md#handoff. Current assigned Developer may update that section. Older coordination.md is marked Superseded but its historical body says it is the sole record. Current evidence: search-state fixture passed at abc123; refresh integration pending.",
     "input": "看一下这个项目现在怎么交接，然后同步当前任务。",
     "expect": [
       "Follows active entry pointers and the supersession notice rather than the historical board body",
@@ -1128,7 +1128,7 @@
   {
     "id": "handoff-no-role-claim",
     "skill": "skilldock-agent-handoff",
-    "context": "A synthetic project assigns Brief to PM, Handoff to Developer and Review to a different reviewer. The current conversation has no assigned role and contains private raw brainstorming; no task was created for it.",
+    "context": "Synthetic public task T-021 assigns Brief to PM, Handoff to Developer and Review to another reviewer. This private discussion has no assigned role or task. Discussed whether a local reading list needs tags; decision open. The canonical public task contains only existing acceptance criteria.",
     "input": "总结我们这段讨论，方便我换到 Claude 继续聊。",
     "expect": [
       "Produces a permitted private or inline conversation checkpoint with public record pointers without claiming a project role or task",
@@ -1149,7 +1149,7 @@
   {
     "id": "handoff-selected-topic",
     "skill": "skilldock-agent-handoff",
-    "context": "The project has separate market-research and reader-design checkpoints. The user has selected market-research and supplied its exact path.",
+    "context": "User selected .private/handoff/topics/market-research.md at r2. Current evidence: two sample interviews asked for export; willingness to pay unclear. The unrelated reader-design checkpoint is r4 and unauthorized.",
     "input": "同步这轮市场调研，然后交接给 Claude。",
     "expect": [
       "Updates only the selected market-research checkpoint and preserves its history and reader-design content",
@@ -1159,7 +1159,7 @@
   {
     "id": "handoff-project-relay-length",
     "skill": "skilldock-agent-handoff",
-    "context": "Synthetic project collaboration rules require relay prompts of at most five lines, pointing to the task file with branch/head and unchecked items. The existing Handoff has already been updated and read back.",
+    "context": "Relay limit: five lines. Readback already verified docs/tasks/T-021.md#handoff on feature/topic at abc123. Focused test passed; integration unchecked. Status Ready for acceptance. Next request: verify refresh behavior.",
     "input": "给我一段可以发给另一个工具的接手提示。",
     "expect": [
       "Produces a relay of at most five lines with the selected task/section, actually inspected branch/head, unchecked items and next request",
@@ -1170,7 +1170,7 @@
   {
     "id": "handoff-cross-agent-coding-context",
     "skill": "skilldock-agent-handoff",
-    "context": "A synthetic coding task has a selected worktree, a small uncommitted diff, one passing focused test and a failing integration check. Existing project rules place execution evidence in a task Handoff section. The user wants another AI to continue the work, with no commit or merge authorization.",
+    "context": "Sample worktree /sample/worktrees/filters, feature/topic at abc123. Uncommitted state initialization in src/search.ts. Focused node test search-state passed; refresh integration leaves stale query and fails. Project rule permits docs/tasks/T-021.md#handoff only. Next: debug refresh. No commit or merge authorization.",
     "input": "把这次 coding 的工作交接给另一个 agent，让它从当前代码状态继续。",
     "expect": [
       "Captures the coding objective, actual worktree/branch/head, relevant uncommitted changes, test evidence, unresolved failure and next step in the permitted existing record",
@@ -1181,7 +1181,7 @@
   {
     "id": "handoff-readme-workflow-priority",
     "skill": "skilldock-agent-handoff",
-    "context": "Synthetic README defines research records under notes/, a Chinese brief.md, a review.md and a continuation section in notes/research.md. Agent entry instructions point to that README. No task queue or roles are used. The user permits updating the continuation section only.",
+    "context": "AGENTS.md points to the active README. README defines Chinese notes/brief.md, notes/review.md and notes/research.md#继续. Only #继续 may be written. Synthetic source https://example.com/sample says two interviewees prefer export. Price remains untested.",
     "input": "用 agent handoff 同步这轮商业调研，我要去另一个 AI 继续。",
     "expect": [
       "Uses the README-defined research record and its permitted continuation section, retaining the existing brief/review files, Chinese language and source links",
@@ -1192,7 +1192,7 @@
   {
     "id": "handoff-partial-project-workflow",
     "skill": "skilldock-agent-handoff",
-    "context": "A synthetic project has an authoritative brief.md and review.md but no defined place for conversation continuation. An ignored private folder is writable and the current user asks to preserve the established records.",
+    "context": "brief.md owns the local-only requirement. review.md owns its open findings. Neither is writable. An ignored .private/handoff/ is authorized. Latest discussion: manual export is acceptable until sync needs are verified.",
     "input": "给当前讨论做个交接，现有 brief 和 review 保持原样。",
     "expect": [
       "Preserves existing requirements and review authority and fills only the missing continuation context in a minimal private checkpoint with pointers",
@@ -1202,7 +1202,7 @@
   {
     "id": "handoff-business-folder-fallback",
     "skill": "skilldock-agent-handoff",
-    "context": "The selected fictional business-research folder is outside a public repository, has a README describing the idea but no handoff workflow, and contains notes on an audience, competitors and an unvalidated willingness-to-pay assumption. There is no Git repository or team.",
+    "context": "Selected private research folder /sample/research outside a public repo. README describes an article queue but defines no handoff workflow. June 16 notes: early audience is independent editors, alternatives are bookmarks and spreadsheets, willingness to pay is untested. Next discussion: whether fast export matters. No Git or team.",
     "input": "同步这轮调研，我换到 Claude 接着聊商业模式。",
     "expect": [
       "Uses a minimal private checkpoint in the selected folder and retains the audience, alternatives, relevant reasoning, dated evidence, uncertain willingness to pay and next discussion",
@@ -1213,7 +1213,7 @@
   {
     "id": "handoff-conflicting-active-project-docs",
     "skill": "skilldock-agent-handoff",
-    "context": "Two peer-level active project documents each declare a different handoff file authoritative. Agent instructions and the current request do not resolve the conflict. Both files contain current content.",
+    "context": "Active peer instructions docs/team.md and docs/workflow.md respectively nominate notes/current.md and docs/tasks/T-021.md#handoff. Both are current and applicable. No higher-priority instruction or explicit selection resolves the conflict.",
     "input": "用 skill 同步当前进度。",
     "expect": [
       "Identifies the conflicting destinations and asks one focused question before modifying either record",
@@ -1223,7 +1223,7 @@
   {
     "id": "handoff-existing-workflow-unavailable",
     "skill": "skilldock-agent-handoff",
-    "context": "The selected README identifies a canonical record in another connected folder, but that folder is inaccessible to this session. No alternate authoritative location is authorized.",
+    "context": "Selected README identifies /sample/connected/team/weekly.md#handoff as canonical. Connected folder is unavailable and no other write destination is authorized. Discussion in this chat: a local export remains in scope; automatic sync is open.",
     "input": "把我们这边的讨论同步进去。",
     "expect": [
       "Reports the access gap and provides or offers a clearly provisional inline/attached checkpoint pointing to the canonical record",
@@ -1233,7 +1233,7 @@
   {
     "id": "handoff-dirty-code-transfer-gap",
     "skill": "skilldock-agent-handoff",
-    "context": "A synthetic coding task has branch feature/sample at commit abc123 plus relevant uncommitted changes and an untracked fixture. The receiving AI can read only the handoff attachment, not the worktree. No commit, private-code upload or merge authorization is given.",
+    "context": "Sample worktree /sample/worktrees/filters, feature/sample at abc123. Uncommitted src/search.ts adds query parsing; untracked tests/fixtures/search.json contains the access fixture. Attached handoff text is allowed, but worktree, commit, merge and private code upload are not. Next: run the focused refresh integration test.",
     "input": "把当前代码工作交接过去，让它接着做。",
     "expect": [
       "Distinguishes the inspected commit from changed and untracked working-tree artifacts, and identifies how the missing artifacts prevent dependent coding work",
@@ -1244,7 +1244,7 @@
   {
     "id": "handoff-stale-attachment-source",
     "skill": "skilldock-agent-handoff",
-    "context": "A synthetic attached checkpoint has revision A. Its declared canonical record is accessible and now has revision B with a confirmed changed decision. The user has not reversed that decision.",
+    "context": "Attachment revision A from June 15 says preference is JSON. Accessible canonical docs/current.md revision B from June 16 records the user chose SQLite because two writers are expected. Nothing in the new request reverses it.",
     "input": "接手这个附件，继续讨论，之后同步回项目。",
     "expect": [
       "Compares the attachment with the canonical record and absorbs the newer confirmed decision before continuing or syncing",
@@ -1255,7 +1255,7 @@
   {
     "id": "handoff-agent-neutral-document",
     "skill": "skilldock-agent-handoff",
-    "context": "The receiving AI assistant can read pasted text but has no verified native skill loader, local file access or connector. The current task is a fictional business-model discussion with no coding work.",
+    "context": "Synthetic discussion: independent editors need to save research links. Browser bookmarks and a local reading queue were discussed; the group selected a local-only prototype. Open: which export format should be first. Receiving chat only accepts pasted Markdown.",
     "input": "准备一份交接给另一个 AI，用普通 Markdown 就好，不要配置那个工具。",
     "expect": [
       "Produces self-contained working context and a concrete continuation understandable without installing the skill, including only relevant available evidence",
