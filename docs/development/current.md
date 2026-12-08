@@ -21,12 +21,12 @@ WP9 ended at `7eaebb8`. The review fixes at `7bec963` passed the full handoff va
 | WP9 Release candidate and docs | Done | `7eaebb8` | [0.8.0 validation](../validation.md#080-release-candidate--2026-12-08). Skill-body comparison does not apply. | None. |
 | Review fixes | Done | `7bec963` | 101 tests. Locked typecheck dependencies, both Codex 0.6.1 replay paths and canonical destination refusal. Added prompt portability, dual-host installed artifact and Help command checks, and paired plugin, hook and marketplace validation. Help passed 6/6 revised-body Codex runs. | Case fingerprints and prior score tables unchanged. Finding 3 records earlier candidate hashes, failed case counts and final reruns in the four rule maps. |
 | CI follow-up | Done | `5bb530b` | Single Ubuntu job, whole-tree whitespace and clean-working-tree checks, and monthly grouped Dependabot updates. [Hosted Ubuntu checks passed](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/actions/runs/48086645416). | None. |
+| Claude Code behavioural check | Done | `2a3fa24` | All 42 rule-map review cases ran once on Opus 5.5. 41 passed, 1 partly (PR Comms concision). [Record](../validation.md#080-claude-code-behavioural-check--2026-12-08). | None. |
 
 The [CI follow-up polish](../validation.md#current-ci-and-local-handoff) limits in-progress cancellation to pull requests and fixes stray backslashes in the Job Search pilot. Run the full handoff checklist locally on macOS before pushing.
 
 ## Open verification
 
-- Claude Code behavioral check of the revised Help body.
 - Native invocation on Codex and Claude Code, actual hook registration/trust/delivery, and a user-authorized private Hub sync across devices.
 - Owner merge to `main` after review.
 

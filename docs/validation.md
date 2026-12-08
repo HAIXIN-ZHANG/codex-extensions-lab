@@ -8,6 +8,14 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## 0.8.0 Claude Code behavioural check · 2026-12-08
+
+Claude Code ran the 42 review cases from the 14 rule maps against the bodies at `2a3fa24`, once each, in fresh Opus 5.5 (`claude-opus-5-5`) subagents. Each subagent read one file containing the skill body followed by the case context and input. The input was prefixed with the Claude Code command: `/skilldock-<name>`, or the plugin form for English and Update. All 42 traces show exactly that one read and no other tool use. Claude Code scored each reply against the case expectations.
+
+41 runs passed and 1 passed partly. In `pr-multistage-expanded-examples` the endpoints, JSON examples and the split between implemented and proposed tracking were correct. The reply repeated the "no agreed telemetry schema" caveat three times and nested JSON fences inside a Markdown fence, which breaks copying. Help gave `/skilldock-updates:skilldock-update` for a Claude Code plugin install and `$skilldock-learning` for Codex. Update mentioned only the installed English update. Handoff, Learning and Property stopped on conflicting revisions and kept both versions. No reply claimed a send, write or install.
+
+These were source-guided runs, not native invocation, and did not load references. The subagent context included the reviewer session's memory index, so the runs were not strictly blind. Raw replies stay outside the repository.
+
 ## 0.8.0 candidate review fixes
 
 A clean `npm ci` installs TypeScript, the Node 24 declarations and transitive `undici-types` from the integrity-checked lockfile. `npm run typecheck` uses that installation. The compiler and declarations are development-only. All 101 automated tests and the full handoff validation list passed locally.
