@@ -46,9 +46,13 @@ export async function syncPromptFragments(check: boolean) {
       expected = expected.replace(pattern, () => '<!-- skilldock:' + name + ' -->' + value + '<!-- /skilldock:' + name + ' -->');
     }
     await apply(file, actual, expected);
-    if (short === 'english') {
+    if (short === 'english' || short === 'learning') {
       const reference = join(skill.path, 'references/study-hub.md');
-      await apply(reference, check ? await readFile(reference, 'utf8') : '',
+      const current = await readFile(reference, 'utf8').catch((error: NodeJS.ErrnoException) => {
+        if (!check && error.code === 'ENOENT') return '';
+        throw error;
+      });
+      await apply(reference, current,
         '<!-- Generated from runtime/fragments/study-hub.md by scripts/sync-runtime.ts. -->\n\n' + fragments.get('study-hub') + '\n');
     }
     if (menuSkills.has(short)) {

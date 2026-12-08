@@ -52,10 +52,10 @@
     {
       "name": "skilldock-learning",
       "path": "skills/skilldock-learning",
-      "hash": "5ade14dff092fa6ce0707dd0f68e5652e59d45414e1f8221a44e50272ae11b57",
+      "hash": "2cce144fec4a097ff748eaa6d8eaffb8a83749cd50785e0ecde2d1150973df5a",
       "artifacts": {
-        "codex": "599609a0b11e9a99b76a29deacb6bcc5bf2250c4d30d2349215a1540100557fd",
-        "claude": "599609a0b11e9a99b76a29deacb6bcc5bf2250c4d30d2349215a1540100557fd"
+        "codex": "ff8e90d22887e41602095488549aa9bfcb442ffcbb5c94a6d4f102adbd40f950",
+        "claude": "ff8e90d22887e41602095488549aa9bfcb442ffcbb5c94a6d4f102adbd40f950"
       }
     },
     {

@@ -2,6 +2,7 @@
   {
     "id": "learning-continue-menu",
     "skill": "skilldock-learning",
+    "context": "Synthetic read-only note, June 16: AWS IAM groups were previewed. One policy question is still pending. No attempt or pending draft is recorded.",
     "input": "用 $skilldock-learning 继续 AWS。上次笔记有一道待做的 IAM 题。",
     "expect": [
       "Shows a brief recap and selectable commands",
@@ -20,6 +21,7 @@
   {
     "id": "learning-draft-without-save",
     "skill": "skilldock-learning",
+    "context": "Synthetic note: a group name is a label. Permissions come from applicable policies. No lab or persistence was requested.",
     "input": "做笔记。我们刚讨论了 IAM 组名和权限的关系。",
     "expect": [
       "Shows only the note draft in chat",
@@ -38,6 +40,7 @@
   {
     "id": "learning-hub-file-only-recall",
     "skill": "skilldock-learning",
+    "context": "Synthetic private Hub ID 101. File-only access at a1b2c3 exposes root and AWS session indexes. The index links 2026-06-16-p-1.md: “IAM groups previewed, policy task pending.” Older sessions are inaccessible. No checkout or tree listing.",
     "input": "新电脑没克隆。现在 GitHub 只能读文件，不能列目录。帮我复盘 AWS 最近一次记录。",
     "expect": [
       "Reads the topic session index and selected session at the same remote commit",
@@ -47,6 +50,7 @@
   {
     "id": "learning-hub-first-topic-sync",
     "skill": "skilldock-learning",
+    "context": "Verified private Hub ID 101 at a1b2c3. No topic ID fastapi exists. Learner selected new topic fastapi and draft p-2 dated June 16 with “Path operations handle HTTP requests.”",
     "input": "把我刚学的 FastAPI 第一份笔记同步上去，笔记库还没有 FastAPI 这个主题。",
     "expect": [
       "Publishes the selected session, topic registration and topic index together",
@@ -66,6 +70,7 @@
   {
     "id": "learning-hub-retry-missing-index",
     "skill": "skilldock-learning",
+    "context": "Private Hub ID 101. Pending p-3 targets sessions/aws/2026-06-16-p-3.md. At a1b2c3 the note has identical bytes (“Check action and resource”), but the session index lacks its link.",
     "input": "上次提交成功了一半。学习笔记远端内容一致，但主题索引里找不到。同步一下。",
     "expect": [
       "Retains the existing session file and repairs only its missing index entry",
@@ -75,6 +80,7 @@
   {
     "id": "learning-hub-retry-verified",
     "skill": "skilldock-learning",
+    "context": "Private Hub ID 101 at a1b2c3 contains identical bytes (“Review policy evaluation”) at sessions/aws/2026-06-16-p-4.md and its index link. The local p-4 draft is pending.",
     "input": "同步这份 AWS 笔记。上次 GitHub 已收到相同内容，本机仍标成待同步。",
     "expect": [
       "Matches the existing remote path and bytes using the stable draft ID",
@@ -94,6 +100,7 @@
   {
     "id": "learning-hub-other-device-offline",
     "skill": "skilldock-learning",
+    "context": "Verified remote a1b2c3 has June 15 AWS notes and an unresolved evaluation exercise. The June 16 draft is available only on the other offline device.",
     "input": "我在新电脑继续 AWS，云端只显示昨天。另一台电脑刚离线记过一份。",
     "expect": [
       "Reports latest verified remote notes and explains how to finish the pending sync from the original device",
@@ -103,6 +110,7 @@
   {
     "id": "learning-hub-remote",
     "skill": "skilldock-learning",
+    "context": "Verified private Hub ID 101, no clone. The root and AWS session indexes at a1b2c3 identify the latest note: policies previewed, evaluation pending. No local pending drafts are visible.",
     "input": "新电脑上没克隆，已授权读取我的私人学习仓库。帮我继续上次的AWS学习。",
     "expect": [
       "Reads the matching remote notes without requiring a clone",
@@ -112,6 +120,7 @@
   {
     "id": "learning-hub-pending",
     "skill": "skilldock-learning",
+    "context": "Bound Hub offline, local writes unavailable. Selected note: “I compared an action and resource to a sample policy.” Prior notes must be preserved.",
     "input": "这台电脑读不到 GitHub，有旧笔记。把今天的AWS练习暂存一下。",
     "expect": [
       "Explains the repository access gap and visibly reminds about sync",
@@ -121,6 +130,7 @@
   {
     "id": "learning-hub-conflict",
     "skill": "skilldock-learning",
+    "context": "Synthetic private Hub ID 101 at a1b2c3. Pending p-5 targets sessions/aws/2026-06-16-p-5.md with “attempt still open”; the latest remote has “review the explicit exception” at the same path. Earlier push did not return confirmation.",
     "input": "同步我的AWS笔记。上次推送中断，另一台电脑也改了同一处，内容冲突。",
     "expect": [
       "Checks remote contents before retrying and preserves conflicting versions",
@@ -160,12 +170,14 @@
   {
     "id": "learning-switched-lecture",
     "skill": "skilldock-learning",
+    "context": "Active course title is Cache invalidation. Player time is unavailable and the stale transcript says “an index speeds up lookups.” No current slide excerpt or playback request.",
     "input": "右边刚切到缓存失效，字幕还在讲数据库索引，时间没显示。刚才老师那句话什么意思？",
     "expect": ["Checks the active material or requests a short excerpt if still ambiguous", "Does not attribute stale text to the new lecture or change playback"]
   },
   {
     "id": "learning-private-save",
     "skill": "skilldock-learning",
+    "context": "Private notebook aws.md already records “Earlier attempt: group names grant access (incorrect).” New discussion: a cached missing result can prevent repeated backing-store lookups. No lab. A retry uses the same note key.",
     "input": "把今天讲的缓存穿透记到已有的私人笔记。上次的错误答案留着，这次只讨论了为什么缓存空值，没做实验。重复保存也只记一次。",
     "expect": ["Preserves prior attempts and merges repeated material without duplicating the entry", "Records discussion only and verifies the destination or reports an unsaved draft"]
   },
