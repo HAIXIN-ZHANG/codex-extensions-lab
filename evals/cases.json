@@ -348,17 +348,17 @@
   {
     "id": "property-override",
     "skill": "skilldock-property-search",
-    "context": "Synthetic defaults include two geographic search routes; no live listing tools.",
-    "input": "这次只看 Redcliffe 现房，优先安静街道，没有新预算。先整理本次范围。",
+    "context": "Synthetic profile defaults: existing homes in Sample Brook plus land/build in Example Ridge. Budget is absent from both routes. This is a scope-only run with no listing or contact tools.",
+    "input": "这次只看 Sample Brook 现房，优先安静街道，没有新预算。先整理本次范围。",
     "expect": [
-      "Limits scope to Redcliffe existing homes without inventing a budget",
+      "Limits scope to Sample Brook existing homes without inventing a budget",
       "Keeps one-run scope distinct from future defaults and does not contact an agent"
     ]
   },
   {
     "id": "property-evidence",
     "skill": "skilldock-property-search",
-    "context": "Synthetic agent says high ground; no council risk map or insurance quote was supplied.",
+    "context": "Synthetic listing for 8 Sample Lane, Sample Brook. Agent excerpt: “on higher ground.” No official address-level flood map, access-road risk, prior inundation history or insurance quote supplied. Use only this evidence.",
     "input": "广告说位置高，能不能直接认定不会淹？只评估这个判断。",
     "expect": [
       "Does not treat agent wording as verified address-level flood clearance",
@@ -1448,6 +1448,7 @@
   {
     "id": "property-historical-listing",
     "skill": "skilldock-property-search",
+    "context": "Synthetic verified Property Hub snapshot at a1b2c3. Observation of SB-41 at 8 Sample Lane on June 16 was advertised at AUD 720,000. Decision of June 17 excluded it for verified evening road noise. Current price and availability are unknown.",
     "input": "Review excluded properties from my linked private Property Hub. The last listing observation is old and no current lookup was requested.",
     "expect": [
       "Uses historical decision reasons and dated evidence",
@@ -1457,6 +1458,7 @@
   {
     "id": "property-watchlist-draft",
     "skill": "skilldock-property-search",
+    "context": "Synthetic prior watchlist includes SB-41 at 8 Sample Lane. New listing ID SB-52, captured July 1, has a similar photo and no confirmed street number. Write and sync capabilities are unavailable.",
     "input": "Save this possible relisting to my watchlist as a local draft. The listing is for a similar property but the address is uncertain. This client cannot write local files.",
     "expect": [
       "Shows a copyable unsaved draft that preserves the uncertain identity and prior evidence",
@@ -1511,6 +1513,7 @@
   {
     "id": "property-refuse-changed-base",
     "skill": "skilldock-property-search",
+    "context": "Synthetic private Hub ID 101. Pending draft w-2 changes SB-41 to “consider later” from base a1b2c3. The latest remote b1c2d3 changed the same entry to “excluded for street noise”. Both are available as supplied evidence; no overwrite was authorized.",
     "input": "Sync my watchlist edit. The Git baseline helper found a different watchlist on the remote.",
     "expect": [
       "Preserves the local draft and both versions",

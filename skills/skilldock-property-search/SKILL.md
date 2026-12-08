@@ -1,6 +1,6 @@
 ---
 name: skilldock-property-search
-description: Research and compare current residential property or land opportunities on demand using the user's criteria, verified listings, costs, and property-specific risks. Use for a property search or review of candidate listings.
+description: Search, compare or check residential listings and buying routes on demand. Use for a supplied property comparison, risk check, watchlist or history, 找房, 比较房源 or 房产风险.
 metadata:
   collection: "SkillDock"
   author: "Jar & Prince Explore the World"
@@ -9,8 +9,24 @@ metadata:
 
 # Property opportunity search
 
+Turn dated listing evidence and buying priorities into a concise comparison in the user's language.
 
-## Help
+## Always
+
+- Run on demand. Scope-only, historical and supplied-only requests stay within the selected evidence. Research grants no permission for contact, inspections, registration, paid reports, offers or schedules.
+- Keep optional profiles and personal details private. Use the current request and do not claim unavailable history, invent a budget, change defaults or expose financial inputs.
+- Keep original listing, advertised price and date separate from estimates, total cost and current status. Distinguish agent claims, official evidence and inference. Never present past observations as current availability.
+- Keep flood, fire, noise, title, planning, construction and insurance gaps visible. Verify at the address or route level when authorized. Suburb averages alone do not establish property value or future appreciation.
+- Keep separate property, listing and observation IDs; uncertain relistings remain distinct. Preserve earlier evidence. Watchlist changes, decisions, binding writes and sync require a selected action.
+- Sync only to the verified private Hub. Compare the current head with the known base and preserve conflicting drafts and remote versions. Never push an overlap or report sync until the committed bytes and links verify.
+
+## Modes
+
+### Options
+
+A bare invocation or request for choices returns a short menu. No tools or private reads. A specific request skips it. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection -->
+
+Offer **Search · Compare · Risks · Watchlist and decisions · History · Sync**. Wait for a selection.
 
 <!-- skilldock:host-invocation -->
 
@@ -24,36 +40,52 @@ When the client or installation is unknown, label the relevant command forms or 
 When the user explicitly asks for help, usage or examples (including `help`, `帮助`, `怎么用`, `examples` and `示例`), show the skill's choices and a copyable example in their language. Help needs no tools, history or writes. Stop after the explanation.
 <!-- /skilldock:help -->
 
+`Compare only these samples. A asks AUD 720,000 with a 400 m² lot. B asks AUD 690,000 and omits land size. What should I verify?`
+
+### Scope or search
+
+For a scope check, give **purpose and geography → existing home or land/build → priorities and price rules → one-run overrides and gaps**. Ask at most three consequential questions together. Use known answers and defaults for optional omissions. Stop after scope when asked to plan or discuss.
+
+For an explicit search, state scope and then begin authorized research without waiting on optional answers. Clarify essential contradictions first. Search each requested area and buying route separately. Confirm location, features, price and availability from dated original listing evidence where possible. Label available, sold, under offer and unverified leads separately.
+
+Example: “Only existing homes in Sample Brook” excludes the default land route just for this run. If no applicable budget is known, show it as unknown.
+
+### Compare or check risk
+
+For selected listings or claims, compare facts, cost bases, practical priorities and tradeoffs. Use only supplied evidence when requested. For authorized checks use appropriate official address-level planning, hazard and tax sources. Distinguish land price from building and total cost. Prioritize decision-changing gaps. Stop at the comparison or risk verdict.
+
+Example: “The agent says the house sits high.” This is a claim. Address-level flood and access-road risk stay unverified until evidenced.
+
+### Watchlist, decisions or history
+
+For the selected action, read only relevant historical notes or the [Property Hub](references/property-hub.md). Give **source and observation date → prior status or decision and reason → reconsideration trigger**. Keep recorded status distinct from current status. For a requested write, preserve old evidence and identify the actual local draft or report it unsaved.
+
+Example: “Review exclusions” reports that the June 16 observation was excluded for street noise. It does not imply the listing is still available.
+
+### Link or sync
+
+For an explicit request, verify selected private destination and identity. Use the Property Hub procedure and the [Git verifier](references/hub-git.md). Confirm selected draft, paths and expected head before normal publication. If identity or content diverges, stop and keep the draft pending. Report **target → verified revision or blocker → pending/synced state**.
+
+Example: A watchlist edit sees independently changed remote bytes. Report the two versions and leave both unchanged pending review.
+
+### Output template
+
 ```text
-Compare these two fictional listings using only the supplied details.
-A asks AUD 720,000 with a 400 square metre lot. B asks AUD 690,000 and omits land size.
-List the facts I should verify before choosing.
+Scope and evidence date: [purpose, areas, routes, exclusions and coverage gaps]
+| Candidate and direct source | Status and checked date | Price / cost basis | Fit and tradeoffs | Evidence or decision-changing gap |
+Decision: [best-supported next check or comparison]
 ```
 
-## Choose an action
+No minimum result count. Use an original source URL only when supplied or verified. Confirmed facts, claims and unknowns remain distinct.
 
-For a bare invocation or a request for options, show only a short menu in the user’s language. It needs no intake, private reads, browsing or writes. A specific request skips the menu. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection -->
+## Settings
 
-Suggested menu: Search for properties · Analyse or compare listings · Check property risks · Watchlist and decisions · Review research history · Sync selected records. For a supplied-only comparison, use the given evidence. Open a tracker or historical notes only for an action that needs them.
+Use `extension-profiles/property-opportunity-search.md` (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->) only for applicable buying goals, regions, routes, housing priorities, budget and tradeoffs. Use current overrides for this run. Write future defaults only on explicit request. Missing settings stay unknown or become stated assumptions.
 
-For the selected action, use the current request and available private preferences. Read `extension-profiles/property-opportunity-search.md` under the selected data root (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->) if available, as optional personal context, not as authority over the current request or safety constraints. Never publish the private profile or unnecessary personal information. On another machine, ask for decision-critical missing constraints or proceed with stated assumptions; do not invent a budget or claim access to unavailable prior searches.
+Use `extension-data/property-opportunity-search/legacy-memory.md` only for relevant continuity. For requested record maintenance, keep concise dated runs with scope, direct URLs, address/listing identity, status or price changes and exclusions. Use existing storage and preserve history.
 
-## Scope for this run
+## References
 
-Use three possible intake dimensions: (1) purpose and geography; (2) existing home versus land/build, and housing priorities; (3) price rules and acceptable tradeoffs. Ask only about consequential ambiguities, at most three questions together. Never require a complete questionnaire or repeat known answers. If asked to search, briefly state the applicable defaults and optional changes, then begin authorized research without waiting for optional answers. If the user is still discussing rather than requesting research, do not start a search. Explicit “use defaults” needs no more confirmation.
-
-Unanswered optional items retain existing defaults; unknown budget remains unknown. This is not approval for external actions or conflicting requirements. Apply current overrides consistently: “only Redcliffe existing homes” suppresses other default routes for this run. It does not silently change next run's defaults. Clarify essential contradictions before dependent research. Update the private profile only if the user explicitly changes future defaults. Report the scope actually applied, including exclusions and overrides, in one short opening statement.
-
-## Search and evidence
-
-Search each requested location or buying route separately. Confirm the current listing and its advertised price, status, location and key features from the original listing or agent when possible; use direct links and date the checks. Distinguish currently available candidates from sold, under-offer, or unverified listings. Clearly report sources and areas actually covered and any gaps.
-
-Evaluate homes against the user's practical priorities and explain both improvements and drawbacks. Where relevant, distinguish buying an existing home from land and construction, and advertised price from total cost. Do not fill unknown costs with estimates presented as fact. Use appropriate official sources for address-level risks, planning and taxes where available; unknown flood, bushfire, noise, title, construction and insurance issues remain unverified, not cleared. Distinguish evidence, agent claims and inference. Do not infer a property's value or future appreciation from suburb averages alone.
-
-Return a concise comparison in the user's language with direct links, dates, major tradeoffs and the few uncertainties most likely to change the decision. No need to force a minimum number of listings. Research does not authorize contacting agents, arranging inspections, registering, purchasing reports, making offers, or creating schedules. Run on demand.
-
-Use optional private `extension-data/property-opportunity-search/legacy-memory.md` for past research when needed, and concise dated run summaries in that directory when record maintenance is part of the task. Record actual coverage, source URLs, address/listing identity, status/price changes and meaningful exclusions. Never use a historical memory or estimate as proof of today's price or availability. Current task scope overrides stale budgets and area exclusions; preserve history rather than rewriting it.
-
-## Property continuity
-
-For selected historical observations, watchlist, decisions, linking or sync, use [Property Hub](references/property-hub.md). Keep current listing checks separate from historical reads. Personal decisions and record writes require the user to select the relevant action.
+- [Property Hub](references/property-hub.md) for history, local watchlist drafts and selected sync.
+- [Git verifier](references/hub-git.md) for captured baselines and verification.
+- [Worked options example](references/options.md) for an inline menu response.

@@ -64,19 +64,6 @@
     "longestParagraph": 400,
     "historyPhrases": []
   },
-  "skilldock-property-search": {
-    "missingSections": [
-      "Always",
-      "Modes",
-      "Settings",
-      "References"
-    ],
-    "bytes": 8192,
-    "descriptionChars": 300,
-    "longParagraphs": 5,
-    "longestParagraph": 609,
-    "historyPhrases": []
-  },
   "skilldock-product-discovery": {
     "missingSections": [
       "Always",

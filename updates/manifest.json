@@ -79,10 +79,10 @@
     {
       "name": "skilldock-property-search",
       "path": "skills/skilldock-property-search",
-      "hash": "d6ee61863535c244a67f8a1f3b2ea3f7683fd0ce6094625d03df50f27a2ea7ec",
+      "hash": "8f674b78de4a3cb705ca5a9e4f3273760f5fcd5aaacc342d7a8d151df52a67d0",
       "artifacts": {
-        "codex": "d0d6deb6e79b28cd2e4ddeb7a1829406ebbf0dd62a2d61c959c247a669a5f7ed",
-        "claude": "d0d6deb6e79b28cd2e4ddeb7a1829406ebbf0dd62a2d61c959c247a669a5f7ed"
+        "codex": "abe7204f802f1331af6a6027c474e3d232c31759182ab53daa52b0063704e926",
+        "claude": "abe7204f802f1331af6a6027c474e3d232c31759182ab53daa52b0063704e926"
       }
     },
     {
