@@ -34,6 +34,8 @@ For requested payload examples, name each HTTP method and path. Label **request 
 
 Lead the Background with the actual problem or implemented behavior. Describe proposed future work only after stating what the PR implements. If result events or fields remain open, show supported API examples or a labelled behavior scenario without inventing emitted telemetry. Show useful field differences across stages.
 
+State an open schema or proposal once, not again in the bullets or evidence paragraph. When the returned body contains fences, wrap it in a four-backtick fence so the inner fences survive copying.
+
 For screenshots, use one labelled Before and After image per state, with context. Show relevant page and affected region, crop unnecessary private material, and prefer matching data, viewport and zoom. Label differing provenance or material conditions. Do not infer functional validation from appearance. Capture/upload only within authorized scope.
 
 Return **the PR body** and stop, unless updating the specified body was explicitly requested.

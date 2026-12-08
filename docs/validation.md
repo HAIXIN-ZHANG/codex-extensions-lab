@@ -8,6 +8,16 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## 0.8.1 installed upgrade and native checks · 2026-12-09
+
+On the owner's macOS machine (Node.js 24.14.1), the installed updaters checked the release at `5bc77d4` (0.8.0). Both hosts reported every standalone skill as an eligible update. Claude Code reported its Updates plugin as `plugin-review`. A clean temporary checkout passed `verify-checkout` with the installed 0.6.1 Claude Code checker and the cached 0.8.0 Codex checker.
+
+The Claude Code update used the 0.6.1 updater command without `--target`. The installer inferred `claude` from the canonical destination and updated 13 skills with backups. Codex updated 12 skills with `--target codex`. Installed tree hashes matched the manifest artifacts for all 25 skills. `claude plugin validate` passed for the marketplace and both plugins, with one README suggestion. `claude plugin update` moved Updates from 0.6.1 to 0.8.0.
+
+The running Claude Code session listed the updated skill descriptions. Native invocations of Help and of Job Search help loaded the 0.8.0 bodies. Help returned one `/skilldock-english` command for interview practice. Job Search listed its choices and a copyable example. Neither used tools. The offline doctor recorded a Claude Code hook command result from 2026-12-07 and none for Codex. That record does not prove session delivery. The Codex app was not installed on this machine, so native Codex invocation remains to be checked on the other machine.
+
+0.8.1 changes only the PR Comms body. An open schema or proposal is stated once, and a returned body that contains fences is wrapped in a four-backtick fence. The [rule map](../evals/rewrite-maps/pr-comms.md#081-revision) records the reruns.
+
 ## 0.8.0 Claude Code behavioural check · 2026-12-08
 
 Claude Code ran the 42 review cases from the 14 rule maps against the bodies at `2a3fa24`, once each, in fresh Opus 5.5 (`claude-opus-5-5`) subagents. Each subagent read one file containing the skill body followed by the case context and input. The input was prefixed with the Claude Code command: `/skilldock-<name>`, or the plugin form for English and Update. All 42 traces show exactly that one read and no other tool use. Claude Code scored each reply against the case expectations.
