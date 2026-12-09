@@ -28,7 +28,7 @@ The [CI follow-up polish](../validation.md#current-ci-and-local-handoff) limits 
 
 ## Open verification
 
-- Native Codex invocation and the upgrade on the second machine.
+- The 0.8.1 upgrade on the second machine, confirmed by the installed version. Native Codex Help worked there on 2026-12-09; see [validation](../validation.md#native-codex-help-check--2026-12-09).
 - Observed SessionStart hook delivery of an update notice in a new session on each client.
 - A user-authorized private Hub sync across devices.
 

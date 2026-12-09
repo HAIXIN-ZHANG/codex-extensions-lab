@@ -8,6 +8,10 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## Native Codex Help check · 2026-12-09
+
+On the second machine the owner started a new read-only Codex CLI session (`0.174.0-alpha.17`) outside the source checkout. The session invoked the installed `$skilldock-help` from `~/.codex/skills/skilldock-help` and asked how to practise English for software engineering interviews. Help recommended `skilldock-english` with a copyable `$skilldock-english` request. The session made no tool calls and ended normally. This is the first native Codex invocation on record. The report did not include the installed version on that machine or any SessionStart update notice.
+
 ## Development dependency review · 2026-12-09
 
 The first Dependabot runs proposed two grouped updates. The GitHub Actions group (#4) moved `actions/checkout` to v7.0.1 and `actions/setup-node` to v7.2.0. Both SHAs matched their tags, CI passed and the update was merged. The npm group (#5) moved TypeScript to 7.0.2 and `@types/node` to 26. The installed helpers target Node.js 24, so the Node 24 declarations stay at 24.10.1 and Dependabot now ignores major `@types/node` updates. TypeScript 7.0.2 with those declarations passed `npm run typecheck` locally on macOS.
