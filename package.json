@@ -24,6 +24,6 @@
   "author": "Jar & Prince Explore the World",
   "devDependencies": {
     "typescript": "7.0.2",
-    "@types/node": "24.10.1"
+    "@types/node": "24.19.4"
   }
 }
