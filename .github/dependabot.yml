@@ -13,6 +13,10 @@ updates:
       interval: monthly
     allow:
       - dependency-type: development
+    ignore:
+      # Installed helpers run on Node.js 24, so keep the Node 24 declarations.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
     groups:
       npm-development:
         patterns: ['*']
