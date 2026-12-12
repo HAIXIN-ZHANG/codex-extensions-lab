@@ -2,6 +2,8 @@
 
 # Verify a Hub update with Git
 
+Draft previews stay in chat. Save writes selected material locally. Sync transfers selected material to a verified private Hub on request. Public publication requires a separate explicit request and a supported public destination. Never publish private Hub data.
+
 Use this helper when a Git checkout and Node.js 24 are available. Verify the private GitHub repository, its ID and its current default-branch commit through the authorized connection. Read the repository instructions and check rules. Fetch the verified commits into a clean temporary checkout. The helper checks file content at Git commits. GitHub access and private visibility are verified separately.
 
 Before preparing a draft against a known base, capture the affected paths into a new file next to the private draft. Use the actual repository ID. Include every affected note and index file. Older drafts can use their recorded base commit if it can still be verified. Without a reliable base, show the differences for review.

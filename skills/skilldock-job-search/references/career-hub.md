@@ -12,7 +12,7 @@ During a review, separate all discovered roles from dated submissions and confir
 
 ## Draft and sync a summary
 
-With Node.js 24, use the tool relative to this installed skill. Give the exact selected tracker and a new file in a private folder.
+Preview a draft in chat. Only export when asked to save locally. With Node.js 24, use the tool relative to this installed skill. Give the exact selected tracker and a new file in a private folder.
 
 ```sh
 node /path/to/skilldock-job-search/scripts/tracker-snapshot.ts inventory /private/path/job-search-state.json
@@ -21,6 +21,6 @@ node /path/to/skilldock-job-search/scripts/tracker-snapshot.ts export /private/p
 
 Inventory is read-only. Export writes an exclusive draft. It preserves role IDs, company/title labels, application status, submission dates and event dates/types. Review labels for privacy before transfer. Raw mail, references and recruiter notes stay in the source. Report a local draft path when offline.
 
-On explicit sync, verify the private destination again and use a clean checkout of the current default branch or an API write conditional on its verified revision. Read the latest summary. If its bytes already match the candidate, verify and report success without another write. Otherwise compare against the last known remote version the refresh was based on. If the comparison is unavailable, remote content differs from that base, or the source date is not newer, show the difference and keep the draft for review. Never replace concurrent updates based only on timestamps. Commit the reviewed summary and necessary index link together. Push without force and verify the summary and link at the resulting remote commit before marking the draft synced. A retry after a branch change rechecks the summary first.
+On explicit sync, verify the private destination again and use a clean checkout of the current default branch or an API write conditional on its verified revision. Read the latest summary. If its bytes match, verify the index link at the same commit. If missing, repair just the index and reverify both. If both match, report success without another write. Otherwise compare against the last known remote version the refresh was based on. If the comparison is unavailable, remote content differs from that base, or the source date is not newer, show the difference and keep the draft for review. Never replace concurrent updates based only on timestamps. Commit the reviewed summary and necessary index link together. Push without force and verify the summary and link at the resulting remote commit before marking the draft synced. A retry after a branch change rechecks the summary first.
 
 For a local Git workflow, follow the [Hub verification helper](hub-git.md) to capture the baseline alongside the draft, check for conflicts, and verify publication against the selected files.

@@ -2,7 +2,9 @@ import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { repoRoot } from './catalog.ts';
 import { syncPromptFragments } from './prompt-fragments.ts';
+const writing = ['polish', 'pr-comms', 'work-messages'].map(name => 'skills/skilldock-' + name + '/scripts');
 export const runtimeCopies = [
+  ...writing.map(dir => dir + '/_shared/paths.ts'),
   'skills/skilldock-learning/scripts/_shared/paths.ts',
   'skills/skilldock-job-search/scripts/_shared/paths.ts',
   'skills/skilldock-property-search/scripts/_shared/paths.ts',
@@ -12,6 +14,14 @@ for(const path of runtimeCopies) {
   const file=join(repoRoot,path);
   if(process.argv.includes('--check')) { if(await readFile(file,'utf8')!==content)throw new Error('Stale bundled runtime: '+path); }
   else {await mkdir(join(file,'..'),{recursive:true});await writeFile(file,content);}
+}
+const links = '// Generated from scripts/message-links.ts by scripts/sync-runtime.ts. Do not edit.\n' +
+  (await readFile(join(repoRoot, 'scripts/message-links.ts'), 'utf8')).replace('../runtime/paths.ts', './_shared/paths.ts');
+for (const dir of writing) {
+  const file = join(repoRoot, dir, 'message-links.ts');
+  if (process.argv.includes('--check')) {
+    if (await readFile(file, 'utf8') !== links) throw new Error('Stale writing helper: ' + dir);
+  } else await writeFile(file, links);
 }
 const hubSource = await readFile(join(repoRoot, 'runtime/hub-sync.ts'), 'utf8');
 for (const folder of [

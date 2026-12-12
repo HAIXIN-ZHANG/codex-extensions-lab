@@ -20,7 +20,7 @@ Rank dated opportunities in the user's language.
 - In quick scans keep first postings aged 0–14 local days, inclusive, or a requested narrower window. Refreshes do not reset age. Exclude closed, fraudulent, clearly ineligible or unresolved-date leads. Give only a count of unresolved dates.
 - Deduplicate by employer/ATS requisition, then canonical URL. Keep distinct official IDs and unsubmitted repeats. Exclude confirmed applications from ranking and counts. Do not infer novelty or complete coverage.
 - Verify the listing and dedicated route separately. Require a role-specific form or sign-in gate as route evidence. Generic buttons, redirects and empty responses stay pending.
-- Preserve the tracker, schema and history. Mail, tracker writes and Hub sync require explicit requests. Silence and closures cannot establish application outcomes.
+- Draft in chat. Save locally on request. Preserve tracker history and schema. Mail, tracker writes and Hub sync require explicit requests. Silence and closures cannot establish application outcomes.
 
 ## Modes
 
@@ -34,7 +34,7 @@ Rank dated opportunities in the user's language.
 | Mail review | Explicit request for application replies | Read scoped threads. Give dated replies or access gaps. |
 | Career Hub | Explicit review, link, draft or sync | Use [Career Hub](references/career-hub.md). Verify remote bytes before marking synced. Preserve conflicts and drafts. |
 
-Menu choices: search, compare, applications, replies, history and sync. Specific requests skip it. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection -->
+Skip the menu for direct requests. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection -->
 
 ### Scan or coverage plan
 
@@ -56,11 +56,11 @@ Read coverage and verification before live research.
 | Core duties | Strong documented match | Credible fit with a material gap | Core work requires a clear stack or role change |
 | Pay | No material tradeoff. Label unknown pay. | Materially lower comparable pay or hard minimum unverified | Documented fallback preference |
 
-Exclude hard conflicts. C precedes B. A requires all gates. Employer location policy alone leaves eligibility pending. Compare like work, pay bases and currencies without inferring a private minimum. Cite a fallback preference without repeating its amount.
+Exclude hard conflicts. Fallbacks stay C despite B gaps. A requires all gates. Employer location policy alone leaves eligibility pending. Compare like work, pay bases and currencies without inferring a private minimum. Cite a fallback preference without repeating its amount.
 
 ### Brief and complete list
 
-Sort by grade, fit, value, feasibility, then freshness. Number #1–#N and cite those IDs in the brief. The Direction cell contains exactly one of Product, Applied AI or Rating, even if the fixture gives no label. Put secondary fit in the evidence cell.
+Sort A → B → C, then fit, value, feasibility, then freshness. Number #1–#N and cite those IDs in the brief. Use one Direction per row, Product, Applied AI or Rating, even if absent in the input. Put secondary fit in the evidence cell.
 
 Give one counts line and up to three actions by ID. For a single result, give its action only in the row. Keep details in rows.
 

@@ -17,8 +17,11 @@ function identifier(value: unknown, field: string): string {
 
 function date(value: unknown, field: string): string {
   if (typeof value === 'string' &&
-      /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(value) &&
-      Number.isFinite(Date.parse(value))) return value
+      /^\d{4}-\d{2}-\d{2}(?:T(?:[01]\d|2[0-3]):[0-5]\d(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2}))?$/.test(value) &&
+      Number.isFinite(Date.parse(value))) {
+    const day = value.slice(0, 10)
+    if (new Date(day + 'T00:00:00Z').toISOString().startsWith(day + 'T')) return value
+  }
   throw new Error('Invalid ' + field)
 }
 

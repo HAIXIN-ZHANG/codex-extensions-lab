@@ -39,7 +39,4 @@ export async function materializeSkill(skill: typeof skills[number], output: str
     }
   }
   await walk(skill.path, output);
-  if (['skilldock-polish', 'skilldock-pr-comms', 'skilldock-work-messages'].includes(skill.name)) {
-    await bundle(join(repoRoot, 'scripts/message-links.ts'), join(output, 'scripts/message-links.ts'));
-  }
 }

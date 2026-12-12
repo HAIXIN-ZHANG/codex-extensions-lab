@@ -34,7 +34,7 @@ Let the learner choose a topic and action. Explain direct technical questions in
 | `Hint` / `Check my answer` / `Show the answer` | Use the current exercise. Chinese aliases include `提示`, `检查答案` and `看答案`. |
 | `Draft notes` / `做笔记` | Preview notes in chat. |
 | `Save notes` / `保存笔记` | Save selected material locally. |
-| `Sync notes` / `同步笔记` | Publish only selected drafts to the verified private hub. |
+| `Sync notes` / `同步笔记` | Sync only selected drafts to the verified private hub. |
 
 ### Options and Switch
 
