@@ -3,8 +3,9 @@ import { createHash } from 'node:crypto';
 import { chmodSync, linkSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { isMain } from '../runtime/paths.ts';
+import { isDeepStrictEqual } from 'node:util';
 
-import { fail, number, validateSnapshot, listingIdentity } from './snapshot.ts';
+import { fail, legacyIdRows, listingIdentity, number, type Snapshot, validateSnapshot, validateStoredSnapshot } from './snapshot.ts';
 export { validateSnapshot } from './snapshot.ts';
 
 export function openDatabase(path: string): DatabaseSync {
@@ -20,7 +21,10 @@ export function openDatabase(path: string): DatabaseSync {
   return db;
 }
 export function importSnapshot(db: DatabaseSync, raw: string): number {
-  const snapshot = validateSnapshot(JSON.parse(raw));
+  return insertSnapshot(db, raw, validateSnapshot(JSON.parse(raw)));
+}
+
+function insertSnapshot(db: DatabaseSync, raw: string, snapshot: Snapshot): number {
   const timestamp = new Date(snapshot.observed_at).toISOString();
   const digest = createHash('sha256').update(raw).digest('hex');
   db.exec('BEGIN IMMEDIATE');
@@ -48,14 +52,17 @@ export function exportSnapshots(source: string, output: string): number {
   const db = new DatabaseSync(source, { readOnly: true });
   try {
     const rows = db.prepare('SELECT raw_json, sha256 FROM snapshots ORDER BY observed_at, sha256').all();
+    const legacy: Record<string, number[]> = {};
     const snapshots = rows.map(({ raw_json, sha256 }) => {
       if (typeof raw_json !== 'string' || createHash('sha256').update(raw_json).digest('hex') !== sha256) {
         fail('Snapshot has a mismatched checksum');
       }
-      validateSnapshot(JSON.parse(raw_json));
+      const indices = legacyIdRows(validateStoredSnapshot(JSON.parse(raw_json)));
+      if (indices.length) legacy[sha256] = indices;
       return raw_json;
     });
-    writeFileSync(output, JSON.stringify({ schema: 1, snapshots }, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
+    const archive = Object.keys(legacy).length ? { schema: 2, snapshots, legacy_id_rows: legacy } : { schema: 1, snapshots };
+    writeFileSync(output, JSON.stringify(archive, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
     return snapshots.length;
   } finally {
     db.close();
@@ -63,17 +70,26 @@ export function exportSnapshots(source: string, output: string): number {
 }
 
 export function rebuildDatabase(output: string, archives: string[]): number {
-  const snapshots = new Map<string, string>();
+  const snapshots = new Map<string, { timestamp: string; snapshot: Snapshot }>();
   for (const file of archives) {
     const value = JSON.parse(readFileSync(file, 'utf8'));
-    if (value?.schema !== 1 || !Array.isArray(value.snapshots)) fail('Invalid snapshot archive');
+    if (![1, 2].includes(value?.schema) || !Array.isArray(value.snapshots)) fail('Invalid snapshot archive');
+    // Schema 1 predates listing validation. Never let a manifest opt a valid row out of identity checks.
+    const legacy: Record<string, number[]> = {};
     for (const raw of value.snapshots) {
       if (typeof raw !== 'string') fail('Invalid raw snapshot');
-      const snapshot = validateSnapshot(JSON.parse(raw));
-      snapshots.set(raw, new Date(snapshot.observed_at).toISOString());
+      const snapshot = validateStoredSnapshot(JSON.parse(raw));
+      if (value.schema === 2) {
+        const indices = legacyIdRows(snapshot);
+        if (indices.length) legacy[createHash('sha256').update(raw).digest('hex')] = indices;
+      }
+      snapshots.set(raw, { timestamp: new Date(snapshot.observed_at).toISOString(), snapshot });
+    }
+    if (value.schema === 2 ? !isDeepStrictEqual(value.legacy_id_rows, legacy) : value.legacy_id_rows !== undefined) {
+      fail('Invalid legacy ID metadata in snapshot archive');
     }
   }
-  const ordered = [...snapshots].sort((a, b) => a[1].localeCompare(b[1]));
+  const ordered = [...snapshots].sort((a, b) => a[1].timestamp.localeCompare(b[1].timestamp));
   // A temporary sibling keeps the final publish on the same volume.
   const staging = mkdtempSync(join(dirname(output), '.property-rebuild-'));
   const stagedDb = join(staging, 'research.sqlite');
@@ -81,7 +97,7 @@ export function rebuildDatabase(output: string, archives: string[]): number {
   try {
     const db = openDatabase(stagedDb);
     try {
-      for (const [raw] of ordered) count += importSnapshot(db, raw);
+      for (const [raw, { snapshot }] of ordered) count += insertSnapshot(db, raw, snapshot);
     } finally {
       db.close();
     }
