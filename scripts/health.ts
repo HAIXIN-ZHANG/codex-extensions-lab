@@ -68,7 +68,7 @@ async function main(args: string[]) {
       const { destination, data: updateData } = await context(['--host', host]);
       const plugins = await pluginInventory(host, homedir());
       const entries = await plan(destination, manifest, host, plugins);
-      const duplicate = plugins.filter(p => entries.some(e => e.name === p.skill && !e.status.startsWith('plugin-')));
+      const duplicate = entries.filter(e => 'duplicate' in e && e.duplicate && e.status.startsWith('plugin-'));
       clients[host] = {
         destination, pluginRuntime: 'requires-client-session-check',
         updatePluginConfigured: plugins.some(p => p.plugin === 'skilldock-updates'),
@@ -76,7 +76,7 @@ async function main(args: string[]) {
         matching: entries.filter(e => ['current', 'plugin-current'].includes(e.status)).length,
         total: entries.length,
         attention: entries.filter(e => !['current', 'plugin-current'].includes(e.status)).map(e => ({ name: e.name, status: e.status })),
-        possibleDuplicates: duplicate.map(p => p.skill),
+        possibleDuplicates: duplicate.map(e => e.name),
       };
     } catch { clients[host] = { status: 'unverified' }; }
   }

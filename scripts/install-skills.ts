@@ -138,12 +138,14 @@ export async function install(destination: string, names: string[], update = fal
 export async function installTargets(targets: Target[], names: string[], update = false, dryRun = false, migrateLegacy = false, managedOnly = false) {
   await validateTargets(targets);
   const selections = await Promise.all(targets.map(async target => {
-    const updateProvided = !names.length && (await pluginInventory(target.host, homedir()))
-      .some(entry => entry.skill === 'skilldock-update' && entry.plugin === 'skilldock-updates');
+    const owners = names.length ? [] : await pluginInventory(target.host, homedir());
+    const skipped = owners.map(({ skill, plugin }) => ({
+      name: skill, reason: `Provided by the configured ${plugin} plugin.`,
+    }));
     return {
       target,
-      names: updateProvided ? skills.filter(skill => skill.name !== 'skilldock-update').map(skill => skill.name) : names,
-      skipped: updateProvided ? [{ name: 'skilldock-update', reason: 'Provided by the configured SkillDock Updates plugin.' }] : [],
+      names: skipped.length ? skills.filter(skill => !skipped.some(s => s.name === skill.name)).map(skill => skill.name) : names,
+      skipped,
     };
   }));
   async function run(selection: typeof selections[number], preview: boolean) {

@@ -34,7 +34,7 @@ node scripts/install-skills.ts --target all --codex-dest /absolute/codex/skills 
 
 Every install or preview requires `--target codex`, `--target claude` or `--target all`. Explicit Codex resolution uses an existing legacy SkillDock installation when present, otherwise `~/.agents/skills`. If both contain SkillDock installations, select a destination explicitly after inspecting duplicates. Explicit Claude resolution uses `~/.claude/skills`, respecting `CLAUDE_CONFIG_DIR`. `--dest` is deliberately rejected with `--target all`; each host needs its own destination. Equal, nested or symlink-aliased targets are rejected.
 
-A selection without skill names skips the standalone Update skill for each client with the SkillDock Updates plugin enabled. The preview reports the skipped skill and reason.
+With no skill names, the installer checks each selected client separately. It skips standalone English when SkillDock English is enabled and standalone Update when SkillDock Updates is enabled. The preview lists each skipped name and its plugin, even if the cache version is unknown. Existing copies stay in place. Naming a skill explicitly selects its standalone copy and keeps the usual receipt and backup checks.
 
 All-target installation locks the destinations and preflights every target before writing skills. It is not a cross-target transaction. If a later target fails, the error names completed targets; the failing skill is restored when its receipt write fails. Recheck before a protected retry. Existing `--update`, `--managed-only`, `--migrate-legacy`, backups and receipt history remain available. Legacy name migration concerns only public skill discovery folders, never personal data.
 
