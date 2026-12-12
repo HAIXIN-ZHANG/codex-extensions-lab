@@ -15,8 +15,10 @@ Commands and JSON stdin fields
   status    Show the archive revision and document index (default).
   read      id
   save      expectedRevision, id, kind, title, markdown
-            Optional: speechText, vocabulary, sources, grammarUnit, status
-  progress  expectedRevision, id, status (generated, read or review)
+            Optional: speechText, vocabulary, sources, grammarUnit, status, needsReview
+  progress  expectedRevision, id, status and/or needsReview (boolean)
+            Status: generated, read, attempted or reviewed. Legacy review is ambiguous and read-only.
+            The archive records timestamps automatically. Reading a document changes nothing.
   speak     expectedRevision, id. Optional: voice, rate
   export    output. Optional: ids
   import    file, expectedRevision
@@ -75,11 +77,16 @@ if (await isMain(import.meta.url)) {
     if (command === '--help' || option === '--help') {
       process.stdout.write(help);
     } else {
-      let payload = '';
-      if (command !== 'status') for await (const chunk of process.stdin) {
-        payload += chunk;
-        requireValue(payload.length <= 1_000_000, `${command}: JSON input exceeds 1 MB`);
+      const chunks: Buffer[] = [];
+      let bytes = 0;
+      if (command !== 'status') {
+        for await (const chunk of process.stdin) {
+          bytes += chunk.length;
+          requireValue(bytes <= 1_000_000, `${command}: JSON input exceeds 1 MB`);
+          chunks.push(chunk);
+        }
       }
+      const payload = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks));
       let input: unknown = {};
       if (payload.trim()) {
         try {

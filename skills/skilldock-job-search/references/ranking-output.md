@@ -52,4 +52,4 @@ Report published rate or task price, whether hours are billable, required hours 
 | Compare the top two application routes. | Two evidence rows and the check that would change the decision. |
 | Review the applications in this supplied dated snapshot. | Dated applications, interview evidence and unknown outcomes. |
 | Check email for replies about these two applications. | Latest dated reply per selected application, or the precise access gap. |
-| Show me a draft summary before sync. | A private draft or in-chat text with source date and limits. Sync needs its own request. |
+| Show me a draft summary before sync. | Chat only, no export, with source date and limits. Sync needs its own request. |

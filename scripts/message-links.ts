@@ -1,6 +1,5 @@
 import { isMain } from '../runtime/paths.ts';
 import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
 
 export interface MessageLink {
   label: string;
@@ -51,7 +50,9 @@ function withoutFencedCode(text: string): string {
   }).join('\n');
 }
 
-export function validateMessageLinks(text: string): string[] {
+type LinkFormat = 'default' | 'markdown' | 'url';
+
+export function validateMessageLinks(text: string, format: LinkFormat = 'default'): string[] {
   const issues: string[] = [];
   for (const [index, original] of withoutFencedCode(text).split('\n').entries()) {
     const line = original.trim().replace(/^(?:>\s*)*(?:[-*+]\s+|\d+\.\s+)?/, '');
@@ -59,6 +60,24 @@ export function validateMessageLinks(text: string): string[] {
     const content = proseOnly(line);
     const references = content.replace(/\b(?:GET|HEAD|POST|PUT|DELETE|CONNECT|OPTIONS|TRACE|PATCH)\s+\/[^\s<>"`()[\]]+/g, '');
     if (!/https?:\/\/|\]\(|\]\[|(?:^|[\s(])\/[A-Za-z0-9_.~-]+(?:\/|\.[A-Za-z])/.test(references)) continue;
+    if (format !== 'default') {
+      const ref = content.replace(/^[^:\[\]<>]+: +/, '');
+      const match = format === 'markdown'
+        ? ref.match(/^\[([^\[\]]+)\]\((https?:\/\/[^\s<>]+|\/[^/\s][^\s]*)\)$/)
+        : ref.match(/^()(https?:\/\/[^\s<>]+|\/[^/\s][^\s]*)$/);
+      try {
+        if (!match || !match[1].trim() && format === 'markdown' || /\]\(/.test(match[2])) {
+          throw new Error('Use one ' + format + ' reference per line');
+        }
+        if (/https?:\/\/|^\//i.test(match[1].trim()) && match[1] !== match[2]) {
+          throw new Error('Visible URL must match the hyperlink destination');
+        }
+        checkTarget(match[2]);
+      } catch (error) {
+        issues.push('Line ' + (index + 1) + ': ' + (error as Error).message);
+      }
+      continue;
+    }
     const visibleUrlLink = content.match(/^([^:\[\]<>]+): \[(https?:\/\/[^\s\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
     if (visibleUrlLink) {
       try {
@@ -88,9 +107,9 @@ export function validateMessageLinks(text: string): string[] {
   return issues;
 }
 
-export function validatePrSummary(text: string): string[] {
+export function validatePrSummary(text: string, format: LinkFormat = 'default'): string[] {
   text = text.replace(/\r\n/g, '\n');
-  const issues = validateMessageLinks(text);
+  const issues = validateMessageLinks(text, format);
   text = withoutFencedCode(text);
   const headings = [...text.matchAll(/^#{1,6} .+$/gm)].map(match => match[0]);
   const expected = ['## Ticket', '## Background', '## What changed'];
@@ -111,9 +130,11 @@ export function validatePrSummary(text: string): string[] {
   const review = paragraphs[reviewIndex] || '';
   const supporting = paragraphs[reviewIndex + 1] || '';
   const supportLabel = /^\*\*[^\n]+\*\*(?:\n|$)|^[^:\n]+: .+ \(https?:\/\//;
+  const isSupport = (paragraph: string) => supportLabel.test(paragraph) ||
+    (format !== 'default' && /^(?:[^:\n]+: )?(?:\[.+\]\(|https?:\/\/)/.test(paragraph));
   if (reviewIndex < 1 || !/^- .+/m.test(bullets) || !review.trim() ||
       /^(?:[-*+] |\d+\. |#{1,6} |```|~~~|>|\*\*)/m.test(review) ||
-      supportLabel.test(review) || (supporting && !supportLabel.test(supporting))) {
+      isSupport(review) || (supporting && !isSupport(supporting))) {
     issues.push('Follow the change bullets with one unheaded review and validation paragraph; labelled examples or spec links may follow');
   }
   const screenshots = text.split('## Screenshots\n')[1] || '';
@@ -127,8 +148,10 @@ export function validatePrSummary(text: string): string[] {
 if (await isMain(import.meta.url)) {
   try {
     const [command, file, ...extra] = process.argv.slice(2);
-    if (!file || extra.length || !['format', 'check-links', 'check-pr'].includes(command)) {
-      throw new Error('Usage: node scripts/message-links.ts format references.json | check-links message.md | check-pr summary.md');
+    const format = extra[1] ?? 'default';
+    if (!file || (extra.length && (command === 'format' || extra.length !== 2 ||
+        extra[0] !== '--format' || (format !== 'markdown' && format !== 'url'))) || !['format', 'check-links', 'check-pr'].includes(command)) {
+      throw new Error('Usage: node scripts/message-links.ts format references.json | check-links message.md | check-pr summary.md [--format markdown|url]');
     }
     const input = await readFile(file, 'utf8');
     if (command === 'format') {
@@ -141,7 +164,7 @@ if (await isMain(import.meta.url)) {
         return formatMessageLink(ref);
       }).join('\n'));
     } else {
-      const issues = command === 'check-pr' ? validatePrSummary(input) : validateMessageLinks(input);
+      const issues = command === 'check-pr' ? validatePrSummary(input, format as LinkFormat) : validateMessageLinks(input, format as LinkFormat);
       if (issues.length) throw new Error(issues.join('\n'));
       console.log('Writing format passed.');
     }

@@ -14,7 +14,7 @@ Teach English in context, with immediate answers and practice from supplied mate
 ## Always
 
 - Read only needed records. Never claim unavailable reads, empty history or completion from elapsed time.
-- Distinguish generated, reported read and observed review. Mark read only on learner evidence and review from an attempt or feedback. Never infer mastery. Write only on request.
+- Keep generated, read, attempted and reviewed separate. Record reading only on learner confirmation, an attempt from a response and review from actual review evidence. A review flag is a reminder. Legacy `review` is ambiguous. Never infer mastery. Write only on request.
 - Use supplied work material only for the language task. Preserve facts, technical meaning, decisions and uncertainty. Keep confidential material, company details, credentials and transcripts out of public material, web queries, drafts and commits. Use generic examples and confirm suitability before an authorized public save.
 - Verify the selected plan's exact name or ID, directory and metadata. Never guess by similarity, person or recency, or assume archive linkage. If ambiguous, give known names and IDs and wait. Report access gaps.
 - Keep curated public plans in separate directories and read their guide. Plan selection gives no publication permission. Never publish private drafts there. Create a unique plan only on request.
@@ -79,7 +79,7 @@ For continuity, review or settings, use the exact plan, selected index, pending 
 
 ### Save and sync
 
-For Save notes / 保存笔记, draft only the selected session privately. Sync notes publishes only requested drafts to the verified private plan. Read [study Hub](references/study-hub.md) or [local tools](references/tools.md) for the selected store.
+For Save notes / 保存笔记, save only the selected session locally. Sync notes transfers only requested drafts to the verified private plan. Read [study Hub](references/study-hub.md) or [local tools](references/tools.md) for the selected store.
 
 Use the existing index and one Collection section; link corrections to the original session. Check `status` before archive writes. Give **pending, unsaved or synced → verified location or blocker → next action**.
 

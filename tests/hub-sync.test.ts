@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -61,4 +61,35 @@ test('Hub capture, compare and verify accept non-ASCII repository paths', () => 
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
+});
+
+test('CLI checks run through an aliased checkout and report actual conflicts', t => {
+  const root = mkdtempSync(join(tmpdir(), 'sd-alias-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const alias = join(root, 'alias');
+  symlinkSync(process.cwd(), alias, 'dir');
+  const git = (...args: string[]) => execFileSync('git', ['-C', root, '-c', 'user.name=Fixture',
+    '-c', 'user.email=test@example.org', ...args], { encoding: 'utf8' }).trim();
+  git('init', '-q');
+  git('remote', 'add', 'origin', 'git@github.com:example/private.git');
+  const baseline = join(root, 'base.json');
+  const hub = join(alias, 'skills/skilldock-learning/scripts/hub-sync.ts');
+  const commit = (value: string) => {
+    writeFileSync(join(root, 'index.md'), value);
+    git('add', 'index.md');
+    git('commit', '-qm', 'Fixture');
+    return git('rev-parse', 'HEAD');
+  };
+  const original = commit('original');
+  const args = [root, original, baseline, '13'];
+  const captureOutput = execFileSync(process.execPath, [hub, 'capture', ...args, 'index.md']);
+  assert.match(captureOutput.toString(), /captured/);
+  args[1] = commit('other machine');
+  const run = (...argv: string[]) => spawnSync(process.execPath, argv, { encoding: 'utf8' });
+  const changed = run(hub, 'compare', ...args);
+  assert.equal(changed.status, 2);
+  assert.deepEqual(JSON.parse(changed.stdout).changed, ['index.md']);
+  assert.equal(run(hub, 'verify', ...args, 'index.md', baseline).status, 1);
+  assert.equal(run(join(alias, 'skills/skilldock-job-search/scripts/tracker-snapshot.ts'), 'inventory', baseline).status, 1);
+  assert.equal(run(join(alias, 'perth-property-intelligence/cli.ts'), 'export', join(root, 'absent'), baseline).status, 1);
 });

@@ -2,6 +2,8 @@
 
 **Proposed release train · 0.3–0.5 · 5 December 2026**
 
+The original targets below remain historical. For 0.9.0 use the [candidate acceptance criteria](development/upgrade-0.9.md) and [validation record](validation.md). Test catalogue availability separately from installed copies and host activation. Distinguish chat previews, local saves, verified private sync and authorized public publication.
+
 ## Summary
 
 SkillDock helps people use focused workflows in Codex and Claude Code. People should be able to find a skill, predict what it will do, and resume work on another device without repeating setup or exposing unrelated records. The [README](../README.md) describes what ships today. This document defines release targets.

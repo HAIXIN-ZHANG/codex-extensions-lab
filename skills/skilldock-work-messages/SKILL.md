@@ -40,6 +40,8 @@ For wording-only editing, use Polish or keep the same editing boundary. No conne
 
 For a requested saved draft check, use the installed `scripts/message-links.ts check-links message.md` or the source repository helper. Return actionable results. The checker validates supplied files, not chat rendering or linked content.
 
+For explicitly selected title-only Markdown or bare URLs, append `--format markdown` or `--format url` respectively.
+
 When asked to send, confirm the specified connected destination from supplied or authorized evidence, use the existing service workflow and report the actual result. No new integrations. If unavailable, provide the unsent draft.
 
 ### Help

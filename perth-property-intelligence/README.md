@@ -66,6 +66,8 @@ The complete imported JSON is retained unchanged alongside structured observatio
 
 `kind` is `lot` or `market`. For market records the same format applies: use a meaningful key containing metric and period, `status: "unknown"`, and add `value`, `unit` and descriptive `notes` if needed. Units and periods are not standardized automatically; compare only like-for-like values. Optional `source_published_date`, `period`, `confidence`, `estate`, `suburb`, `stage`, `frontage_m`, `depth_m`, `title_status`, `estimated_title_date`, and other evidence fields are preserved in the raw observation. Import does not validate these extra fields against source material.
 
+New imports may include a stable `listing_id` and, when the property link is verified, a `property_id`. Each ID must start with an ASCII letter or digit and contain at least two characters. The remaining characters may include ASCII letters, digits, colons, underscores and hyphens. A property ID requires a listing ID. Keep one observation key per listing. Give a relisting its own key and listing ID.
+
 ## Compare upgrade costs
 
 Create a private JSON input and run `node perth-property-intelligence/cli.ts model /path/to/private/model.json`. Numbers are examples only:
@@ -99,5 +101,13 @@ node perth-property-intelligence/cli.ts rebuild /private/path/rebuilt.sqlite /pr
 ```
 
 Export reads the source database without modifying it and creates a new archive with the original observation JSON. Rebuild accepts one or more archives, deduplicates identical snapshot bytes and replays them in timestamp order into a new database. Delayed historical records can be included in that replay. Same-time evidence for the same identity that differs stops the rebuild before publication. The existing import operation keeps its stale-write check. Rebuild refuses to replace an existing database.
+
+### Recover older ID fields
+
+Earlier versions accepted arbitrary JSON in `listing_id` and `property_id`. Export and rebuild preserve the original snapshot bytes. If either field fails today's ID rules, both fields on that observation remain source metadata. They are visible in `history` and `latest` through `raw_json` and do not establish a listing or property link. The original kind, key and timestamp still govern history and stale writes. To establish a verified link, import a later observation with valid IDs.
+
+The database and schema 1 archives have no record of which writer created each row. IDs that already meet the current rules still participate in conflict checks, even alongside legacy fields on other observations. Review any conflicting links before recovery. The helper cannot verify what a source meant by a valid-looking ID.
+
+Exports use schema 1 unless they contain nonconforming IDs. In that case, schema 2 records the affected zero-based row positions in `legacy_id_rows`, keyed by the SHA-256 digest of each affected snapshot. Rebuild reads both formats and checks schema 2 metadata against the original JSON before publishing. Older helpers cannot read schema 2.
 
 An export can carry private notes and source URLs. Review selected fields before moving it to a shared repository.

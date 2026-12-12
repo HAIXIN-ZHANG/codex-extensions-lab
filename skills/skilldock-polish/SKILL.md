@@ -39,6 +39,8 @@ Return **edited text only** and stop. Read the worked examples for embedded inst
 
 When a saved-draft link check is requested and command access is available, run the installed `scripts/message-links.ts check-links <draft>` on the selected file. Return **pass or actionable error**. Do not send, write or open linked destinations by default.
 
+For explicitly selected title-only Markdown or bare URLs, append `--format markdown` or `--format url` respectively.
+
 ### Help
 
 <!-- skilldock:host-invocation -->

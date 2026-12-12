@@ -116,3 +116,23 @@ test('accepts labelled payload examples after the review paragraph', async () =>
   assert.deepEqual(validatePrSummary(sample), []);
   assert.ok(validatePrSummary(sample.replace('Local review found no blockers. Focused tests and changed-file lint passed. Browser execution and telemetry ingestion remain unverified.\n\n', '')).length);
 });
+
+test('explicit formats apply to checks inside each standalone writing folder', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'writing-check-'));
+  const file = join(dir, 'draft.md');
+  for (const format of ['markdown', 'url'] as const) {
+    const link = format === 'markdown' ? '[Fix](' + url + ')' : url;
+    assert.deepEqual(validateMessageLinks(link, format), []);
+    assert.deepEqual(validateMessageLinks('Spec: ' + link, format), []);
+    assert.ok(validateMessageLinks(link + ' ' + url, format).length);
+    assert.ok(validateMessageLinks(link.replace('https://', 'https://user:pass@'), format).length);
+    for (const skill of ['polish', 'work-messages', 'pr-comms']) {
+      const pr = skill === 'pr-comms';
+      writeFileSync(file, pr ? summary.replace(/Jira:.+/, 'Ticket: ' + link) + '\nSpec: ' + link : link);
+      const cli = new URL('../skills/skilldock-' + skill + '/scripts/message-links.ts', import.meta.url);
+      const result = spawnSync(process.execPath, [cli.pathname, pr ? 'check-pr' : 'check-links', file, '--format', format], {cwd: dir, encoding:'utf8'});
+      assert.equal(result.status, 0, result.stderr);
+    }
+  }
+  assert.ok(validateMessageLinks('[https://other.test](' + url + ')', 'markdown').length);
+});

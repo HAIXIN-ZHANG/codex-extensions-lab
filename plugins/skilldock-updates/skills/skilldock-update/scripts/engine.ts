@@ -67,33 +67,39 @@ export async function plan(destination: string, manifest: Manifest, host: 'codex
   const entries = [];
   for (const e of manifest.skills) {
     const target = join(destination, e.name);
+    const owner = plugins.find(plugin => plugin.skill === e.name);
+    let standalone = true;
     try { await lstat(target); } catch (err) {
       if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
-      const owner = plugins.find(plugin => plugin.skill === e.name);
-      if (owner) {
-        const published = manifest.plugins?.[owner.plugin];
-        const hash = owner.folder ? await hashTree(owner.folder) : null;
-        const current = hash && published && [published.hash, published.artifacts?.[host]].includes(hash);
-        const upgrade = published && owner.version && newer(published.version, owner.version);
-        entries.push({ name: e.name, status: current ? 'plugin-current' : upgrade ? 'plugin-review' : 'plugin-unverified',
-          installedVersion: owner.version ?? null, latestVersion: manifest.version, plugin: owner.plugin,
-          guidance: 'Use the host plugin controls to inspect or refresh this skill.' });
-        continue;
-      }
+      standalone = false;
+    }
+    if (standalone) {
+      const hash = await hashTree(target), receipt = receipts[e.name];
+      const status = !receipt ? 'unmanaged' : hash !== receipt.hash ? 'local-changes' : hash === (e.artifacts?.[host] ?? e.hash) ? 'current' : newer(manifest.version, receipt.version) ? 'update' : 'not-newer';
+      entries.push({
+        name: e.name, status, ...(owner && { duplicate: true }), installedVersion: receipt?.version ?? null, latestVersion: manifest.version,
+        ...(status === 'unmanaged' ? {
+          guidance: 'No installation receipt exists. Review local differences against the selected release, ' +
+            'then explicitly migrate through the source installer with --update. Identical files receive a baseline receipt; ' +
+            'differing files are backed up before replacement.',
+        } : {}),
+      });
+    } else if (!owner) {
       entries.push({ name: e.name, status: 'available', installedVersion: null, latestVersion: manifest.version,
         guidance: 'Not installed. An addition requires a separate explicit request and a reviewed source install.' });
-      continue;
     }
-    const hash = await hashTree(target), receipt = receipts[e.name];
-    const status = !receipt ? 'unmanaged' : hash !== receipt.hash ? 'local-changes' : hash === (e.artifacts?.[host] ?? e.hash) ? 'current' : newer(manifest.version, receipt.version) ? 'update' : 'not-newer';
-    entries.push({
-      name: e.name, status, installedVersion: receipt?.version ?? null, latestVersion: manifest.version,
-      ...(status === 'unmanaged' ? {
-        guidance: 'No installation receipt exists. Review local differences against the selected release, ' +
-          'then explicitly migrate through the source installer with --update. Identical files receive a baseline receipt; ' +
-          'differing files are backed up before replacement.',
-      } : {}),
-    });
+    if (owner) {
+      const published = manifest.plugins?.[owner.plugin] ?? (owner.plugin === 'skilldock-updates'
+        ? { hash: manifest.updaterHash, version: manifest.version, artifacts: undefined }
+        : undefined);
+      const hash = owner.folder ? await hashTree(owner.folder) : null;
+      const current = hash && published && [published.hash, published.artifacts?.[host]].includes(hash);
+      const upgrade = published && owner.version && newer(published.version, owner.version);
+      entries.push({ name: e.name, status: current ? 'plugin-current' : upgrade ? 'plugin-review' : 'plugin-unverified',
+        installedVersion: owner.version ?? null, latestVersion: published?.version ?? manifest.version,
+        plugin: owner.plugin, ...(standalone && { duplicate: true }),
+        guidance: 'Use the host plugin controls to inspect or refresh this skill.' });
+    }
   }
   return entries;
 }
@@ -155,17 +161,38 @@ export async function check(options: { destination: string; data: string; sessio
     if (cache.unavailable) return { status: 'unavailable', diagnostics, failure: cache.failure ?? { code: 'previous-check-failed', message: 'The previous release check failed; run check --force to retry.' } };
     validateManifest(cache.manifest);
     if (!/^[a-f0-9]{40}$/.test(cache.commit) || !Array.isArray(cache.notified) || cache.notified.some((s: unknown) => typeof s !== 'string')) throw new Error('Invalid update cache');
-    const entries = (await plan(destination, cache.manifest, options.host, options.plugins))
+    // A hook knows which package actually ran even when several versions are cached.
+    // A manual check from source cannot establish which version the host loaded.
+    const plugins = [...(options.plugins ?? [])];
+    const updater = plugins.findIndex(p => p.skill === 'skilldock-update');
+    if (session && options.pluginRoot && updater >= 0) {
+      const metadata = options.host === 'claude' ? '.claude-plugin/plugin.json' : 'plugin.json';
+      const active = await readJSON(join(options.pluginRoot, metadata), null);
+      if (active?.name === 'skilldock-updates' && typeof active.version === 'string') {
+        plugins[updater] = { ...plugins[updater], version: active.version, folder: options.pluginRoot };
+      }
+    }
+    const entries = (await plan(destination, cache.manifest, options.host, plugins))
       .filter(e => !(options.pluginRoot && e.name === 'skilldock-update' && e.status === 'available'));
     const sessionKey = options.host && session ? JSON.stringify([options.host, destination, session]) : session;
-    if (options.pluginRoot) {
+    // Older manifests may omit the Update skill. Keep the legacy hook review
+    // only when the selected host's inventory has not already assessed it.
+    if (options.pluginRoot && !entries.some(e => e.name === 'skilldock-update' && e.status.startsWith('plugin-'))) {
       const plugin = await readJSON(join(options.pluginRoot, options.host === 'claude' ? '.claude-plugin/plugin.json' : 'plugin.json'), null);
       const published = cache.manifest.plugins?.['skilldock-updates'];
       const version = published?.version ?? cache.manifest.version;
       const expectedHash = published?.artifacts?.[options.host ?? 'codex'] ?? cache.manifest.updaterHash;
-      if (!entries.some(e => e.name === 'skilldock-update' && e.status === 'plugin-review') && plugin?.name === 'skilldock-updates' && newer(version, plugin.version) && await hashTree(options.pluginRoot) !== expectedHash) entries.push({ name: 'skilldock-updates', status: 'plugin-review', installedVersion: plugin.version, latestVersion: version });
+      if (plugin?.name === 'skilldock-updates' && newer(version, plugin.version) && await hashTree(options.pluginRoot) !== expectedHash) entries.push({ name: 'skilldock-updates', status: 'plugin-review', installedVersion: plugin.version, latestVersion: version });
     }
-    const updates = entries.filter(e => ['update', 'plugin-review'].includes(e.status));
+    // A hook mentions each affected skill once. Explicit checks retain both copies.
+    const seen = new Set<string>();
+    const updates = entries.filter(e => {
+      if (e.status !== 'update' && e.status !== 'plugin-review') return false;
+      const skill = e.name === 'skilldock-updates' ? 'skilldock-update' : e.name;
+      if (seen.has(skill)) return false;
+      seen.add(skill);
+      return true;
+    });
     const notify = !!session && !!updates.length && !cache.notified.includes(sessionKey);
     if (notify) {
       cache.notified = [...cache.notified, sessionKey].slice(-100);

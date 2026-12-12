@@ -54,6 +54,8 @@ Use the most precise useful evidence where available, such as a diff link for re
 
 For a requested saved draft check, use installed `scripts/message-links.ts check-links message.md` or `check-pr summary.md` for the compact PR layout. The checker evaluates supplied files. When the user explicitly authorizes sending or updating, preserve unrelated destination content and verify the result. Report an unsent or unapplied draft if access fails.
 
+For explicitly selected title-only Markdown or bare URLs, append `--format markdown` or `--format url` respectively.
+
 ### Help
 
 <!-- skilldock:host-invocation -->

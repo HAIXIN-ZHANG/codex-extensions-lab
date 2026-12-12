@@ -8,6 +8,18 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## 0.9.0 candidate
+
+Local validation on 2026-12-12 used macOS 27.2.1 arm64, Node.js 24.14.1, npm 11.11.0 and Ruby 2.6.10. The [candidate handoff](development/current.md) identifies the implementation commits. See [PR #10](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/10) for CI against the exact head.
+
+- The local checklist covered generated runtime consistency, locked dependency installation, strict TypeScript, metadata and release hashes, YAML, 122 automated tests and whitespace. Tests include aliased CLI execution, split UTF-8 input, legacy property recovery, plugin ownership and duplicate notices, selected writing formats, impossible calendar dates and English archive history.
+- Local `claude plugin validate` passed for the source marketplace and both plugins. The directory validator warned about missing listing icons and suggested an English marketplace install example. These packaging checks do not exercise native skill loading or constitute an independent audit.
+- In isolated directories, the installer from `55876da` installed 14 standalone skills on each target. A managed preview preserved all 28 old hashes. A simulated local edit on the Claude target blocked both updates before replacement. After restoring the fixture, each host backed up nine differing folders. All 28 resulting artifact hashes matched the candidate manifest and all receipts recorded 0.9.0 with 0.8.1 history. A repeated preview showed no changes.
+- Two local Git checkouts exercised offline save and retries in both directions between English and Learning. The cases cover pending, missing index, duplicate entries, identical content, competing edits and repository mismatch. This exercise did not contact GitHub or prove remote access.
+- The 157 original inputs and 371 expectation texts match the 0.8.1 corpus. The new corpus contains 169 cases, six synthetic files and 397 expectations across boundary (178), behaviour (146) and quality (73). Preparation for both hosts left all scores unrun. Historical fingerprints and scores refer to their original revisions.
+
+Independent audit, real model review, native 0.9.0 loading and hook delivery, and authorized cross-device Hub publication remain open. Both English state and some legacy Property archives require updated readers after writing. See [upgrade guidance](setup.md#upgrading-existing-archives).
+
 ## Native Codex Help check · 2026-12-09
 
 On the second machine the owner started a new read-only Codex CLI session (`0.174.0-alpha.17`) outside the source checkout. The session invoked the installed `$skilldock-help` from `~/.codex/skills/skilldock-help` and asked how to practise English for software engineering interviews. Help recommended `skilldock-english` with a copyable `$skilldock-english` request. The session made no tool calls and ended normally. This is the first native Codex invocation on record. The report did not include the installed version on that machine or any SessionStart update notice.

@@ -204,3 +204,22 @@ test('identical English archive imports preserve the revision and reject stale w
   assert.deepEqual(await readdir(destination), files);
   await assert.rejects(importBundle(destination, { expectedRevision: 0, bundle: archive }), /Revision conflict/);
 });
+
+test('save decodes one UTF-8 stream and limits raw input bytes before writing', async t => {
+  const home = await root();
+  t.after(() => rm(home, { recursive: true, force: true }));
+  const cli = fileURLToPath(new URL('../plugins/skilldock-english/skills/skilldock-english/scripts/learning.ts', import.meta.url));
+  const request = (input: Buffer) => spawnSync(process.execPath, [cli, 'save'], {
+    input, encoding: 'utf8', env: { ...process.env, ENGLISH_LEARNING_HOME: home },
+  });
+  const markdown = '练习中文📘lesson'.repeat(7500);
+  const saved = request(Buffer.from(JSON.stringify({ ...lesson(), markdown })));
+  assert.equal(saved.status, 0, saved.stderr);
+  assert.ok((await load(home)).documents['test-lesson'].markdown === markdown);
+  const invalid = Buffer.from(JSON.stringify(lesson(1)));
+  invalid[invalid.indexOf('reel')] = 0xff;
+  assert.match(request(invalid).stderr, /UTF-8/i);
+  const oversized = Buffer.from(JSON.stringify({ ...lesson(1), padding: '文'.repeat(340000) }));
+  assert.match(request(oversized).stderr, /exceeds 1 MB/);
+  assert.equal((await load(home)).revision, 1);
+});
