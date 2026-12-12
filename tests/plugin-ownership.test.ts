@@ -92,3 +92,24 @@ for (const [name, plugin] of [[english, english], [update, 'skilldock-updates']]
     assert.deepEqual((await plan(destination, manifest, 'claude')).map(e => e.status), ['local-changes']);
   });
 }
+
+test('offline inventory counts only installed copies and scopes explicit checks to one host', async t => {
+  const root = await temporary();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const env = { ...process.env, SKILLDOCK_HOME: root, CLAUDE_CONFIG_DIR: join(root, 'claude') };
+  const destination = join(root, 'claude/skills');
+  await install(destination, ['skilldock-learning']);
+  const inspect = () => JSON.parse(execFileSync(process.execPath,
+    ['scripts/health.ts', '--host', 'claude'], { env, encoding: 'utf8', stdio: 'pipe' }));
+  const result = inspect();
+  assert.deepEqual(Object.keys(result.clients), ['claude']);
+  assert.deepEqual(result.repositories, {});
+  const client = result.clients.claude;
+  assert.equal(client.matching, 1);
+  assert.equal(client.total, 1);
+  assert.equal(client.available.length, 13);
+  assert.equal(client.installed[0].name, 'skilldock-learning');
+  assert.deepEqual(client.attention, []);
+  await writeFile(join(destination, 'skilldock-learning/SKILL.md'), 'changed');
+  assert.equal(inspect().clients.claude.attention[0].status, 'local-changes');
+});

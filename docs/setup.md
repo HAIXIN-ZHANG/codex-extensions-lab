@@ -109,4 +109,6 @@ When offline, report which private data is available locally. Selected drafts ne
 
 ## Help and installation health
 
-Ask an installed skill for `help` or `示例` to get its commands and a ready-to-send example. Use [SkillDock Help](../skills/skilldock-help/SKILL.md) to choose a workflow. From a checkout, run `npm run doctor` for the local release, configured Hub checkouts, standalone skills and plugin caches. Use `npm run doctor -- --online` for a live comparison with the configured origins. Confirm actual hook activation in the client.
+Ask an installed skill for `help` or `示例` to get its commands and a ready-to-send example. Use [SkillDock Help](../skills/skilldock-help/SKILL.md) to choose a workflow. For an explicit local inventory use `npm run doctor -- --host codex` or `npm run doctor -- --host claude`. This offline mode skips Hub checks and compares copies to the checkout. The denominator counts installed copies, including configured plugins. Optional additions appear under `available`.
+
+From a checkout, run `npm run doctor` for the local release, configured Hub checkouts, standalone skills and plugin caches. Use `npm run doctor -- --online` for a live comparison with the configured origins. Confirm actual hook activation in the client.

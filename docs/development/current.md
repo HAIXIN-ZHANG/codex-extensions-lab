@@ -11,7 +11,7 @@ Active branch `codex/skilldock-0.9` from `55876da`. [Scope and audit criteria](u
 | WP2 English input | UTF-8 and size regressions covered | Pending |
 | WP3 Property recovery | Old and mixed archive recovery covered | Pending |
 | WP4 Plugin ownership | Both clients and duplicate states covered | Pending |
-| WP5 Help and diagnostics | Pending | Pending |
+| WP5 Help and diagnostics | Offline single-host inventory covered | Pending |
 | WP6 Workflow consistency | Pending | Pending |
 | WP7 Study continuity | Pending | Pending |
 | WP8 Evaluation | Pending | Pending |

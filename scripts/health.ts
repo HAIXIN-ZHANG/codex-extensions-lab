@@ -45,37 +45,48 @@ function repository(path: string, online: boolean, expected?: string) {
 }
 
 async function main(args: string[]) {
-  if (args.some(arg => arg !== '--online')) throw new Error('Use health.ts [--online]');
+  const selected = args[0] === '--host' ? args[1] : undefined;
+  const scoped = args.length === 2 && (selected === 'codex' || selected === 'claude');
+  if (!scoped && args.length && !(args.length === 1 && args[0] === '--online')) {
+    throw new Error('Use health.ts [--online | --host codex|claude]');
+  }
   const online = args.includes('--online');
   const manifest = await readJSON(join(repoRoot, 'updates/manifest.json'), null);
   const data = join(dataHome(), 'extension-data');
-  const repositories: Record<string, unknown> = { skilldock: repository(repoRoot, online) };
-  for (const [name, file] of [
-    ['learning', 'learning/config.json'],
-    ['career', 'job-opportunity-search/hub.json'],
-    ['property', 'property-opportunity-search/hub.json'],
-  ]) {
-    try {
-      const binding = await readJSON(join(data, file), null);
-      repositories[name] = typeof binding?.localPath === 'string' && typeof binding.repository === 'string'
-        ? repository(binding.localPath, online, binding.repository)
-        : { status: binding ? 'no-local-checkout' : 'unconfigured' };
-    } catch { repositories[name] = { status: 'unverified' }; }
+  const repositories: Record<string, unknown> = {};
+  if (!scoped) {
+    repositories.skilldock = repository(repoRoot, online);
+    for (const [name, file] of [
+      ['learning', 'learning/config.json'],
+      ['career', 'job-opportunity-search/hub.json'],
+      ['property', 'property-opportunity-search/hub.json'],
+    ]) {
+      try {
+        const binding = await readJSON(join(data, file), null);
+        repositories[name] = typeof binding?.localPath === 'string' && typeof binding.repository === 'string'
+          ? repository(binding.localPath, online, binding.repository)
+          : { status: binding ? 'no-local-checkout' : 'unconfigured' };
+      } catch { repositories[name] = { status: 'unverified' }; }
+    }
   }
   const clients: Record<string, unknown> = {};
   for (const host of ['codex', 'claude'] as const) {
+    if (selected && host !== selected) continue;
     try {
       const { destination, data: updateData } = await context(['--host', host]);
       const plugins = await pluginInventory(host, homedir());
       const entries = await plan(destination, manifest, host, plugins);
-      const duplicate = entries.filter(e => 'duplicate' in e && e.duplicate && e.status.startsWith('plugin-'));
+      const installed = entries.filter(entry => entry.status !== 'available');
+      const available = entries.filter(entry => entry.status === 'available').map(entry => entry.name);
+      const duplicate = installed.filter(e => 'duplicate' in e && e.duplicate && e.status.startsWith('plugin-'));
       clients[host] = {
         destination, pluginRuntime: 'requires-client-session-check',
         updatePluginConfigured: plugins.some(p => p.plugin === 'skilldock-updates'),
         lastHookInvocation: await readJSON(hookRecord(updateData, host, destination), null),
-        matching: entries.filter(e => ['current', 'plugin-current'].includes(e.status)).length,
-        total: entries.length,
-        attention: entries.filter(e => !['current', 'plugin-current'].includes(e.status)).map(e => ({ name: e.name, status: e.status })),
+        installed, available,
+        matching: installed.filter(e => ['current', 'plugin-current'].includes(e.status)).length,
+        total: installed.length,
+        attention: installed.filter(e => !['current', 'plugin-current'].includes(e.status)).map(e => ({ name: e.name, status: e.status })),
         possibleDuplicates: duplicate.map(e => e.name),
       };
     } catch { clients[host] = { status: 'unverified' }; }
