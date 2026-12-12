@@ -14,7 +14,7 @@ Active branch `codex/skilldock-0.9` from `55876da`. [Scope and audit criteria](u
 | WP5 Help and diagnostics | Offline single-host inventory covered | Pending |
 | WP6 Workflow consistency | Draft and sync rules, link formats, ranking and dates covered | Pending |
 | WP7 Study continuity | Legacy status, evidence history and isolated two-checkout retries covered | Pending |
-| WP8 Evaluation | Pending | Pending |
+| WP8 Evaluation | 371 original expectations classified, 12 new cases and host fixtures prepared | Pending |
 | WP9 Release checks | Pending | Pending |
 
 ## Earlier releases
