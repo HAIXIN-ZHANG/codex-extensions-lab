@@ -9,7 +9,7 @@ node /path/to/skill/scripts/hub-sync.ts capture /private/checkout BASE_SHA /priv
 node /path/to/skill/scripts/hub-sync.ts compare /private/checkout REMOTE_SHA /private/baseline.json REPO_ID
 ```
 
-Exit code 2 means selected content changed. Preserve the draft and resolve the differences. For independently changed indexes, re-read and merge the entries on the refreshed base. When the latest remote already contains the intended changes, confirm the selected content with `verify` and skip the write. Keep the base beside the draft. For the Career summary, export into the same private draft folder after capturing its base. Review old or missing source timestamps before publishing.
+Require a JSON result with the expected status and commit. Empty output is a failed check even on exit code 0. Exit code 2 means selected content changed. Preserve the draft and resolve the differences. For independently changed indexes, re-read and merge the entries on the refreshed base. When the latest remote already contains the intended changes, confirm the selected content with `verify` and skip the write. Keep the base beside the draft. For the Career summary, export into the same private draft folder after capturing its base. Review old or missing source timestamps before publishing.
 
 Create the candidate commit on the verified current remote commit. Check that the staged paths are confined to the requested change and compare against the intended files. Push normally. If the remote moves, fetch and rerun the comparison. After the push, fetch the actual remote commit and verify the files against the proposed content before acknowledging the draft.
 

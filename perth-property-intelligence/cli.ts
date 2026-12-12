@@ -2,7 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { createHash } from 'node:crypto';
 import { chmodSync, linkSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { isMain } from '../runtime/paths.ts';
 
 import { fail, number, validateSnapshot, listingIdentity } from './snapshot.ts';
 export { validateSnapshot } from './snapshot.ts';
@@ -134,6 +134,6 @@ function main(args: string[]): void {
     else console.log(JSON.stringify(db.prepare('SELECT o.kind, o.key, o.observed_at, o.raw_json FROM observations o WHERE NOT EXISTS (SELECT 1 FROM observations n WHERE n.kind=o.kind AND n.key=o.key AND n.observed_at>o.observed_at) ORDER BY o.kind, o.key').all(), null, 2));
   } finally { db.close(); }
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (await isMain(import.meta.url)) {
   try { main(process.argv.slice(2)); } catch (error) { console.error(error instanceof Error ? error.message : error); process.exitCode = 1; }
 }

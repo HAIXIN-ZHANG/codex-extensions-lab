@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from 'node:fs'
-import { pathToFileURL } from 'node:url'
+import { isMain } from './_shared/paths.ts'
 
 function object(value: unknown): Record<string, unknown> {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) {
@@ -79,7 +79,7 @@ function main(args: string[]) {
   console.log(JSON.stringify(inventory(snapshot), null, 2))
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (await isMain(import.meta.url)) {
   try {
     main(process.argv.slice(2))
   } catch (error) {
