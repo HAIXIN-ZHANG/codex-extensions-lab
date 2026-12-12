@@ -8,7 +8,7 @@ Active branch `codex/skilldock-0.9` from `55876da`. [Scope and audit criteria](u
 | --- | --- | --- |
 | WP0 Scope | Plan recorded | Pending |
 | WP1 CLI entry points | Alias and conflict checks added | Pending |
-| WP2 English input | Pending | Pending |
+| WP2 English input | UTF-8 and size regressions covered | Pending |
 | WP3 Property recovery | Pending | Pending |
 | WP4 Plugin ownership | Pending | Pending |
 | WP5 Help and diagnostics | Pending | Pending |

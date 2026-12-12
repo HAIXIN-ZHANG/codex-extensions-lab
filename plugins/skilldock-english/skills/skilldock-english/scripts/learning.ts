@@ -75,11 +75,16 @@ if (await isMain(import.meta.url)) {
     if (command === '--help' || option === '--help') {
       process.stdout.write(help);
     } else {
-      let payload = '';
-      if (command !== 'status') for await (const chunk of process.stdin) {
-        payload += chunk;
-        requireValue(payload.length <= 1_000_000, `${command}: JSON input exceeds 1 MB`);
+      const chunks: Buffer[] = [];
+      let bytes = 0;
+      if (command !== 'status') {
+        for await (const chunk of process.stdin) {
+          bytes += chunk.length;
+          requireValue(bytes <= 1_000_000, `${command}: JSON input exceeds 1 MB`);
+          chunks.push(chunk);
+        }
       }
+      const payload = new TextDecoder('utf-8', { fatal: true }).decode(Buffer.concat(chunks));
       let input: unknown = {};
       if (payload.trim()) {
         try {
