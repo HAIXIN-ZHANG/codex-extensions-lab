@@ -2,16 +2,20 @@ import { mkdir, readFile, writeFile, rename, unlink, rmdir, lstat } from 'node:f
 import { join } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 
-export type Status = 'generated' | 'read' | 'review';
+export type Status = 'generated' | 'read' | 'attempted' | 'reviewed' | 'review';
+type Evidence = {
+  status: Status; needsReview: boolean | null;
+  generatedAt: string | null; readAt: string | null; attemptedAt: string | null; reviewedAt: string | null;
+};
 export type Source = { title: string; url: string; checkedAt: string };
 export type Audio = { filename: string; voice: string; rate: number; textHash: string };
-export type Snapshot = {
+export type Snapshot = Evidence & {
   id: string; kind: 'grammar' | 'scenario' | 'plan' | 'note'; title: string;
   markdown: string; speechText: string; vocabulary: string[]; sources: Source[];
-  status: Status; grammarUnit: string; revision: number; updatedAt: string;
+  grammarUnit: string; revision: number; updatedAt: string;
 };
 export type Document = Snapshot & { history: Snapshot[]; audio: Audio[] };
-export type State = { schemaVersion: 1; revision: number; documents: Record<string, Document> };
+export type State = { schemaVersion: 1 | 2; revision: number; documents: Record<string, Document> };
 export type Bundle = { format: 'english-learning-v1'; state: State; audio: Record<string, string> };
 export const MAX_ARCHIVE_BYTES = 40_000_000;
 export const MAX_AUDIO_BASE64_LENGTH = 32_000_000;
@@ -54,23 +58,64 @@ function sources(v: unknown): Source[] {
   });
 }
 function status(v: unknown): Status {
-  requireValue(['generated', 'read', 'review'].includes(v as string), 'Invalid status (generated/read/review only)');
+  requireValue(['generated', 'read', 'attempted', 'reviewed', 'review'].includes(v as string), 'Invalid status');
   return v as Status;
 }
-function snapshot(v: unknown): Snapshot {
-  requireValue(object(v), 'Invalid document');
+function flag(v: unknown): boolean {
+  requireValue(typeof v === 'boolean', 'Invalid needsReview');
+  return v;
+}
+function timestamp(v: unknown, field: string): string | null {
+  if (v === null) return null;
+  requireValue(typeof v === 'string' && Number.isFinite(Date.parse(v)) && new Date(v).toISOString() === v, `Invalid ${field}`);
+  return v;
+}
+const times = ['generatedAt', 'readAt', 'attemptedAt', 'reviewedAt'] as const;
+function evidence(v: Record<string, unknown>): Evidence {
+  const label = status(v.status);
+  // Legacy updatedAt also changed for audio and edits. It cannot date learner activity.
+  if (!Object.hasOwn(v, 'needsReview') && times.every(key => !Object.hasOwn(v, key))) {
+    requireValue(label !== 'attempted' && label !== 'reviewed', 'Missing progress evidence');
+    return { status: label, needsReview: null, generatedAt: null, readAt: null, attemptedAt: null, reviewedAt: null };
+  }
+  const result = {
+    status: label, needsReview: v.needsReview === null ? null : flag(v.needsReview),
+    generatedAt: timestamp(v.generatedAt, 'generatedAt'), readAt: timestamp(v.readAt, 'readAt'),
+    attemptedAt: timestamp(v.attemptedAt, 'attemptedAt'), reviewedAt: timestamp(v.reviewedAt, 'reviewedAt'),
+  };
+  if (label === 'attempted') requireValue(result.attemptedAt, 'Missing attemptedAt');
+  if (label === 'reviewed') requireValue(result.reviewedAt, 'Missing reviewedAt');
+  return result;
+}
+function record(input: Record<string, unknown>, now: string, previous?: Evidence): Evidence {
+  for (const key of times) requireValue(!Object.hasOwn(input, key), `${key} is set by the archive`);
+  const event = input.status === undefined ? undefined : status(input.status);
+  requireValue(event !== 'review', 'Ambiguous legacy status: use reviewed for completed review or needsReview for the flag');
+  return {
+    status: event ?? previous?.status ?? 'generated',
+    needsReview: input.needsReview !== undefined ? flag(input.needsReview) : previous ? previous.needsReview : false,
+    generatedAt: !previous || event === 'generated' ? now : previous.generatedAt,
+    readAt: event === 'read' ? now : previous?.readAt ?? null,
+    attemptedAt: event === 'attempted' ? now : previous?.attemptedAt ?? null,
+    reviewedAt: event === 'reviewed' ? now : previous?.reviewedAt ?? null,
+  };
+}
+function content(v: Record<string, unknown>) {
   requireValue(['grammar', 'scenario', 'plan', 'note'].includes(v.kind as string), 'Invalid kind');
-  requireValue(Number.isSafeInteger(v.revision) && Number(v.revision) > 0, 'Invalid document revision');
-  requireValue(Number.isFinite(Date.parse(String(v.updatedAt))), 'Invalid update date');
   return {
     id: id(v.id), kind: v.kind as Snapshot['kind'], title: text(v.title, 'title', 500),
     markdown: text(v.markdown, 'markdown'), speechText: text(v.speechText, 'speech text', 12000),
-    vocabulary: strings(v.vocabulary), sources: sources(v.sources), status: status(v.status),
-    grammarUnit: text(v.grammarUnit, 'grammar unit', 80), revision: Number(v.revision), updatedAt: String(v.updatedAt),
+    vocabulary: strings(v.vocabulary), sources: sources(v.sources), grammarUnit: text(v.grammarUnit, 'grammar unit', 80),
   };
 }
+function snapshot(v: unknown): Snapshot {
+  requireValue(object(v), 'Invalid document');
+  requireValue(Number.isSafeInteger(v.revision) && Number(v.revision) > 0, 'Invalid document revision');
+  requireValue(Number.isFinite(Date.parse(String(v.updatedAt))), 'Invalid update date');
+  return { ...content(v), ...evidence(v), revision: Number(v.revision), updatedAt: String(v.updatedAt) };
+}
 export function validateState(v: unknown): State {
-  requireValue(object(v) && v.schemaVersion === 1 && Number.isSafeInteger(v.revision) && Number(v.revision) >= 0, 'Invalid state version/revision');
+  requireValue(object(v) && (v.schemaVersion === 1 || v.schemaVersion === 2) && Number.isSafeInteger(v.revision) && Number(v.revision) >= 0, 'Invalid state version/revision');
   requireValue(object(v.documents) && Object.keys(v.documents).length <= 10000, 'Invalid documents');
   const documents: Record<string, Document> = {};
   for (const [key, value] of Object.entries(v.documents)) {
@@ -86,7 +131,7 @@ export function validateState(v: unknown): State {
     });
     documents[key] = { ...s, history, audio };
   }
-  return { schemaVersion: 1, revision: Number(v.revision), documents };
+  return { schemaVersion: v.schemaVersion, revision: Number(v.revision), documents };
 }
 export const empty = (): State => ({ schemaVersion: 1, revision: 0, documents: {} });
 async function noSymlink(path: string) {
@@ -119,6 +164,8 @@ export async function mutate(
     const state = await load(root);
     requireValue(state.revision === expected, 'Revision conflict: reread status before updating');
     if (await update(state) === false) return state;
+    // Older writers would discard evidence fields on save.
+    state.schemaVersion = 2;
     state.revision++;
     const clean = validateState(state);
     const previous = await readFile(join(root, 'state.json')).catch((e) => {
@@ -131,24 +178,29 @@ export async function mutate(
 }
 function evolve(previous: Document, values: Partial<Snapshot>): Document {
   const { history, audio, ...old } = previous;
-  const next = { ...previous, ...values, revision: previous.revision + 1, updatedAt: new Date().toISOString(), history: [...history, old] };
+  const next = { ...previous, ...values, revision: previous.revision + 1, updatedAt: values.updatedAt ?? new Date().toISOString(), history: [...history, old] };
   if (next.speechText !== previous.speechText) next.audio = [];
   return next;
 }
 export async function save(root: string, input: Record<string, unknown>) {
-  const key = id(input.id);
+  const lesson = content({ ...input, speechText: input.speechText ?? '', vocabulary: input.vocabulary ?? [],
+    sources: input.sources ?? [], grammarUnit: input.grammarUnit ?? '' });
   return mutate(root, input.expectedRevision, state => {
-    const old = state.documents[key];
-    const values = snapshot({ ...input, revision: old ? old.revision + 1 : 1, updatedAt: new Date().toISOString(),
-      status: input.status ?? (old?.markdown === input.markdown ? old.status : 'generated'), speechText: input.speechText ?? '',
-      vocabulary: input.vocabulary ?? [], sources: input.sources ?? [], grammarUnit: input.grammarUnit ?? '' });
-    state.documents[key] = old ? evolve(old, values) : { ...values, history: [], audio: [] };
+    const old = state.documents[lesson.id];
+    const same = old && old.kind === lesson.kind && old.grammarUnit === lesson.grammarUnit &&
+      old.markdown === lesson.markdown && old.speechText === lesson.speechText &&
+      JSON.stringify(old.vocabulary) === JSON.stringify(lesson.vocabulary);
+    const updatedAt = new Date().toISOString();
+    const values = { ...lesson, ...record(input, updatedAt, same ? old : undefined), updatedAt };
+    state.documents[lesson.id] = old ? evolve(old, values) : { ...values, revision: 1, history: [], audio: [] };
   });
 }
 export async function progress(root: string, input: Record<string, unknown>) {
   return mutate(root, input.expectedRevision, state => {
     const old = state.documents[id(input.id)]; requireValue(old, 'Document not found');
-    state.documents[old.id] = evolve(old, { status: status(input.status) });
+    requireValue(input.status !== undefined || input.needsReview !== undefined, 'Provide status or needsReview');
+    const updatedAt = new Date().toISOString();
+    state.documents[old.id] = evolve(old, { ...record(input, updatedAt, old), updatedAt });
   });
 }
 export async function attachAudio(root: string, input: Record<string, unknown>, audio: Audio) {
@@ -162,6 +214,7 @@ export async function attachAudio(root: string, input: Record<string, unknown>, 
 export function summary(s: State) {
   return { schemaVersion: s.schemaVersion, revision: s.revision, documents: Object.values(s.documents).map(d => ({
     id: d.id, kind: d.kind, title: d.title, status: d.status, grammarUnit: d.grammarUnit,
+    generatedAt: d.generatedAt, readAt: d.readAt, attemptedAt: d.attemptedAt, reviewedAt: d.reviewedAt, needsReview: d.needsReview,
     revision: d.revision, updatedAt: d.updatedAt, audioCount: d.audio.length,
   })) };
 }

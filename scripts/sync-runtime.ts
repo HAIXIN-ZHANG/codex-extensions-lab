@@ -23,19 +23,23 @@ for (const dir of writing) {
     if (await readFile(file, 'utf8') !== links) throw new Error('Stale writing helper: ' + dir);
   } else await writeFile(file, links);
 }
-const hubSource = await readFile(join(repoRoot, 'runtime/hub-sync.ts'), 'utf8');
-for (const folder of [
-  'skills/skilldock-learning', 'skills/skilldock-job-search', 'skills/skilldock-property-search',
-  'plugins/skilldock-english/skills/skilldock-english',
-]) {
-  const file = join(repoRoot, folder, 'scripts/hub-sync.ts');
-  const value = '// Generated from runtime/hub-sync.ts by scripts/sync-runtime.ts. Do not edit.\n' +
-    hubSource.replace("from './paths.ts'", "from './_shared/paths.ts'");
-  if (process.argv.includes('--check')) {
-    if (await readFile(file, 'utf8') !== value) throw new Error('Stale bundled Hub verifier: ' + folder);
-  } else {
-    await mkdir(join(file, '..'), { recursive: true });
-    await writeFile(file, value);
+for (const helper of ['hub-sync', 'study-drafts']) {
+  const source = 'runtime/' + helper + '.ts';
+  const hubSource = await readFile(join(repoRoot, source), 'utf8');
+  for (const folder of [
+    'skills/skilldock-learning', 'skills/skilldock-job-search', 'skills/skilldock-property-search',
+    'plugins/skilldock-english/skills/skilldock-english',
+  ]) {
+    if (helper === 'study-drafts' && !/skilldock-(learning|english)$/.test(folder)) continue;
+    const file = join(repoRoot, folder, 'scripts', helper + '.ts');
+    const value = '// Generated from ' + source + ' by scripts/sync-runtime.ts. Do not edit.\n' +
+      hubSource.replace("from './paths.ts'", "from './_shared/paths.ts'");
+    if (process.argv.includes('--check')) {
+      if (await readFile(file, 'utf8') !== value) throw new Error('Stale bundled Hub verifier: ' + folder);
+    } else {
+      await mkdir(join(file, '..'), { recursive: true });
+      await writeFile(file, value);
+    }
   }
 }
 console.log('Bundled runtime: '+(process.argv.includes('--check')?'verified':'generated'));

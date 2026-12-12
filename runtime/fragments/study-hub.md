@@ -16,9 +16,18 @@ On request, create an exclusive private `pending/<uuid>.json` with a stable ID, 
 
 Verify the local write, report its location and remind the learner to sync it from this device before switching. If the filesystem is unavailable, provide a copyable draft and report that it is unsaved. A first topic can be proposed as a draft. A recap alone writes nothing.
 
+With Node.js 24, use the installed `scripts/study-drafts.ts save` once with JSON on stdin. For example, `{"repository":"example/private","repositoryId":"12","base":null,"topicId":"grammar","date":"2026-12-12","markdown":"My note"}`. Use null for unknown binding fields or base. Preserve the returned file and ID. Save never contacts GitHub.
+
 ## Sync only on request
 
 Reverify the same private repository, topic or plan, and current default-branch head. Use a clean temporary checkout or an API operation conditional on the expected head. Publish `sessions/<topic-id>/<date>-<uuid>.md` and add one relative entry to `sessions/<topic-id>/index.md` in the same commit. For an authorized new topic, include its stable ID, title and required source/index entries in that commit. Resolve ID collisions before writing. Preserve verified older entries if the index needs rebuilding.
+
+For a selected session retry, run `node scripts/study-drafts.ts inspect FILE CHECKOUT REMOTE_SHA REPO_ID` from the skill folder. Resolve unassigned or mismatched identity with the learner first. Preserve the original draft, ID and bytes. Verify authorization and visibility separately. Inspect checks a local commit only and never moves drafts.
+
+- `pending` means absent. Check for prior deletion and merge the index against the refreshed base before adding a new session.
+- `repair-index` means identical bytes with no recognized entry. Check alternate links before adding one dash bullet with a Markdown title link to the bare session filename. Preserve older entries.
+- `review-index` means ambiguous formatting or duplicates. Review the actual links. `conflict` or a failed check stops the retry.
+- `matched` means the local commit contains the same bytes and a matching simple index line. Confirm the remote commit, rendered link and any other selected files before acknowledging sync.
 
 Compare the latest remote path and bytes first, also for an explicit edit to a source note. A matching session and index need no duplicate push. Repair a missing link alone when the session bytes match. Preserve competing content when the same path differs. For a source edit, capture the relative path and base SHA. Hold the draft for review if the base is missing or the target changed independently.
 
