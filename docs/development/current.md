@@ -6,16 +6,22 @@ Active branch `codex/skilldock-0.9` from `55876da`. [Scope and audit criteria](u
 
 | Package | Implementation | Independent audit |
 | --- | --- | --- |
-| WP0 Scope | Plan recorded | Pending |
-| WP1 CLI entry points | Alias and conflict checks added | Pending |
-| WP2 English input | UTF-8 and size regressions covered | Pending |
-| WP3 Property recovery | Old and mixed archive recovery covered | Pending |
-| WP4 Plugin ownership | Both clients and duplicate states covered | Pending |
-| WP5 Help and diagnostics | Offline single-host inventory covered | Pending |
-| WP6 Workflow consistency | Draft and sync rules, link formats, ranking and dates covered | Pending |
-| WP7 Study continuity | Legacy status, evidence history and isolated two-checkout retries covered | Pending |
-| WP8 Evaluation | 371 original expectations classified, 12 new cases and host fixtures prepared | Pending |
-| WP9 Release checks | Pending | Pending |
+| WP0 `c1b067c` Scope | Plan recorded | Pending |
+| WP1 `92b78de` CLI entry points | Alias and conflict checks added | Pending |
+| WP2 `075eb6a` English input | UTF-8 and size regressions covered | Pending |
+| WP3 `6046217` Property recovery | Old and mixed archive recovery covered | Pending |
+| WP4 `0a836df` Plugin ownership | Both clients and duplicate states covered | Pending |
+| WP5 `a1b4ddf` Help and diagnostics | Offline single-host inventory covered | Pending |
+| WP6 `fcd94b6` Workflow consistency | Draft and sync rules, link formats, ranking and dates covered | Pending |
+| WP7 `6a7f46c` Study continuity | Legacy status, evidence history and isolated two-checkout retries covered | Pending |
+| WP8 `7508e20` Evaluation | 371 original expectations classified, 12 new cases and host fixtures prepared | Pending |
+| WP9 Release checks | 0.9.0 manifests, isolated upgrades and local release checklist complete | Pending |
+
+## Review handoff
+
+[Draft PR #10](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/10) targets `main`. Use the exact PR head and check its CI result. Start from `55876da` and inspect the implementation before reading the recorded verdicts. WP9 also covers the active updater hook when multiple cached versions prevent manual identification.
+
+Review the three ranges in [audit criteria](upgrade-0.9.md). Record the reviewed revision, completed range, next range, blockers, reproduction and untested items. Keep audit comments separate from implementation status. [Local evidence and upgrade limitations](../validation.md#090-candidate). Native loading, real notice delivery, private two-device sync and model scoring remain open. No production installation or publication is part of this candidate.
 
 ## Earlier releases
 
@@ -45,7 +51,7 @@ WP9 ended at `7eaebb8`. The review fixes at `7bec963` passed the full handoff va
 
 The [CI follow-up polish](../validation.md#current-ci-and-local-handoff) limits in-progress cancellation to pull requests and fixes stray backslashes in the Job Search pilot. Run the full handoff checklist locally on macOS before pushing.
 
-## Open verification
+## Earlier verification still outstanding
 
 - The 0.8.1 upgrade on the second machine, confirmed by the installed version. Native Codex Help worked there on 2026-12-09; see [validation](../validation.md#native-codex-help-check--2026-12-09).
 - Observed SessionStart hook delivery of an update notice in a new session on each client.

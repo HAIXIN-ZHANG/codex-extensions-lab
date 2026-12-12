@@ -72,7 +72,10 @@ Saved standalone checkpoints preserve prior revisions and the chat’s last-read
 
 ## Helper boundaries
 
-- `store.ts` validates state, locks local writes, checks expected revision, retains document history and performs atomic replacement. It rejects conflicting imports. Reimporting identical documents and audio preserves the archive revision. A substantive Markdown revision resets default reading status; an explicit status may reflect known user feedback.
+- Shared CLI guards compare resolved entry points. Standalone writing skills include generated link validators. The canonical checker supports selected formats for saved drafts.
+- `runtime/study-drafts.ts` is bundled with Learning and English. Save writes a new private pending file and verifies its bytes. Inspect compares one session and its index at a pinned Git revision. The host verifies authorization, remote identity, visibility and publication separately.
+
+- `store.ts` validates state, locks local writes, checks expected revision, retains document history and performs atomic replacement. It rejects conflicting imports. Reimporting identical documents and audio preserves the archive revision. State schema 2 separates recorded generation, reading, attempts, review and reminders. Revising learning material resets progress on that revision while retaining prior evidence in history. Legacy review labels stay ambiguous.
 - `audio.ts` uses an installed macOS Australian voice, validates nonempty PCM WAV, checks content identity and caches voice/rate variants. It does not download engines or call a paid provider.
 - `learning.ts` exposes commands and readable/portable export. Selected exports load media only for selected lessons. Export validates total JSON byte size and each audio base64 length against shared import limits before creating files. JSON archives include those lessons' histories; Markdown/HTML expose current text. HTML escapes lesson content and embeds generated audio, without executing imported markup.
 - `install-skills.ts` uses a sibling install lock and backs up differing folders outside the discovery tree. Replacement is recoverable per skill, not a transaction across the selected skills. Staged files live outside the discovery directory to avoid transient duplicate skills.

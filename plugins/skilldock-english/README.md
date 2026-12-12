@@ -1,4 +1,4 @@
-# SkillDock · Australian English · v0.6.0
+# SkillDock · Australian English
 
 Maintained by **Jar & Prince Explore the World**; see the repository [license](../../LICENSE).
 
@@ -9,6 +9,8 @@ Short workplace rehearsals cover meetings, clarification, reviews and stakeholde
 The separate [public learning records](learning-records/README.md) support named Markdown plans shared through Git. They are not part of the installed skill folder or the local helper archive.
 
 Start with the learning options or request an action directly. Collect vocabulary, expressions and evidenced mistakes as a chat draft. Save selected material locally and request sync to publish it to a verified private Learning Hub. See the [study setup](../../docs/setup.md#learning-copilot).
+
+The 0.9.0 archive records reading, attempts and completed reviews independently, with a separate reminder flag. Older records keep unknown dates and ambiguous review labels. Update the helper on all writing devices before changing the archive. See [archive compatibility](skills/skilldock-english/references/tools.md).
 
 ## Use now as an independent skill
 

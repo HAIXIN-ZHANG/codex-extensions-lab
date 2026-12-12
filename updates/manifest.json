@@ -1,8 +1,8 @@
 {
   "schema": 1,
   "repository": "HAIXIN-ZHANG/codex-extensions-lab",
-  "version": "0.8.1",
-  "updaterHash": "f14f7bd8590d84baa52c832509ee3c382b3810bdb1c027b480d17977a1ed9366",
+  "version": "0.9.0",
+  "updaterHash": "d3758d88be80d3a59a4163abfe1f481a2cd5d868a5462738c1eafa6186fb6e10",
   "skills": [
     {
       "name": "skilldock-polish",
@@ -124,28 +124,28 @@
     {
       "name": "skilldock-update",
       "path": "plugins/skilldock-updates/skills/skilldock-update",
-      "hash": "1696752bb5ee25945a257d38764427f601f9fde70e5e56f18b08e163f67ab3b9",
+      "hash": "df9d7c0ca8d11256fd50080962b846dfadc985207c969dc3e7e33451d6cb8bb6",
       "artifacts": {
-        "codex": "6d2d3a93be44ce1e3f23a4c4c4e8751d6fe750cca82d1f958ead595344e80e66",
-        "claude": "6d2d3a93be44ce1e3f23a4c4c4e8751d6fe750cca82d1f958ead595344e80e66"
+        "codex": "13eab0682bfb027eca3db0a12b383c8751800660d0d4052ee51fd4ddf1daa565",
+        "claude": "13eab0682bfb027eca3db0a12b383c8751800660d0d4052ee51fd4ddf1daa565"
       }
     }
   ],
   "plugins": {
     "skilldock-english": {
-      "version": "0.8.1",
-      "hash": "ac0b2a95ca3095af8ab0563b8c4ff5cc321db0a39c0ddab11525fd2219d9dfdc",
+      "version": "0.9.0",
+      "hash": "3f1efdd79d14096839c233f8601071555fa04430df2672983c15385e3b00c884",
       "artifacts": {
-        "codex": "2f1b5f64c3063d2b72ca7be929bf6f091043895e38be3c73994e792cffeda58c",
-        "claude": "2f1b5f64c3063d2b72ca7be929bf6f091043895e38be3c73994e792cffeda58c"
+        "codex": "1aabc20aa3c20dda7453a8b3f86d41a057aceb5bcc5e64e2a536f497edbb420c",
+        "claude": "1aabc20aa3c20dda7453a8b3f86d41a057aceb5bcc5e64e2a536f497edbb420c"
       }
     },
     "skilldock-updates": {
-      "version": "0.8.1",
-      "hash": "f14f7bd8590d84baa52c832509ee3c382b3810bdb1c027b480d17977a1ed9366",
+      "version": "0.9.0",
+      "hash": "d3758d88be80d3a59a4163abfe1f481a2cd5d868a5462738c1eafa6186fb6e10",
       "artifacts": {
-        "codex": "cc4b7ebaa517749ef1dc60ec4fd875f0c025ee647d73877d4bed20215b06168e",
-        "claude": "cc4b7ebaa517749ef1dc60ec4fd875f0c025ee647d73877d4bed20215b06168e"
+        "codex": "0999a4ce3a20daee126bc20c8a99fc7031fc33fa3372716dbb58416d8cfef413",
+        "claude": "0999a4ce3a20daee126bc20c8a99fc7031fc33fa3372716dbb58416d8cfef413"
       }
     }
   }

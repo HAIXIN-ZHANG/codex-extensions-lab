@@ -107,6 +107,12 @@ In a GitHub-authorized client, ask the relevant skill to link an existing privat
 
 When offline, report which private data is available locally. Selected drafts need a later successful sync before another device can read them. Repository authentication belongs to the client on that device.
 
+## Upgrading existing archives
+
+Keep a private backup before changing archives. Upgrade the English helper on every writing device before the first 0.9.0 write. It reads state schema 1 and saves schema 2 on mutation. Older helpers cannot write the new state. An old `review` label proves neither completed review nor a pending reminder. See [English local tools](../plugins/skilldock-english/skills/skilldock-english/references/tools.md).
+
+Property archives use schema 2 only when preserving nonconforming legacy IDs. Use the [current recovery helper](../perth-property-intelligence/README.md) and rebuild into a new database. Reverting source or restoring an installed skill backup leaves private data in its existing format.
+
 ## Help and installation health
 
 Ask an installed skill for `help` or `示例` to get its commands and a ready-to-send example. Use [SkillDock Help](../skills/skilldock-help/SKILL.md) to choose a workflow. For an explicit local inventory use `npm run doctor -- --host codex` or `npm run doctor -- --host claude`. This offline mode skips Hub checks and compares copies to the checkout. The denominator counts installed copies, including configured plugins. Optional additions appear under `available`.

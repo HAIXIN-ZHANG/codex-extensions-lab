@@ -79,6 +79,11 @@ for (const [name, plugin] of [[english, english], [update, 'skilldock-updates']]
     assert.deepEqual(result.noticeEntries?.map(e => e.name), [name]);
     assert.equal((await check(options)).notify, false);
     if (name === update) {
+      const ambiguous = [{ skill: update, plugin }] as const;
+      const hook = await check({ ...options, session: 'multiple-caches', plugins: [...ambiguous] });
+      assert.deepEqual(hook.entries?.map(e => e.status), ['update', 'plugin-review']);
+      const manual = await check({ ...options, session: undefined, plugins: [...ambiguous] });
+      assert.deepEqual(manual.entries?.map(e => e.status), ['update', 'plugin-unverified']);
       const legacy = { ...manifest, plugins: undefined };
       const older = await check({ ...options, session: 'legacy', force: true,
         fetcher: async () => ({ manifest: legacy, commit: 'b'.repeat(40) }) });

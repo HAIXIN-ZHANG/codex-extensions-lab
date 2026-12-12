@@ -161,7 +161,18 @@ export async function check(options: { destination: string; data: string; sessio
     if (cache.unavailable) return { status: 'unavailable', diagnostics, failure: cache.failure ?? { code: 'previous-check-failed', message: 'The previous release check failed; run check --force to retry.' } };
     validateManifest(cache.manifest);
     if (!/^[a-f0-9]{40}$/.test(cache.commit) || !Array.isArray(cache.notified) || cache.notified.some((s: unknown) => typeof s !== 'string')) throw new Error('Invalid update cache');
-    const entries = (await plan(destination, cache.manifest, options.host, options.plugins))
+    // A hook knows which package actually ran even when several versions are cached.
+    // A manual check from source cannot establish which version the host loaded.
+    const plugins = [...(options.plugins ?? [])];
+    const updater = plugins.findIndex(p => p.skill === 'skilldock-update');
+    if (session && options.pluginRoot && updater >= 0) {
+      const metadata = options.host === 'claude' ? '.claude-plugin/plugin.json' : 'plugin.json';
+      const active = await readJSON(join(options.pluginRoot, metadata), null);
+      if (active?.name === 'skilldock-updates' && typeof active.version === 'string') {
+        plugins[updater] = { ...plugins[updater], version: active.version, folder: options.pluginRoot };
+      }
+    }
+    const entries = (await plan(destination, cache.manifest, options.host, plugins))
       .filter(e => !(options.pluginRoot && e.name === 'skilldock-update' && e.status === 'available'));
     const sessionKey = options.host && session ? JSON.stringify([options.host, destination, session]) : session;
     // Older manifests may omit the Update skill. Keep the legacy hook review
