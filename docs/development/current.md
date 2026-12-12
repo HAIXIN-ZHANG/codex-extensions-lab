@@ -1,5 +1,24 @@
 # Current development status
 
+## SkillDock 0.9.0 candidate
+
+Active branch `codex/skilldock-0.9` from `55876da`. [Scope and audit criteria](upgrade-0.9.md). The owner merges after independent review. Resolve the exact revision of each package with `git log --reverse --oneline 55876da..HEAD`. Each WP prefix identifies its own commit. The generated manifest on this branch is for validation only.
+
+| Package | Implementation | Independent audit |
+| --- | --- | --- |
+| WP0 Scope | Plan recorded | Pending |
+| WP1 CLI entry points | Pending | Pending |
+| WP2 English input | Pending | Pending |
+| WP3 Property recovery | Pending | Pending |
+| WP4 Plugin ownership | Pending | Pending |
+| WP5 Help and diagnostics | Pending | Pending |
+| WP6 Workflow consistency | Pending | Pending |
+| WP7 Study continuity | Pending | Pending |
+| WP8 Evaluation | Pending | Pending |
+| WP9 Release checks | Pending | Pending |
+
+## Earlier releases
+
 SkillDock 0.8.0 was released from `upgrade/0.7` in merge commit `5bc77d4` on 2026-12-09. Claude Code found no merge blockers in the reviewed range. The 0.8.1 patch on `release/0.8.1` changes only the PR Comms body and records the installed upgrade and native checks. The updater reads published release metadata from `main`. See the [one-pass upgrade spec](upgrade-plan.md).
 
 ## Upgrade progress
