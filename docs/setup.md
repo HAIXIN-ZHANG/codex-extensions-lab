@@ -111,7 +111,7 @@ When offline, report which private data is available locally. Selected drafts ne
 
 Keep a private backup before changing archives. Upgrade the English helper on every writing device before the first 0.9.0 write. It reads state schema 1 and saves schema 2 on mutation. Older helpers cannot write the new state. An old `review` label proves neither completed review nor a pending reminder. See [English local tools](../plugins/skilldock-english/skills/skilldock-english/references/tools.md).
 
-Property archives use schema 2 only when preserving nonconforming legacy IDs. Use the [current recovery helper](../perth-property-intelligence/README.md) and rebuild into a new database. Reverting source or restoring an installed skill backup leaves private data in its existing format.
+Property exports always use schema 1. The current helper also reads earlier candidate schema 2 archives after checking their legacy metadata. Use the [current recovery helper](../perth-property-intelligence/README.md) and rebuild into a new database. Reverting source or restoring an installed skill backup leaves private data in its existing format.
 
 ## Help and installation health
 

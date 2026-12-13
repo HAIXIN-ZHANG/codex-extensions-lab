@@ -18,7 +18,7 @@ Local validation on 2026-12-12 used macOS 27.2.1 arm64, Node.js 24.14.1, npm 11.
 - Two local Git checkouts exercised offline save and retries in both directions between English and Learning. The cases cover pending, missing index, duplicate entries, identical content, competing edits and repository mismatch. This exercise did not contact GitHub or prove remote access.
 - The 157 original inputs and 371 expectation texts match the 0.8.1 corpus. The new corpus contains 169 cases, six synthetic files and 397 expectations across boundary (178), behaviour (146) and quality (73). Preparation for both hosts left all scores unrun. Historical fingerprints and scores refer to their original revisions.
 
-Independent audit, real model review, native 0.9.0 loading and hook delivery, and authorized cross-device Hub publication remain open. Both English state and some legacy Property archives require updated readers after writing. See [upgrade guidance](setup.md#upgrading-existing-archives).
+Independent audit, real model review, native 0.9.0 loading and hook delivery, and authorized cross-device Hub publication remain open. Earlier candidate schema 2 archives need updated readers. Audit F2 restored schema 1 for all Property exports and retained checked recovery of schema 2. See [upgrade guidance](setup.md#upgrading-existing-archives).
 
 ## Native Codex Help check · 2026-12-09
 

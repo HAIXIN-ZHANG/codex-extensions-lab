@@ -52,16 +52,14 @@ export function exportSnapshots(source: string, output: string): number {
   const db = new DatabaseSync(source, { readOnly: true });
   try {
     const rows = db.prepare('SELECT raw_json, sha256 FROM snapshots ORDER BY observed_at, sha256').all();
-    const legacy: Record<string, number[]> = {};
     const snapshots = rows.map(({ raw_json, sha256 }) => {
       if (typeof raw_json !== 'string' || createHash('sha256').update(raw_json).digest('hex') !== sha256) {
         fail('Snapshot has a mismatched checksum');
       }
-      const indices = legacyIdRows(validateStoredSnapshot(JSON.parse(raw_json)));
-      if (indices.length) legacy[sha256] = indices;
+      validateStoredSnapshot(JSON.parse(raw_json));
       return raw_json;
     });
-    const archive = Object.keys(legacy).length ? { schema: 2, snapshots, legacy_id_rows: legacy } : { schema: 1, snapshots };
+    const archive = { schema: 1, snapshots };
     writeFileSync(output, JSON.stringify(archive, null, 2) + '\n', { mode: 0o600, flag: 'wx' });
     return snapshots.length;
   } finally {

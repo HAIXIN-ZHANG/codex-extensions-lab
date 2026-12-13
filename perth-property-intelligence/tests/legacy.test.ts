@@ -92,14 +92,15 @@ test('legacy compatibility never bypasses snapshot checksums', t => {
   assert.equal(existsSync(file), false);
 });
 
-test('new mixed archives bind opaque row positions to the original snapshot digest', t => {
+test('mixed exports stay on schema 1 and candidate schema 2 metadata is still checked', t => {
   const dir = directory(t), original = join(dir, 'original.db'), file = join(dir, 'archive.json'), output = join(dir, 'out.db');
   seed(original, mixed);
   exportSnapshots(original, file);
-  const archive = JSON.parse(readFileSync(file, 'utf8'));
+  assert.deepEqual(JSON.parse(readFileSync(file, 'utf8')), { schema: 1, snapshots: [mixed] });
   const digest = createHash('sha256').update(mixed).digest('hex');
-  assert.equal(archive.schema, 2);
-  assert.deepEqual(archive.legacy_id_rows, { [digest]: [0, 1, 2, 3] });
+  const archive = { schema: 2, snapshots: [mixed], legacy_id_rows: { [digest]: [0, 1, 2, 3] } };
+  writeFileSync(file, JSON.stringify(archive));
+  assert.equal(rebuildDatabase(join(dir, 'candidate.db'), [file]), 5);
   const conflict = join(dir, 'conflict.json');
   writeFileSync(conflict, JSON.stringify({ schema: 1, snapshots: [snapshot(3, { ...modern, key: 'other' })] }));
   assert.throws(() => rebuildDatabase(output, [file, conflict]), /Conflicting observation key/);

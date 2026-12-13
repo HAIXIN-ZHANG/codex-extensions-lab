@@ -108,6 +108,6 @@ Earlier versions accepted arbitrary JSON in `listing_id` and `property_id`. Expo
 
 The database and schema 1 archives have no record of which writer created each row. IDs that already meet the current rules still participate in conflict checks, even alongside legacy fields on other observations. Review any conflicting links before recovery. The helper cannot verify what a source meant by a valid-looking ID.
 
-Exports use schema 1 unless they contain nonconforming IDs. In that case, schema 2 records the affected zero-based row positions in `legacy_id_rows`, keyed by the SHA-256 digest of each affected snapshot. Rebuild reads both formats and checks schema 2 metadata against the original JSON before publishing. Older helpers cannot read schema 2.
+Exports always use schema 1. Rebuild derives legacy ID positions from the preserved raw snapshots. For earlier 0.9.0 candidate archives with schema 2, rebuild still checks every row position and snapshot digest in `legacy_id_rows` against the original JSON before accepting the archive.
 
 An export can carry private notes and source URLs. Review selected fields before moving it to a shared repository.
