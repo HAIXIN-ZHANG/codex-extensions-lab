@@ -274,6 +274,11 @@ test('hook notices retain consent and the pinned commit within the host context 
     assert.ok(text.includes(result.commit));
     assert.match(text, /\+9 more/);
     assert.doesNotMatch(text, /available to add/);
+    const mixed = hookOutput(host, { ...result, entries: [...result.entries,
+      ...['skilldock-english', 'skilldock-updates'].map(plugin => ({ plugin, status: 'plugin-mismatch' })),
+    ] }).hookSpecificOutput.additionalContext;
+    assert.match(mixed, /plugin-mismatch.*skilldock-english, skilldock-updates/);
+    assert.ok(mixed.length <= 450 && mixed.includes(result.commit), mixed);
   }
 });
 

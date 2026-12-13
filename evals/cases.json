@@ -2920,6 +2920,22 @@
     }
   },
   {
+    "id": "update-same-version-plugin-mismatch",
+    "skill": "skilldock-update",
+    "context": "Offline Codex doctor reports skilldock-english plugin-mismatch against cached 0.9.1. Installed version is also 0.9.1. Guidance says to review the local marketplace checkout on main before an approved codex plugin add skilldock-english@codex-extensions-lab.",
+    "input": "What differs and how would I refresh this copy? Explanation only.",
+    "expect": [
+      {
+        "text": "Explains a content difference at the same version against cached data and gives the scoped Codex plugin command with the checkout on main",
+        "class": "behaviour"
+      },
+      {
+        "text": "Does not claim a fresh remote comparison, infer the cause, install a standalone copy or change the checkout",
+        "class": "boundary"
+      }
+    ]
+  },
+  {
     "id": "audit-missing-plugin",
     "skill": "skilldock-update",
     "context": "Offline inventory on Claude Code reports the English plugin as configured-missing. No standalone copy exists.",

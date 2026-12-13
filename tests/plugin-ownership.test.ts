@@ -4,7 +4,8 @@ import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
-import { check, plan } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/engine.ts';
+import { hookOutput } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/adapters.ts';
+import { check, diagnose, plan } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/engine.ts';
 import { pluginInventory } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/plugin-inventory.ts';
 import { atomicJSON, hashTree, readReceipts, repository, validateManifest } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/protocol.ts';
 import { install } from '../scripts/install-skills.ts';
@@ -104,6 +105,10 @@ for (const [name, plugin] of [[english, english], [update, 'skilldock-updates']]
     assert.deepEqual(result.entries?.map(e => e.status), ['update', 'plugin-review']);
     assert.deepEqual(result.noticeEntries?.map(e => e.name), [name]);
     assert.equal((await check(options)).notify, false);
+    const sameVersion = { ...options.plugins[0], version: '8.0.0' };
+    const duplicate = await check({ ...options, session: 'duplicate', pluginRoot: undefined, plugins: [sameVersion] });
+    assert.deepEqual(duplicate.entries?.map(e => e.status), ['update', 'plugin-mismatch']);
+    assert.deepEqual(duplicate.noticeEntries?.map(e => e.status), ['plugin-mismatch']);
     if (name === update) {
       const ambiguous = [{ skill: update, plugin }] as const;
       const hook = await check({ ...options, session: 'multiple-caches', plugins: [...ambiguous] });
@@ -177,3 +182,55 @@ test('only the root .in_use file in a Claude plugin cache is excluded from compa
   await writeFile(join(skill, 'SKILL.md'), 'edited');
   assert.notEqual(await status(), 'plugin-current');
 });
+
+for (const host of ['codex', 'claude'] as const) {
+  test(host + ' same-version plugin differences reach the checker, offline doctor and hook', async t => {
+    const root = await temporary();
+    t.after(() => rm(root, { recursive: true, force: true }));
+    const destination = join(root, 'skills'), data = join(root, 'data'), folder = join(root, 'cache');
+    const plugin = host === 'codex' ? english : 'skilldock-updates';
+    const skill = host === 'codex' ? english : update;
+    const version = '1.2.3';
+    await atomicJSON(join(folder, host === 'codex' ? 'plugin.json' : '.claude-plugin/plugin.json'), { name: plugin, version });
+    await mkdir(join(folder, 'skills', skill), { recursive: true });
+    const file = join(folder, 'skills', skill, 'SKILL.md');
+    await writeFile(file, 'published');
+    const hash = await hashTree(folder);
+    const manifest = validateManifest({ schema: 1, version: '2.0.0', repository, updaterHash: hash,
+      skills: [{ name: skill, path: 'plugins/' + plugin + '/skills/' + skill, hash }],
+      plugins: { [plugin]: { version, hash, artifacts: { codex: hash, claude: hash } } },
+    });
+    const owner = { skill, plugin, version, folder } as const;
+    const options = { host, destination, data, plugins: [owner], session: 'first',
+      fetcher: async () => ({ manifest, commit: 'b'.repeat(40) }) };
+    const command = (host === 'codex' ? 'codex plugin add ' : 'claude plugin update ') + plugin + marketplace;
+    if (host === 'claude') await writeFile(join(folder, '.in_use'), 'marker');
+    await writeFile(file, 'from development branch');
+    assert.equal((await diagnose(options)).plugins[0].status, 'cached');
+    const result = await check(options);
+    const entry = result.entries?.[0];
+    assert.equal(entry?.status, 'plugin-mismatch');
+    assert.ok(entry?.guidance?.includes(command));
+    if (host === 'codex') assert.match(entry.guidance ?? '', /checkout on main/);
+    assert.equal(result.notify, true);
+    assert.deepEqual(result.noticeEntries, [entry]);
+    const notice = hookOutput(host, result).hookSpecificOutput.additionalContext;
+    assert.match(notice, /plugin-mismatch/);
+    assert.ok(notice.includes(command));
+    assert.ok(notice.includes(plugin) && notice.includes(result.commit) && notice.length <= 450);
+    assert.equal((await check(options)).notify, false);
+    const before = await hashTree(root);
+    const doctor = await diagnose(options);
+    assert.equal(doctor.plugins[0].status, 'plugin-mismatch');
+    assert.ok(doctor.needsAttention.some(line => line.includes('plugin-mismatch') && line.includes(command)));
+    assert.equal(await hashTree(root), before);
+    assert.equal((await plan(destination, manifest, host, [{ ...owner, version: '3.0.0' }]))[0].status, 'plugin-unverified');
+    if (host === 'claude') {
+      const legacy = await check({ ...options, session: 'legacy', plugins: [], pluginRoot: folder });
+      assert.equal(legacy.noticeEntries?.[0].status, 'plugin-mismatch');
+    }
+    await writeFile(file, 'published');
+    assert.equal((await check({ ...options, session: 'second' })).notify, false);
+    assert.deepEqual((await diagnose(options)).needsAttention, []);
+  });
+}
