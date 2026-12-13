@@ -24,6 +24,8 @@ With Node.js 24, use the installed `scripts/study-drafts.ts save` once with JSON
 
 Reverify the same private repository, topic or plan, and current default-branch head. Use a clean temporary checkout or an API operation conditional on the expected head. Publish `sessions/<topic-id>/<date>-<uuid>.md` and add one relative entry to `sessions/<topic-id>/index.md` in the same commit. For an authorized new topic, include its stable ID, title and required source/index entries in that commit. Resolve ID collisions before writing. Preserve verified older entries if the index needs rebuilding.
 
+Publish the draft Markdown as UTF-8, appending exactly one LF byte only if the draft does not already end in LF. Keep all other bytes unchanged. For older syncs, inspect also accepts the exact raw draft bytes. Any other difference is a conflict.
+
 For a selected session retry, run `node scripts/study-drafts.ts inspect FILE CHECKOUT REMOTE_SHA REPO_ID` from the skill folder. Resolve unassigned or mismatched identity with the learner first. Preserve the original draft, ID and bytes. Verify authorization and visibility separately. Inspect checks a local commit only and never moves drafts.
 
 - `pending` means absent. Check for prior deletion and merge the index against the refreshed base before adding a new session.

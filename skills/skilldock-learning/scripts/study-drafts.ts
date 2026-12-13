@@ -57,7 +57,10 @@ function inspect(file: string, checkout: string, commit: string, repositoryId: s
     if (draft.base && capture(checkout, draft.base, repositoryId, [session]).files[session]) return result('conflict');
     return result('pending');
   }
-  if (state.files[session] !== createHash('sha256').update(draft.markdown).digest('hex')) return result('conflict');
+  const matches = (text: string) => state.files[session] === createHash('sha256').update(text).digest('hex');
+  if (!matches(draft.markdown) && (draft.markdown.endsWith('\n') || !matches(draft.markdown + '\n'))) {
+    return result('conflict');
+  }
   if (!state.files[index]) return result('repair-index');
   const bytes = execFileSync('git', ['-C', checkout, 'cat-file', 'blob', commit + ':' + index], { maxBuffer: 20_000_000 });
   const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);

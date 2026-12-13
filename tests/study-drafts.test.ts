@@ -19,7 +19,7 @@ for (const [i, writer] of helpers.entries()) {
     const run = (script: string, args: string[], input = '') => JSON.parse(execFileSync(process.execPath,
       [script, ...args], { input, env, encoding:'utf8', stdio: ['pipe', 'pipe', 'pipe'] }));
     const draft = { repository:'example/private', repositoryId:'12', topicId:'grammar', date:'2024-02-29',
-      base: null, markdown:'句子 🏡\n' };
+      base: null, markdown:i ? '句子 🏡\n' : '句子 🏡' };
     const save = (values: object) => run(writer, ['save'], JSON.stringify(values));
     assert.throws(() => save({ ...draft, date:'2025-02-29' }));
     assert.throws(() => save({ ...draft, topicId:'../escape' }));
@@ -51,6 +51,10 @@ for (const [i, writer] of helpers.entries()) {
     git(root, 'clone', '-q', first, second);
     git(second, 'remote', 'set-url', 'origin', 'git@github.com:example/private.git');
     assert.equal(inspect(good, second), 'matched');
+    if (!draft.markdown.endsWith('\n')) {
+      assert.equal(inspect(commit(session, draft.markdown + '\n')), 'matched');
+    }
+    assert.equal(inspect(commit(session, '句子 🏡\n\n')), 'conflict');
     assert.equal(inspect(commit(session, 'other device')), 'conflict');
     assert.equal(inspect(good), 'matched');
     assert.ok(existsSync(saved.file));
