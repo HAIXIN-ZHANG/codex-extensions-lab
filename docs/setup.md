@@ -115,6 +115,6 @@ Property archives use schema 2 only when preserving nonconforming legacy IDs. Us
 
 ## Help and installation health
 
-Ask an installed skill for `help` or `示例` to get its commands and a ready-to-send example. Use [SkillDock Help](../skills/skilldock-help/SKILL.md) to choose a workflow. For an explicit local inventory use `npm run doctor -- --host codex` or `npm run doctor -- --host claude`. This offline mode skips Hub checks and compares copies to the checkout. The denominator counts installed copies, including configured plugins. Optional additions appear under `available`.
+Ask an installed skill for `help` or `示例` to get its commands and a ready-to-send example. Use [SkillDock Help](../skills/skilldock-help/SKILL.md) to choose a workflow. For an explicit local inventory run `node <installed-update-skill>/scripts/updates.ts doctor --host codex` or use `--host claude`. Inspect standalone files and configured plugins separately from historical receipts. Only from a source checkout use `npm run doctor -- --host codex` or `npm run doctor -- --host claude`. This offline mode skips Hub checks and compares copies to the checkout. The denominator counts installed copies, including configured plugins. Optional additions appear under `available`.
 
 From a checkout, run `npm run doctor` for the local release, configured Hub checkouts, standalone skills and plugin caches. Use `npm run doctor -- --online` for a live comparison with the configured origins. Confirm actual hook activation in the client.

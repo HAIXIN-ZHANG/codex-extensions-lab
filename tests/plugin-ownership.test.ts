@@ -132,6 +132,10 @@ test('offline inventory counts only installed copies and scopes explicit checks 
   await install(destination, ['skilldock-learning']);
   const inspect = () => JSON.parse(execFileSync(process.execPath,
     ['scripts/health.ts', '--host', 'claude'], { env, encoding: 'utf8', stdio: 'pipe' }));
+  const doctor = JSON.parse(execFileSync(process.execPath,
+    ['plugins/skilldock-updates/skills/skilldock-update/scripts/updates.ts','doctor','--host','claude'],
+    { env, encoding:'utf8', stdio:'pipe' }));
+  assert.deepEqual(doctor.standaloneSkills, ['skilldock-learning']);
   const result = inspect();
   assert.deepEqual(Object.keys(result.clients), ['claude']);
   assert.deepEqual(result.repositories, {});

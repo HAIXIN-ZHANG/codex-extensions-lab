@@ -1,5 +1,5 @@
 import type { PluginInventory } from './plugin-inventory.ts';
-import { mkdir, lstat, realpath } from 'node:fs/promises';
+import { readdir, mkdir, lstat, realpath } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { join, sep } from 'node:path';
 import { repository, validateManifest, hashTree, readJSON, atomicJSON, readReceipts, newer, type Manifest } from './protocol.ts';
@@ -122,17 +122,33 @@ export async function diagnose(options: { destination: string; data: string; hos
   if (definitionFound) information.push('Bundled SessionStart definition found. Client activation is unverified.');
   if (lastInvocation) information.push('A local hook command result is recorded. It does not prove session delivery.');
   const needsAttention: string[] = [];
+  const folders = await readdir(options.destination, { withFileTypes: true }).catch(error => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  const standaloneSkills: string[] = [];
+  for (const folder of folders) {
+    if (!folder.isDirectory() || !/^skilldock-[a-z0-9-]+$/.test(folder.name)) continue;
+    const file = await lstat(join(options.destination, folder.name, 'SKILL.md')).catch(error => {
+      if (error.code !== 'ENOENT') throw error;
+    });
+    if (file?.isFile()) standaloneSkills.push(folder.name);
+  }
+  standaloneSkills.sort();
   const plugins = (options.plugins ?? []).map(p => ({
     name: p.skill, plugin: p.plugin, version: p.version ?? null,
     status: p.status ?? (p.version ? 'cached' : 'plugin-unverified'),
   }));
   for (const p of plugins) if (p.status === 'configured-missing') needsAttention.push(p.plugin + ' is enabled without a valid cache.');
+  for (const p of plugins) {
+    if (p.status !== 'configured-missing' && standaloneSkills.includes(p.name)) needsAttention.push(p.name + ' has duplicate copies.');
+  }
   if (!supported) needsAttention.push('Node.js 24 or later is required.');
   if (cache?.unavailable) needsAttention.push('The previous release check failed. Review the retry time or explicitly run a fresh check.');
   if (options.pluginRoot && !definitionFound) needsAttention.push('The plugin package has no SessionStart definition for this host.');
   return {
     status: 'diagnostic', host: options.host, destination: options.destination,
-    offline: true, plugins, information, needsAttention,
+    offline: true, standaloneSkills, plugins, information, needsAttention,
     runtime: { node: process.version, supported },
     managedSkills: Object.keys(receipts).sort(),
     check: { status: !cache ? 'not-checked' : cache.unavailable ? 'unavailable' : 'cached-release', checkedAt, nextCheckAt,

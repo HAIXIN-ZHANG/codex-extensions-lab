@@ -25,7 +25,9 @@ For a bare invocation or an overview request, use the full generated catalogue b
 
 ### Check local availability
 
-Only when asked what is installed here, use the current client’s visible skill list. For an explicit offline check with a SkillDock checkout, run `node scripts/health.ts --host codex` or `node scripts/health.ts --host claude` from that checkout. Ask which client if unclear.
+For an explicit installation check use the installed Update skill’s offline doctor. Run `node <installed-update-skill>/scripts/updates.ts doctor --host codex` or use `--host claude` for Claude Code. Ask which client if unclear. Only from a source checkout, `npm run doctor -- --host codex` or `--host claude` also compares files to source.
+
+When asked to interpret supplied inventory, use only that evidence. Distinguish observed files from receipts. Flag configured-missing plugins even if a standalone copy is present.
 
 Show visible commands, installed copies and issues separately from optional choices. Flag duplicates and unknowns. A file match against the local checkout proves neither client activation nor remote freshness. If inspection is unavailable, label the catalogue unverified.
 
