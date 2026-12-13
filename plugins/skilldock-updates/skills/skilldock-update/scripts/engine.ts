@@ -97,7 +97,7 @@ export async function plan(destination: string, manifest: Manifest, host: 'codex
       const published = manifest.plugins?.[owner.plugin] ?? (owner.plugin === 'skilldock-updates'
         ? { hash: manifest.updaterHash, version: manifest.version, artifacts: undefined }
         : undefined);
-      const hash = owner.folder ? await hashTree(owner.folder) : null;
+      const hash = owner.folder ? await hashTree(owner.folder, { pluginCacheHost: host }) : null;
       const current = hash && published && [published.hash, published.artifacts?.[host]].includes(hash);
       const upgrade = published && owner.version && newer(published.version, owner.version);
       entries.push({ name: e.name, status: current ? 'plugin-current' : upgrade ? 'plugin-review' : 'plugin-unverified',
@@ -208,7 +208,7 @@ export async function check(options: { destination: string; data: string; sessio
       const published = cache.manifest.plugins?.['skilldock-updates'];
       const version = published?.version ?? cache.manifest.version;
       const expectedHash = published?.artifacts?.[options.host ?? 'codex'] ?? cache.manifest.updaterHash;
-      if (plugin?.name === 'skilldock-updates' && newer(version, plugin.version) && await hashTree(options.pluginRoot) !== expectedHash) entries.push({ name: 'skilldock-updates', status: 'plugin-review', installedVersion: plugin.version, latestVersion: version });
+      if (plugin?.name === 'skilldock-updates' && newer(version, plugin.version) && await hashTree(options.pluginRoot, { pluginCacheHost: options.host ?? 'codex' }) !== expectedHash) entries.push({ name: 'skilldock-updates', status: 'plugin-review', installedVersion: plugin.version, latestVersion: version });
     }
     // A hook mentions each affected skill once. Explicit checks retain both copies.
     const seen = new Set<string>();

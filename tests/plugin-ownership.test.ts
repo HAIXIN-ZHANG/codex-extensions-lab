@@ -148,3 +148,32 @@ test('offline inventory counts only installed copies and scopes explicit checks 
   await writeFile(join(destination, 'skilldock-learning/SKILL.md'), 'changed');
   assert.equal(inspect().clients.claude.attention[0].status, 'local-changes');
 });
+
+test('only the root .in_use file in a Claude plugin cache is excluded from comparison', async t => {
+  const root = await temporary();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const plugin = 'skilldock-updates', version = '1.0.0', base = join(root, '.claude');
+  const folder = join(base, 'plugins/cache/codex-extensions-lab', plugin, version);
+  const skill = join(folder, 'skills', update);
+  await atomicJSON(join(base, 'settings.json'), { enabledPlugins: { [plugin + marketplace]: true } });
+  await atomicJSON(join(base, 'plugins/installed_plugins.json'), { plugins: { [plugin + marketplace]: [{ scope: 'user', version }] } });
+  await atomicJSON(join(folder, '.claude-plugin/plugin.json'), { name: plugin, version });
+  await mkdir(skill, { recursive: true });
+  await writeFile(join(skill, 'SKILL.md'), 'release');
+  const hash = await hashTree(folder);
+  const manifest = validateManifest({ schema: 1, version, repository, updaterHash: hash,
+    skills: [{ name: update, path: 'plugins/' + plugin + '/skills/' + update, hash: await hashTree(skill) }],
+    plugins: { [plugin]: { version, hash, artifacts: { codex: hash, claude: hash } } },
+  });
+  await writeFile(join(folder, '.in_use'), 'host');
+  const inventory = await pluginInventory('claude', root, {});
+  const status = async () => (await plan(join(base, 'skills'), manifest, 'claude', inventory))[0].status;
+  assert.equal(await status(), 'plugin-current');
+  assert.notEqual(await hashTree(folder), hash);
+  assert.notEqual(await hashTree(folder, { pluginCacheHost: 'codex' }), hash);
+  await writeFile(join(skill, '.in_use'), 'skill content');
+  assert.notEqual(await status(), 'plugin-current');
+  await rm(join(skill, '.in_use'));
+  await writeFile(join(skill, 'SKILL.md'), 'edited');
+  assert.notEqual(await status(), 'plugin-current');
+});
