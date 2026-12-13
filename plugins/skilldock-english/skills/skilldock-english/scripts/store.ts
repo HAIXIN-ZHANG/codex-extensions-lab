@@ -16,7 +16,7 @@ export type Snapshot = Evidence & {
 };
 export type Document = Snapshot & { history: Snapshot[]; audio: Audio[] };
 export type State = { schemaVersion: 1 | 2; revision: number; documents: Record<string, Document> };
-export type Bundle = { format: 'english-learning-v1'; state: State; audio: Record<string, string> };
+export type Bundle = ReturnType<typeof separate> & { format: 'english-learning-v1'; audio: Record<string, string> };
 export const MAX_ARCHIVE_BYTES = 40_000_000;
 export const MAX_AUDIO_BASE64_LENGTH = 32_000_000;
 export const hash = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
@@ -292,12 +292,16 @@ export async function bundle(root: string, ids?: unknown): Promise<Bundle> {
     state.documents = Object.fromEntries(Object.entries(state.documents).filter(([id]) => ids.includes(id)));
   }
   for (const d of Object.values(state.documents)) for (const a of d.audio) audio[a.filename] = (await audioBytes(root, a.filename)).toString('base64');
-  return { format: 'english-learning-v1', state, audio };
+  return { format: 'english-learning-v1', ...separate(state), audio };
 }
 export async function importBundle(root: string, input: Record<string, unknown>) {
   const b = input.bundle;
   requireValue(object(b) && b.format === 'english-learning-v1' && object(b.audio), 'Invalid archive');
   const incoming = validateState(b.state);
+  if (b.evidence !== undefined) {
+    requireValue(incoming.schemaVersion === 1, 'Unexpected evidence with candidate state');
+    mergeEvidence(incoming, b.evidence, true);
+  }
   const files = new Map<string, Buffer>();
   for (const [filename, encoded] of Object.entries(b.audio)) {
     requireValue(/^[a-f0-9]{64}\.wav$/.test(filename), 'Invalid archive audio filename');

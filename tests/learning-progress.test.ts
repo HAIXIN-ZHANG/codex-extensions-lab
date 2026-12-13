@@ -115,10 +115,10 @@ test('English stale or malformed progress and divergent evidence cannot overwrit
   await assert.rejects(progress(root, { ...update(2, 'reviewed'), needsReview: 'yes' }), /needsReview/);
   await assert.rejects(save(root, { ...lesson, expectedRevision: 2, reviewedAt: '2026-01-01T00:00:00.000Z' }), /reviewedAt/);
   const archive = await bundle(root);
-  const incoming = archive.state.documents[id];
-  incoming.needsReview = true;
+  const incoming = archive.evidence.documents[id];
+  incoming[2].needsReview = true;
   await assert.rejects(importBundle(root, { expectedRevision: 2, bundle: archive }), /Import conflict/);
-  incoming.history[0].readAt = 'not-a-date';
+  incoming[1].readAt = 'not-a-date';
   await assert.rejects(importBundle(root, { expectedRevision: 2, bundle: archive }), /readAt/);
   assert.equal(await readFile(path, 'utf8'), before);
 });

@@ -76,3 +76,28 @@ test('candidate schema 2 is read without mutation and downgraded on the next wri
   writeFileSync(join(root,'state.json'), JSON.stringify(altered));
   assert.equal(current('read', {id:'lesson'}).reviewedAt, null);
 });
+
+test('0.8.1 and current CLIs import each other’s v1 exports and current round trips preserve evidence', t => {
+  const { temp, root, legacy, current } = fixture(t);
+  const oldTarget = join(temp, 'old-target'), newTarget = join(temp, 'new-target');
+  current('save', { ...lesson, status:'attempted', expectedRevision:0 });
+  current('progress', { id:'lesson', status:'reviewed', needsReview:true, expectedRevision:1 });
+  current('export', { output:join(temp,'new') });
+  const file = join(temp,'new.json');
+  const data = read(temp,'new.json');
+  assert.equal(data.format, 'english-learning-v1');
+  assert.equal(data.state.schemaVersion, 1);
+  legacy('import', { file, expectedRevision:0 }, oldTarget);
+  assert.equal(legacy('read', {id:'lesson'}, oldTarget).history.length, 1);
+  legacy('export', { output:join(temp,'legacy') }, oldTarget);
+  current('import', {file:join(temp,'legacy.json'), expectedRevision:0}, newTarget);
+  const legacyCopy = current('read', {id:'lesson'}, newTarget);
+  assert.equal(legacyCopy.markdown, lesson.markdown);
+  assert.equal(legacyCopy.reviewedAt, null);
+  const copy = join(temp,'full');
+  current('import', {file, expectedRevision:0}, copy);
+  assert.deepEqual(current('read', {id:'lesson'}, copy), current('read', {id:'lesson'}, root));
+  data.state.documents.lesson.markdown = 'wrong';
+  writeFileSync(file, JSON.stringify(data));
+  assert.throws(() => current('import', {file, expectedRevision:0}, join(temp,'invalid')), /Evidence does not match/);
+});
