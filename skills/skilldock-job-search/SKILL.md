@@ -27,14 +27,14 @@ Rank dated opportunities in the user's language.
 | Mode | Trigger | Reads and result |
 | --- | --- | --- |
 | Help or menu | Bare invocation, options, help, 帮助, 怎么用 | Give choices and examples in chat. |
-| Supplied evidence | 比较岗位, supplied records or offline fixtures | Compare evidence and gaps, or rank a supplied scan with the rules below. |
+| Supplied evidence | 比较岗位, supplied records or offline fixtures | Compare gaps or rank the supplied scan. |
 | Scan or plan | 找工作, 本周岗位, 再搜搜, or explicit search/plan | Search within scope. A plan gives checks and gaps. |
-| Deep check | Selected roles or a specific unresolved question | Use selected evidence. Give a decision and next check. |
-| Applications or history | Explicit review | Use tracker and necessary history. Report dated evidence. |
+| Deep check | Selected roles or a specific unresolved question | Give an evidence-based decision and next check. |
+| Applications or history | Explicit review | Report dated tracker or history evidence. |
 | Mail review | Explicit request for application replies | Read scoped threads. Give dated replies or access gaps. |
 | Career Hub | Explicit review, link, draft or sync | Use [Career Hub](references/career-hub.md). Verify remote bytes before marking synced. Preserve conflicts and drafts. |
 
-Skip the menu for direct requests. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection -->
+Menu choices: search, compare, applications, replies, history, sync. Skip the menu for direct requests. <!-- skilldock:menu-selection -->Resolve a numeric answer only against the most recent unambiguous menu in this chat. If the context changed, show named choices. A number alone cannot authorize an upload or external action.<!-- /skilldock:menu-selection -->
 
 ### Scan or coverage plan
 
