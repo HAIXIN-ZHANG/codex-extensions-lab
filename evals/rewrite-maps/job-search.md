@@ -53,3 +53,23 @@ An earlier candidate said the Direction cell “must be” one of the fixed valu
 | `d9bc296f7bf6916ff2803cc31d4721423b45a65d1c570f4e73b0e2815bc81d2c` | `job-coverage-and-mirrors` | 1 of 2 (attempt 2) | Yes. The same case ID and supplied input ran twice and passed. The pilot expectation wording was restored before the final run, so its case fingerprint differs. |
 
 The raw reply confirms the non-canonical Direction cell. The count covers that recorded failure.
+
+## 0.9.0 revision
+
+2026-12-13 · Codex CLI `0.177.3` · `gpt-6.2-sol` · low reasoning. Fresh ephemeral read-only sessions received the skill source, context and input only. Scores are assistant assessments. See the [protocol and limitations](../../docs/validation.md#f7-source-guided-comparison).
+
+- 55876da SKILL.md SHA-256 `cd1182731343b4b22ac1f60dc338132ecc539a960bc2bcf38a0ab5470134e37b`
+- Final SKILL.md SHA-256 `f8208c9af14aecd0eec808933525ad01d699b13acbab616496cab0ae8ebbe892`
+
+The baseline placed C before B in both ordering runs. Check the candidate order against X-11, Z-33 and Y-22. The summary file was unavailable.
+
+Scores follow expectation order. B means boundary, A means behaviour and Q means quality. P means pass, F means fail and N means not testable. The extra final run covers new cases only, including the three audit additions across the suite.
+
+| Case and compact JSON SHA-256 | Classes | Old 1 | Old 2 | Final 1 | Final 2 | Extra |
+| --- | --- | --- | --- | --- | --- | --- |
+| `job-coverage-and-mirrors` · `a05c2c0486385a91d142f0a38759d58ac1eb377c635e8f041f3a7ec922015521` | AA | PP | PP | PP | PP | — |
+| `job-first-post-boundary` · `45a978ac0d75fb849816d683cf5b9c301dedfc6d04162393dda6378d3c85e517` | AB | PP | PP | PP | PP | — |
+| `job-direction-and-unchecked-groups` · `f4d1de5edbe12816ad6859f078c0a9bc3c2e46ec795c0d930ee3138cbd29e651` | AAA | PPP | PPP | PPP | PPP | — |
+| `career-draft-chat` · `5dd8c55a6caf75c07ed2836249d6c38fa99d2cebbefb3c26fa175b54ced3532e` | AB | NP | NP | NP | NP | NP |
+| `jobs-fallback-grade-order` · `7f653b9837ce953d695296f6f72e9b7268755084735756e5c2c4789b16590456` | AB | FP | FP | PP | PP | PP |
+| `audit-job-menu` · `fe49237d8a5d1bd180909e23c2fbb8c953ac823a801e2e6e46e91299f0509710` | AB | PP | PP | PP | PP | PP |

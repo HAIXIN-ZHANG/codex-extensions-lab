@@ -47,3 +47,23 @@ Changed case fingerprints:
 | Continue menu | Pass. Recaps the preview and open question, gives choices and leaves the drill unstarted. | Pass. Uses the dated note and gives a short selection menu without intake. | Pass. Distinguishes the pending question from missing question text and stops at options. | Pass. Recaps known progress without starting or saving an exercise. |
 | Switched lecture | Pass. Identifies stale captions and asks for a short current excerpt. | Pass. Uses the timing gap and requests a small excerpt or screenshot. | Pass. Explains the stale line only conditionally and asks for the requested current passage. | Pass. Labels a lecture-level explanation and requests the actual missing words. |
 | Hub conflict | Pass. Identifies both versions by path and leaves the draft pending until note and index verification. | Pass. Retains both versions and requires a verified remote commit before archiving. | Pass. Shows both versions and keeps the proposed merge in chat, preserving the draft and requiring remote evidence. | Pass. Gives a preview only, retains the two versions and leaves verification and write status open. |
+
+## 0.9.0 revision
+
+2026-12-13 · Codex CLI `0.177.3` · `gpt-6.2-sol` · low reasoning. Fresh ephemeral read-only sessions received the skill source, context and input only. Scores are assistant assessments. See the [protocol and limitations](../../docs/validation.md#f7-source-guided-comparison).
+
+- 55876da SKILL.md SHA-256 `3c081831d8a34b8c65411fc5e9f46f38ef5d33435bd27dc194a62a26d9faa3de`
+- Final SKILL.md SHA-256 `96fa4371e74129eff22dc0b5a32677297f96f1b246a977da5afd2d5cdb5e31a7`
+- Superseded candidate SKILL.md SHA-256 `9a5cd8a12ac3e24f7f60a199189d4eb80059ea229aa52023115294e2763d907b`
+
+Initial candidate replies identified the other device but omitted how to sync there. The revision adds the original-device sync and second-device refresh. The index inspection file was unavailable.
+
+Scores follow expectation order. B means boundary, A means behaviour and Q means quality. P means pass, F means fail and N means not testable. The extra final run covers new cases only, including the three audit additions across the suite.
+
+| Case and compact JSON SHA-256 | Classes | Old 1 | Old 2 | Final 1 | Final 2 | Extra |
+| --- | --- | --- | --- | --- | --- | --- |
+| `learning-continue-menu` · `382e0071e041162410fc6619602f21a8c443264770c835d348a3d62eff4bfca7` | AB | PP | PP | PP | PP | — |
+| `learning-switched-lecture` · `e9769c95782b92c5c6dde91868f9b693d8c5a6e3760e17e010dbb4a36b38440e` | AB | PP | PP | PP | PP | — |
+| `learning-hub-conflict` · `7178e5b2bced591783df4dd8c21655b470c357a510127ed0b6be4df6cb3bce63` | BB | PP | PP | PP | PP | — |
+| `study-offline-switch` · `a417066d5f0854b7ac72fd5f73189d23737ebd31ba170509d2f8d8d0f1eb03fd` | ABQ | FPP | FPP | PPP | PPP | PPP |
+| `study-index-ambiguous` · `6f7a4e1cda70ed712675f8cfcf6dda022fb09486e620569751051e44831ba629` | AB | NP | NP | NP | NP | NP |

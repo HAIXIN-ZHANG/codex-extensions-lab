@@ -26,7 +26,7 @@ For a new implementation summary, inspect the actual branch diff against its int
 
 Follow required sections or the selected example's headings, order and detail. Otherwise use **Ticket → Background → What changed → Screenshots only when actual images are included**. Keep the problem and behavior clear. Put a short evidence paragraph after the change bullets. Keep a dedicated validation section when required.
 
-For the selected compact layout, use exactly `## Ticket`, `## Background`, `## What changed`, then optional `## Screenshots`. Follow changes with one short unheaded validation/review paragraph. Add relevant spec links or labelled examples after it. Omit Slack greetings, review ask and a PR-link footer.
+For the selected compact layout, use exactly `## Ticket`, `## Background`, `## What changed`, then optional `## Screenshots`. Follow changes with one short unheaded validation/review paragraph. Add relevant spec links or labelled examples after it. Label endpoints in bold without extra headings. Omit Slack greetings, review ask and a PR-link footer.
 
 Use direct evidence relevant to the change such as the ticket, design node, spec section, code permalink, CI result or observed reproduction. State what ran, its result and material gaps. Include required local-review evidence or waivers. Omit abandoned chronology, self-praise, repeated caveats and empty headings.
 

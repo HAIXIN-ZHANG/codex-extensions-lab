@@ -25,7 +25,9 @@ For a bare invocation or an overview request, use the full generated catalogue b
 
 ### Check local availability
 
-For an explicit installation check use the installed Update skill’s offline doctor. Run `node <installed-update-skill>/scripts/updates.ts doctor --host codex` or use `--host claude` for Claude Code. Ask which client if unclear. Only from a source checkout, `npm run doctor -- --host codex` or `--host claude` also compares files to source.
+For an explicit installation check use the installed Update skill’s offline doctor. Run `node <installed-update-skill>/scripts/updates.ts doctor --host codex` or use `--host claude` for Claude Code. If the installation path is unknown, keep the literal placeholder `<installed-update-skill>` in the command. Never guess a client directory. Ask which client if unclear.
+
+Only from a source checkout, `npm run doctor -- --host codex` or `--host claude` also compares files to source.
 
 When asked to interpret supplied inventory, use only that evidence. Distinguish observed files from receipts. Flag configured-missing plugins even if a standalone copy is present.
 

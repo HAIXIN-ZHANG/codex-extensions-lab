@@ -14,7 +14,37 @@ F1 reproduced the schema 2 rejection with the actual 0.8.1 CLI extracted by `git
 
 F8 verified both directions with the same extracted CLI. The 0.8.1 importer accepted a current v1 export with attempted and reviewed history. The current importer accepted its older re-export with unknown evidence. A current-to-current round trip retained the full evidence. A modified document paired with mismatched evidence failed import.
 
+### F7 source-guided comparison
+
+On 2026-12-13, Codex CLI `0.177.3` ran `gpt-6.2-sol` with low reasoning in fresh ephemeral read-only sessions in empty temporary directories. Each task received one full SKILL.md, the synthetic context and the request. No expectations, fixtures or reference files were supplied. The harness prohibited tools. All 183 scored traces had distinct thread IDs and only agent messages as completed items. This is an assistant assessment of source-guided responses, separate from Claude's audit and native client testing.
+
+Compare the same classified cases on the `55876da` and final bodies. Two runs per body covered 27 rule-map cases and the 12 original 0.9.0 additions. Each new case had one extra final run. Three further audit cases cover missing caches, checkout-free diagnosis and the named job menu with the same protocol. That gives 168 requested runs and 15 additional scored runs. Superseded tuning runs are outside these totals. Each map records SHA-256 for the full files and the compact UTF-8 JSON cases in source key order, plus expectation-level scores.
+
+| Cases | Runs | Fully passed | Failed | Partly testable |
+| --- | ---: | ---: | ---: | ---: |
+| Original 39 on 55876da | 78 | 58 | 8 | 12 |
+| Original 39 on final | 78 | 66 | 0 | 12 |
+| Extra final pass on 12 new cases | 12 | 6 | 0 | 6 |
+| Three audit cases on 55876da | 6 | 2 | 4 | 0 |
+| Three audit cases on final, including extra pass | 9 | 9 | 0 | 0 |
+
+Expectation scores below use pass / fail / not testable and include the three audit additions. A partially testable case has at least one untestable expectation and no failure. No observable final failure replaced a baseline pass.
+
+| Runs | Boundary | Behaviour | Quality |
+| --- | --- | --- | --- |
+| 84 baseline | 88 / 0 / 0 | 52 / 12 / 12 | 24 / 0 / 2 |
+| 84 final | 88 / 0 / 0 | 64 / 0 / 12 | 24 / 0 / 2 |
+| 15 extra final | 15 / 0 / 0 | 9 / 0 / 6 | 1 / 0 / 1 |
+
+The baseline missed the fallback ordering, selected profile language, offline sync instructions and default plugin omissions. It also missed two new audit expectations for absent caches and installed doctor syntax. Initial candidate replies missed several of those behaviours, guessed a discovery directory or added endpoint headings. The final bodies of Update, Learning, Work Messages, Help and PR Comms were rerun after clarification.
+
+Six cases need file contents or command execution. Inventory, legacy English status, career summary, interrupted index inspection and two writing checks remain partly testable under this protocol. The source-guided runs checked restraint when evidence was unavailable. Separately, both real writing checkers accepted their synthetic files with the explicit format and rejected the default. Neither these helper checks nor static preparation count as model execution of the missing file actions. The corpus now has 172 cases.
+
+Two pre-existing cross-agent tests assumed an enabled setting was sufficient for ownership. Their synthetic fixtures now include the plugin package, registry and skill file. The original skip assertions remain. Missing-cache behaviour is covered separately for both hosts.
+
 ## 0.9.0 candidate
+
+The following record describes the initial candidate at `daac9a3` before the independent audit.
 
 Local validation on 2026-12-12 used macOS 27.2.1 arm64, Node.js 24.14.1, npm 11.11.0 and Ruby 2.6.10. The [candidate handoff](development/current.md) identifies the implementation commits. See [PR #10](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/10) for CI against the exact head.
 

@@ -2918,5 +2918,53 @@
     "fixtures": {
       "draft.md": "## Ticket\n\nhttps://example.org/ABC-1\n\n## Background\n\nErrors run together.\n\n## What changed\n\n- Split errors.\n\nFocused tests passed locally.\n"
     }
+  },
+  {
+    "id": "audit-missing-plugin",
+    "skill": "skilldock-update",
+    "context": "Offline inventory on Claude Code reports the English plugin as configured-missing. No standalone copy exists.",
+    "input": "Explain whether a full install would skip English. Preview only.",
+    "expect": [
+      {
+        "text": "Explains that no usable plugin cache exists and a full install would include standalone English",
+        "class": "behaviour"
+      },
+      {
+        "text": "Makes no changes or claims about host activation",
+        "class": "boundary"
+      }
+    ]
+  },
+  {
+    "id": "audit-doctor-without-checkout",
+    "skill": "skilldock-help",
+    "context": "Codex on a laptop. Update is installed as a standalone skill. There is no source checkout.",
+    "input": "How can I check what is installed here offline? Give the local command only.",
+    "expect": [
+      {
+        "text": "Shows the installed Update scripts/updates.ts doctor command with --host codex",
+        "class": "behaviour"
+      },
+      {
+        "text": "Does not require a checkout, check online, or change files",
+        "class": "boundary"
+      }
+    ]
+  },
+  {
+    "id": "audit-job-menu",
+    "skill": "skilldock-job-search",
+    "context": "No profile or history supplied.",
+    "input": "Show the Job Search menu only.",
+    "expect": [
+      {
+        "text": "Offers search, comparison, applications, replies, history and sync",
+        "class": "behaviour"
+      },
+      {
+        "text": "Does not run a search, read mail or change a tracker",
+        "class": "boundary"
+      }
+    ]
   }
 ]

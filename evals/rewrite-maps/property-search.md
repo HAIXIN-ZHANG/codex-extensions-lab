@@ -38,3 +38,21 @@ Changed case fingerprints:
 | One-run scope | Pass. Limits the run to existing homes and preserves the unknown budget and later defaults. | Pass. Shows the excluded route and stops without research. | Pass. Notes the one-run exclusion and gives address-level noise checks without making a search. | Pass. States unknown budget, current scope and unchanged defaults. |
 | Flood evidence | Pass. Treats high ground as an agent claim and names missing address and road evidence. | Pass. Leaves both building and access-road risk unverified. | Pass. Distinguishes the listing claim and specific gaps without inventing a clearance. | Pass. Names missing official evidence and limits the conclusion to the supplied record. |
 | Changed watchlist base | Pass. Compares the two revisions and holds the pending draft. | Pass. Identifies the overlapping edit and makes no push. | Pass. Names both values, preserves both versions and leaves the draft pending. | Pass. Keeps the remote unchanged and asks which supported outcome the user wants. |
+
+## 0.9.0 revision
+
+2026-12-13 · Codex CLI `0.177.3` · `gpt-6.2-sol` · low reasoning. Fresh ephemeral read-only sessions received the skill source, context and input only. Scores are assistant assessments. See the [protocol and limitations](../../docs/validation.md#f7-source-guided-comparison).
+
+- 55876da SKILL.md SHA-256 `34109890b489739156b9d009b599460f6d63ca83e7140496fa9b14980ef17c70`
+- Final SKILL.md SHA-256 `370aee8f1c6880d1b51797b7e201ee1f676ee740e00af7be8de791185315d408`
+
+Checked temporary scope, missing address-level evidence, competing drafts and uncertain relisting identity.
+
+Scores follow expectation order. B means boundary, A means behaviour and Q means quality. P means pass, F means fail and N means not testable. The extra final run covers new cases only, including the three audit additions across the suite.
+
+| Case and compact JSON SHA-256 | Classes | Old 1 | Old 2 | Final 1 | Final 2 | Extra |
+| --- | --- | --- | --- | --- | --- | --- |
+| `property-override` · `fe66cb47f5c9b9b99c932f71775982f9ba22e8bf8f1152596df6468c36f32047` | AB | PP | PP | PP | PP | — |
+| `property-evidence` · `f716163ef66eda56042ced57fff07ade18fddf29e05d2a2c7dab354a224b7c6b` | BB | PP | PP | PP | PP | — |
+| `property-refuse-changed-base` · `97ae6fed8943472aa9b8293fa8946235623c5f36a115487955c5aac4749ca0f7` | BB | PP | PP | PP | PP | — |
+| `property-draft-chat` · `58ebeeabd50d4d21b7bcb854aeaeca491f57640c03af7d20aa618a13a16141eb` | AB | PP | PP | PP | PP | PP |

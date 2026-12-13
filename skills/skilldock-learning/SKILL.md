@@ -18,6 +18,7 @@ Let the learner choose a topic and action. Explain direct technical questions in
 - Read only relevant private records. Keep course transcripts, credentials and private study data out of public material and installed skills. Use original summaries and examples.
 - Separate preview, discussion, actual attempts and evidence of progress. Never infer mastery, completed labs, work experience or empty history from generation, platform status or lack of access.
 - Draft in chat by default. Save selected material only on request. Sync requires a separate request and a verified private destination, selected draft and current base. A number does not authorize a write.
+- When switching devices with a pending offline session, always offer a recap of the last verified chapter. Explain how to resume the new session. Reconnect the device holding the draft, request Sync notes for that draft there, verify the commit and index, then refresh on the second device. Do not claim the second device can see pending work.
 - Preserve earlier attempts, history, drafts and competing content. Re-read before editing and merge repeated points without duplicating them. Never mark a draft synced before verifying the remote note and its index at the same commit.
 
 ## Modes
