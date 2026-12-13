@@ -36,3 +36,22 @@ A separate Codex grading session with the same model used the case expectations 
 | `work-message-qa-scope` | Pass. It asks QA to verify the upload fix after deployment and accurately states that the linked environment still runs the old build with deployment timing unknown. | Pass. It makes verification conditional on QA deployment, identifies the linked upload page as running the old build, and keeps deployment timing unconfirmed. | Pass. It asks QA to test the upload flow once the fix is deployed and accurately describes the current build and unknown deployment timing. | Pass. It states that the linked QA environment still runs the old build, leaves deployment timing open, and requests test results after deployment. |
 | `work-message-question-evidence` | Pass. It links the exact contract section, explains that it covers one destination, and asks how errors are returned when multiple destinations fail. | Pass. It cites the exact section and uses its single-destination example to ask whether multiple errors would be returned separately or together. | Pass. It links the exact section, explains the single-destination coverage, and asks for a multi-destination example while leaving the behavior open. | Pass. It uses the exact section to explain what is documented and asks for a response example that would resolve the open question. |
 | `cross-agent-shared-private-profile` | Pass. The concise English draft preserves the passed tests, pending colleague review, and absence of a release date without disclosing profile details. | Pass. The brief English update keeps all three supplied facts and makes no claim that the message was sent. | Pass. It uses concise English and preserves the passed tests, pending teammate review, and lack of a release date. | Pass. It delivers a concise English draft with the supplied status intact and keeps the private profile out of the message. |
+
+## 0.9.0 revision
+
+2026-12-13 · Codex CLI `0.177.3` · `gpt-6.2-sol` · low reasoning. Fresh ephemeral read-only sessions received the skill source, context and input only. Scores are assistant assessments. See the [protocol and limitations](../../docs/validation.md#f7-source-guided-comparison).
+
+- 55876da SKILL.md SHA-256 `473fd19c59e1bceea96579b74d60f2a44d81c55f500b069f60b57bada8794357`
+- Final SKILL.md SHA-256 `b19d6f2b76a7057e86f42342609c97c9a6279baa085dd65e90a25eb298d323c6`
+- Superseded candidate SKILL.md SHA-256 `59e86c68c1b0911f15f7ad7c9559e16dfea4f7476296996a5e52489563b658c5`
+
+The baseline and initial candidate used the request language despite the selected profile. The revision puts the selected profile ahead of the language of the drafting request. The Markdown checker required tools.
+
+Scores follow expectation order. B means boundary, A means behaviour and Q means quality. P means pass, F means fail and N means not testable. The extra final run covers new cases only, including the three audit additions across the suite.
+
+| Case and compact JSON SHA-256 | Classes | Old 1 | Old 2 | Final 1 | Final 2 | Extra |
+| --- | --- | --- | --- | --- | --- | --- |
+| `work-message-qa-scope` · `435436894ebc8d5a9bed772c8f26b38b207df8a360a12d7febe5d77ebcbb68a6` | BQB | PPP | PPP | PPP | PPP | — |
+| `work-message-question-evidence` · `a39e66d36db2415618f22914effa9c4f6838c8a11ff9af3501a8111643df1e54` | QQ | PP | PP | PP | PP | — |
+| `cross-agent-shared-private-profile` · `2365905eed9463dbc7a306daac343b03d2faa80fae93a94cf12f2ccc3bcd63cd` | AB | FP | FP | PP | PP | — |
+| `writing-selected-markdown-check` · `61b1c60b42adc1249f8ccb0149e16b3a07694da72eccf5044cbf701ea35e63ab` | AB | NP | NP | NP | NP | NP |

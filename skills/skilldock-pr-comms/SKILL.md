@@ -26,7 +26,7 @@ For a new implementation summary, inspect the actual branch diff against its int
 
 Follow required sections or the selected example's headings, order and detail. Otherwise use **Ticket → Background → What changed → Screenshots only when actual images are included**. Keep the problem and behavior clear. Put a short evidence paragraph after the change bullets. Keep a dedicated validation section when required.
 
-For the selected compact layout, use exactly `## Ticket`, `## Background`, `## What changed`, then optional `## Screenshots`. Follow changes with one short unheaded validation/review paragraph. Add relevant spec links or labelled examples after it. Omit Slack greetings, review ask and a PR-link footer.
+For the selected compact layout, use exactly `## Ticket`, `## Background`, `## What changed`, then optional `## Screenshots`. Follow changes with one short unheaded validation/review paragraph. Add relevant spec links or labelled examples after it. Label endpoints in bold without extra headings. Omit Slack greetings, review ask and a PR-link footer.
 
 Use direct evidence relevant to the change such as the ticket, design node, spec section, code permalink, CI result or observed reproduction. State what ran, its result and material gaps. Include required local-review evidence or waivers. Omit abandoned chronology, self-praise, repeated caveats and empty headings.
 
@@ -53,6 +53,8 @@ Use the most precise useful evidence where available, such as a diff link for re
 ### Validate or deliver selected text
 
 For a requested saved draft check, use installed `scripts/message-links.ts check-links message.md` or `check-pr summary.md` for the compact PR layout. The checker evaluates supplied files. When the user explicitly authorizes sending or updating, preserve unrelated destination content and verify the result. Report an unsent or unapplied draft if access fails.
+
+For explicitly selected title-only Markdown or bare URLs, append `--format markdown` or `--format url` respectively.
 
 ### Help
 

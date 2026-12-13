@@ -17,7 +17,7 @@ Turn dated listing evidence and buying priorities into a concise comparison in t
 - Keep optional profiles and personal details private. Use the current request and do not claim unavailable history, invent a budget, change defaults or expose financial inputs.
 - Keep original listing, advertised price and date separate from estimates, total cost and current status. Distinguish agent claims, official evidence and inference. Never present past observations as current availability.
 - Keep flood, fire, noise, title, planning, construction and insurance gaps visible. Verify at the address or route level when authorized. Suburb averages alone do not establish property value or future appreciation.
-- Keep separate property, listing and observation IDs; uncertain relistings remain distinct. Preserve earlier evidence. Watchlist changes, decisions, binding writes and sync require a selected action.
+- Draft in chat. Save locally only on request. Keep separate property, listing and observation IDs; uncertain relistings remain distinct. Preserve earlier evidence. Watchlist changes, decisions, binding writes and sync require a selected action.
 - Sync only to the verified private Hub. Compare the current head with the known base and preserve conflicting drafts and remote versions. Never push an overlap or report sync until the committed bytes and links verify.
 
 ## Modes

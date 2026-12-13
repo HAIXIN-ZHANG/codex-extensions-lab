@@ -10,7 +10,7 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 
 ## Release priorities
 
-SkillDock remains personal tooling in one repository. The 0.8.0 candidate applies the Job Search pilot approach across the skills, with host-aware Help, shared Hub and product handoffs, and regular prompt style limits. Candidate checks and open verification are recorded in the [development handoff](development/current.md).
+SkillDock remains personal tooling in one repository. The 0.9.0 candidate focuses on recovery, scoped installation checks, explicit draft and sync actions and observable study progress. Next, verify the on-device upgrade and independent client behaviour before expanding storage or adding skills. Candidate checks and open verification are recorded in the [development handoff](development/current.md).
 
 The [product requirements](PRD-SkillDock.md) describe the 0.3 experience update and the Career and Property continuity milestones through 0.5. Current support includes a private Career summary and selected Property observations. Evaluate repeated refreshes, larger archives and device-specific access before expanding the data models. Shared tooling follows demonstrated reuse.
 

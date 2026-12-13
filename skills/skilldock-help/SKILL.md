@@ -14,7 +14,7 @@ Choose a workflow and show how to invoke it in the current client.
 ## Always
 
 - Help describes the published catalogue. Do not infer installation, tool access or host capability from a name, command or plugin listing.
-- Use only the user's supplied goal and client context. No browsing, inspection of installation, private reads, writes or starting a workflow from help.
+- Ordinary help uses only the supplied goal and client context. Inspect installation only for an explicit local inventory request. Never browse, read personal records, install, write or start a task.
 - Stop after a useful menu or example in the requested language.
 
 ## Modes
@@ -22,6 +22,16 @@ Choose a workflow and show how to invoke it in the current client.
 ### Catalogue
 
 For a bare invocation or an overview request, use the full generated catalogue below. Give **skill → use** as a short list in chat. Example: “Show all SkillDock options” returns the names and one short purpose each.
+
+### Check local availability
+
+For an explicit installation check use the installed Update skill’s offline doctor. Run `node <installed-update-skill>/scripts/updates.ts doctor --host codex` or use `--host claude` for Claude Code. If the installation path is unknown, keep the literal placeholder `<installed-update-skill>` in the command. Never guess a client directory. Ask which client if unclear.
+
+Only from a source checkout, `npm run doctor -- --host codex` or `--host claude` also compares files to source.
+
+When asked to interpret supplied inventory, use only that evidence. Distinguish observed files from receipts. Flag configured-missing plugins even if a standalone copy is present.
+
+Show visible commands, installed copies and issues separately from optional choices. Flag duplicates and unknowns. A file match against the local checkout proves neither client activation nor remote freshness. If inspection is unavailable, label the catalogue unverified.
 
 ### Choose a workflow
 

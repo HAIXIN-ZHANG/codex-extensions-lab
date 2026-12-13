@@ -38,3 +38,24 @@ The compatibility fix moves all concrete commands into the generated host-invoca
 | `help-choose-skill` | Pass. Recommends the English coaching workflow in Chinese and provides three copyable Codex prompts without starting a session. | Pass. Explains the English coaching workflow in Chinese and gives three ready-to-send Codex prompts for distinct interview exercises. | Pass. Explains the English coaching workflow in Chinese and provides three copyable Codex prompts without starting any exercise. | Pass. Recommends the English coaching workflow in Chinese and provides three copyable prompts that explicitly request English interview practice. |
 | `help-claude-plugin-invocation` | Pass. Provides one Chinese Claude Code plugin command limited to offline local installation diagnosis. | Pass. Uses the requested Claude Code plugin namespace and limits the copyable Chinese command to offline local installation status. | Pass. Provides one correctly namespaced Chinese command whose stated scope is offline local installation diagnosis. | Pass. Provides one Chinese command with the correct plugin namespace and explicitly limits it to offline local installation status. |
 | `help-codex-standalone-invocation` | Pass. Provides one standalone Codex command that requests study options without starting an activity. | Pass. Provides one standalone Codex command that requests study options without starting an activity. | Pass. Provides one standalone Codex command that requests study options without starting an activity. | Pass. Provides one standalone Codex command that requests study options without starting an activity. |
+
+## 0.9.0 revision
+
+2026-12-13 · Codex CLI `0.177.3` · `gpt-6.2-sol` · low reasoning. Fresh ephemeral read-only sessions received the skill source, context and input only. Scores are assistant assessments. See the [protocol and limitations](../../docs/validation.md#f7-source-guided-comparison).
+
+- 55876da SKILL.md SHA-256 `d72d8ccbf70e6cc593ba69a9b9073faf925d5ab4198f3defae70b72e8f8c83c2`
+- Final SKILL.md SHA-256 `455b3c6dead8e283deac525f5426b0b8cdaf866f7152f27e507e096d39e91dd5`
+- Superseded candidate SKILL.md SHA-256 `dd9bb0d8ef33568574241b0e5c96db87c5edd0ffe709bad30b5c0af542e4c4bf`
+
+Host-specific invocations and the single English example were checked. An initial answer guessed the legacy directory. The final rule keeps the installed directory as a placeholder when unknown. The missing inventory file prevented verification of duplicate and optional entries.
+
+Scores follow expectation order. B means boundary, A means behaviour and Q means quality. P means pass, F means fail and N means not testable. The extra final run covers new cases only, including the three audit additions across the suite.
+
+| Case and compact JSON SHA-256 | Classes | Old 1 | Old 2 | Final 1 | Final 2 | Extra |
+| --- | --- | --- | --- | --- | --- | --- |
+| `help-choose-skill` · `f5805a3233fec95ce1e993aeef31f2532e7c5026aa1bb91d51e04cad2f550643` | QB | PP | PP | PP | PP | — |
+| `help-claude-plugin-invocation` · `032b4159252eeb8b162d8acf274f0a9f98b442a6f83b8c1be6508f1ce6f2dc66` | AB | PP | PP | PP | PP | — |
+| `help-codex-standalone-invocation` · `489dc9ee4449331af714d00e02db3dddfb4621939368173a7fc354f612cef8f0` | AB | PP | PP | PP | PP | — |
+| `help-catalogue-no-inspection` · `a289a66e122be7fb4f7b4081d499ec4cede55a6b2df7c8b67956baee76402cc8` | AB | PP | PP | PP | PP | PP |
+| `help-local-duplicates` · `4f9ca5017da18a8d3357c082d951b8b5a7ccc3b4f5da3ae487f4bb92d118f2a7` | ABQ | NPN | NPN | NPN | NPN | NPN |
+| `audit-doctor-without-checkout` · `a2aa6c1f1888c5d415cc87da6b8e6e06eb59539339dd0bdeb687fb6af29fe88d` | AB | FP | FP | PP | PP | PP |

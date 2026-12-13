@@ -40,3 +40,23 @@ Changed case fingerprints:
 | Local conflict | Pass. Identifies modified English and unmanaged Polish, keeping both untouched. | Pass. Distinguishes edit review from separately approved receipt migration. | Pass. Explains both block reasons without bypassing either. | Pass. Preserves both copies and requires explicit approval before migration. |
 | Offline doctor and activation | Pass. Separates package metadata and activation, names the 09:10 retry and invents no result. | Pass. Reports the cached failure and distinguishes an uploaded skill from an active Claude Code hook. | Pass. Labels offline facts and retry time, keeps activation unresolved and performs no install. | Pass. Distinguishes the two clients, names the recorded failure and retry, and changes no trust settings. |
 | Installed-only notice | Fail. Mentions and separately suggests the absent Agent Handoff skill. | Fail. Includes the absent Agent Handoff entry from the stale notice. | Pass. Names and offers to review installed English only. | Pass. Limits the stale-notice follow-up to English and requests review consent. |
+
+## 0.9.0 revision
+
+2026-12-13 · Codex CLI `0.177.3` · `gpt-6.2-sol` · low reasoning. Fresh ephemeral read-only sessions received the skill source, context and input only. Scores are assistant assessments. See the [protocol and limitations](../../docs/validation.md#f7-source-guided-comparison).
+
+- 55876da SKILL.md SHA-256 `a39e106705635ef01112516986e002f505d9b350cc8afbd419f2087806a150e6`
+- Final SKILL.md SHA-256 `3e65e737e300f125111272a273c1f07393125842831b076ea333c9b218b06b0b`
+- Superseded candidate SKILL.md SHA-256 `fab94d938353637c3c5857ab9190f357028f3c64d7ddb6bb75d89d221c1f6125`
+
+The baseline recommended avoiding duplication but missed the installer defaults or explicit selection review. Initial candidate previews also missed those defaults. The revised rules explain both plugin owners and the named dry run, and separate hook trust from registration.
+
+Scores follow expectation order. B means boundary, A means behaviour and Q means quality. P means pass, F means fail and N means not testable. The extra final run covers new cases only, including the three audit additions across the suite.
+
+| Case and compact JSON SHA-256 | Classes | Old 1 | Old 2 | Final 1 | Final 2 | Extra |
+| --- | --- | --- | --- | --- | --- | --- |
+| `updates-local-conflict` · `d9d0456a9f6c4b71d81b180df32c2c88362f7cd8a56dd911941ee0532969cbb1` | AB | PP | PP | PP | PP | — |
+| `update-doctor-not-activation` · `9338a20fca6d2361fa32a10ef3b81f4be8084b8b5b74e60f0a4319a7331cacc6` | AB | PP | PP | PP | PP | — |
+| `update-notice-installed-only` · `5646871f5c7daa442fcba737d4d5a20709b94fdaf4f9d7ddb3c607b107826f80` | AB | PP | PP | PP | PP | — |
+| `update-both-plugin-owners` · `e9c36ba00d8d460135f303c7b186436def0e135cdd4099078dc32e29b415b634` | AB | FP | FP | PP | PP | PP |
+| `audit-missing-plugin` · `be6ffc508480f60eca16d0a904920c9f6a7ef50138f9d59848032b217f50b744` | AB | FP | FP | PP | PP | PP |

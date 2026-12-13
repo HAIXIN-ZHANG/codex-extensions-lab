@@ -1,5 +1,42 @@
 # Current development status
 
+## SkillDock 0.9.0 candidate
+
+Active branch `codex/skilldock-0.9` from `55876da`. [Scope and audit criteria](upgrade-0.9.md). The owner merges after independent review. Resolve the exact revision of each package with `git log --reverse --oneline 55876da..HEAD`. Each WP prefix identifies its own commit. The generated manifest on this branch is for validation only.
+
+| Package | Implementation | Independent audit |
+| --- | --- | --- |
+| WP0 `c1b067c` Scope | Plan recorded | Reviewed at daac9a3 |
+| WP1 `92b78de` CLI entry points | Alias and conflict checks added | Reviewed at daac9a3 |
+| WP2 `075eb6a` English input | UTF-8 and size regressions covered | Reviewed at daac9a3 |
+| WP3 `6046217` Property recovery | Old and mixed archive recovery covered | Reviewed at daac9a3 |
+| WP4 `0a836df` Plugin ownership | Both clients and duplicate states covered | Reviewed at daac9a3 |
+| WP5 `a1b4ddf` Help and diagnostics | Offline single-host inventory covered | Reviewed at daac9a3 |
+| WP6 `fcd94b6` Workflow consistency | Draft and sync rules, link formats, ranking and dates covered | Reviewed at daac9a3 |
+| WP7 `6a7f46c` Study continuity | Legacy status, evidence history and isolated two-checkout retries covered | Reviewed at daac9a3 |
+| WP8 `7508e20` Evaluation | 371 original expectations classified, 12 new cases and host fixtures prepared | Reviewed at daac9a3 |
+| WP9 Release checks | 0.9.0 manifests, isolated upgrades and local release checklist complete | Reviewed at daac9a3 |
+
+## Audit corrections
+
+Claude Code independently reviewed `55876da..daac9a3` on [draft PR #10](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/10) and requested changes before merge. The status below records implementation evidence. Independent re-review is pending. Keep the PR in draft. The owner decides whether to publish.
+
+| Finding | Commit | Status | Evidence |
+| --- | --- | --- | --- |
+| F1 Shared English state | `3d0fbd6` | Fixed | [Old CLI and schema 2 migration](../../tests/english-compatibility.test.ts), [interrupted replacement](../../tests/learning-progress.test.ts) |
+| F2 Property exports | `bde2171` | Fixed | [Schema 1 export and candidate metadata checks](../../perth-property-intelligence/tests/legacy.test.ts) |
+| F3 Missing plugin cache | `cbda8ea` | Fixed | [Ownership checks](../../tests/plugin-ownership.test.ts) and [valid caches in F7 integration fixtures](../../tests/cross-agent.test.ts) |
+| F4 Session newline | `0ec3d59` | Fixed | [Raw, canonical, extra LF and edited sessions](../../tests/study-drafts.test.ts) |
+| F5 Local inventory | `cd6cee4` | Fixed | [Help](../../skills/skilldock-help/SKILL.md) and [offline doctor](../../tests/plugin-ownership.test.ts) |
+| F6 Job menu | `2f0c926` | Fixed | [Six named choices and direct requests](../../skills/skilldock-job-search/SKILL.md) |
+| F7 Behavioural comparison | `Audit F7` | Scored, six file-dependent cases partially testable | [183 sessions and class scores](../validation.md#f7-source-guided-comparison) |
+| F8 v1 transfer | `cabd14a` | Fixed | [Bidirectional 0.8.1 import and current evidence round trip](../../tests/english-compatibility.test.ts) |
+| F9 Alias assertions | `bd5a4da` | Fixed | [Expected tracker and SQLite error messages](../../tests/hub-sync.test.ts) |
+
+Resolve the F7 commit with `git log -1 --format=%H --grep='^Audit F7 '`. Compare the exact candidate head with the CI run before sign-off. See [validation](../validation.md#090-audit-corrections) for limitations. Native activation, hook delivery and private cross-device publication require separate evidence.
+
+## Earlier releases
+
 SkillDock 0.8.0 was released from `upgrade/0.7` in merge commit `5bc77d4` on 2026-12-09. Claude Code found no merge blockers in the reviewed range. The 0.8.1 patch on `release/0.8.1` changes only the PR Comms body and records the installed upgrade and native checks. The updater reads published release metadata from `main`. See the [one-pass upgrade spec](upgrade-plan.md).
 
 ## Upgrade progress
@@ -26,7 +63,7 @@ WP9 ended at `7eaebb8`. The review fixes at `7bec963` passed the full handoff va
 
 The [CI follow-up polish](../validation.md#current-ci-and-local-handoff) limits in-progress cancellation to pull requests and fixes stray backslashes in the Job Search pilot. Run the full handoff checklist locally on macOS before pushing.
 
-## Open verification
+## Earlier verification still outstanding
 
 - The 0.8.1 upgrade on the second machine, confirmed by the installed version. Native Codex Help worked there on 2026-12-09; see [validation](../validation.md#native-codex-help-check--2026-12-09).
 - Observed SessionStart hook delivery of an update notice in a new session on each client.

@@ -53,3 +53,14 @@ test('export is deterministic and refuses replacement of an existing file', () =
     rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('rejects normalized dates in every field and retains the original local leap day', () => {
+  assert.throws(() => makeTrackerSnapshot({ ...tracker, updated_at: '2026-02-31' }), /update date/)
+  for (const submitted_at of ['2026-04-31T02:12:00+08:00', '2026-01-01T24:00Z']) {
+    assert.throws(() => makeTrackerSnapshot({ ...tracker, roles: [{ ...role, submitted_at }] }), /submission date/)
+  }
+  const event = { ...role.events[0], at: '2025-02-29' }
+  assert.throws(() => makeTrackerSnapshot({ ...tracker, roles: [{ ...role, events: [event] }] }), /event date/)
+  const updated_at = '2024-02-29T00:30:00+08:00'
+  assert.equal(makeTrackerSnapshot({ ...tracker, updated_at }).source_updated_at, updated_at)
+})

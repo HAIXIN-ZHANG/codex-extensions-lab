@@ -2,7 +2,7 @@
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { isMain } from './_shared/paths.ts';
 
 type Files = Record<string, string | null>;
 type Baseline = { schema: 1; repository: string; repositoryId: string; commit: string; files: Files };
@@ -100,7 +100,7 @@ function main(args: string[]) {
   console.log(JSON.stringify({ status: 'verified', ...verified }));
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (await isMain(import.meta.url)) {
   try { main(process.argv.slice(2)); } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;

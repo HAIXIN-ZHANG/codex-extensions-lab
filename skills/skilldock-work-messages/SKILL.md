@@ -13,6 +13,7 @@ Compose concise Slack, Teams or email drafts from supplied or verified facts. Gi
 
 ## Always
 
+- For a new draft, use the explicitly requested output language, then the selected writing profileâ€™s language, then recipient or source context. The language used to ask for a draft does not itself override a selected profile. Apply only the selected profile.
 - Drafting grants no authority to send, post, update a ticket, book a meeting, assign work, edit code or change an account. An explicitly authorized send uses the specified service and destination. Preserve that authorization.
 - Preserve facts, technical literals, owners, dates, dependencies, scope and commitments. Distinguish observed, suspected, proposed and agreed. Silence is not approval. Do not invent urgency, blame, root cause or readiness.
 - Distinguish implemented, locally tested, deployed to QA, deployed to production and released to users. Use completion words only when evidence supports them.
@@ -40,6 +41,8 @@ For wording-only editing, use Polish or keep the same editing boundary. No conne
 
 For a requested saved draft check, use the installed `scripts/message-links.ts check-links message.md` or the source repository helper. Return actionable results. The checker validates supplied files, not chat rendering or linked content.
 
+For explicitly selected title-only Markdown or bare URLs, append `--format markdown` or `--format url` respectively.
+
 When asked to send, confirm the specified connected destination from supplied or authorized evidence, use the existing service workflow and report the actual result. No new integrations. If unavailable, provide the unsent draft.
 
 ### Help
@@ -60,7 +63,7 @@ When the user explicitly asks for help, usage or examples (including `help`, `å¸
 
 ## Settings
 
-Use only relevant optional `extension-profiles/writing.md` (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->). Current instructions and selected examples take precedence. Match requested language, otherwise supplied prose or recipient context. Keep technical terms exact and use natural workplace phrasing and the applicable spelling convention.
+Use only relevant optional `extension-profiles/writing.md` (<!-- skilldock:data-root -->`SKILLDOCK_HOME` when set; otherwise legacy `CODEX_HOME` or `~/.codex`<!-- /skilldock:data-root -->). Current instructions and selected examples take precedence. Preserve the language of prose-only edits unless asked to translate. Keep technical terms exact and use natural workplace phrasing and the applicable spelling convention.
 
 Keep plain wording, real mentions and channel-appropriate formatting. Avoid unnecessary apologies, padding and exaggerated enthusiasm. Apply the supplied format. Otherwise show category, verified title and exact original URL, such as `Task: Explain invalid project codes (https://issues.example.com/browse/APP-127)`.
 

@@ -27,6 +27,10 @@ For a hook, use affected installed entries only. If a stale notice lists absent 
 
 For a requested check, run `node <this-skill>/scripts/updates.ts check --host <codex-or-claude>`. Use `--force` for an explicitly fresh check. Report **host/destination → checked and next check time → entries or safe failure**. Successful results cache for 24 hours, failures retry after ten minutes. Hook failures stay quiet.
 
+A full install with no names skips standalone English and Update independently when their installed plugins provide them. Explain both omissions in a preview. For an explicit standalone selection, preview the named skill with `--dry-run` and flag the duplicate before any installation.
+
+Treat `configured-missing` as enabled without a valid local copy. For duplicates, report both copies, versions and statuses. Resolve which one the user wants before changing either.
+
 Only `update` is eligible for protected standalone updates. Separate `plugin-review`, `local-changes`, `unmanaged` and `not-newer`. An explicit inventory may show `available` skills separately; check existing plugin ownership before a separately requested named addition. No new installation from inventory alone.
 
 Example: “Installed English has an eligible update. Want to review it?” Do not mention a missing skill seen only in a notice.
@@ -35,7 +39,7 @@ Example: “Installed English has an eligible update. Want to review it?” Do n
 
 For local diagnosis, run `node <this-skill>/scripts/updates.ts doctor --host <codex-or-claude>`. Offline, read-only. Give **information → items needing attention → next checks**. Include runtime, destination, cache status/retry, bundled definition and last hook command result. Local metadata does not prove activation.
 
-Distinguish ordinary Claude chat skill uploads from Claude Code plugin registration. Inspect the actual client state only as authorized. Never edit trust records. Example: “Ran offline. Definition found, hook activation unverified. Last release check failed; see the cached retry time.”
+For a missing notice explain skill installation, plugin registration, hook trust and observed execution separately. Ordinary Claude chat uploads cannot register Claude Code hooks. Inspect the actual client state only as authorized. Never edit trust records. Example: “Ran offline. Definition found, hook activation unverified. Last release check failed; see the cached retry time.”
 
 ### Review and apply an approved update
 

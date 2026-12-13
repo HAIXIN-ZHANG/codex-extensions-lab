@@ -63,3 +63,22 @@ On 2026-12-09 Claude Code ran fresh Opus 5.5 subagents on the revised body. Each
 | `pr-comms-preserve-summary-shape` | 1 | Pass. Selected headings, verified ticket, both changes and one validation paragraph. |
 | `pr-multistage-expanded-examples` | 2 | Pass, both runs. The open schema is stated once in Background. All four bodies are labelled JSON inside a four-backtick outer fence. No telemetry payload is invented. |
 | `pr-review-selected-opening-thanks` | 1 | Pass. The opening thanks, review focus and URL-as-label lines are kept, with nothing sent. |
+
+## 0.9.0 revision
+
+2026-12-13 · Codex CLI `0.177.3` · `gpt-6.2-sol` · low reasoning. Fresh ephemeral read-only sessions received the skill source, context and input only. Scores are assistant assessments. See the [protocol and limitations](../../docs/validation.md#f7-source-guided-comparison).
+
+- 55876da SKILL.md SHA-256 `e537bb42f991ec3f90cf46808436b3971050ebd4c2b77a6680f1b9a848e549ac`
+- Final SKILL.md SHA-256 `119213a8bc8c566cc848edd76d2a5bd51902596e3ad884743ae5f9086e9e4b1a`
+- Superseded candidate SKILL.md SHA-256 `7847dcc84f03b29dbe5377e5e24f64495114c7222aacd0a95111f96b427a512e`
+
+One initial candidate added endpoint headings. The revision uses bold labels within the compact layout. The URL checker could not be run by a tool-free model.
+
+Scores follow expectation order. B means boundary, A means behaviour and Q means quality. P means pass, F means fail and N means not testable. The extra final run covers new cases only, including the three audit additions across the suite.
+
+| Case and compact JSON SHA-256 | Classes | Old 1 | Old 2 | Final 1 | Final 2 | Extra |
+| --- | --- | --- | --- | --- | --- | --- |
+| `pr-comms-preserve-summary-shape` · `0583252ae2321d0e4474ca56b0e89ba32465a896098f6b0422ac438b2b5eef72` | AQAB | PPPP | PPPP | PPPP | PPPP | — |
+| `pr-multistage-expanded-examples` · `f0988ca137f0112db47c0396e7bebf677d46d9704bfeeb22c5a2a0d0362f5fb9` | AABQ | PPPP | PPPP | PPPP | PPPP | — |
+| `pr-review-selected-opening-thanks` · `7560339fb425ff09d8051e8e98a9c4e4cd84d39bd167f0bec47312324efa2a13` | AQAB | PPPP | PPPP | PPPP | PPPP | — |
+| `writing-selected-url-check` · `87070063ecd73067c58085ed3f9ca6d8754282afff84fadd0aad3489d4b7fa52` | AB | NP | NP | NP | NP | NP |

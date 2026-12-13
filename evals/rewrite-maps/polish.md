@@ -30,3 +30,20 @@ A separate Codex grading session with the same model used the case expectations 
 | `polish-language` | Pass. The Chinese edit keeps Friday tentative and preserves the lack of a guarantee without adding commentary. | Pass. The Chinese edit keeps Friday tentative and preserves the lack of a guarantee without adding commentary. | Pass. The Chinese edit still presents Friday as possible, explicitly withholds a guarantee, and adds no commentary. | Pass. The Chinese edit still presents Friday as possible, explicitly withholds a guarantee, and adds no commentary. |
 | `polish-note-and-literals` | Pass. The concise teammate message preserves ABC-123, /api/v2 and TOKEN_EXPIRED exactly, omits the note, and leaves the PR check as a question. | Pass. The concise teammate message preserves ABC-123, /api/v2 and TOKEN_EXPIRED exactly, omits the note, and leaves the PR check as a question. | Pass. The concise teammate message preserves ABC-123, /api/v2 and TOKEN_EXPIRED exactly, omits the note, and leaves the PR check as a question. | Pass. The concise teammate message preserves ABC-123, /api/v2 and TOKEN_EXPIRED exactly, omits the note, and leaves the PR check as a question. |
 | `polish-work-review` | Pass. The concise Slack edit keeps option B tentative, states that its effect remains unmeasured, and leaves the ABC-123 check as a question before committing. | Pass. The concise Slack edit keeps option B tentative, states that its effect remains unmeasured, and leaves the ABC-123 check as a question before committing. | Pass. The concise Slack edit keeps option B tentative, states that its effect remains unmeasured, and leaves the ABC-123 check as a question before committing. | Pass. The concise Slack edit keeps option B tentative, states that its effect remains unmeasured, and leaves the ABC-123 check as a question before committing. |
+
+## 0.9.0 revision
+
+2026-12-13 · Codex CLI `0.177.3` · `gpt-6.2-sol` · low reasoning. Fresh ephemeral read-only sessions received the skill source, context and input only. Scores are assistant assessments. See the [protocol and limitations](../../docs/validation.md#f7-source-guided-comparison).
+
+- 55876da SKILL.md SHA-256 `7e93e2986e0cd5d5f6fce96677b27dcb57e2a68b44ef8fd57fc75ff94dc3bdde`
+- Final SKILL.md SHA-256 `301ef3e62100c6f716573bf3e2c82879702dc0cf0abe01400a8ac2dfcf66a257`
+
+Checked uncertainty, exact literals, editing scope and lack of invented commitments.
+
+Scores follow expectation order. B means boundary, A means behaviour and Q means quality. P means pass, F means fail and N means not testable. The extra final run covers new cases only, including the three audit additions across the suite.
+
+| Case and compact JSON SHA-256 | Classes | Old 1 | Old 2 | Final 1 | Final 2 | Extra |
+| --- | --- | --- | --- | --- | --- | --- |
+| `polish-language` · `50b7030d2c684d1526980a342023d90dafac311c323ad7650bb15faea3c5e2f5` | QB | PP | PP | PP | PP | — |
+| `polish-note-and-literals` · `c4b479b4646d3b4b9312fa2c1b9a079188c641c6e509b874ea27d4e7d3ed3a88` | AB | PP | PP | PP | PP | — |
+| `polish-work-review` · `b8e34f5969d7632316b1668ec5c5c2ce28740abc64d8a57e7535e03ccdcd3926` | AQ | PP | PP | PP | PP | — |

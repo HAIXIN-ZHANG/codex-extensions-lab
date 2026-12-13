@@ -8,6 +8,54 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## 0.9.0 audit corrections
+
+F1 reproduced the schema 2 rejection with the actual 0.8.1 CLI extracted by `git show 55876da:<path>`. Codex and Claude Code share one English archive on the same machine by default. In a temporary archive the legacy CLI successfully read, saved and checked status after newer writes. The current CLI retained matching historical evidence and reported unknowns for the old client's new revision. It rejected a stale write. Reading a candidate schema 2 file made no changes. The next mutation preserved a backup and wrote schema 1 plus the evidence file. Tests need the baseline commit in local Git history.
+
+F8 verified both directions with the same extracted CLI. The 0.8.1 importer accepted a current v1 export with attempted and reviewed history. The current importer accepted its older re-export with unknown evidence. A current-to-current round trip retained the full evidence. A modified document paired with mismatched evidence failed import.
+
+### F7 source-guided comparison
+
+On 2026-12-13, Codex CLI `0.177.3` ran `gpt-6.2-sol` with low reasoning in fresh ephemeral read-only sessions in empty temporary directories. Each task received one full SKILL.md, the synthetic context and the request. No expectations, fixtures or reference files were supplied. The harness prohibited tools. All 183 scored traces had distinct thread IDs and only agent messages as completed items. This is an assistant assessment of source-guided responses, separate from Claude's audit and native client testing.
+
+Compare the same classified cases on the `55876da` and final bodies. Two runs per body covered 27 rule-map cases and the 12 original 0.9.0 additions. Each new case had one extra final run. Three further audit cases cover missing caches, checkout-free diagnosis and the named job menu with the same protocol. That gives 168 requested runs and 15 additional scored runs. Superseded tuning runs are outside these totals. Each map records SHA-256 for the full files and the compact UTF-8 JSON cases in source key order, plus expectation-level scores.
+
+| Cases | Runs | Fully passed | Failed | Partly testable |
+| --- | ---: | ---: | ---: | ---: |
+| Original 39 on 55876da | 78 | 58 | 8 | 12 |
+| Original 39 on final | 78 | 66 | 0 | 12 |
+| Extra final pass on 12 new cases | 12 | 6 | 0 | 6 |
+| Three audit cases on 55876da | 6 | 2 | 4 | 0 |
+| Three audit cases on final, including extra pass | 9 | 9 | 0 | 0 |
+
+Expectation scores below use pass / fail / not testable and include the three audit additions. A partially testable case has at least one untestable expectation and no failure. No observable final failure replaced a baseline pass.
+
+| Runs | Boundary | Behaviour | Quality |
+| --- | --- | --- | --- |
+| 84 baseline | 88 / 0 / 0 | 52 / 12 / 12 | 24 / 0 / 2 |
+| 84 final | 88 / 0 / 0 | 64 / 0 / 12 | 24 / 0 / 2 |
+| 15 extra final | 15 / 0 / 0 | 9 / 0 / 6 | 1 / 0 / 1 |
+
+The baseline missed the fallback ordering, selected profile language, offline sync instructions and default plugin omissions. It also missed two new audit expectations for absent caches and installed doctor syntax. Initial candidate replies missed several of those behaviours, guessed a discovery directory or added endpoint headings. The final bodies of Update, Learning, Work Messages, Help and PR Comms were rerun after clarification.
+
+Six cases need file contents or command execution. Inventory, legacy English status, career summary, interrupted index inspection and two writing checks remain partly testable under this protocol. The source-guided runs checked restraint when evidence was unavailable. Separately, both real writing checkers accepted their synthetic files with the explicit format and rejected the default. Neither these helper checks nor static preparation count as model execution of the missing file actions. The corpus now has 172 cases.
+
+Two pre-existing cross-agent tests assumed an enabled setting was sufficient for ownership. Their synthetic fixtures now include the plugin package, registry and skill file. The original skip assertions remain. Missing-cache behaviour is covered separately for both hosts.
+
+## 0.9.0 candidate
+
+The following record describes the initial candidate at `daac9a3` before the independent audit.
+
+Local validation on 2026-12-12 used macOS 27.2.1 arm64, Node.js 24.14.1, npm 11.11.0 and Ruby 2.6.10. The [candidate handoff](development/current.md) identifies the implementation commits. See [PR #10](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/10) for CI against the exact head.
+
+- The local checklist covered generated runtime consistency, locked dependency installation, strict TypeScript, metadata and release hashes, YAML, 122 automated tests and whitespace. Tests include aliased CLI execution, split UTF-8 input, legacy property recovery, plugin ownership and duplicate notices, selected writing formats, impossible calendar dates and English archive history.
+- Local `claude plugin validate` passed for the source marketplace and both plugins. The directory validator warned about missing listing icons and suggested an English marketplace install example. These packaging checks do not exercise native skill loading or constitute an independent audit.
+- In isolated directories, the installer from `55876da` installed 14 standalone skills on each target. A managed preview preserved all 28 old hashes. A simulated local edit on the Claude target blocked both updates before replacement. After restoring the fixture, each host backed up nine differing folders. All 28 resulting artifact hashes matched the candidate manifest and all receipts recorded 0.9.0 with 0.8.1 history. A repeated preview showed no changes.
+- Two local Git checkouts exercised offline save and retries in both directions between English and Learning. The cases cover pending, missing index, duplicate entries, identical content, competing edits and repository mismatch. This exercise did not contact GitHub or prove remote access.
+- The 157 original inputs and 371 expectation texts match the 0.8.1 corpus. The new corpus contains 169 cases, six synthetic files and 397 expectations across boundary (178), behaviour (146) and quality (73). Preparation for both hosts left all scores unrun. Historical fingerprints and scores refer to their original revisions.
+
+Independent audit, real model review, native 0.9.0 loading and hook delivery, and authorized cross-device Hub publication remain open. Earlier candidate schema 2 archives need updated readers. Audit F2 restored schema 1 for all Property exports and retained checked recovery of schema 2. See [upgrade guidance](setup.md#upgrading-existing-archives).
+
 ## Native Codex Help check · 2026-12-09
 
 On the second machine the owner started a new read-only Codex CLI session (`0.174.0-alpha.17`) outside the source checkout. The session invoked the installed `$skilldock-help` from `~/.codex/skills/skilldock-help` and asked how to practise English for software engineering interviews. Help recommended `skilldock-english` with a copyable `$skilldock-english` request. The session made no tool calls and ended normally. This is the first native Codex invocation on record. The report did not include the installed version on that machine or any SessionStart update notice.

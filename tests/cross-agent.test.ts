@@ -158,14 +158,23 @@ test('installer CLI refuses a missing target before creating any files', async (
   assert.deepEqual(await readdir(root), []);
 });
 
+async function provideClaudeUpdater(home: string) {
+  const name = 'skilldock-updates', id = name + '@codex-extensions-lab', version = '0.8.1';
+  const folder = join(home, 'plugins/cache/codex-extensions-lab', name, version);
+  await atomicJSON(join(home, 'settings.json'), { enabledPlugins: { [id]: true } });
+  await atomicJSON(join(home, 'plugins/installed_plugins.json'), { plugins: { [id]: [{ version, scope: 'user' }] } });
+  await atomicJSON(join(folder, '.claude-plugin/plugin.json'), { name, version });
+  const skill = join(folder, 'skills/skilldock-update');
+  await mkdir(skill, { recursive: true });
+  await writeFile(join(skill, 'SKILL.md'), 'Test updater');
+}
+
 test('a full install plan skips only the host-owned standalone Update skill', async () => {
   const root = await temp();
   const claude = join(root, 'claude-settings');
   const codex = join(root, 'codex');
   const script = fileURLToPath(new URL('../scripts/install-skills.ts', import.meta.url));
-  const id = 'skilldock-updates@codex-extensions-lab';
-  await mkdir(claude);
-  await writeFile(join(claude, 'settings.json'), JSON.stringify({ enabledPlugins: { [id]: true } }));
+  await provideClaudeUpdater(claude);
   const env = { ...process.env, HOME: root, CLAUDE_CONFIG_DIR: claude, CODEX_HOME: join(root, 'codex-settings') };
   function cli(args: string[]) {
     return JSON.parse(execFileSync(process.execPath, [script, ...args], { env, encoding: 'utf8' }));
@@ -174,7 +183,7 @@ test('a full install plan skips only the host-owned standalone Update skill', as
   assert.ok(codexPlan.tasks.some((task: { name: string }) => task.name === 'skilldock-update'));
   assert.ok(!claudePlan.tasks.some((task: { name: string }) => task.name === 'skilldock-update'));
   assert.deepEqual(claudePlan.skipped.map((task: { name: string }) => task.name), ['skilldock-update']);
-  assert.deepEqual(await readdir(claude), ['settings.json']);
+  assert.deepEqual((await readdir(claude)).sort(), ['plugins', 'settings.json']);
   cli(['--target', 'claude']);
   const [managed] = cli(['--target', 'claude', '--update', '--managed-only', '--dry-run']);
   assert.equal(managed.tasks.length, codexPlan.tasks.length - 1);
@@ -296,10 +305,7 @@ test('the dual-host CLI installs the advertised skill artifacts and skips plugin
   const codexDest = join(root, 'codex-skills');
   const claudeDest = join(root, 'claude-skills');
   const claudeSettings = join(root, 'claude-settings');
-  await mkdir(claudeSettings);
-  await writeFile(join(claudeSettings, 'settings.json'), JSON.stringify({
-    enabledPlugins: { 'skilldock-updates@codex-extensions-lab': true },
-  }));
+  await provideClaudeUpdater(claudeSettings);
   const output = execFileSync(process.execPath, [
     installerScript, '--target', 'all', '--codex-dest', codexDest, '--claude-dest', claudeDest,
   ], {

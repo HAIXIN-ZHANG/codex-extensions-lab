@@ -5,7 +5,7 @@ import { readJSON } from './protocol.ts';
 
 const marketplace = 'codex-extensions-lab';
 const owners = { 'skilldock-english': 'skilldock-english', 'skilldock-update': 'skilldock-updates' } as const;
-export type PluginInventory = { skill: keyof typeof owners; plugin: string; folder?: string; version?: string }[];
+export type PluginInventory = { skill: keyof typeof owners; plugin: string; status?: 'configured-missing'; folder?: string; version?: string }[];
 
 async function optionalText(path: string) {
   try { return await readFile(path, 'utf8'); }
@@ -42,7 +42,8 @@ export async function pluginInventory(host: Host, home: string, env: NodeJS.Proc
       installed.push({ skill, plugin, folder, version });
     }
     // Multiple configured caches indicate plugin ownership, but leave the active version unverified.
-    found.push(installed.length === 1 ? installed[0] : { skill, plugin });
+    if (!installed.length) found.push({ skill, plugin, status: 'configured-missing' });
+    else found.push(installed.length === 1 ? installed[0] : { skill, plugin });
   }
   return found;
 }

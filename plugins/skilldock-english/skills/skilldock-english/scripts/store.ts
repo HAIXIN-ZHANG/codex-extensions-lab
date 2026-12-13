@@ -2,17 +2,21 @@ import { mkdir, readFile, writeFile, rename, unlink, rmdir, lstat } from 'node:f
 import { join } from 'node:path';
 import { createHash, randomUUID } from 'node:crypto';
 
-export type Status = 'generated' | 'read' | 'review';
+export type Status = 'generated' | 'read' | 'attempted' | 'reviewed' | 'review';
+type Evidence = {
+  status: Status; needsReview: boolean | null;
+  generatedAt: string | null; readAt: string | null; attemptedAt: string | null; reviewedAt: string | null;
+};
 export type Source = { title: string; url: string; checkedAt: string };
 export type Audio = { filename: string; voice: string; rate: number; textHash: string };
-export type Snapshot = {
+export type Snapshot = Evidence & {
   id: string; kind: 'grammar' | 'scenario' | 'plan' | 'note'; title: string;
   markdown: string; speechText: string; vocabulary: string[]; sources: Source[];
-  status: Status; grammarUnit: string; revision: number; updatedAt: string;
+  grammarUnit: string; revision: number; updatedAt: string;
 };
 export type Document = Snapshot & { history: Snapshot[]; audio: Audio[] };
-export type State = { schemaVersion: 1; revision: number; documents: Record<string, Document> };
-export type Bundle = { format: 'english-learning-v1'; state: State; audio: Record<string, string> };
+export type State = { schemaVersion: 1 | 2; revision: number; documents: Record<string, Document> };
+export type Bundle = ReturnType<typeof separate> & { format: 'english-learning-v1'; audio: Record<string, string> };
 export const MAX_ARCHIVE_BYTES = 40_000_000;
 export const MAX_AUDIO_BASE64_LENGTH = 32_000_000;
 export const hash = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
@@ -54,23 +58,64 @@ function sources(v: unknown): Source[] {
   });
 }
 function status(v: unknown): Status {
-  requireValue(['generated', 'read', 'review'].includes(v as string), 'Invalid status (generated/read/review only)');
+  requireValue(['generated', 'read', 'attempted', 'reviewed', 'review'].includes(v as string), 'Invalid status');
   return v as Status;
 }
-function snapshot(v: unknown): Snapshot {
-  requireValue(object(v), 'Invalid document');
+function flag(v: unknown): boolean {
+  requireValue(typeof v === 'boolean', 'Invalid needsReview');
+  return v;
+}
+function timestamp(v: unknown, field: string): string | null {
+  if (v === null) return null;
+  requireValue(typeof v === 'string' && Number.isFinite(Date.parse(v)) && new Date(v).toISOString() === v, `Invalid ${field}`);
+  return v;
+}
+const times = ['generatedAt', 'readAt', 'attemptedAt', 'reviewedAt'] as const;
+function evidence(v: Record<string, unknown>): Evidence {
+  const label = status(v.status);
+  // Legacy updatedAt also changed for audio and edits. It cannot date learner activity.
+  if (!Object.hasOwn(v, 'needsReview') && times.every(key => !Object.hasOwn(v, key))) {
+    requireValue(label !== 'attempted' && label !== 'reviewed', 'Missing progress evidence');
+    return { status: label, needsReview: null, generatedAt: null, readAt: null, attemptedAt: null, reviewedAt: null };
+  }
+  const result = {
+    status: label, needsReview: v.needsReview === null ? null : flag(v.needsReview),
+    generatedAt: timestamp(v.generatedAt, 'generatedAt'), readAt: timestamp(v.readAt, 'readAt'),
+    attemptedAt: timestamp(v.attemptedAt, 'attemptedAt'), reviewedAt: timestamp(v.reviewedAt, 'reviewedAt'),
+  };
+  if (label === 'attempted') requireValue(result.attemptedAt, 'Missing attemptedAt');
+  if (label === 'reviewed') requireValue(result.reviewedAt, 'Missing reviewedAt');
+  return result;
+}
+function record(input: Record<string, unknown>, now: string, previous?: Evidence): Evidence {
+  for (const key of times) requireValue(!Object.hasOwn(input, key), `${key} is set by the archive`);
+  const event = input.status === undefined ? undefined : status(input.status);
+  requireValue(event !== 'review', 'Ambiguous legacy status: use reviewed for completed review or needsReview for the flag');
+  return {
+    status: event ?? previous?.status ?? 'generated',
+    needsReview: input.needsReview !== undefined ? flag(input.needsReview) : previous ? previous.needsReview : false,
+    generatedAt: !previous || event === 'generated' ? now : previous.generatedAt,
+    readAt: event === 'read' ? now : previous?.readAt ?? null,
+    attemptedAt: event === 'attempted' ? now : previous?.attemptedAt ?? null,
+    reviewedAt: event === 'reviewed' ? now : previous?.reviewedAt ?? null,
+  };
+}
+function content(v: Record<string, unknown>) {
   requireValue(['grammar', 'scenario', 'plan', 'note'].includes(v.kind as string), 'Invalid kind');
-  requireValue(Number.isSafeInteger(v.revision) && Number(v.revision) > 0, 'Invalid document revision');
-  requireValue(Number.isFinite(Date.parse(String(v.updatedAt))), 'Invalid update date');
   return {
     id: id(v.id), kind: v.kind as Snapshot['kind'], title: text(v.title, 'title', 500),
     markdown: text(v.markdown, 'markdown'), speechText: text(v.speechText, 'speech text', 12000),
-    vocabulary: strings(v.vocabulary), sources: sources(v.sources), status: status(v.status),
-    grammarUnit: text(v.grammarUnit, 'grammar unit', 80), revision: Number(v.revision), updatedAt: String(v.updatedAt),
+    vocabulary: strings(v.vocabulary), sources: sources(v.sources), grammarUnit: text(v.grammarUnit, 'grammar unit', 80),
   };
 }
+function snapshot(v: unknown): Snapshot {
+  requireValue(object(v), 'Invalid document');
+  requireValue(Number.isSafeInteger(v.revision) && Number(v.revision) > 0, 'Invalid document revision');
+  requireValue(Number.isFinite(Date.parse(String(v.updatedAt))), 'Invalid update date');
+  return { ...content(v), ...evidence(v), revision: Number(v.revision), updatedAt: String(v.updatedAt) };
+}
 export function validateState(v: unknown): State {
-  requireValue(object(v) && v.schemaVersion === 1 && Number.isSafeInteger(v.revision) && Number(v.revision) >= 0, 'Invalid state version/revision');
+  requireValue(object(v) && (v.schemaVersion === 1 || v.schemaVersion === 2) && Number.isSafeInteger(v.revision) && Number(v.revision) >= 0, 'Invalid state version/revision');
   requireValue(object(v.documents) && Object.keys(v.documents).length <= 10000, 'Invalid documents');
   const documents: Record<string, Document> = {};
   for (const [key, value] of Object.entries(v.documents)) {
@@ -86,17 +131,75 @@ export function validateState(v: unknown): State {
     });
     documents[key] = { ...s, history, audio };
   }
-  return { schemaVersion: 1, revision: Number(v.revision), documents };
+  return { schemaVersion: v.schemaVersion, revision: Number(v.revision), documents };
 }
 export const empty = (): State => ({ schemaVersion: 1, revision: 0, documents: {} });
 async function noSymlink(path: string) {
   try { requireValue(!(await lstat(path)).isSymbolicLink(), `Refusing symlink: ${path}`); }
   catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
 }
+type ProgressIndex = {
+  revision: number;
+  documents: Record<string, Record<string, Evidence & { digest: string }>>;
+};
+
+// The 0.8.1 validator accepts only generated/read/review, including in history.
+function legacySnapshot(s: Snapshot) {
+  const label = s.status === 'attempted' || s.status === 'reviewed' ? (s.readAt ? 'read' : 'generated') : s.status;
+  return { ...content(s), status: label, revision: s.revision, updatedAt: s.updatedAt };
+}
+
+function separate(state: State) {
+  const index: ProgressIndex = { revision: state.revision, documents: {} };
+  const documents = Object.fromEntries(Object.values(state.documents).map(doc => {
+    const entries: ProgressIndex['documents'][string] = {};
+    index.documents[doc.id] = entries;
+    function project(s: Snapshot) {
+      const core = legacySnapshot(s);
+      entries[s.revision] = { ...evidence(s), digest: hash(JSON.stringify(core)) };
+      return core;
+    }
+    return [doc.id, { ...project(doc), history: doc.history.map(project), audio: doc.audio }];
+  }));
+  return { state: { schemaVersion: 1 as const, revision: state.revision, documents }, evidence: index };
+}
+
+function mergeEvidence(state: State, index: unknown, strict = false) {
+  requireValue(object(index) && Number.isSafeInteger(index.revision) && Number(index.revision) >= 0 &&
+    object(index.documents), 'Invalid evidence index');
+  if (strict) requireValue(index.revision === state.revision, 'Evidence revision mismatch');
+  for (const [key, entries] of Object.entries(index.documents)) {
+    requireValue(object(entries), 'Invalid document evidence');
+    const doc = Object.hasOwn(state.documents, key) ? state.documents[key] : undefined;
+    for (const [rev, saved] of Object.entries(entries)) {
+      requireValue(object(saved) && /^[1-9][0-9]*$/.test(rev) && typeof saved.digest === 'string', 'Invalid evidence revision');
+      const item = doc?.revision === Number(rev) ? doc : doc?.history[Number(rev) - 1];
+      if (!item || saved.digest !== hash(JSON.stringify(legacySnapshot(item)))) {
+        requireValue(!strict, 'Evidence does not match the archived document');
+        continue;
+      }
+      const detail = evidence(saved);
+      requireValue(legacySnapshot({ ...item, ...detail }).status === item.status, 'Inconsistent evidence status');
+      Object.assign(item, detail);
+    }
+  }
+  return state;
+}
+
+async function optional(path: string) {
+  await noSymlink(path);
+  try { return await readFile(path, 'utf8'); }
+  catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return undefined; throw e; }
+}
+
 export async function load(root: string): Promise<State> {
-  await noSymlink(root); await noSymlink(join(root, 'state.json'));
-  try { return validateState(JSON.parse(await readFile(join(root, 'state.json'), 'utf8'))); }
-  catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return empty(); throw e; }
+  await noSymlink(root);
+  const raw = await optional(join(root, 'state.json'));
+  if (raw === undefined) return empty();
+  const state = validateState(JSON.parse(raw));
+  if (state.schemaVersion === 2) return state;
+  const sidecar = await optional(join(root, 'evidence.json'));
+  return sidecar === undefined ? state : mergeEvidence(state, JSON.parse(sidecar));
 }
 export async function atomic(path: string, data: string | Buffer) {
   const temp = `${path}.${randomUUID()}.tmp`;
@@ -119,36 +222,46 @@ export async function mutate(
     const state = await load(root);
     requireValue(state.revision === expected, 'Revision conflict: reread status before updating');
     if (await update(state) === false) return state;
+    state.schemaVersion = 1;
     state.revision++;
     const clean = validateState(state);
-    const previous = await readFile(join(root, 'state.json')).catch((e) => {
-      if ((e as NodeJS.ErrnoException).code === 'ENOENT') return undefined; throw e;
-    });
-    if (previous) await atomic(join(root, 'state.previous.json'), previous);
-    await atomic(join(root, 'state.json'), JSON.stringify(clean, null, 2) + '\n');
+    const split = separate(clean);
+    const previous = await optional(join(root, 'state.json'));
+    const priorIndex = await optional(join(root, 'evidence.json'));
+    if (previous !== undefined) await atomic(join(root, 'state.previous.json'), previous);
+    if (priorIndex !== undefined) await atomic(join(root, 'evidence.previous.json'), priorIndex);
+    // Publish evidence first under the shared lock. It includes all prior revisions,
+    // so an interrupted write still resolves the previous state's exact snapshots.
+    await atomic(join(root, 'evidence.json'), JSON.stringify(split.evidence, null, 2) + '\n');
+    await atomic(join(root, 'state.json'), JSON.stringify(split.state, null, 2) + '\n');
     return clean;
   } finally { await rmdir(lock); }
 }
 function evolve(previous: Document, values: Partial<Snapshot>): Document {
   const { history, audio, ...old } = previous;
-  const next = { ...previous, ...values, revision: previous.revision + 1, updatedAt: new Date().toISOString(), history: [...history, old] };
+  const next = { ...previous, ...values, revision: previous.revision + 1, updatedAt: values.updatedAt ?? new Date().toISOString(), history: [...history, old] };
   if (next.speechText !== previous.speechText) next.audio = [];
   return next;
 }
 export async function save(root: string, input: Record<string, unknown>) {
-  const key = id(input.id);
+  const lesson = content({ ...input, speechText: input.speechText ?? '', vocabulary: input.vocabulary ?? [],
+    sources: input.sources ?? [], grammarUnit: input.grammarUnit ?? '' });
   return mutate(root, input.expectedRevision, state => {
-    const old = state.documents[key];
-    const values = snapshot({ ...input, revision: old ? old.revision + 1 : 1, updatedAt: new Date().toISOString(),
-      status: input.status ?? (old?.markdown === input.markdown ? old.status : 'generated'), speechText: input.speechText ?? '',
-      vocabulary: input.vocabulary ?? [], sources: input.sources ?? [], grammarUnit: input.grammarUnit ?? '' });
-    state.documents[key] = old ? evolve(old, values) : { ...values, history: [], audio: [] };
+    const old = state.documents[lesson.id];
+    const same = old && old.kind === lesson.kind && old.grammarUnit === lesson.grammarUnit &&
+      old.markdown === lesson.markdown && old.speechText === lesson.speechText &&
+      JSON.stringify(old.vocabulary) === JSON.stringify(lesson.vocabulary);
+    const updatedAt = new Date().toISOString();
+    const values = { ...lesson, ...record(input, updatedAt, same ? old : undefined), updatedAt };
+    state.documents[lesson.id] = old ? evolve(old, values) : { ...values, revision: 1, history: [], audio: [] };
   });
 }
 export async function progress(root: string, input: Record<string, unknown>) {
   return mutate(root, input.expectedRevision, state => {
     const old = state.documents[id(input.id)]; requireValue(old, 'Document not found');
-    state.documents[old.id] = evolve(old, { status: status(input.status) });
+    requireValue(input.status !== undefined || input.needsReview !== undefined, 'Provide status or needsReview');
+    const updatedAt = new Date().toISOString();
+    state.documents[old.id] = evolve(old, { ...record(input, updatedAt, old), updatedAt });
   });
 }
 export async function attachAudio(root: string, input: Record<string, unknown>, audio: Audio) {
@@ -162,6 +275,7 @@ export async function attachAudio(root: string, input: Record<string, unknown>, 
 export function summary(s: State) {
   return { schemaVersion: s.schemaVersion, revision: s.revision, documents: Object.values(s.documents).map(d => ({
     id: d.id, kind: d.kind, title: d.title, status: d.status, grammarUnit: d.grammarUnit,
+    generatedAt: d.generatedAt, readAt: d.readAt, attemptedAt: d.attemptedAt, reviewedAt: d.reviewedAt, needsReview: d.needsReview,
     revision: d.revision, updatedAt: d.updatedAt, audioCount: d.audio.length,
   })) };
 }
@@ -178,12 +292,16 @@ export async function bundle(root: string, ids?: unknown): Promise<Bundle> {
     state.documents = Object.fromEntries(Object.entries(state.documents).filter(([id]) => ids.includes(id)));
   }
   for (const d of Object.values(state.documents)) for (const a of d.audio) audio[a.filename] = (await audioBytes(root, a.filename)).toString('base64');
-  return { format: 'english-learning-v1', state, audio };
+  return { format: 'english-learning-v1', ...separate(state), audio };
 }
 export async function importBundle(root: string, input: Record<string, unknown>) {
   const b = input.bundle;
   requireValue(object(b) && b.format === 'english-learning-v1' && object(b.audio), 'Invalid archive');
   const incoming = validateState(b.state);
+  if (b.evidence !== undefined) {
+    requireValue(incoming.schemaVersion === 1, 'Unexpected evidence with candidate state');
+    mergeEvidence(incoming, b.evidence, true);
+  }
   const files = new Map<string, Buffer>();
   for (const [filename, encoded] of Object.entries(b.audio)) {
     requireValue(/^[a-f0-9]{64}\.wav$/.test(filename), 'Invalid archive audio filename');

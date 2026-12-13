@@ -1,5 +1,5 @@
 export type Observation = { kind: string; key: string; source_url: string; source_date: string; status: string; price_aud?: number; area_sqm?: number; [key: string]: unknown };
-type Snapshot = { observed_at: string; observations: Observation[] };
+export type Snapshot = { observed_at: string; observations: Observation[] };
 
 export function fail(message: string): never { throw new Error(message); }
 function validDate(value: unknown): boolean {
@@ -18,7 +18,29 @@ function text(value: unknown, label: string): string {
   if (typeof value !== 'string' || !value.trim()) fail(`${label} is required`);
   return value;
 }
+// Older writers treated both ID fields as arbitrary source metadata.
+function listingIssue(row: Observation): string | undefined {
+  for (const field of ['property_id', 'listing_id']) {
+    const value = row[field];
+    if (value !== undefined && (typeof value !== 'string' || !/^[a-z0-9][a-z0-9:_-]+$/i.test(value))) return 'Invalid ' + field;
+  }
+  if (row.property_id !== undefined && row.listing_id === undefined) return 'A property link requires a listing ID';
+}
+
 export function validateSnapshot(value: unknown): Snapshot {
+  const snapshot = validateStoredSnapshot(value);
+  for (const row of snapshot.observations) {
+    const issue = listingIssue(row);
+    if (issue) fail(issue);
+  }
+  return snapshot;
+}
+
+export function legacyIdRows(snapshot: Snapshot): number[] {
+  return snapshot.observations.flatMap((row, index) => listingIssue(row) ? [index] : []);
+}
+
+export function validateStoredSnapshot(value: unknown): Snapshot {
   if (!value || typeof value !== 'object' || Array.isArray(value)) fail('Snapshot must be an object');
   const snapshot = value as Snapshot;
   if (!validTimestamp(snapshot.observed_at)) fail('observed_at must be a UTC ISO timestamp');
@@ -28,11 +50,6 @@ export function validateSnapshot(value: unknown): Snapshot {
     if (!o || typeof o !== 'object' || Array.isArray(o)) fail('Invalid observation');
     if (!['market', 'lot'].includes(o.kind)) fail('kind must be market or lot');
     text(o.key, 'key');
-    for (const field of ['property_id', 'listing_id']) {
-      const value = o[field];
-      if (value !== undefined && (typeof value !== 'string' || !/^[a-z0-9][a-z0-9:_-]+$/i.test(value))) fail('Invalid ' + field);
-    }
-    if (o.property_id !== undefined && o.listing_id === undefined) fail('A property link requires a listing ID');
     const identity = JSON.stringify([o.kind, o.key]);
     if (identities.has(identity)) fail('Duplicate observation identity');
     identities.add(identity);
@@ -47,7 +64,7 @@ export function validateSnapshot(value: unknown): Snapshot {
 }
 // An older snapshot may lack listing metadata. Once assigned, the mapping must remain stable.
 export function listingIdentity(row: Observation, keys: Map<string, string>, properties: Map<string, string>, streams: Map<string, string>) {
-  if (typeof row.listing_id !== 'string') return;
+  if (typeof row.listing_id !== 'string' || listingIssue(row)) return;
   const listing = row.listing_id;
   const key = JSON.stringify([row.kind, row.key]);
   if (keys.has(listing) && keys.get(listing) !== key) fail('Conflicting observation key for listing');

@@ -30,7 +30,7 @@ Select the English skill and send `Show my English learning options.` for langua
 
 ## Skill library
 
-Twelve task skills, Help and Update. The 0.8.0 workflows share a prompt structure and keep personal settings outside installed skill folders. [Current status](docs/development/current.md).
+Twelve task skills, Help and Update. Personal settings stay outside installed skill folders. In the 0.9.0 candidate, ask Help what is installed on this client to separate local copies from optional additions. Draft notes in chat, save selected notes on this device and request private sync separately. [Current status](docs/development/current.md).
 
 ### Study and practice
 
