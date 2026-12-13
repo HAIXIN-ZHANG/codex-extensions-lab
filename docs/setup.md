@@ -109,7 +109,7 @@ When offline, report which private data is available locally. Selected drafts ne
 
 ## Upgrading existing archives
 
-Keep a private backup before changing archives. Upgrade the English helper on every writing device before the first 0.9.0 write. It reads state schema 1 and saves schema 2 on mutation. Older helpers cannot write the new state. An old `review` label proves neither completed review nor a pending reminder. See [English local tools](../plugins/skilldock-english/skills/skilldock-english/references/tools.md).
+Codex and Claude Code on the same machine share the English archive by default. Keep a private backup of the whole directory. The current helper keeps `state.json` compatible with 0.8.1 and stores the new fields in `evidence.json`. After a write by 0.8.1, only matching revisions have detailed evidence. For an earlier candidate schema 2 archive, use the current helper for the next write to restore schema 1. An old `review` label proves neither completed review nor a pending reminder. See [English local tools](../plugins/skilldock-english/skills/skilldock-english/references/tools.md).
 
 Property exports always use schema 1. The current helper also reads earlier candidate schema 2 archives after checking their legacy metadata. Use the [current recovery helper](../perth-property-intelligence/README.md) and rebuild into a new database. Reverting source or restoring an installed skill backup leaves private data in its existing format.
 

@@ -20,7 +20,7 @@ test('English records only the named evidence and keeps the review flag independ
   const current = async () => (await run('status', {}, root) as ReturnType<typeof summary>).documents[0];
   await run('save', { ...lesson, expectedRevision: 0 }, root);
   const generated = await current();
-  assert.equal((await load(root)).schemaVersion, 2);
+  assert.equal((await load(root)).schemaVersion, 1);
   assert.equal(generated.generatedAt, generated.updatedAt);
   assert.equal(generated.needsReview, false);
   assert.equal(generated.readAt, null);
@@ -136,4 +136,18 @@ test('English metadata edits keep progress while new vocabulary clears prior evi
   assert.equal(revised.readAt, null);
   assert.equal(revised.status, 'generated');
   assert.equal(revised.history[1].readAt, first.readAt);
+});
+
+test('interrupted evidence-first replacement keeps the prior state readable through a retry', async t => {
+  const root = await temporary(t);
+  const first = await save(root, { ...lesson, expectedRevision: 0, status: 'attempted' });
+  const path = join(root, 'state.json');
+  const raw = await readFile(path);
+  await progress(root, update(1, 'reviewed'));
+  await writeFile(path, raw);
+  assert.deepEqual(await load(root), first);
+  await save(root, { ...lesson, expectedRevision: 1, markdown: 'Another revision' });
+  const current = (await load(root)).documents[id];
+  assert.equal(current.reviewedAt, null);
+  assert.equal(current.history[0].attemptedAt, first.documents[id].attemptedAt);
 });

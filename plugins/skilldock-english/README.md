@@ -10,7 +10,7 @@ The separate [public learning records](learning-records/README.md) support named
 
 Start with the learning options or request an action directly. Collect vocabulary, expressions and evidenced mistakes as a chat draft. Save selected material locally and request sync to publish it to a verified private Learning Hub. See the [study setup](../../docs/setup.md#learning-copilot).
 
-The 0.9.0 archive records reading, attempts and completed reviews independently, with a separate reminder flag. Older records keep unknown dates and ambiguous review labels. Update the helper on all writing devices before changing the archive. See [archive compatibility](skills/skilldock-english/references/tools.md).
+The 0.9.0 archive records reading, attempts and completed reviews independently, with a separate reminder flag. Older records keep unknown dates and ambiguous review labels. Codex and Claude Code on one machine share the archive by default. Older clients can still use the lessons but cannot record the new evidence fields. See [archive compatibility](skills/skilldock-english/references/tools.md).
 
 ## Use now as an independent skill
 

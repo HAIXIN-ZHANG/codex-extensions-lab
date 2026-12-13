@@ -138,10 +138,68 @@ async function noSymlink(path: string) {
   try { requireValue(!(await lstat(path)).isSymbolicLink(), `Refusing symlink: ${path}`); }
   catch (e) { if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e; }
 }
+type ProgressIndex = {
+  revision: number;
+  documents: Record<string, Record<string, Evidence & { digest: string }>>;
+};
+
+// The 0.8.1 validator accepts only generated/read/review, including in history.
+function legacySnapshot(s: Snapshot) {
+  const label = s.status === 'attempted' || s.status === 'reviewed' ? (s.readAt ? 'read' : 'generated') : s.status;
+  return { ...content(s), status: label, revision: s.revision, updatedAt: s.updatedAt };
+}
+
+function separate(state: State) {
+  const index: ProgressIndex = { revision: state.revision, documents: {} };
+  const documents = Object.fromEntries(Object.values(state.documents).map(doc => {
+    const entries: ProgressIndex['documents'][string] = {};
+    index.documents[doc.id] = entries;
+    function project(s: Snapshot) {
+      const core = legacySnapshot(s);
+      entries[s.revision] = { ...evidence(s), digest: hash(JSON.stringify(core)) };
+      return core;
+    }
+    return [doc.id, { ...project(doc), history: doc.history.map(project), audio: doc.audio }];
+  }));
+  return { state: { schemaVersion: 1 as const, revision: state.revision, documents }, evidence: index };
+}
+
+function mergeEvidence(state: State, index: unknown, strict = false) {
+  requireValue(object(index) && Number.isSafeInteger(index.revision) && Number(index.revision) >= 0 &&
+    object(index.documents), 'Invalid evidence index');
+  if (strict) requireValue(index.revision === state.revision, 'Evidence revision mismatch');
+  for (const [key, entries] of Object.entries(index.documents)) {
+    requireValue(object(entries), 'Invalid document evidence');
+    const doc = Object.hasOwn(state.documents, key) ? state.documents[key] : undefined;
+    for (const [rev, saved] of Object.entries(entries)) {
+      requireValue(object(saved) && /^[1-9][0-9]*$/.test(rev) && typeof saved.digest === 'string', 'Invalid evidence revision');
+      const item = doc?.revision === Number(rev) ? doc : doc?.history[Number(rev) - 1];
+      if (!item || saved.digest !== hash(JSON.stringify(legacySnapshot(item)))) {
+        requireValue(!strict, 'Evidence does not match the archived document');
+        continue;
+      }
+      const detail = evidence(saved);
+      requireValue(legacySnapshot({ ...item, ...detail }).status === item.status, 'Inconsistent evidence status');
+      Object.assign(item, detail);
+    }
+  }
+  return state;
+}
+
+async function optional(path: string) {
+  await noSymlink(path);
+  try { return await readFile(path, 'utf8'); }
+  catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return undefined; throw e; }
+}
+
 export async function load(root: string): Promise<State> {
-  await noSymlink(root); await noSymlink(join(root, 'state.json'));
-  try { return validateState(JSON.parse(await readFile(join(root, 'state.json'), 'utf8'))); }
-  catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return empty(); throw e; }
+  await noSymlink(root);
+  const raw = await optional(join(root, 'state.json'));
+  if (raw === undefined) return empty();
+  const state = validateState(JSON.parse(raw));
+  if (state.schemaVersion === 2) return state;
+  const sidecar = await optional(join(root, 'evidence.json'));
+  return sidecar === undefined ? state : mergeEvidence(state, JSON.parse(sidecar));
 }
 export async function atomic(path: string, data: string | Buffer) {
   const temp = `${path}.${randomUUID()}.tmp`;
@@ -164,15 +222,18 @@ export async function mutate(
     const state = await load(root);
     requireValue(state.revision === expected, 'Revision conflict: reread status before updating');
     if (await update(state) === false) return state;
-    // Older writers would discard evidence fields on save.
-    state.schemaVersion = 2;
+    state.schemaVersion = 1;
     state.revision++;
     const clean = validateState(state);
-    const previous = await readFile(join(root, 'state.json')).catch((e) => {
-      if ((e as NodeJS.ErrnoException).code === 'ENOENT') return undefined; throw e;
-    });
-    if (previous) await atomic(join(root, 'state.previous.json'), previous);
-    await atomic(join(root, 'state.json'), JSON.stringify(clean, null, 2) + '\n');
+    const split = separate(clean);
+    const previous = await optional(join(root, 'state.json'));
+    const priorIndex = await optional(join(root, 'evidence.json'));
+    if (previous !== undefined) await atomic(join(root, 'state.previous.json'), previous);
+    if (priorIndex !== undefined) await atomic(join(root, 'evidence.previous.json'), priorIndex);
+    // Publish evidence first under the shared lock. It includes all prior revisions,
+    // so an interrupted write still resolves the previous state's exact snapshots.
+    await atomic(join(root, 'evidence.json'), JSON.stringify(split.evidence, null, 2) + '\n');
+    await atomic(join(root, 'state.json'), JSON.stringify(split.state, null, 2) + '\n');
     return clean;
   } finally { await rmdir(lock); }
 }

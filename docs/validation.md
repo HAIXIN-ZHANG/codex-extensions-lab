@@ -8,6 +8,10 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## 0.9.0 audit corrections
+
+F1 reproduced the schema 2 rejection with the actual 0.8.1 CLI extracted by `git show 55876da:<path>`. Codex and Claude Code share one English archive on the same machine by default. In a temporary archive the legacy CLI successfully read, saved and checked status after newer writes. The current CLI retained matching historical evidence and reported unknowns for the old client's new revision. It rejected a stale write. Reading a candidate schema 2 file made no changes. The next mutation preserved a backup and wrote schema 1 plus the evidence file. Tests need the baseline commit in local Git history.
+
 ## 0.9.0 candidate
 
 Local validation on 2026-12-12 used macOS 27.2.1 arm64, Node.js 24.14.1, npm 11.11.0 and Ruby 2.6.10. The [candidate handoff](development/current.md) identifies the implementation commits. See [PR #10](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/10) for CI against the exact head.
