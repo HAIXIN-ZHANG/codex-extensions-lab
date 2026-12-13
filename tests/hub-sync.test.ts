@@ -90,6 +90,10 @@ test('CLI checks run through an aliased checkout and report actual conflicts', t
   assert.equal(changed.status, 2);
   assert.deepEqual(JSON.parse(changed.stdout).changed, ['index.md']);
   assert.equal(run(hub, 'verify', ...args, 'index.md', baseline).status, 1);
-  assert.equal(run(join(alias, 'skills/skilldock-job-search/scripts/tracker-snapshot.ts'), 'inventory', baseline).status, 1);
-  assert.equal(run(join(alias, 'perth-property-intelligence/cli.ts'), 'export', join(root, 'absent'), baseline).status, 1);
+  const tracker = run(join(alias, 'skills/skilldock-job-search/scripts/tracker-snapshot.ts'), 'inventory', baseline);
+  assert.equal(tracker.status, 1);
+  assert.match(tracker.stderr, /Expected a version 1 tracker with a roles array/);
+  const property = run(join(alias, 'perth-property-intelligence/cli.ts'), 'export', join(root, 'absent'), baseline);
+  assert.equal(property.status, 1);
+  assert.match(property.stderr, /unable to open database file/i);
 });
