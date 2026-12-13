@@ -28,12 +28,38 @@ test('a full install skips each enabled plugin per host and explicit names stay 
     return JSON.parse(execFileSync(process.execPath, ['scripts/install-skills.ts', ...args], { env, encoding: 'utf8', stdio: 'pipe' }));
   }
   const names = (entries: { name: string }[]) => entries.map(e => e.name);
+  const missing = run('--target', 'all', '--dry-run');
+  for (const host of ['codex', 'claude']) {
+    assert.ok(names(missing.find((e: {host: string}) => e.host === host).tasks).includes(english));
+    const inspect = (...args: string[]) => JSON.parse(execFileSync(process.execPath,
+      [...args, '--host', host], { env, encoding:'utf8', stdio:'pipe' }));
+    const report = inspect('scripts/health.ts').clients[host];
+    assert.equal(report.total, 0);
+    assert.ok(report.attention.some((e: {status: string}) => e.status === 'configured-missing'));
+    const local = inspect('plugins/skilldock-updates/skills/skilldock-update/scripts/updates.ts', 'doctor');
+    assert.equal(local.plugins[0].status, 'configured-missing');
+    const home = host === 'codex' ? codex : claude;
+    const registry: Record<string, unknown> = {};
+    for (const plugin of [english, 'skilldock-updates']) {
+      registry[plugin + marketplace] = [];
+      for (const version of ['1.0.0', '2.0.0']) {
+        (registry[plugin + marketplace] as object[]).push({ scope:'user', version });
+        const folder = join(home, 'plugins/cache/codex-extensions-lab', plugin, version);
+        await atomicJSON(join(folder, host === 'codex' ? 'plugin.json' : '.claude-plugin/plugin.json'), { name:plugin, version });
+        const skill = join(folder, 'skills', plugin === english ? english : update);
+        await mkdir(skill, { recursive:true });
+        await writeFile(join(skill, 'SKILL.md'), 'test');
+      }
+    }
+    if (host === 'claude') await atomicJSON(join(home, 'plugins/installed_plugins.json'), { plugins:registry });
+    assert.equal(inspect('scripts/health.ts').clients[host].installed[0].status, 'plugin-unverified');
+  }
   const [a, b] = run('--target', 'all', '--dry-run');
   assert.deepEqual(names(a.skipped ?? []), [english]);
   assert.deepEqual(names(b.skipped), [english, update]);
   assert.ok(names(a.tasks).includes(update));
   assert.ok(!names(a.tasks).includes(english));
-  assert.deepEqual(await readdir(claude), ['settings.json']);
+  assert.deepEqual(await readdir(claude), ['plugins', 'settings.json']);
   run('--target', 'all');
   for (const preview of [a, b]) {
     assert.deepEqual((await readdir(preview.destination)).sort(), names(preview.tasks).sort());
@@ -64,8 +90,8 @@ for (const [name, plugin] of [[english, english], [update, 'skilldock-updates']]
     const inventory = () => pluginInventory('codex', root, {});
     const inspect = async () => plan(destination, manifest, 'codex', await inventory());
     const unknown = await inspect();
-    assert.deepEqual(unknown.map(e => e.status), ['current', 'plugin-unverified']);
-    assert.ok(unknown.every(e => 'duplicate' in e && e.duplicate));
+    assert.deepEqual(unknown.map(e => e.status), ['current', 'configured-missing']);
+    assert.ok(unknown.every(e => !('duplicate' in e)));
     await mkdir(join(folder, 'skills', name), { recursive: true });
     await writeFile(join(folder, 'skills', name, 'SKILL.md'), 'old');
     const outdated = await inspect();

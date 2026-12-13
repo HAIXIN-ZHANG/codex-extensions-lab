@@ -67,7 +67,8 @@ export async function plan(destination: string, manifest: Manifest, host: 'codex
   const entries = [];
   for (const e of manifest.skills) {
     const target = join(destination, e.name);
-    const owner = plugins.find(plugin => plugin.skill === e.name);
+    const configured = plugins.find(plugin => plugin.skill === e.name);
+    const owner = configured?.status === 'configured-missing' ? undefined : configured;
     let standalone = true;
     try { await lstat(target); } catch (err) {
       if ((err as NodeJS.ErrnoException).code !== 'ENOENT') throw err;
@@ -88,6 +89,10 @@ export async function plan(destination: string, manifest: Manifest, host: 'codex
       entries.push({ name: e.name, status: 'available', installedVersion: null, latestVersion: manifest.version,
         guidance: 'Not installed. An addition requires a separate explicit request and a reviewed source install.' });
     }
+    if (configured?.status === 'configured-missing') {
+      entries.push({ name: e.name, plugin: configured.plugin, status: configured.status,
+        installedVersion: null, latestVersion: manifest.version, guidance: 'Enabled but no valid cache found. Check plugin installation.' });
+    }
     if (owner) {
       const published = manifest.plugins?.[owner.plugin] ?? (owner.plugin === 'skilldock-updates'
         ? { hash: manifest.updaterHash, version: manifest.version, artifacts: undefined }
@@ -103,7 +108,7 @@ export async function plan(destination: string, manifest: Manifest, host: 'codex
   }
   return entries;
 }
-export async function diagnose(options: { destination: string; data: string; host: 'codex' | 'claude'; pluginRoot?: string; now?: number }) {
+export async function diagnose(options: { destination: string; data: string; host: 'codex' | 'claude'; pluginRoot?: string; plugins?: PluginInventory; now?: number }) {
   const cache = await readJSON(join(options.data, 'check.json'), null);
   const receipts = await readReceipts(options.destination);
   const definition = options.pluginRoot ? await readJSON(join(options.pluginRoot, 'hooks', options.host + '.json'), null) : null;
@@ -117,12 +122,17 @@ export async function diagnose(options: { destination: string; data: string; hos
   if (definitionFound) information.push('Bundled SessionStart definition found. Client activation is unverified.');
   if (lastInvocation) information.push('A local hook command result is recorded. It does not prove session delivery.');
   const needsAttention: string[] = [];
+  const plugins = (options.plugins ?? []).map(p => ({
+    name: p.skill, plugin: p.plugin, version: p.version ?? null,
+    status: p.status ?? (p.version ? 'cached' : 'plugin-unverified'),
+  }));
+  for (const p of plugins) if (p.status === 'configured-missing') needsAttention.push(p.plugin + ' is enabled without a valid cache.');
   if (!supported) needsAttention.push('Node.js 24 or later is required.');
   if (cache?.unavailable) needsAttention.push('The previous release check failed. Review the retry time or explicitly run a fresh check.');
   if (options.pluginRoot && !definitionFound) needsAttention.push('The plugin package has no SessionStart definition for this host.');
   return {
     status: 'diagnostic', host: options.host, destination: options.destination,
-    offline: true, information, needsAttention,
+    offline: true, plugins, information, needsAttention,
     runtime: { node: process.version, supported },
     managedSkills: Object.keys(receipts).sort(),
     check: { status: !cache ? 'not-checked' : cache.unavailable ? 'unavailable' : 'cached-release', checkedAt, nextCheckAt,
@@ -169,7 +179,7 @@ export async function check(options: { destination: string; data: string; sessio
       const metadata = options.host === 'claude' ? '.claude-plugin/plugin.json' : 'plugin.json';
       const active = await readJSON(join(options.pluginRoot, metadata), null);
       if (active?.name === 'skilldock-updates' && typeof active.version === 'string') {
-        plugins[updater] = { ...plugins[updater], version: active.version, folder: options.pluginRoot };
+        plugins[updater] = { ...plugins[updater], version: active.version, folder: options.pluginRoot, status: undefined };
       }
     }
     const entries = (await plan(destination, cache.manifest, options.host, plugins))

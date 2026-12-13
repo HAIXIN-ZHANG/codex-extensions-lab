@@ -27,7 +27,7 @@ For a hook, use affected installed entries only. If a stale notice lists absent 
 
 For a requested check, run `node <this-skill>/scripts/updates.ts check --host <codex-or-claude>`. Use `--force` for an explicitly fresh check. Report **host/destination → checked and next check time → entries or safe failure**. Successful results cache for 24 hours, failures retry after ten minutes. Hook failures stay quiet.
 
-For duplicates, report both copies, versions and statuses. Resolve which one the user wants before changing either.
+Treat `configured-missing` as enabled without a valid local copy. For duplicates, report both copies, versions and statuses. Resolve which one the user wants before changing either.
 
 Only `update` is eligible for protected standalone updates. Separate `plugin-review`, `local-changes`, `unmanaged` and `not-newer`. An explicit inventory may show `available` skills separately; check existing plugin ownership before a separately requested named addition. No new installation from inventory alone.
 

@@ -76,7 +76,7 @@ async function main(args: string[]) {
       const { destination, data: updateData } = await context(['--host', host]);
       const plugins = await pluginInventory(host, homedir());
       const entries = await plan(destination, manifest, host, plugins);
-      const installed = entries.filter(entry => entry.status !== 'available');
+      const installed = entries.filter(entry => entry.status !== 'available' && entry.status !== 'configured-missing');
       const available = entries.filter(entry => entry.status === 'available').map(entry => entry.name);
       const duplicate = installed.filter(e => 'duplicate' in e && e.duplicate && e.status.startsWith('plugin-'));
       clients[host] = {
@@ -86,7 +86,7 @@ async function main(args: string[]) {
         installed, available,
         matching: installed.filter(e => ['current', 'plugin-current'].includes(e.status)).length,
         total: installed.length,
-        attention: installed.filter(e => !['current', 'plugin-current'].includes(e.status)).map(e => ({ name: e.name, status: e.status })),
+        attention: entries.filter(e => !['available', 'current', 'plugin-current'].includes(e.status)).map(e => ({ name: e.name, status: e.status })),
         possibleDuplicates: duplicate.map(e => e.name),
       };
     } catch { clients[host] = { status: 'unverified' }; }

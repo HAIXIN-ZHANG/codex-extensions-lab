@@ -1,6 +1,6 @@
 # SkillDock update notices
 
-SkillDock checks the same published release from Codex and Claude Code. The twelve task skills remain independently installable. A standalone `skilldock-update` supports explicit checks; the plugin contains the same canonical update skill plus a session-start hook. Choose one installation per skill and client. Full installs skip standalone English and Update when their respective plugins are enabled.
+SkillDock checks the same published release from Codex and Claude Code. The twelve task skills remain independently installable. A standalone `skilldock-update` supports explicit checks; the plugin contains the same canonical update skill plus a session-start hook. Choose one installation per skill and client. Full installs skip standalone English and Update when their respective plugins are enabled with at least one valid cached copy.
 
 ## Set up automatic checks once per client
 
@@ -55,7 +55,7 @@ Installation uses the existing exclusive lock. Receipts live at `<destination>.s
 
 The checker uses a separate `.check-lock` and atomic cache writes. A stale lock from a crashed process is not deleted automatically; inspect active processes before recovery. Private profiles, trackers, learning archives and public Markdown learning plans are never update payloads.
 
-When a standalone skill and an enabled plugin share a name, an explicit check lists both entries with `duplicate: true`. The standalone entry comes first. The plugin entry identifies its plugin and reports `plugin-current` for a matching package hash, `plugin-review` for an older changed package or `plugin-unverified` when neither can be established. A missing or ambiguous cache leaves the plugin unverified in a manual inventory. A running Updates hook can check its own package directly. The hook counts each affected skill once. Review both entries before choosing which copy to keep. No copy is removed automatically.
+When a standalone skill and an enabled plugin share a name, an explicit check lists both entries with `duplicate: true`. The standalone entry comes first. The plugin entry identifies its plugin and reports `plugin-current` for a matching package hash, `plugin-review` for an older changed package or `plugin-unverified` when neither can be established. Multiple valid caches leave the active version unverified. An enabled plugin without a valid copy appears as `configured-missing` in inventory and offline diagnostics. It does not count as installed. A running Updates hook can check its own package directly. The hook counts each affected skill once. Review both entries before choosing which copy to keep. No copy is removed automatically.
 
 The updater plugin itself is reported as `plugin-review` when a newer suite contains a changed plugin. This is a review request, not a managed standalone installation: refresh the reviewed plugin through the host marketplace mechanism with explicit scope and any renewed hook trust. Review plugin-cache changes separately from receipt-managed skills.
 

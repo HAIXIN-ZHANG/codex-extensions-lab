@@ -138,7 +138,7 @@ export async function install(destination: string, names: string[], update = fal
 export async function installTargets(targets: Target[], names: string[], update = false, dryRun = false, migrateLegacy = false, managedOnly = false) {
   await validateTargets(targets);
   const selections = await Promise.all(targets.map(async target => {
-    const owners = names.length ? [] : await pluginInventory(target.host, homedir());
+    const owners = names.length ? [] : (await pluginInventory(target.host, homedir())).filter(p => p.status !== 'configured-missing');
     const skipped = owners.map(({ skill, plugin }) => ({
       name: skill, reason: `Provided by the configured ${plugin} plugin.`,
     }));

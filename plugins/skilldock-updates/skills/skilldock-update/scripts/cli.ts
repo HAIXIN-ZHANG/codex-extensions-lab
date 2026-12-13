@@ -66,7 +66,7 @@ export async function runCLI() {
     const pluginRoot = plugin?.name === 'skilldock-updates' ? candidate : undefined;
 
     if (command === 'doctor' && resolved.args.length === 0) {
-      const result = await diagnose({ ...resolved, pluginRoot });
+      const result = await diagnose({ ...resolved, pluginRoot, plugins: await pluginInventory(resolved.host, homedir()) });
       console.log(JSON.stringify(result, null, 2));
       return;
     }
