@@ -10,7 +10,8 @@ Active branch `codex/skilldock-0.9.1` from `ce8ca4e`. Review the draft against `
 | N2 | `a859fc1` | [Pinned 0.8.1 helpers](../../tests/fixtures/english-0.8.1/provenance.json) and compatibility tests in a depth-one clone |
 | N4 | `0d40a26` | [Claude cache marker](../../tests/plugin-ownership.test.ts) limited to a regular file at the cache root |
 | N5 | `c26683b` | [Same-version differences](../updates.md#same-version-plugin-mismatches) in checks, offline diagnostics and hook notices |
-| N6 | `0.9.1 N6` | Released 0.9.0 audit and native upgrade record |
+| N6 | `0e1d710` | Released 0.9.0 audit and native upgrade record |
+| Release | `0.9.1 N7` | Suite, plugins, marketplace and manifest. [133 tests passed locally](../validation.md#091-candidate). |
 
 ## SkillDock 0.9.0 released
 

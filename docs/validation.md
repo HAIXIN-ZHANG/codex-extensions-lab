@@ -8,6 +8,16 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## 0.9.1 candidate
+
+Local checks on macOS with Node.js 24.14.1, npm 11.11.0 and Ruby 2.6.10 passed. The checks covered runtime and manifest regeneration, offline locked `npm ci`, strict TypeScript, metadata, local links, YAML, 133 executable tests and whitespace. The four English compatibility tests also passed in a temporary depth-one clone of `a859fc1`.
+
+- English recovery tests cover invalid JSON, partial validation failure, matching and mismatched snapshots, two damaged indexes, a stale writer and the original bytes on disk.
+- Synthetic plugin checks cover the Claude cache marker, changed skill content, same-version differences on both hosts, scoped guidance, read-only doctor and deduplicated simulated notices.
+- All `SKILL.md` files match `ce8ca4e`. The F7 body comparison was not rerun. The 173 cases passed data validation only. The new `update-same-version-plugin-mismatch` case has no model score.
+
+No real installation, private Hub, native notice delivery or device upgrade was exercised for this candidate.
+
 ## 0.9.0 release and native upgrade
 
 [PR #10](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/10) released 0.9.0 in `ce8ca4e`. Claude Code completed two audit rounds. The first requested changes at `daac9a3`. The second reviewed the corrections and returned a merge verdict.
