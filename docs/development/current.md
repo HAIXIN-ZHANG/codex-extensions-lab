@@ -1,8 +1,30 @@
 # Current development status
 
-## SkillDock 0.9.0 candidate
+## SkillDock 0.9.1 candidate
 
-Active branch `codex/skilldock-0.9` from `55876da`. [Scope and audit criteria](upgrade-0.9.md). The owner merges after independent review. Resolve the exact revision of each package with `git log --reverse --oneline 55876da..HEAD`. Each WP prefix identifies its own commit. The generated manifest on this branch is for validation only.
+Active branch `codex/skilldock-0.9.1` from `ce8ca4e`. Review the draft against `main`. The owner decides when to merge and publish. Use `git log --reverse --oneline ce8ca4e..HEAD` to identify each change.
+
+| Item | Commit | Review focus |
+| --- | --- | --- |
+| N1 | `6f95d0e` | [English recovery](../../tests/learning-progress.test.ts) with digest checks, status warnings and byte-preserving backups |
+| N2 | `a859fc1` | [Pinned 0.8.1 helpers](../../tests/fixtures/english-0.8.1/provenance.json) and compatibility tests in a depth-one clone |
+| N4 | `0d40a26` | [Claude cache marker](../../tests/plugin-ownership.test.ts) limited to a regular file at the cache root |
+| N5 | `c26683b` | [Same-version differences](../updates.md#same-version-plugin-mismatches) in checks, offline diagnostics and hook notices |
+| N6 | `0.9.1 N6` | Released 0.9.0 audit and native upgrade record |
+
+## SkillDock 0.9.0 released
+
+Released in `ce8ca4e` through [PR #10](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/10). Claude Code completed two independent audit rounds. Round one requested changes at `daac9a3`. After the F1–F9 corrections through `3ab42b9`, the final verdict was **merge**. The original development branch was `codex/skilldock-0.9` from `55876da`. See the [scope and audit criteria](upgrade-0.9.md).
+
+The owner confirmed a native 0.9.0 upgrade on one Mac. Claude Code updated 13 standalone skills and the Updates plugin. Codex updated 12 standalone skills and reinstalled both English and Updates plugins.
+
+### Open verification
+
+- Confirm the installed upgrade on the second machine. The [earlier Codex Help check](../validation.md#native-codex-help-check--2026-12-09) covered invocation only.
+- Observe actual SessionStart notice delivery on each client.
+- Verify an authorized private Hub sync across devices.
+
+### Original work packages
 
 | Package | Implementation | Independent audit |
 | --- | --- | --- |
@@ -15,11 +37,11 @@ Active branch `codex/skilldock-0.9` from `55876da`. [Scope and audit criteria](u
 | WP6 `fcd94b6` Workflow consistency | Draft and sync rules, link formats, ranking and dates covered | Reviewed at daac9a3 |
 | WP7 `6a7f46c` Study continuity | Legacy status, evidence history and isolated two-checkout retries covered | Reviewed at daac9a3 |
 | WP8 `7508e20` Evaluation | 371 original expectations classified, 12 new cases and host fixtures prepared | Reviewed at daac9a3 |
-| WP9 Release checks | 0.9.0 manifests, isolated upgrades and local release checklist complete | Reviewed at daac9a3 |
+| WP9 `daac9a3` Release checks | 0.9.0 manifests, isolated upgrades and local release checklist complete | Reviewed at daac9a3 |
 
-## Audit corrections
+### Audit corrections
 
-Claude Code independently reviewed `55876da..daac9a3` on [draft PR #10](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/10) and requested changes before merge. The status below records implementation evidence. Independent re-review is pending. Keep the PR in draft. The owner decides whether to publish.
+The following changes were included in the second review.
 
 | Finding | Commit | Status | Evidence |
 | --- | --- | --- | --- |
@@ -29,11 +51,11 @@ Claude Code independently reviewed `55876da..daac9a3` on [draft PR #10](https://
 | F4 Session newline | `0ec3d59` | Fixed | [Raw, canonical, extra LF and edited sessions](../../tests/study-drafts.test.ts) |
 | F5 Local inventory | `cd6cee4` | Fixed | [Help](../../skills/skilldock-help/SKILL.md) and [offline doctor](../../tests/plugin-ownership.test.ts) |
 | F6 Job menu | `2f0c926` | Fixed | [Six named choices and direct requests](../../skills/skilldock-job-search/SKILL.md) |
-| F7 Behavioural comparison | `Audit F7` | Scored, six file-dependent cases partially testable | [183 sessions and class scores](../validation.md#f7-source-guided-comparison) |
+| F7 Behavioural comparison | `3ab42b9` | Scored, six file-dependent cases partially testable | [183 sessions and class scores](../validation.md#f7-source-guided-comparison) |
 | F8 v1 transfer | `cabd14a` | Fixed | [Bidirectional 0.8.1 import and current evidence round trip](../../tests/english-compatibility.test.ts) |
 | F9 Alias assertions | `bd5a4da` | Fixed | [Expected tracker and SQLite error messages](../../tests/hub-sync.test.ts) |
 
-Resolve the F7 commit with `git log -1 --format=%H --grep='^Audit F7 '`. Compare the exact candidate head with the CI run before sign-off. See [validation](../validation.md#090-audit-corrections) for limitations. Native activation, hook delivery and private cross-device publication require separate evidence.
+See [validation](../validation.md#090-audit-corrections) for the scope and limitations of the source-guided comparisons.
 
 ## Earlier releases
 
@@ -62,12 +84,6 @@ WP9 ended at `7eaebb8`. The review fixes at `7bec963` passed the full handoff va
 | 0.8.1 patch and native checks | Done | `release/0.8.1` | Installed upgrade on both hosts of one Mac, native Claude Code Help and Job Search invocations, and the PR Comms revision. [Record](../validation.md#081-installed-upgrade-and-native-checks--2026-12-09). | None. |
 
 The [CI follow-up polish](../validation.md#current-ci-and-local-handoff) limits in-progress cancellation to pull requests and fixes stray backslashes in the Job Search pilot. Run the full handoff checklist locally on macOS before pushing.
-
-## Earlier verification still outstanding
-
-- The 0.8.1 upgrade on the second machine, confirmed by the installed version. Native Codex Help worked there on 2026-12-09; see [validation](../validation.md#native-codex-help-check--2026-12-09).
-- Observed SessionStart hook delivery of an update notice in a new session on each client.
-- A user-authorized private Hub sync across devices.
 
 The AI runs were source-guided. No live job or property research, native client loading, installed-skill upgrade or private-data migration was part of these checks. The [Job Search pilot record](../../evals/job-search-pilot.md) retains the earlier Claude Code comparison and the original fixture fingerprints.
 
