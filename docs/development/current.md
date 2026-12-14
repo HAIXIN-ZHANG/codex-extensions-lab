@@ -11,12 +11,13 @@ Active branch `codex/skilldock-0.9.1` from `ce8ca4e`. Review the draft against `
 | N4 | `0d40a26` | [Claude cache marker](../../tests/plugin-ownership.test.ts) limited to a regular file at the cache root |
 | N5 | `c26683b` | [Same-version differences](../updates.md#same-version-plugin-mismatches) in checks, offline diagnostics and hook notices |
 | N6 | `0e1d710` | Released 0.9.0 audit and native upgrade record |
-| Release | `057c3f4` | Suite, plugins, marketplace and manifest. [133 tests passed locally](../validation.md#091-candidate). |
+| Release | `057c3f4` | Suite, plugins, marketplace and manifest. [133 tests at N7, 135 after audit fixes](../validation.md#091-candidate). |
 
 ### PR #11 audit corrections
 
 - R1 `6acf216`. Same-version Claude Code mismatches now recommend an approved scoped reinstall, renewed hook trust and a client restart if needed. The checker, offline doctor and simulated hook share the same guidance. The audit supplied the isolated client observation. The regression checks use synthetic caches.
-- R2. The next rotation preserves a damaged previous English index before replacing it. Tests cover a healthy primary and a second write after both indexes were damaged.
+- R2 `4ab9cb9`. The next rotation preserves a damaged previous English index before replacing it. Tests cover a healthy primary and a second write after both indexes were damaged.
+- R3. English `read` and `status` distinguish invalid evidence from unreadable files. The warning stays out of saved documents.
 
 ## SkillDock 0.9.0 released
 

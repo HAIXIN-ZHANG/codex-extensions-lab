@@ -10,11 +10,13 @@ Dependabot checks GitHub Actions and npm development dependencies monthly, with 
 
 ## 0.9.1 candidate
 
-Local checks on macOS with Node.js 24.14.1, npm 11.11.0 and Ruby 2.6.10 passed. The checks covered runtime and manifest regeneration, offline locked `npm ci`, strict TypeScript, metadata, local links, YAML, 133 executable tests and whitespace. The four English compatibility tests also passed in a temporary depth-one clone of `a859fc1`.
+At `057c3f4`, local checks on macOS with Node.js 24.14.1, npm 11.11.0 and Ruby 2.6.10 passed. The checks covered runtime and manifest regeneration, offline locked `npm ci`, strict TypeScript, metadata, local links, YAML, 133 executable tests and whitespace. The four English compatibility tests also passed in a temporary depth-one clone of `a859fc1`.
 
 - English recovery tests cover invalid JSON, partial validation failure, matching and mismatched snapshots, two damaged indexes, a stale writer and the original bytes on disk.
 - Synthetic plugin checks cover the Claude cache marker, changed skill content, same-version differences on both hosts, scoped guidance, read-only doctor and deduplicated simulated notices.
 - All `SKILL.md` files match `ce8ca4e`. The F7 body comparison was not rerun. The 173 cases passed data validation only. The new `update-same-version-plugin-mismatch` case has no model score.
+
+After R1–R3 on 2026-12-14 the same local checklist passed with 135 executable tests. Synthetic checks verified the Claude uninstall and install instructions in check, doctor and simulated notices, including the 450-character limit. English tests verified preservation of damaged previous evidence on rotation and matching warnings from `read` and `status` for parse and consistency errors.
 
 No real installation, private Hub, native notice delivery or device upgrade was exercised for this candidate.
 

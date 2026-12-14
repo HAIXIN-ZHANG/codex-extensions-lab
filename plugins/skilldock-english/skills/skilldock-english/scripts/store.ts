@@ -197,18 +197,25 @@ async function optional(path: string) {
 
 type Archive = { state: State; primary?: Buffer; damaged?: boolean; warning?: string };
 
-async function readEvidence(path: string, state: State) {
+type EvidenceFile = { bytes?: Buffer; damaged?: 'invalid' | 'unreadable' };
+
+async function readEvidence(path: string, state: State): Promise<EvidenceFile | undefined> {
   await noSymlink(path);
   let bytes: Buffer | undefined;
+  let index: unknown;
   try {
     bytes = await readFile(path);
-    const index = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
-    // Candidate schema 2 already includes its own evidence.
-    mergeEvidence(state.schemaVersion === 2 ? empty() : state, index);
-    return { bytes, damaged: false };
+    index = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
   } catch (error) {
     if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
-    return { bytes, damaged: true };
+    return { bytes, damaged: 'unreadable' };
+  }
+  try {
+    // Candidate schema 2 already includes its own evidence.
+    mergeEvidence(state.schemaVersion === 2 ? empty() : state, index);
+    return { bytes };
+  } catch {
+    return { bytes, damaged: 'invalid' };
   }
 }
 
@@ -220,11 +227,11 @@ async function readArchive(root: string): Promise<Archive> {
   if (primary && !primary.damaged) return { state, primary: primary.bytes };
   const previous = await readEvidence(join(root, 'evidence.previous.json'), state);
   if (!primary && !previous) return { state };
-  const reason = primary ? 'evidence.json is unreadable.' : 'evidence.json is missing.';
+  const reason = 'evidence.json is ' + (primary?.damaged ?? 'missing') + '.';
   const recovery = state.schemaVersion === 2 ? 'Using evidence embedded in state.json.'
     : previous && !previous.damaged ? 'Only matching snapshots from evidence.previous.json are used. Other evidence is unknown.'
-    : 'No usable evidence.previous.json. Progress evidence is unknown.';
-  return { state, primary: primary?.bytes, damaged: primary?.damaged, warning: reason + ' ' + recovery };
+    : 'No usable evidence.previous.json (' + (previous?.damaged ?? 'missing') + '). Progress evidence is unknown.';
+  return { state, primary: primary?.bytes, damaged: !!primary?.damaged, warning: reason + ' ' + recovery };
 }
 
 export async function load(root: string): Promise<State> {
@@ -235,6 +242,14 @@ export async function archiveStatus(root: string) {
   const { state, warning } = await readArchive(root);
   return { ...summary(state), ...(warning ? { warning } : {}) };
 }
+
+export async function archiveDocument(root: string, id: string) {
+  const { state, warning } = await readArchive(root);
+  const doc = Object.hasOwn(state.documents, id) ? state.documents[id] : undefined;
+  requireValue(doc, 'read.id: Document not found');
+  return warning ? { ...doc, warning } : doc;
+}
+
 export async function atomic(path: string, data: string | Buffer) {
   const temp = `${path}.${randomUUID()}.tmp`;
   try { await writeFile(temp, data, { mode: 0o600, flag: 'wx' }); await rename(temp, path); }

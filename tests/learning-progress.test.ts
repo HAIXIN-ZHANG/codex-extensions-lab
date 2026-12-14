@@ -160,6 +160,7 @@ test('invalid English JSON leaves the original untouched until a successful muta
   await writeFile(path, broken);
   const status = await run('status', {}, root) as { warning: string };
   assert.match(status.warning, /evidence\.json is unreadable.*unknown/);
+  assert.equal((await run('read', { id }, root) as { warning: string }).warning, status.warning);
   assert.equal((await load(root)).documents[id].attemptedAt, null);
   assert.equal((await bundle(root)).evidence.documents[id][1].needsReview, null);
   await assert.rejects(progress(root, update(0, 'reviewed')), /Revision conflict/);
@@ -239,4 +240,28 @@ test('English preserves damaged previous evidence byte for byte before rotating 
   await progress(root, update(3, 'attempted'));
   assert.deepEqual(await backups(), files);
   assert.ok((await load(root)).documents[id].history[1].reviewedAt);
+});
+
+test('English read and status distinguish inconsistent progress from unreadable JSON', async t => {
+  const root = await temporary(t);
+  await save(root, { ...lesson, ...update(0, 'attempted') });
+  await progress(root, update(1, 'reviewed'));
+  const path = join(root, 'evidence.json');
+  const index = JSON.parse(await readFile(path, 'utf8'));
+  // The archived label is generated. A read label with the same digest is inconsistent.
+  index.documents[id][2].status = 'read';
+  const invalid = JSON.stringify(index);
+  await writeFile(path, invalid);
+  const status = await run('status', {}, root) as { warning: string };
+  const doc = await run('read', { id }, root);
+  assert.ok('history' in doc && 'warning' in doc);
+  assert.match(status.warning, /evidence\.json is invalid.*matching snapshots/);
+  assert.doesNotMatch(status.warning, /unreadable/);
+  assert.equal(doc.warning, status.warning);
+  assert.ok(doc.history[0].attemptedAt);
+  assert.equal(doc.reviewedAt, null);
+  assert.equal(await readFile(path, 'utf8'), invalid);
+  await progress(root, update(2, 'read'));
+  assert.equal(Object.hasOwn(await run('read', { id }, root) as object, 'warning'), false);
+  assert.equal((await readFile(join(root, 'state.json'), 'utf8')).includes('"warning"'), false);
 });
