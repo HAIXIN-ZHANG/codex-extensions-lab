@@ -240,6 +240,12 @@ export async function atomic(path: string, data: string | Buffer) {
   try { await writeFile(temp, data, { mode: 0o600, flag: 'wx' }); await rename(temp, path); }
   finally { await unlink(temp).catch(() => {}); }
 }
+async function preserveDamaged(root: string, name: 'evidence' | 'evidence.previous', bytes?: Buffer) {
+  requireValue(bytes, 'Cannot preserve unreadable ' + name + '.json. Restore read access before writing.');
+  // Keep even invalid UTF-8 intact. Never replace an earlier backup.
+  await writeFile(join(root, name + '.corrupt-' + Date.now() + '.json'), bytes, { mode: 0o600, flag: 'wx' });
+}
+
 export async function mutate(
   root: string,
   expected: unknown,
@@ -262,12 +268,13 @@ export async function mutate(
     const split = separate(clean);
     const previous = await optional(join(root, 'state.json'));
     if (damaged) {
-      requireValue(primary, 'Cannot preserve unreadable evidence.json. Restore read access before writing.');
-      // Keep the original bytes, even for invalid UTF-8. Never replace an earlier backup.
-      await writeFile(join(root, 'evidence.corrupt-' + Date.now() + '.json'), primary, { mode: 0o600, flag: 'wx' });
+      await preserveDamaged(root, 'evidence', primary);
     } else if (primary !== undefined) {
-      await noSymlink(join(root, 'evidence.previous.json'));
-      await atomic(join(root, 'evidence.previous.json'), primary);
+      const path = join(root, 'evidence.previous.json');
+      // Validate against the pre-write snapshots without applying old progress to the new state.
+      const prior = await readEvidence(path, previous === undefined ? empty() : validateState(JSON.parse(previous)));
+      if (prior?.damaged) await preserveDamaged(root, 'evidence.previous', prior.bytes);
+      await atomic(path, primary);
     }
     if (previous !== undefined) await atomic(join(root, 'state.previous.json'), previous);
     // Publish evidence first under the shared lock. It includes all prior revisions,

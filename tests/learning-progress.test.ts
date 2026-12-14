@@ -210,4 +210,33 @@ test('two damaged English indexes never leak partially validated evidence', asyn
   const doc = (await load(root)).documents[id];
   assert.equal(doc.history[0].attemptedAt, null);
   assert.ok(doc.reviewedAt);
+  const repaired = await readFile(path);
+  await progress(root, update(2, 'read'));
+  const files = (await readdir(root)).filter(name => name.startsWith('evidence.previous.corrupt-'));
+  assert.equal(files.length, 1);
+  assert.equal(await readFile(join(root, files[0]), 'utf8'), '{');
+  assert.deepEqual(await readFile(prev), repaired);
+});
+
+test('English preserves damaged previous evidence byte for byte before rotating a healthy primary', async t => {
+  const root = await temporary(t);
+  await save(root, { ...lesson, ...update(0, 'attempted') });
+  await progress(root, update(1, 'reviewed'));
+  const primary = await readFile(join(root, 'evidence.json'));
+  const previous = join(root, 'evidence.previous.json');
+  const damaged = Buffer.from([0xff, 0x7b, 0x00]);
+  await writeFile(previous, damaged);
+  const backups = async () => (await readdir(root)).filter(name => /^evidence\.previous\.corrupt-\d+\.json$/.test(name));
+  assert.ok((await load(root)).documents[id].reviewedAt);
+  await assert.rejects(progress(root, update(1, 'read')), /Revision conflict/);
+  assert.deepEqual(await backups(), []);
+  assert.deepEqual(await readFile(previous), damaged);
+  await progress(root, update(2, 'read'));
+  const files = await backups();
+  assert.equal(files.length, 1);
+  assert.deepEqual(await readFile(join(root, files[0])), damaged);
+  assert.deepEqual(await readFile(previous), primary);
+  await progress(root, update(3, 'attempted'));
+  assert.deepEqual(await backups(), files);
+  assert.ok((await load(root)).documents[id].history[1].reviewedAt);
 });
