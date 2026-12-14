@@ -1,7 +1,7 @@
 import { isMain } from './_shared/paths.ts';
 import { readFile, writeFile, unlink, mkdir, stat } from 'node:fs/promises';
 import { resolve, join, dirname } from 'node:path';
-import { load, save, progress, summary, bundle, importBundle, requireValue, text, MAX_ARCHIVE_BYTES, MAX_AUDIO_BASE64_LENGTH } from './store.ts';
+import { archiveStatus, archiveDocument, save, progress, summary, bundle, importBundle, requireValue, text, MAX_ARCHIVE_BYTES, MAX_AUDIO_BASE64_LENGTH } from './store.ts';
 import { speak } from './audio.ts';
 import { learningHome } from './_shared/paths.ts';
 
@@ -51,13 +51,10 @@ async function exportFiles(root: string, output: unknown, ids: unknown) {
 }
 export async function run(command: string, input: Record<string, unknown> = {}, root = dataRoot()) {
   switch (command) {
-    case 'status': return { root, ...summary(await load(root)) };
+    case 'status': return { root, ...await archiveStatus(root) };
     case 'read': {
       requireValue(typeof input.id === 'string' && input.id.length > 0, 'read.id must be a non-empty string');
-      const state = await load(root);
-      const doc = Object.hasOwn(state.documents, input.id) ? state.documents[input.id] : undefined;
-      requireValue(doc, 'read.id: Document not found');
-      return doc;
+      return archiveDocument(root, input.id);
     }
     case 'save': return summary(await save(root, input));
     case 'progress': return summary(await progress(root, input));

@@ -1,0 +1,10 @@
+{
+  "generatedFrom": "55876daae06c94986f3ce34c123d0b1d2071bb20",
+  "source": "plugins/skilldock-english/skills/skilldock-english/scripts",
+  "sha256": {
+    "learning.ts": "092513162fe44ad4777c0bb44623ff12d4369228b88c49cb504bd809bb58c89d",
+    "store.ts": "be3bcaafd7680aebc55102e16ddbd17f3e3fede82e12f0d2f2060d154c919bd0",
+    "audio.ts": "7b1138213dba5b9a6677290fd9a6a12bec0e2d5b5a069fe40306f310e26d86c9",
+    "_shared/paths.ts": "ea314b3c089f66a3845c2ccb21522309803d2f6c35d874d2d0bf8e9ece3fe921"
+  }
+}

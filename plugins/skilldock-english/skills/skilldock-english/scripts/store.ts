@@ -168,6 +168,7 @@ function mergeEvidence(state: State, index: unknown, strict = false) {
   requireValue(object(index) && Number.isSafeInteger(index.revision) && Number(index.revision) >= 0 &&
     object(index.documents), 'Invalid evidence index');
   if (strict) requireValue(index.revision === state.revision, 'Evidence revision mismatch');
+  const matches: [Snapshot, Evidence][] = [];
   for (const [key, entries] of Object.entries(index.documents)) {
     requireValue(object(entries), 'Invalid document evidence');
     const doc = Object.hasOwn(state.documents, key) ? state.documents[key] : undefined;
@@ -180,9 +181,11 @@ function mergeEvidence(state: State, index: unknown, strict = false) {
       }
       const detail = evidence(saved);
       requireValue(legacySnapshot({ ...item, ...detail }).status === item.status, 'Inconsistent evidence status');
-      Object.assign(item, detail);
+      matches.push([item, detail]);
     }
   }
+  // A malformed later entry must not leave a partially applied index.
+  for (const [item, detail] of matches) Object.assign(item, detail);
   return state;
 }
 
@@ -192,20 +195,72 @@ async function optional(path: string) {
   catch (e) { if ((e as NodeJS.ErrnoException).code === 'ENOENT') return undefined; throw e; }
 }
 
-export async function load(root: string): Promise<State> {
+type Archive = { state: State; primary?: Buffer; damaged?: boolean; warning?: string };
+
+type EvidenceFile = { bytes?: Buffer; damaged?: 'invalid' | 'unreadable' };
+
+async function readEvidence(path: string, state: State): Promise<EvidenceFile | undefined> {
+  await noSymlink(path);
+  let bytes: Buffer | undefined;
+  let index: unknown;
+  try {
+    bytes = await readFile(path);
+    index = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === 'ENOENT') return undefined;
+    return { bytes, damaged: 'unreadable' };
+  }
+  try {
+    // Candidate schema 2 already includes its own evidence.
+    mergeEvidence(state.schemaVersion === 2 ? empty() : state, index);
+    return { bytes };
+  } catch {
+    return { bytes, damaged: 'invalid' };
+  }
+}
+
+async function readArchive(root: string): Promise<Archive> {
   await noSymlink(root);
   const raw = await optional(join(root, 'state.json'));
-  if (raw === undefined) return empty();
-  const state = validateState(JSON.parse(raw));
-  if (state.schemaVersion === 2) return state;
-  const sidecar = await optional(join(root, 'evidence.json'));
-  return sidecar === undefined ? state : mergeEvidence(state, JSON.parse(sidecar));
+  const state = raw === undefined ? empty() : validateState(JSON.parse(raw));
+  const primary = await readEvidence(join(root, 'evidence.json'), state);
+  if (primary && !primary.damaged) return { state, primary: primary.bytes };
+  const previous = await readEvidence(join(root, 'evidence.previous.json'), state);
+  if (!primary && !previous) return { state };
+  const reason = 'evidence.json is ' + (primary?.damaged ?? 'missing') + '.';
+  const recovery = state.schemaVersion === 2 ? 'Using evidence embedded in state.json.'
+    : previous && !previous.damaged ? 'Only matching snapshots from evidence.previous.json are used. Other evidence is unknown.'
+    : 'No usable evidence.previous.json (' + (previous?.damaged ?? 'missing') + '). Progress evidence is unknown.';
+  return { state, primary: primary?.bytes, damaged: !!primary?.damaged, warning: reason + ' ' + recovery };
 }
+
+export async function load(root: string): Promise<State> {
+  return (await readArchive(root)).state;
+}
+
+export async function archiveStatus(root: string) {
+  const { state, warning } = await readArchive(root);
+  return { ...summary(state), ...(warning ? { warning } : {}) };
+}
+
+export async function archiveDocument(root: string, id: string) {
+  const { state, warning } = await readArchive(root);
+  const doc = Object.hasOwn(state.documents, id) ? state.documents[id] : undefined;
+  requireValue(doc, 'read.id: Document not found');
+  return warning ? { ...doc, warning } : doc;
+}
+
 export async function atomic(path: string, data: string | Buffer) {
   const temp = `${path}.${randomUUID()}.tmp`;
   try { await writeFile(temp, data, { mode: 0o600, flag: 'wx' }); await rename(temp, path); }
   finally { await unlink(temp).catch(() => {}); }
 }
+async function preserveDamaged(root: string, name: 'evidence' | 'evidence.previous', bytes?: Buffer) {
+  requireValue(bytes, 'Cannot preserve unreadable ' + name + '.json. Restore read access before writing.');
+  // Keep even invalid UTF-8 intact. Never replace an earlier backup.
+  await writeFile(join(root, name + '.corrupt-' + Date.now() + '.json'), bytes, { mode: 0o600, flag: 'wx' });
+}
+
 export async function mutate(
   root: string,
   expected: unknown,
@@ -219,7 +274,7 @@ export async function mutate(
     throw e;
   }
   try {
-    const state = await load(root);
+    const { state, primary, damaged } = await readArchive(root);
     requireValue(state.revision === expected, 'Revision conflict: reread status before updating');
     if (await update(state) === false) return state;
     state.schemaVersion = 1;
@@ -227,9 +282,16 @@ export async function mutate(
     const clean = validateState(state);
     const split = separate(clean);
     const previous = await optional(join(root, 'state.json'));
-    const priorIndex = await optional(join(root, 'evidence.json'));
+    if (damaged) {
+      await preserveDamaged(root, 'evidence', primary);
+    } else if (primary !== undefined) {
+      const path = join(root, 'evidence.previous.json');
+      // Validate against the pre-write snapshots without applying old progress to the new state.
+      const prior = await readEvidence(path, previous === undefined ? empty() : validateState(JSON.parse(previous)));
+      if (prior?.damaged) await preserveDamaged(root, 'evidence.previous', prior.bytes);
+      await atomic(path, primary);
+    }
     if (previous !== undefined) await atomic(join(root, 'state.previous.json'), previous);
-    if (priorIndex !== undefined) await atomic(join(root, 'evidence.previous.json'), priorIndex);
     // Publish evidence first under the shared lock. It includes all prior revisions,
     // so an interrupted write still resolves the previous state's exact snapshots.
     await atomic(join(root, 'evidence.json'), JSON.stringify(split.evidence, null, 2) + '\n');

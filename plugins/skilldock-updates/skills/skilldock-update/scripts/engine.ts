@@ -1,3 +1,4 @@
+import { claudeMismatchGuidance } from './adapters.ts';
 import type { PluginInventory } from './plugin-inventory.ts';
 import { readdir, mkdir, lstat, realpath } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -61,6 +62,27 @@ export async function fetchRelease(fetcher: typeof fetch = fetch): Promise<{ com
   try { manifest = validateManifest(raw); } catch { throw new ReleaseError('invalid-manifest', 'Release manifest failed validation.'); }
   return { commit, manifest };
 }
+async function assessPlugin(owner: PluginInventory[number], manifest: Manifest, host: 'codex' | 'claude', name: string = owner.skill) {
+  const published = manifest.plugins?.[owner.plugin] ?? (owner.plugin === 'skilldock-updates'
+    ? { hash: manifest.updaterHash, version: manifest.version, artifacts: undefined }
+    : undefined);
+  const hash = owner.folder ? await hashTree(owner.folder, { pluginCacheHost: host }) : null;
+  const current = hash && published && [published.hash, published.artifacts?.[host]].includes(hash);
+  const mismatch = hash && published && owner.version === published.version && !current;
+  const upgrade = published && owner.version && newer(published.version, owner.version);
+  const id = owner.plugin + '@codex-extensions-lab';
+  const guidance = host === 'codex'
+    ? 'With the local marketplace checkout on main, run codex plugin add ' + id
+    : claudeMismatchGuidance(id) + '.';
+  return {
+    name, plugin: owner.plugin,
+    status: current ? 'plugin-current' : mismatch ? 'plugin-mismatch' : upgrade ? 'plugin-review' : 'plugin-unverified',
+    installedVersion: owner.version ?? null, latestVersion: published?.version ?? manifest.version,
+    guidance: mismatch ? 'Same version, different content. Review before refreshing. ' + guidance
+      : 'Use the host plugin controls to inspect or refresh this skill.',
+  };
+}
+
 export async function plan(destination: string, manifest: Manifest, host: 'codex' | 'claude' = 'codex', plugins: PluginInventory = []) {
   validateManifest(manifest);
   const receipts = await readReceipts(destination);
@@ -94,16 +116,7 @@ export async function plan(destination: string, manifest: Manifest, host: 'codex
         installedVersion: null, latestVersion: manifest.version, guidance: 'Enabled but no valid cache found. Check plugin installation.' });
     }
     if (owner) {
-      const published = manifest.plugins?.[owner.plugin] ?? (owner.plugin === 'skilldock-updates'
-        ? { hash: manifest.updaterHash, version: manifest.version, artifacts: undefined }
-        : undefined);
-      const hash = owner.folder ? await hashTree(owner.folder) : null;
-      const current = hash && published && [published.hash, published.artifacts?.[host]].includes(hash);
-      const upgrade = published && owner.version && newer(published.version, owner.version);
-      entries.push({ name: e.name, status: current ? 'plugin-current' : upgrade ? 'plugin-review' : 'plugin-unverified',
-        installedVersion: owner.version ?? null, latestVersion: published?.version ?? manifest.version,
-        plugin: owner.plugin, ...(standalone && { duplicate: true }),
-        guidance: 'Use the host plugin controls to inspect or refresh this skill.' });
+      entries.push({ ...await assessPlugin(owner, manifest, host), ...(standalone && { duplicate: true }) });
     }
   }
   return entries;
@@ -135,13 +148,22 @@ export async function diagnose(options: { destination: string; data: string; hos
     if (file?.isFile()) standaloneSkills.push(folder.name);
   }
   standaloneSkills.sort();
-  const plugins = (options.plugins ?? []).map(p => ({
-    name: p.skill, plugin: p.plugin, version: p.version ?? null,
-    status: p.status ?? (p.version ? 'cached' : 'plugin-unverified'),
-  }));
-  for (const p of plugins) if (p.status === 'configured-missing') needsAttention.push(p.plugin + ' is enabled without a valid cache.');
-  for (const p of plugins) {
-    if (p.status !== 'configured-missing' && standaloneSkills.includes(p.name)) needsAttention.push(p.name + ' has duplicate copies.');
+  let cached: Manifest | undefined;
+  if (cache?.manifest && !cache.unavailable) {
+    try { cached = validateManifest(cache.manifest); }
+    catch { needsAttention.push('Invalid cached release manifest. Run a fresh check.'); }
+  }
+  const plugins = [];
+  for (const owner of options.plugins ?? []) {
+    const comparison = cached && !owner.status ? await assessPlugin(owner, cached, options.host) : undefined;
+    const status = owner.status ?? comparison?.status ?? (owner.version ? 'cached' : 'plugin-unverified');
+    plugins.push({ name: owner.skill, plugin: owner.plugin, version: owner.version ?? null, status,
+      ...(comparison && { guidance: comparison.guidance, cachedVersion: comparison.latestVersion }) });
+    if (status === 'configured-missing') needsAttention.push(owner.plugin + ' is enabled without a valid cache.');
+    else if (standaloneSkills.includes(owner.skill)) needsAttention.push(owner.skill + ' has duplicate copies.');
+    if (comparison?.status === 'plugin-mismatch') {
+      needsAttention.push(owner.plugin + ' plugin-mismatch against cached release ' + comparison.latestVersion + '. ' + comparison.guidance);
+    }
   }
   if (!supported) needsAttention.push('Node.js 24 or later is required.');
   if (cache?.unavailable) needsAttention.push('The previous release check failed. Review the retry time or explicitly run a fresh check.');
@@ -205,20 +227,23 @@ export async function check(options: { destination: string; data: string; sessio
     // only when the selected host's inventory has not already assessed it.
     if (options.pluginRoot && !entries.some(e => e.name === 'skilldock-update' && e.status.startsWith('plugin-'))) {
       const plugin = await readJSON(join(options.pluginRoot, options.host === 'claude' ? '.claude-plugin/plugin.json' : 'plugin.json'), null);
-      const published = cache.manifest.plugins?.['skilldock-updates'];
-      const version = published?.version ?? cache.manifest.version;
-      const expectedHash = published?.artifacts?.[options.host ?? 'codex'] ?? cache.manifest.updaterHash;
-      if (plugin?.name === 'skilldock-updates' && newer(version, plugin.version) && await hashTree(options.pluginRoot) !== expectedHash) entries.push({ name: 'skilldock-updates', status: 'plugin-review', installedVersion: plugin.version, latestVersion: version });
+      if (plugin?.name === 'skilldock-updates' && typeof plugin.version === 'string') {
+        const active = await assessPlugin({ skill: 'skilldock-update', plugin: plugin.name, version: plugin.version,
+          folder: options.pluginRoot }, cache.manifest, options.host ?? 'codex', 'skilldock-updates');
+        // A manual invocation from a source checkout alone cannot prove a cache mismatch.
+        if (active.status === 'plugin-review' || (session && active.status === 'plugin-mismatch')) {
+          entries.push(active);
+        }
+      }
     }
-    // A hook mentions each affected skill once. Explicit checks retain both copies.
-    const seen = new Set<string>();
-    const updates = entries.filter(e => {
-      if (e.status !== 'update' && e.status !== 'plugin-review') return false;
-      const skill = e.name === 'skilldock-updates' ? 'skilldock-update' : e.name;
-      if (seen.has(skill)) return false;
-      seen.add(skill);
-      return true;
-    });
+    // Mention each skill once. Preserve a cache warning even alongside a standalone update.
+    const notices = new Map<string, typeof entries[number]>();
+    for (const entry of entries) {
+      if (!['update', 'plugin-review', 'plugin-mismatch'].includes(entry.status)) continue;
+      const skill = entry.name === 'skilldock-updates' ? 'skilldock-update' : entry.name;
+      if (!notices.has(skill) || entry.status === 'plugin-mismatch') notices.set(skill, entry);
+    }
+    const updates = [...notices.values()];
     const notify = !!session && !!updates.length && !cache.notified.includes(sessionKey);
     if (notify) {
       cache.notified = [...cache.notified, sessionKey].slice(-100);

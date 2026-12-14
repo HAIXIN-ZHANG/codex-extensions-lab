@@ -13,12 +13,14 @@ export function newer(a: string, b: string) {
   for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
   return false;
 }
-export async function hashTree(path: string): Promise<string> {
+export async function hashTree(path: string, options?: { pluginCacheHost: 'codex' | 'claude' }): Promise<string> {
   if (!(await lstat(path)).isDirectory() || (await lstat(path)).isSymbolicLink()) throw new Error('Skill must be a real directory');
   const hash = createHash('sha256');
   async function walk(dir: string, prefix = '') {
     for (const item of (await readdir(dir, { withFileTypes: true })).sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
       const key = prefix + item.name, file = join(dir, item.name);
+      // Claude Code owns this marker only at the root of its installed plugin cache.
+      if (options?.pluginCacheHost === 'claude' && key === '.in_use' && item.isFile()) continue;
       if (item.isDirectory()) await walk(file, key + '/');
       else if (item.isFile()) { const bytes = await readFile(file); hash.update(JSON.stringify([key, bytes.length]) + '\n'); hash.update(bytes); }
       else throw new Error('Unsupported entry in skill: ' + key);

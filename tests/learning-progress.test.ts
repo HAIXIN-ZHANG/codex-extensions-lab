@@ -1,6 +1,6 @@
 import test, { type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { run } from '../plugins/skilldock-english/skills/skilldock-english/scripts/learning.ts';
@@ -150,4 +150,118 @@ test('interrupted evidence-first replacement keeps the prior state readable thro
   const current = (await load(root)).documents[id];
   assert.equal(current.reviewedAt, null);
   assert.equal(current.history[0].attemptedAt, first.documents[id].attemptedAt);
+});
+
+test('invalid English JSON leaves the original untouched until a successful mutation', async t => {
+  const root = await temporary(t);
+  await save(root, { ...lesson, ...update(0, 'attempted') });
+  const path = join(root, 'evidence.json');
+  const broken = Buffer.from('{"revision":1,');
+  await writeFile(path, broken);
+  const status = await run('status', {}, root) as { warning: string };
+  assert.match(status.warning, /evidence\.json is unreadable.*unknown/);
+  assert.equal((await run('read', { id }, root) as { warning: string }).warning, status.warning);
+  assert.equal((await load(root)).documents[id].attemptedAt, null);
+  assert.equal((await bundle(root)).evidence.documents[id][1].needsReview, null);
+  await assert.rejects(progress(root, update(0, 'reviewed')), /Revision conflict/);
+  assert.deepEqual(await readFile(path), broken);
+  assert.deepEqual((await readdir(root)).sort(), ['evidence.json', 'state.json']);
+  await progress(root, update(1, 'read'));
+  const backups = (await readdir(root)).filter(name => /^evidence\.corrupt-\d+\.json$/.test(name));
+  assert.equal(backups.length, 1);
+  assert.deepEqual(await readFile(join(root, backups[0])), broken);
+  assert.ok((await load(root)).documents[id].readAt);
+  assert.equal(Object.hasOwn(await run('status', {}, root) as object, 'warning'), false);
+});
+
+test('English fallback restores only matching snapshots from previous evidence', async t => {
+  const root = await temporary(t);
+  await save(root, { ...lesson, ...update(0, 'attempted') });
+  await progress(root, update(1, 'reviewed'));
+  await progress(root, update(2, 'read'));
+  const prev = join(root, 'evidence.previous.json');
+  const index = JSON.parse(await readFile(prev, 'utf8'));
+  index.documents[id][2].digest = '0'.repeat(64);
+  const bytes = JSON.stringify(index);
+  await writeFile(prev, bytes);
+  await writeFile(join(root, 'evidence.json'), 'bad');
+  assert.match((await run('status', {}, root) as { warning: string }).warning, /matching snapshots.*previous/);
+  const doc = (await load(root)).documents[id];
+  assert.ok(doc.history[0].attemptedAt);
+  assert.equal(doc.history[1].reviewedAt, null);
+  assert.equal(doc.readAt, null);
+  await progress(root, update(3, 'attempted'));
+  assert.equal(await readFile(prev, 'utf8'), bytes);
+  assert.deepEqual((await load(root)).documents[id].history[0], doc.history[0]);
+});
+
+test('two damaged English indexes never leak partially validated evidence', async t => {
+  const root = await temporary(t);
+  await save(root, { ...lesson, ...update(0, 'attempted') });
+  const path = join(root, 'evidence.json');
+  const index = JSON.parse(await readFile(path, 'utf8'));
+  index.documents[id][2] = null;
+  await writeFile(path, JSON.stringify(index));
+  const prev = join(root, 'evidence.previous.json');
+  await writeFile(prev, '{');
+  assert.match((await run('status', {}, root) as { warning: string }).warning, /No usable.*unknown/);
+  assert.equal((await load(root)).documents[id].attemptedAt, null);
+  await progress(root, update(1, 'reviewed'));
+  assert.equal(await readFile(prev, 'utf8'), '{');
+  const doc = (await load(root)).documents[id];
+  assert.equal(doc.history[0].attemptedAt, null);
+  assert.ok(doc.reviewedAt);
+  const repaired = await readFile(path);
+  await progress(root, update(2, 'read'));
+  const files = (await readdir(root)).filter(name => name.startsWith('evidence.previous.corrupt-'));
+  assert.equal(files.length, 1);
+  assert.equal(await readFile(join(root, files[0]), 'utf8'), '{');
+  assert.deepEqual(await readFile(prev), repaired);
+});
+
+test('English preserves damaged previous evidence byte for byte before rotating a healthy primary', async t => {
+  const root = await temporary(t);
+  await save(root, { ...lesson, ...update(0, 'attempted') });
+  await progress(root, update(1, 'reviewed'));
+  const primary = await readFile(join(root, 'evidence.json'));
+  const previous = join(root, 'evidence.previous.json');
+  const damaged = Buffer.from([0xff, 0x7b, 0x00]);
+  await writeFile(previous, damaged);
+  const backups = async () => (await readdir(root)).filter(name => /^evidence\.previous\.corrupt-\d+\.json$/.test(name));
+  assert.ok((await load(root)).documents[id].reviewedAt);
+  await assert.rejects(progress(root, update(1, 'read')), /Revision conflict/);
+  assert.deepEqual(await backups(), []);
+  assert.deepEqual(await readFile(previous), damaged);
+  await progress(root, update(2, 'read'));
+  const files = await backups();
+  assert.equal(files.length, 1);
+  assert.deepEqual(await readFile(join(root, files[0])), damaged);
+  assert.deepEqual(await readFile(previous), primary);
+  await progress(root, update(3, 'attempted'));
+  assert.deepEqual(await backups(), files);
+  assert.ok((await load(root)).documents[id].history[1].reviewedAt);
+});
+
+test('English read and status distinguish inconsistent progress from unreadable JSON', async t => {
+  const root = await temporary(t);
+  await save(root, { ...lesson, ...update(0, 'attempted') });
+  await progress(root, update(1, 'reviewed'));
+  const path = join(root, 'evidence.json');
+  const index = JSON.parse(await readFile(path, 'utf8'));
+  // The archived label is generated. A read label with the same digest is inconsistent.
+  index.documents[id][2].status = 'read';
+  const invalid = JSON.stringify(index);
+  await writeFile(path, invalid);
+  const status = await run('status', {}, root) as { warning: string };
+  const doc = await run('read', { id }, root);
+  assert.ok('history' in doc && 'warning' in doc);
+  assert.match(status.warning, /evidence\.json is invalid.*matching snapshots/);
+  assert.doesNotMatch(status.warning, /unreadable/);
+  assert.equal(doc.warning, status.warning);
+  assert.ok(doc.history[0].attemptedAt);
+  assert.equal(doc.reviewedAt, null);
+  assert.equal(await readFile(path, 'utf8'), invalid);
+  await progress(root, update(2, 'read'));
+  assert.equal(Object.hasOwn(await run('read', { id }, root) as object, 'warning'), false);
+  assert.equal((await readFile(join(root, 'state.json'), 'utf8')).includes('"warning"'), false);
 });

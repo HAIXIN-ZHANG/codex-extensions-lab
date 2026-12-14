@@ -8,4 +8,8 @@ Local receipts live beside the discovery directory and contain artifact identity
 
 The updater plugin has separate Codex and Claude Code hook definitions and invokes one checker with an explicit host. A standalone skill or upload in ordinary Claude chat does not register those hooks. An offline doctor reads local metadata and the cache, and distinguishes facts from problems needing attention. Running a simulated hook can leave a last-command record, so use actual client evidence for registration, trust and session delivery.
 
+A `plugin-mismatch` means the cached plugin has the release version but different content. Report the affected plugin and the host guidance from the checker. Confirm the source and local differences before an approved refresh. A local Codex marketplace follows its checked-out branch. An offline comparison uses cached release data and cannot establish freshness.
+
+In Claude Code, a same-version update can leave changed cache files in place. After approval, run `claude plugin uninstall <plugin>@codex-extensions-lab` and then `claude plugin install <plugin>@codex-extensions-lab`. Hooks may need to be trusted again and the client restarted. Replace `<plugin>` with the approved plugin name and recheck its content.
+
 Use `npm run doctor` from the project for whole-suite health. Add `-- --online` only for a requested remote comparison. README and public learning record edits alone do not change installed skill hashes. Unpublished local edits are not release data.

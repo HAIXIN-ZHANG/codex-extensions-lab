@@ -1,5 +1,6 @@
 import { test, type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -9,14 +10,21 @@ const scripts = 'plugins/skilldock-english/skills/skilldock-english/scripts';
 const lesson = { id: 'lesson', markdown: 'Hello', kind: 'note', title: 'Test' };
 const read = (dir: string, name: string) => JSON.parse(readFileSync(join(dir, name), 'utf8'));
 
+const old = 'tests/fixtures/english-0.8.1';
+
+test('the generated 0.8.1 English helpers match the recorded SHA-256 hashes', () => {
+  const manifest = read(old, 'provenance.json');
+  assert.equal(manifest.generatedFrom, '55876daae06c94986f3ce34c123d0b1d2071bb20');
+  assert.equal(manifest.source, scripts);
+  for (const path of ['learning.ts', 'store.ts', 'audio.ts', '_shared/paths.ts']) {
+    const hash = createHash('sha256').update(readFileSync(join(old, path))).digest('hex');
+    assert.equal(hash, manifest.sha256[path], path);
+  }
+});
+
 function fixture(t: TestContext) {
   const temp = realpathSync(mkdtempSync(join(tmpdir(), 'english-old-cli-')));
   t.after(() => rmSync(temp, { recursive: true, force: true }));
-  const old = join(temp, 'old');
-  mkdirSync(join(old, '_shared'), { recursive:true });
-  for (const path of ['learning.ts', 'store.ts', 'audio.ts', '_shared/paths.ts']) {
-    writeFileSync(join(old, path), execFileSync('git', ['show', '55876da:' + scripts + '/' + path]));
-  }
   const root = join(temp, 'shared');
   const cli = (source: string) => (command: string, data = {}, home = root) =>
     JSON.parse(execFileSync(process.execPath, [join(source, 'learning.ts'), command], {

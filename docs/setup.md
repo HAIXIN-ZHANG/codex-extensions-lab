@@ -41,6 +41,8 @@ See [the English plugin guide](../plugins/skilldock-english/README.md) for its p
 
 See [cross-agent setup](cross-agent.md) for explicit targets, custom destinations, package generation, separate hook adapters and verification limits. Plain installs require `--target`. The installed 0.6.1 managed-only command can infer a host only from an unambiguous canonical discovery path. For a custom path, use the printed retry command for the intended client. Private data remains in its original location unless a shared `SKILLDOCK_HOME` is explicitly selected; nothing is moved or merged.
 
+A local Codex marketplace builds plugin caches from the branch currently checked out in its registered folder. Keep that checkout on the reviewed release on `main` when installing plugins. A development build can share a release version but have different content. Switching branches does not rebuild the cache. See [same-version plugin mismatches](updates.md#same-version-plugin-mismatches) for scoped refresh commands.
+
 ## Update notifications
 
 For automatic session-start notices, use the optional updater plugin and review its hook in the actual host. Use either the plugin-provided Update skill or its standalone copy. See [update setup and publishing](updates.md) for baseline registration, custom destinations, consent, backups and release checks. The updater does not publish this repository or activate a schedule.
