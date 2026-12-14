@@ -1,3 +1,4 @@
+import { claudeMismatchGuidance } from './adapters.ts';
 import type { PluginInventory } from './plugin-inventory.ts';
 import { readdir, mkdir, lstat, realpath } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
@@ -72,7 +73,7 @@ async function assessPlugin(owner: PluginInventory[number], manifest: Manifest, 
   const id = owner.plugin + '@codex-extensions-lab';
   const guidance = host === 'codex'
     ? 'With the local marketplace checkout on main, run codex plugin add ' + id
-    : 'Run claude plugin update ' + id;
+    : claudeMismatchGuidance(id) + '.';
   return {
     name, plugin: owner.plugin,
     status: current ? 'plugin-current' : mismatch ? 'plugin-mismatch' : upgrade ? 'plugin-review' : 'plugin-unverified',

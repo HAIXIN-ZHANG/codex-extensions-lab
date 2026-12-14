@@ -64,7 +64,7 @@ The updater plugin itself is reported as `plugin-review` when a newer suite cont
 A local Codex marketplace follows the checked-out branch of its registered directory. An unreleased branch can supply different content under the release version. Changing branches later leaves the existing cache intact. A mismatch identifies a content difference. Check the source and any local edits before deciding how to refresh.
 
 - In Codex, confirm the registered checkout is clean and on the reviewed release on `main`. After approval run `codex plugin add <plugin>@codex-extensions-lab`.
-- In Claude Code, after approval run `claude plugin update <plugin>@codex-extensions-lab`. The checker ignores only the regular `.in_use` file at the root of a Claude plugin cache. Skill files remain part of the hash.
+- In Claude Code, a same-version update can leave changed cache files in place. After approval, run `claude plugin uninstall <plugin>@codex-extensions-lab` and then `claude plugin install <plugin>@codex-extensions-lab`. Hooks may need to be trusted again and the client restarted. The checker ignores only the regular `.in_use` file at the root of a Claude plugin cache. Skill files remain part of the hash.
 
 Replace `<plugin>` with `skilldock-english` or `skilldock-updates`. Recheck the result. Offline doctor lists `plugin-mismatch` under `needsAttention` using a valid cached release comparison. Run a fresh release check to confirm against published content. A hook can flag the mismatch once per session. Neither path refreshes a cache automatically.
 

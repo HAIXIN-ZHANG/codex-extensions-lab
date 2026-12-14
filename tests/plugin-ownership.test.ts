@@ -203,26 +203,40 @@ for (const host of ['codex', 'claude'] as const) {
     const owner = { skill, plugin, version, folder } as const;
     const options = { host, destination, data, plugins: [owner], session: 'first',
       fetcher: async () => ({ manifest, commit: 'b'.repeat(40) }) };
-    const command = (host === 'codex' ? 'codex plugin add ' : 'claude plugin update ') + plugin + marketplace;
+    function assertRefresh(text = '') {
+      const id = plugin + marketplace;
+      if (host === 'codex') {
+        assert.match(text, /checkout on main/);
+        assert.ok(text.includes('codex plugin add ' + id));
+        return;
+      }
+      const uninstall = text.indexOf('claude plugin uninstall ' + id);
+      const install = text.indexOf('claude plugin install ' + id);
+      assert.ok(uninstall >= 0 && install > uninstall, text);
+      assert.match(text.slice(0, uninstall), /after approval/i);
+      assert.match(text, /hooks.*trust/i);
+      assert.match(text, /restart/i);
+      assert.doesNotMatch(text, /claude plugin update/);
+    }
     if (host === 'claude') await writeFile(join(folder, '.in_use'), 'marker');
     await writeFile(file, 'from development branch');
     assert.equal((await diagnose(options)).plugins[0].status, 'cached');
     const result = await check(options);
     const entry = result.entries?.[0];
     assert.equal(entry?.status, 'plugin-mismatch');
-    assert.ok(entry?.guidance?.includes(command));
-    if (host === 'codex') assert.match(entry.guidance ?? '', /checkout on main/);
+    assertRefresh(entry?.guidance);
     assert.equal(result.notify, true);
     assert.deepEqual(result.noticeEntries, [entry]);
     const notice = hookOutput(host, result).hookSpecificOutput.additionalContext;
     assert.match(notice, /plugin-mismatch/);
-    assert.ok(notice.includes(command));
+    assertRefresh(notice);
     assert.ok(notice.includes(plugin) && notice.includes(result.commit) && notice.length <= 450);
     assert.equal((await check(options)).notify, false);
     const before = await hashTree(root);
     const doctor = await diagnose(options);
     assert.equal(doctor.plugins[0].status, 'plugin-mismatch');
-    assert.ok(doctor.needsAttention.some(line => line.includes('plugin-mismatch') && line.includes(command)));
+    assertRefresh(doctor.plugins[0].guidance);
+    assertRefresh(doctor.needsAttention.find(line => line.includes('plugin-mismatch')));
     assert.equal(await hashTree(root), before);
     assert.equal((await plan(destination, manifest, host, [{ ...owner, version: '3.0.0' }]))[0].status, 'plugin-unverified');
     if (host === 'claude') {

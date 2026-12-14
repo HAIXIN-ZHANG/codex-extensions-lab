@@ -279,6 +279,10 @@ test('hook notices retain consent and the pinned commit within the host context 
     ] }).hookSpecificOutput.additionalContext;
     assert.match(mixed, /plugin-mismatch.*skilldock-english, skilldock-updates/);
     assert.ok(mixed.length <= 450 && mixed.includes(result.commit), mixed);
+    if (host === 'claude') {
+      assert.match(mixed, /claude plugin uninstall <plugin>@codex-extensions-lab.*claude plugin install <plugin>@codex-extensions-lab/);
+      assert.match(mixed, /Consent is required/);
+    }
   }
 });
 

@@ -2,7 +2,7 @@
   "schema": 1,
   "repository": "HAIXIN-ZHANG/codex-extensions-lab",
   "version": "0.9.1",
-  "updaterHash": "0d75882318c7b8c5efa00f9f27055860d8b3b22d3c773059d9a238024fae1899",
+  "updaterHash": "67adf069b90d15ae4570afee202923c8bb5e906f06e1775614eb54c7928be683",
   "skills": [
     {
       "name": "skilldock-polish",
@@ -124,10 +124,10 @@
     {
       "name": "skilldock-update",
       "path": "plugins/skilldock-updates/skills/skilldock-update",
-      "hash": "4719af4b862f4280f732075a8f582b72da4e55e884f84f3d594fad27865acde7",
+      "hash": "ab2eed1081c240074c879c3f831a3bdb4c0c7c1631cadabfc8cff4683f810a3a",
       "artifacts": {
-        "codex": "6ab7842a3b907f79040de109843d97ed53770278f7d144b313a1cc8f743d57ec",
-        "claude": "6ab7842a3b907f79040de109843d97ed53770278f7d144b313a1cc8f743d57ec"
+        "codex": "e71daa5ff1ad05ff8b2ae6e3e68391bf1a4c0457a022197bbecb7dcbff5c19a1",
+        "claude": "e71daa5ff1ad05ff8b2ae6e3e68391bf1a4c0457a022197bbecb7dcbff5c19a1"
       }
     }
   ],
@@ -142,10 +142,10 @@
     },
     "skilldock-updates": {
       "version": "0.9.1",
-      "hash": "0d75882318c7b8c5efa00f9f27055860d8b3b22d3c773059d9a238024fae1899",
+      "hash": "67adf069b90d15ae4570afee202923c8bb5e906f06e1775614eb54c7928be683",
       "artifacts": {
-        "codex": "5216a046871209aa2c3e70d692c5bb292ff72196a7808169e4cdfc1601e572bd",
-        "claude": "5216a046871209aa2c3e70d692c5bb292ff72196a7808169e4cdfc1601e572bd"
+        "codex": "723d43b3725a5b3fc97e263f889979d9500b3842cc45c871aa1316a9a1154665",
+        "claude": "723d43b3725a5b3fc97e263f889979d9500b3842cc45c871aa1316a9a1154665"
       }
     }
   }
