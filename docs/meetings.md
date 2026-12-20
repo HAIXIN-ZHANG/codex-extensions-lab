@@ -24,7 +24,7 @@ Keep the questions to check afterwards. For example:
 | 2 | User, 14:32 and suggested date in recap | Partial. User owns testing. Confirm the deadline. |
 | 3 | No mention in these notes | Open. Confirm the decision metric. |
 
-A transcript with no brief still supports a recap. An AI summary that contradicts a speaker should be flagged. Keep background from later research separate from decisions made in the room. For a quick minutes-only task, Help can point to the optional third-party `summarize-meeting`. If that skill is unavailable or its source access is unsuitable, Meeting can extract the minutes locally in chat.
+A transcript with no brief still supports a recap. An AI summary that contradicts a speaker should be flagged. Keep background from later research separate from decisions made in the room. For minutes only, use Meeting Recap in chat with the supplied notes. No search or file write is needed. The pinned third-party alternative `summarize-meeting` saves a Markdown file and uses web search for missing context. Meeting only considers it by explicit name, after disclosure and authorization. Never put confidential material into search.
 
 ## Continue selectively
 

@@ -22,7 +22,7 @@ PM coverage includes product discovery (13), market research (8), product strate
 
 ## Task discovery
 
-[Task labels](tasks.txt) provide one primary category per native or selected third-party name, English and Chinese terms, and optional known requirements. Edit the labels with the source catalogues. Run `node scripts/sync-runtime.ts` and refresh the release manifest when publishing changed skills. The generated [Help index](../skills/skilldock-help/references/tasks.md) attributes third-party entries to the pinned repositories. Validation rejects missing or duplicate mappings, conflicting names and invalid categories. A blank constraint means unknown. No installation receipts, local paths or upstream instructions go into Help.
+[Task labels](tasks.txt) provide one primary category per native or selected third-party name, English and Chinese terms, and optional known requirements. Edit the labels with the source catalogues. Run `node scripts/sync-runtime.ts` and refresh the release manifest when publishing changed skills. The generated [Help index](../skills/skilldock-help/references/tasks.md) attributes third-party entries to the pinned repositories. Validation rejects missing or duplicate mappings, conflicting names and invalid categories. A blank constraint means unknown. When changing pins, read each selected SKILL.md (including distinct host variants) and check the labels for file saves, web searches and their triggers. These are disclosures about upstream instructions, not runtime enforcement or permission to act. No installation receipts, local paths or upstream instructions go into Help.
 
 ## Reproduce on another computer
 

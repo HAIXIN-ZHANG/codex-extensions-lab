@@ -61,19 +61,19 @@
     {
       "name": "skilldock-meeting",
       "path": "skills/skilldock-meeting",
-      "hash": "05de5a12d3f2cc2215b054305af251eeb27d7a86ad0564de9d49b75311b9d493",
+      "hash": "bd30c1b959f9d6db281987c79eaf527ce2b31eb268d12e833894b562630d8c38",
       "artifacts": {
-        "codex": "750921d1aff6e6303744f729e2e22b17489cba0c869f5170b8ec085ca3a0be02",
-        "claude": "750921d1aff6e6303744f729e2e22b17489cba0c869f5170b8ec085ca3a0be02"
+        "codex": "971874d41a5480a2090986c5bc10624acd4c6b7cb0e7f761736ef328a09c8d31",
+        "claude": "971874d41a5480a2090986c5bc10624acd4c6b7cb0e7f761736ef328a09c8d31"
       }
     },
     {
       "name": "skilldock-help",
       "path": "skills/skilldock-help",
-      "hash": "b980af55837321cac87254c3987a4121d063f025caa4db04e7eedb17d1f9b6e9",
+      "hash": "4bf278dc2240f2348d672ffe2cada7beeea33cff8583177c1d442bb931febab8",
       "artifacts": {
-        "codex": "2cea08a6d875c0a0c0985f0f7b1f03f55ddd3410a7ba40c41ccfd4d5e8f53eee",
-        "claude": "2cea08a6d875c0a0c0985f0f7b1f03f55ddd3410a7ba40c41ccfd4d5e8f53eee"
+        "codex": "75f0c0bb08c4c3f52e8a7bb956132b6609c65dd216b73800286b048f758028b8",
+        "claude": "75f0c0bb08c4c3f52e8a7bb956132b6609c65dd216b73800286b048f758028b8"
       }
     },
     {

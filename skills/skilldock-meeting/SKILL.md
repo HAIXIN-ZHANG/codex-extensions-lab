@@ -42,7 +42,9 @@ Depth is a reading budget. Quick (one minute or imminent meeting) gives the goal
 
 ### Recap
 
-Lead with outcome and rationale. Use a selected summary as input or extract decisions, proposals, disagreements and actions directly. For minutes alone, prefer an available summarize-meeting only within the requested sources and if safe to share. Otherwise give concise local minutes. Stop there. Never require a third-party skill or forward raw content automatically.
+Lead with outcome and rationale. Use a selected summary as input or extract decisions, proposals, disagreements and actions directly. For minutes only, summarize supplied notes in chat, without search, forwarding or writes. Stop there.
+
+Use summarize-meeting only if the user names it. First disclose that it saves a Markdown file and uses web search for context. Require authorization for those effects and compatible sources before use. Otherwise keep minutes in chat. Never send private text to search.
 
 - Revisit each numbered question. Give prior understanding → evidence and change → answered, partial, open or disputed. Include surprise outcomes. With no brief, build minimal context from notes and separate later research from what was said. Never invent a prior position.
 - Separate my actions from others' actions. Give task, owner, deadline, evidence and next step. Mark missing details unknown. Preserve relative dates without a reliable anchor. Never interpret an unidentified speaker as the user.

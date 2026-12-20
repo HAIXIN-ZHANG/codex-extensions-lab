@@ -11,10 +11,10 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `skilldock-work-messages` | Draft Slack and email 工作沟通、会后跟进 | SkillDock |  |
 | `skilldock-pr-comms` | PR summaries and review requests 拉取请求 | SkillDock |  |
 | `skilldock-agent-handoff` | Carry context across chats 跨对话交接 | SkillDock |  |
-| `summarize-meeting` | Transcript to minutes 会议纪要、提取决议和待办 | phuryn/pm-skills |  |
-| `sprint-plan` | Plan a sprint 迭代排期 | phuryn/pm-skills |  |
-| `retro` | Team retrospective 团队复盘 | phuryn/pm-skills |  |
-| `stakeholder-map` | Map stakeholder influence 干系人 | phuryn/pm-skills |  |
+| `summarize-meeting` | Transcript to minutes 会议纪要、提取决议和待办 | phuryn/pm-skills | Saves a file. Uses web search for missing context |
+| `sprint-plan` | Plan a sprint 迭代排期 | phuryn/pm-skills | Saves a file |
+| `retro` | Team retrospective 团队复盘 | phuryn/pm-skills | Saves a file |
+| `stakeholder-map` | Map stakeholder influence 干系人 | phuryn/pm-skills | Saves a file |
 | `live-polls` | Audience voting 现场投票 | phuryn/pm-skills | External service |
 | `live-qa` | Audience questions 现场问答 | phuryn/pm-skills | External service |
 
@@ -29,20 +29,20 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 
 | Skill | Task | Source | Known requirement or limit |
 | --- | --- | --- | --- |
-| `competitor-analysis` | Compare competitors 竞品分析 | phuryn/pm-skills |  |
-| `market-sizing` | Estimate market size 市场规模 | phuryn/pm-skills |  |
+| `competitor-analysis` | Compare competitors 竞品分析 | phuryn/pm-skills | Uses web search |
+| `market-sizing` | Estimate market size 市场规模 | phuryn/pm-skills | Uses web search |
 | `market-segments` | Find market segments 市场细分 | phuryn/pm-skills |  |
-| `customer-journey-map` | Map customer experience 用户旅程 | phuryn/pm-skills |  |
+| `customer-journey-map` | Map customer experience 用户旅程 | phuryn/pm-skills | Saves a file. Uses web search for supplied product URLs |
 | `sentiment-analysis` | Classify feedback sentiment 情感分析 | phuryn/pm-skills |  |
 | `survey-design` | Design a survey 问卷设计 | phuryn/pm-skills |  |
 | `user-personas` | Describe user archetypes 用户画像 | phuryn/pm-skills |  |
 | `user-segmentation` | Group users 用户分群 | phuryn/pm-skills |  |
-| `summarize-interview` | Extract customer insights 访谈总结 | phuryn/pm-skills |  |
-| `interview-script` | Plan discovery interviews 访谈提纲 | phuryn/pm-skills |  |
+| `summarize-interview` | Extract customer insights 访谈总结 | phuryn/pm-skills | Saves a file |
+| `interview-script` | Plan discovery interviews 访谈提纲 | phuryn/pm-skills | Saves a file |
 | `identify-assumptions-existing` | Surface existing product assumptions 存量产品假设 | phuryn/pm-skills |  |
-| `identify-assumptions-new` | Surface new idea assumptions 新产品假设 | phuryn/pm-skills |  |
-| `prioritize-assumptions` | Rank assumptions by risk 风险假设排序 | phuryn/pm-skills |  |
-| `ab-test-analysis` | Interpret experiment results A/B 实验 | phuryn/pm-skills |  |
+| `identify-assumptions-new` | Surface new idea assumptions 新产品假设 | phuryn/pm-skills | Saves a file |
+| `prioritize-assumptions` | Rank assumptions by risk 风险假设排序 | phuryn/pm-skills | Saves a file for substantial output |
+| `ab-test-analysis` | Interpret experiment results A/B 实验 | phuryn/pm-skills | Saves a file |
 | `cohort-analysis` | Analyse retention by cohort 留存分析 | phuryn/pm-skills |  |
 | `pestle-analysis` | Assess macro trends 宏观环境 | phuryn/pm-skills |  |
 | `porters-five-forces` | Analyse industry forces 波特五力 | phuryn/pm-skills |  |
@@ -52,18 +52,18 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | Skill | Task | Source | Known requirement or limit |
 | --- | --- | --- | --- |
 | `skilldock-product-discovery` | Validate a problem 产品探索、需求验证 | SkillDock |  |
-| `analyze-feature-requests` | Group and assess requests 功能请求 | phuryn/pm-skills |  |
-| `brainstorm-okrs` | Draft OKRs 目标与关键结果 | phuryn/pm-skills |  |
-| `create-prd` | Write product requirements 需求文档 | phuryn/pm-skills |  |
+| `analyze-feature-requests` | Group and assess requests 功能请求 | phuryn/pm-skills | Saves a file or creates a structured document |
+| `brainstorm-okrs` | Draft OKRs 目标与关键结果 | phuryn/pm-skills | Saves a file for substantial output. Uses web search for strategy benchmarks |
+| `create-prd` | Write product requirements 需求文档 | phuryn/pm-skills | Saves a file. Uses web search when relevant |
 | `job-stories` | Describe situations and motivation 工作故事 | phuryn/pm-skills |  |
-| `outcome-roadmap` | Plan outcomes 结果导向路线图 | phuryn/pm-skills |  |
-| `pre-mortem` | Anticipate failure 事前验尸、失败风险 | phuryn/pm-skills |  |
+| `outcome-roadmap` | Plan outcomes 结果导向路线图 | phuryn/pm-skills | Saves a file for substantial output. Uses web search for company context |
+| `pre-mortem` | Anticipate failure 事前验尸、失败风险 | phuryn/pm-skills | Saves a file. Uses web search when relevant |
 | `prioritization-frameworks` | Compare prioritization methods 优先级框架 | phuryn/pm-skills |  |
 | `strategy-red-team` | Challenge strategy 质疑战略、反方审视 | phuryn/pm-skills |  |
 | `user-stories` | Define user stories 用户故事 | phuryn/pm-skills |  |
 | `wwas` | Why What Acceptance backlog 验收条目 | phuryn/pm-skills |  |
 | `beachhead-segment` | First target segment 滩头市场 | phuryn/pm-skills |  |
-| `competitive-battlecard` | Sales comparison 销售竞品卡 | phuryn/pm-skills |  |
+| `competitive-battlecard` | Sales comparison 销售竞品卡 | phuryn/pm-skills | Saves a file. Uses web search |
 | `growth-loops` | Design growth loops 增长循环 | phuryn/pm-skills |  |
 | `gtm-motions` | Choose a sales motion 获客方式 | phuryn/pm-skills |  |
 | `gtm-strategy` | Launch strategy 上市策略 | phuryn/pm-skills |  |
@@ -73,18 +73,18 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `positioning-ideas` | Explore positioning 产品定位 | phuryn/pm-skills |  |
 | `product-name` | Generate names 产品命名 | phuryn/pm-skills |  |
 | `value-prop-statements` | Articulate customer benefits 价值主张文案 | phuryn/pm-skills |  |
-| `brainstorm-experiments-existing` | Experiments for existing products 存量实验 | phuryn/pm-skills |  |
-| `brainstorm-experiments-new` | New concept tests 新产品实验 | phuryn/pm-skills |  |
-| `brainstorm-ideas-existing` | Improve existing products 存量创意 | phuryn/pm-skills |  |
-| `brainstorm-ideas-new` | Explore new ideas 新产品创意 | phuryn/pm-skills |  |
-| `metrics-dashboard` | Design metrics dashboard 指标看板 | phuryn/pm-skills |  |
-| `opportunity-solution-tree` | Map opportunities to solutions 机会解决方案树 | phuryn/pm-skills |  |
-| `prioritize-features` | Rank features 功能优先级 | phuryn/pm-skills |  |
+| `brainstorm-experiments-existing` | Experiments for existing products 存量实验 | phuryn/pm-skills | Saves a file for substantial output |
+| `brainstorm-experiments-new` | New concept tests 新产品实验 | phuryn/pm-skills | Saves a file for substantial output |
+| `brainstorm-ideas-existing` | Improve existing products 存量创意 | phuryn/pm-skills | Saves a file for substantial output. Uses web search for supplied product URLs |
+| `brainstorm-ideas-new` | Explore new ideas 新产品创意 | phuryn/pm-skills | Saves a file for substantial output. Uses web search when relevant |
+| `metrics-dashboard` | Design metrics dashboard 指标看板 | phuryn/pm-skills | Saves a file |
+| `opportunity-solution-tree` | Map opportunities to solutions 机会解决方案树 | phuryn/pm-skills | Saves a file for substantial output |
+| `prioritize-features` | Rank features 功能优先级 | phuryn/pm-skills | Saves a file for substantial output |
 | `ansoff-matrix` | Compare growth directions 安索夫矩阵 | phuryn/pm-skills |  |
 | `business-model` | Map business model 商业模式 | phuryn/pm-skills |  |
 | `lean-canvas` | Create lean canvas 精益画布 | phuryn/pm-skills |  |
 | `monetization-strategy` | Explore revenue strategies 变现 | phuryn/pm-skills |  |
-| `pricing-strategy` | Choose pricing strategy 定价 | phuryn/pm-skills |  |
+| `pricing-strategy` | Choose pricing strategy 定价 | phuryn/pm-skills | Saves a file. Uses web search when relevant |
 | `product-strategy` | Build product strategy 产品战略 | phuryn/pm-skills |  |
 | `product-vision` | Set product vision 愿景 | phuryn/pm-skills |  |
 | `startup-canvas` | Map startup assumptions 创业画布 | phuryn/pm-skills |  |
@@ -96,9 +96,9 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | Skill | Task | Source | Known requirement or limit |
 | --- | --- | --- | --- |
 | `skilldock-ux-brief` | Specify UX flow and states 交互流程、状态设计 | SkillDock |  |
-| `impeccable` | Critique and refine UI 界面审查、排版 | pbakaus/impeccable | Launcher may download an engine |
-| `ui-ux-pro-max` | Search design systems 设计系统检索 | nextlevelbuilder/ui-ux-pro-max-skill | Python 3 |
-| `design-taste-frontend` | Design a polished website 网站视觉 | Leonxlnx/taste-skill | Checks need Node 22+ and Chromium |
+| `impeccable` | Critique and refine UI 界面审查、排版 | pbakaus/impeccable | Launcher may download an engine. Saves a file during setup or documentation |
+| `ui-ux-pro-max` | Search design systems 设计系统检索 | nextlevelbuilder/ui-ux-pro-max-skill | Python 3. Saves a file for persistence or previews |
+| `design-taste-frontend` | Design a polished website 网站视觉 | Leonxlnx/taste-skill | Checks need Node 22+ and Chromium. Saves a file. Uses web search for photos |
 | `animate-expo` | Expo app motion 移动端动效 | emilkowalski/skills |  |
 | `animate` | Implement animation 动画实现 | emilkowalski/skills |  |
 | `animation-performance` | Diagnose motion jank 动画卡顿 | emilkowalski/skills |  |
@@ -111,25 +111,25 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `emil-design-eng` | Interface craftsmanship 设计工程 | emilkowalski/skills |  |
 | `find-animation-opportunities` | Locate useful motion 动画机会 | emilkowalski/skills |  |
 | `gestures` | Design gestures 手势 | emilkowalski/skills |  |
-| `improve-animations` | Refine motion 动画优化 | emilkowalski/skills |  |
-| `learn-taste` | Learn visual judgement 审美训练 | emilkowalski/skills |  |
+| `improve-animations` | Refine motion 动画优化 | emilkowalski/skills | Saves a file for plans |
+| `learn-taste` | Learn visual judgement 审美训练 | emilkowalski/skills | Saves a file when recording design rules |
 | `mobile-native` | Native mobile UI 原生移动界面 | emilkowalski/skills |  |
 | `pick-ui-library` | Compare component libraries 选组件库 | emilkowalski/skills |  |
-| `prototype` | Explore interactions 交互原型 | emilkowalski/skills |  |
+| `prototype` | Explore interactions 交互原型 | emilkowalski/skills | Saves a file |
 | `remove-animations` | Simplify motion 移除动画 | emilkowalski/skills |  |
 | `review-animations` | Audit motion 动画审查 | emilkowalski/skills |  |
 | `baseline-ui` | UI conventions 界面规范 | ibelick/ui-skills |  |
 | `component-canvas` | Compare component variants 组件画布 | ibelick/ui-skills |  |
 | `create-canvas` | Explore on a freeform canvas 自由画布 | ibelick/ui-skills |  |
-| `create-design-md` | Document design system 设计规范文档 | ibelick/ui-skills |  |
+| `create-design-md` | Document design system 设计规范文档 | ibelick/ui-skills | Saves a file |
 | `device-frames` | Device mockups 设备外框 | ibelick/ui-skills |  |
-| `filming-software` | Record product demos 软件演示录像 | ibelick/ui-skills | Capture tools |
+| `filming-software` | Record product demos 软件演示录像 | ibelick/ui-skills | Capture tools. Saves a file |
 | `fixing-accessibility` | Accessibility repairs 无障碍 | ibelick/ui-skills |  |
 | `fixing-motion-performance` | Fix animation bottlenecks 修复动效性能 | ibelick/ui-skills |  |
-| `improve-ui` | Refine layout and style 美化界面 | ibelick/ui-skills |  |
-| `photographing-software` | Product screenshots 产品截图 | ibelick/ui-skills | Capture tools |
+| `improve-ui` | Refine layout and style 美化界面 | ibelick/ui-skills | Saves a file for plans |
+| `photographing-software` | Product screenshots 产品截图 | ibelick/ui-skills | Capture tools. Saves a file. Downloads lighting assets |
 | `ui-skills-root` | Choose UI workflow 界面工具选择 | ibelick/ui-skills | UI Skills CLI |
-| `unslop` | Remove generic AI styling 去除模板感 | heydamir/unslop |  |
+| `unslop` | Remove generic AI styling 去除模板感 | heydamir/unslop | Saves a file for URL snapshots or requested stories |
 
 ## 06 Development 开发
 
@@ -138,25 +138,25 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `skilldock-tech-design` | Plan implementation and verification 技术方案 | SkillDock |  |
 | `code-review` | Review code changes 代码审查 | phuryn/product-engineering |  |
 | `intended-vs-implemented` | Compare requirements and implementation 需求对照 | phuryn/product-engineering |  |
-| `shipping-artifacts` | Document app for review 交付文档 | phuryn/product-engineering |  |
+| `shipping-artifacts` | Document app for review 交付文档 | phuryn/product-engineering | Saves a file |
 | `sql-queries` | Write SQL 查询 | phuryn/pm-skills |  |
-| `dummy-dataset` | Generate sample data 模拟数据 | phuryn/pm-skills |  |
+| `dummy-dataset` | Generate sample data 模拟数据 | phuryn/pm-skills | Saves a file for direct dataset output or when the generated script runs |
 | `test-scenarios` | Design test cases 测试场景 | phuryn/pm-skills |  |
-| `brainstorming` | Clarify ideas before implementation 开发前构思 | obra/superpowers |  |
-| `diagnosing-superpowers` | Diagnose Superpowers setup 排查配置 | obra/superpowers |  |
+| `brainstorming` | Clarify ideas before implementation 开发前构思 | obra/superpowers | Saves a file and calls for committing the approved spec |
+| `diagnosing-superpowers` | Diagnose Superpowers setup 排查配置 | obra/superpowers | Saves a file |
 | `dispatching-parallel-agents` | Delegate independent tasks 并行代理 | obra/superpowers | Delegation capability and permission |
-| `executing-plans` | Follow an implementation plan 执行计划 | obra/superpowers |  |
+| `executing-plans` | Follow an implementation plan 执行计划 | obra/superpowers | Saves a file for the progress ledger when applicable |
 | `finishing-a-development-branch` | Decide how to finish a branch 收尾 | obra/superpowers |  |
 | `receiving-code-review` | Evaluate review feedback 处理审查意见 | obra/superpowers |  |
 | `requesting-code-review` | Request code review 发起审查 | obra/superpowers |  |
-| `subagent-driven-development` | Delegate implementation steps 子代理开发 | obra/superpowers | Delegation capability and permission |
+| `subagent-driven-development` | Delegate implementation steps 子代理开发 | obra/superpowers | Delegation capability and permission. Saves a file for the progress ledger when applicable |
 | `systematic-debugging` | Investigate failure root causes 系统排错 | obra/superpowers |  |
 | `test-driven-development` | Implement with failing tests first 测试驱动 | obra/superpowers |  |
 | `using-git-worktrees` | Isolate work in Git worktrees 独立工作树 | obra/superpowers |  |
 | `using-superpowers` | Navigate Superpowers 工具入门 | obra/superpowers |  |
 | `verification-before-completion` | Verify completion 完工验证 | obra/superpowers |  |
-| `writing-plans` | Plan implementation 编写开发计划 | obra/superpowers |  |
-| `writing-skills` | Author skills 编写技能 | obra/superpowers |  |
+| `writing-plans` | Plan implementation 编写开发计划 | obra/superpowers | Saves a file |
+| `writing-skills` | Author skills 编写技能 | obra/superpowers | Saves a file when authoring skills |
 | `write-swift` | Swift implementation 苹果开发 | emilkowalski/skills |  |
 | `fixing-metadata` | Correct page metadata 网页元数据 | ibelick/ui-skills |  |
 | `seo-audit` | Review search visibility 搜索优化审查 | coreyhaines31/marketingskills |  |
@@ -170,12 +170,12 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `skilldock-polish` | Edit supplied prose 原文润色 | SkillDock |  |
 | `skilldock-prompt-rewrite` | Restructure instructions 改写提示词 | SkillDock |  |
 | `grammar-check` | Check grammar 语法检查 | phuryn/pm-skills |  |
-| `release-notes` | Describe changes 发布说明 | phuryn/pm-skills |  |
+| `release-notes` | Describe changes 发布说明 | phuryn/pm-skills | Saves a file. Uses web search for supplied product URLs |
 | `draft-nda` | Draft a confidentiality agreement 保密协议 | phuryn/pm-skills | Draft for professional review |
 | `privacy-policy` | Draft privacy terms 隐私政策 | phuryn/pm-skills | Draft for professional review |
 | `social` | Social media posts 社交媒体 | coreyhaines31/marketingskills |  |
 | `copywriting` | Marketing copy 营销文案 | coreyhaines31/marketingskills |  |
-| `content-strategy` | Plan editorial topics 内容策略 | coreyhaines31/marketingskills |  |
+| `content-strategy` | Plan editorial topics 内容策略 | coreyhaines31/marketingskills | Uses web search for ideas and competitor analysis |
 | `xhs-writing` | Xiaohongshu writing 小红书写作 | davidai1024/xhs-skills |  |
 | `xhs-title` | Xiaohongshu titles 小红书标题 | davidai1024/xhs-skills |  |
 | `xhs-content` | Xiaohongshu content 小红书内容 | davidai1024/xhs-skills |  |

@@ -50,3 +50,20 @@ test('Meeting continuation targets resolve to real native or selected workflows'
     assert.ok(text.includes(skill) && index.includes('`' + skill + '`'), skill);
   }
 });
+
+test('disclosure follows the pinned instructions even for conditional saves or research', async () => {
+  const lines = (await taskIndex()).split('\n');
+  const constraint = (name: string) => lines.find(line => line.startsWith('| `' + name + '` |'))?.split('|')[4] ?? '';
+  for (const name of ['summarize-meeting', 'create-prd', 'retro', 'summarize-interview', 'pre-mortem',
+    'outcome-roadmap', 'brainstorm-okrs', 'customer-journey-map', 'release-notes', 'sprint-plan',
+    'ab-test-analysis', 'stakeholder-map', 'interview-script', 'metrics-dashboard', 'writing-plans']) {
+    assert.match(constraint(name), /Saves a file/, name);
+  }
+  for (const name of ['summarize-meeting', 'create-prd', 'pre-mortem', 'outcome-roadmap', 'brainstorm-okrs',
+    'customer-journey-map', 'release-notes', 'market-sizing', 'competitor-analysis', 'competitive-battlecard',
+    'pricing-strategy', 'brainstorm-ideas-new', 'brainstorm-ideas-existing', 'content-strategy', 'design-taste-frontend']) {
+    assert.match(constraint(name), /Uses web search/, name);
+  }
+  assert.match(constraint('brainstorm-okrs'), /substantial/);
+  assert.match(constraint('summarize-meeting'), /missing context/);
+});
