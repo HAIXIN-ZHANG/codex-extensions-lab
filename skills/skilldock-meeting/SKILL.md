@@ -42,19 +42,21 @@ Depth is a reading budget. Quick (one minute or imminent meeting) gives the goal
 
 ### Recap
 
-Lead with outcome and rationale. Use a selected summary as input or extract decisions, proposals, disagreements and actions directly. For minutes alone, prefer an available summarize-meeting when its scope permits. Never require a third-party skill or forward raw content automatically.
+Lead with outcome and rationale. Use a selected summary as input or extract decisions, proposals, disagreements and actions directly. For minutes alone, prefer an available summarize-meeting only within the requested sources and if safe to share. Otherwise give concise local minutes. Stop there. Never require a third-party skill or forward raw content automatically.
 
 - Revisit each numbered question. Give prior understanding → evidence and change → answered, partial, open or disputed. Include surprise outcomes. With no brief, build minimal context from notes and separate later research from what was said. Never invent a prior position.
 - Separate my actions from others' actions. Give task, owner, deadline, evidence and next step. Mark missing details unknown. Preserve relative dates without a reliable anchor. Never interpret an unidentified speaker as the user.
 - End with the most useful unresolved question. Offer at most two relevant continuations if useful. Skip suggestions when the user wants just the answer.
 
+When reviewing a recap without a brief, explain unfamiliar terms and the reason for each outcome where supported. For a selected continuation, resolve “this” against the current question or action. Ask if multiple items fit.
+
 ### Rehearse, Follow-up and selected continuations
 
-Follow the selected destination's rules if accessible. Give it only the minimum facts below. Continue directly when supported and requested. Otherwise return a self-contained copyable request with that skill name, or provide a clearly labelled local draft when requested. Never claim an invocation, save or transfer without evidence.
+Use the selected destination's instructions when accessible and compatible with the user's scope. Give it only the minimum facts below. Continue directly when supported and requested. Otherwise return a self-contained copyable request with that skill name, or provide a clearly labelled local draft when requested. Never claim an invocation, save or transfer without evidence.
 
 | Goal | Destination | Carry only |
 | --- | --- | --- |
-| Rehearse or review English | skilldock-english | Generic roles, communication goal and anonymized example. One question at a time. No company text, transcripts, names, public material or progress writes. |
+| Rehearse or review English | skilldock-english | Generic roles, communication goal and anonymized example. One question at a time. No company text, transcripts, names, publication or progress writes. |
 | Understand a concept | skilldock-learning | Topic, current understanding, goal and generic example. Keep notes in chat. |
 | Follow up | skilldock-work-messages | Audience, verified agreement, uncertainty and desired ask. Draft only. |
 | Polish existing text | skilldock-polish | Selected prose only. Retain its language and commitments. |

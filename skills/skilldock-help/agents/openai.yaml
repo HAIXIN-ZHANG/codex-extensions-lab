@@ -1,4 +1,4 @@
 interface:
   display_name: "SkillDock · Help"
   short_description: "Find native and third-party workflows by task"
-  default_prompt: "Use $skilldock-help to show task categories and examples."
+  default_prompt: "Use $skilldock-help to show the nine task categories with short examples."
