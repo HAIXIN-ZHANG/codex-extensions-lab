@@ -56,7 +56,7 @@ value-prop-statements | Articulate customer benefits 价值主张文案
 brainstorm-experiments-existing | Experiments for existing products 存量实验 | Saves a file for substantial output
 brainstorm-experiments-new | New concept tests 新产品实验 | Saves a file for substantial output
 brainstorm-ideas-existing | Improve existing products 存量创意 | Saves a file for substantial output. Uses web search for supplied product URLs
-brainstorm-ideas-new | Explore new ideas 新产品创意 | Saves a file for substantial output. Uses web search when relevant
+brainstorm-ideas-new | Generate new product feature ideas from three roles 多角色发散新产品功能创意 | Saves a file for substantial output. Uses web search when relevant
 metrics-dashboard | Design metrics dashboard 指标看板 | Saves a file
 opportunity-solution-tree | Map opportunities to solutions 机会解决方案树 | Saves a file for substantial output
 prioritize-features | Rank features 功能优先级 | Saves a file for substantial output
@@ -77,7 +77,7 @@ ui-ux-pro-max | Search design systems 设计系统检索 | Python 3. Saves a fil
 design-taste-frontend | Design a polished website 网站视觉 | Checks need Node 22+ and Chromium. Saves a file. Uses web search for photos
 animate-expo | Expo app motion 移动端动效
 animate | Implement animation 动画实现
-animation-performance | Diagnose motion jank 动画卡顿
+animation-performance | Diagnose dropped frames and choose animation properties 掉帧诊断、属性选择
 animation-vocabulary | Name motion patterns 动效术语
 apple-design | Apple platform design 苹果设计
 ask-emil | Choose an Emil workflow 动效指南选择
@@ -101,7 +101,7 @@ create-design-md | Document design system 设计规范文档 | Saves a file
 device-frames | Device mockups 设备外框
 filming-software | Record product demos 软件演示录像 | Capture tools. Saves a file
 fixing-accessibility | Accessibility repairs 无障碍
-fixing-motion-performance | Fix animation bottlenecks 修复动效性能
+fixing-motion-performance | Audit motion code line by line and suggest fixes 逐行审查和修复动效性能
 improve-ui | Refine layout and style 美化界面 | Saves a file for plans
 photographing-software | Product screenshots 产品截图 | Capture tools. Saves a file. Downloads lighting assets
 ui-skills-root | Choose UI workflow 界面工具选择 | UI Skills CLI
@@ -114,7 +114,7 @@ shipping-artifacts | Document app for review 交付文档 | Saves a file
 sql-queries | Write SQL 查询
 dummy-dataset | Generate sample data 模拟数据 | Saves a file for direct dataset output or when the generated script runs
 test-scenarios | Design test cases 测试场景
-brainstorming | Clarify ideas before implementation 开发前构思 | Saves a file and calls for committing the approved spec
+brainstorming | Clarify requirements and agree a design before building 开发前澄清需求、确认设计 | Saves a file and calls for committing the approved spec
 diagnosing-superpowers | Diagnose Superpowers setup 排查配置 | Saves a file
 dispatching-parallel-agents | Delegate independent tasks 并行代理 | Delegation capability and permission
 executing-plans | Follow an implementation plan 执行计划 | Saves a file for the progress ledger when applicable
@@ -135,22 +135,22 @@ seo-audit | Review search visibility 搜索优化审查
 site-architecture | Plan site hierarchy 网站结构
 schema | Structured web data 结构化标记
 ## 07 Writing 写作
-skilldock-polish | Edit supplied prose 原文润色
+skilldock-polish | Rewrite supplied prose in place 保留原意直接润色
 skilldock-prompt-rewrite | Restructure instructions 改写提示词
-grammar-check | Check grammar 语法检查
+grammar-check | Flag grammar and flow issues without a full rewrite 逐项指出语病和行文问题
 release-notes | Describe changes 发布说明 | Saves a file. Uses web search for supplied product URLs
 draft-nda | Draft a confidentiality agreement 保密协议 | Draft for professional review
 privacy-policy | Draft privacy terms 隐私政策 | Draft for professional review
 social | Social media posts 社交媒体
 copywriting | Marketing copy 营销文案
 content-strategy | Plan editorial topics 内容策略 | Uses web search for ideas and competitor analysis
-xhs-writing | Xiaohongshu writing 小红书写作
+xhs-writing | Draft Xiaohongshu slide copy 小红书介绍图逐页文稿
 xhs-title | Xiaohongshu titles 小红书标题
-xhs-content | Xiaohongshu content 小红书内容
+xhs-content | Compose a Xiaohongshu post from images and title 配合已有图文写小红书发布正文
 ## 08 Personal 个人
 skilldock-job-search | Review roles and applications 求职
 skilldock-property-search | Compare homes 房产搜索
 review-resume | Assess a CV 简历审查
-## 09 Management 管理
+## 09 SkillDock tools 技能工具
 skilldock-help | Discover skills 技能导航
 skilldock-update | Check SkillDock installations and releases 安装诊断、更新

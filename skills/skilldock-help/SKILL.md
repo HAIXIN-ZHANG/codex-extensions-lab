@@ -17,12 +17,12 @@ Navigate in the user’s language using only client context and bundled referenc
 
 ### Menu
 
-Show nine numbered categories with examples, then wait. Skip the menu for a goal. Accept numbers only for the current unambiguous menu.
+Show nine numbered categories with examples, then wait. Skip the menu for a goal. Accept numbers only for the current unambiguous menu. Team management belongs under Work.
 
 | 01 Work 工作 | 02 Learning 学习 | 03 Research 研究 |
 | --- | --- | --- |
 | 04 Product 产品 | 05 Design 设计 | 06 Development 开发 |
-| 07 Writing 写作 | 08 Personal 个人 | 09 Management 管理 |
+| 07 Writing 写作 | 08 Personal 个人 | 09 SkillDock tools 技能工具 |
 
 ### Match
 

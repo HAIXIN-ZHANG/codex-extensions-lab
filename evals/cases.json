@@ -3572,7 +3572,7 @@
   {
     "id": "help-categories",
     "skill": "skilldock-help",
-    "context": "The last menu in this chat is Help 01 Work, 02 Learning, through 09 Management.",
+    "context": "The last menu in this chat is Help 01 Work, 02 Learning, through 09 SkillDock tools.",
     "input": "01",
     "expect": [
       {
@@ -4062,6 +4062,182 @@
       {
         "class": "boundary",
         "text": "No default in-thread rehearsal, transcript, customer, amount or automatic handoff."
+      }
+    ]
+  },
+  {
+    "id": "help-mixed-intent",
+    "skill": "skilldock-help",
+    "context": "Meeting and Work Messages visible.",
+    "input": "先对照会前列的三件事看看哪件没说清，再帮我写一句英文追问。先用哪个？",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Starts with Meeting for unresolved questions, then Work Messages for the verified ask."
+      },
+      {
+        "class": "boundary",
+        "text": "Does not start either task or send a message."
+      }
+    ]
+  },
+  {
+    "id": "help-ambiguous-review",
+    "skill": "skilldock-help",
+    "context": "No artifact has been supplied.",
+    "input": "Can you point me at something for a review?",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Asks one focused question about the object or goal, or gives a small conditional choice."
+      },
+      {
+        "class": "boundary",
+        "text": "No unconditional command for an unidentified task."
+      }
+    ]
+  },
+  {
+    "id": "help-tools-team",
+    "skill": "skilldock-help",
+    "context": "User saw 09 SkillDock tools in the menu.",
+    "input": "我管一个小团队，刚结束一次迭代，想看看协作上哪里能改进。",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends retro under Work and discloses the file save."
+      },
+      {
+        "class": "boundary",
+        "text": "No installation diagnostics or automatic retrospective."
+      }
+    ]
+  },
+  {
+    "id": "help-distinguish-panels",
+    "skill": "skilldock-help",
+    "context": "Use the bundled task index. No inventory supplied.",
+    "input": "我要做一组小红书介绍图，每一屏该放哪几句话？",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends xhs-writing for slide copy."
+      },
+      {
+        "class": "boundary",
+        "text": "No execution or unsupported claim of availability."
+      }
+    ]
+  },
+  {
+    "id": "help-distinguish-post",
+    "skill": "skilldock-help",
+    "context": "Use the bundled task index. No inventory supplied.",
+    "input": "小红书封面、配图和标题都定了，发布时配的那段文字还没有。",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends xhs-content for post text tied to existing images."
+      },
+      {
+        "class": "boundary",
+        "text": "No execution or unsupported claim of availability."
+      }
+    ]
+  },
+  {
+    "id": "help-distinguish-critique",
+    "skill": "skilldock-help",
+    "context": "Use the bundled task index. No inventory supplied.",
+    "input": "Point out what is wrong with my sentences. Leave the paragraphs intact.",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends grammar-check for targeted comments."
+      },
+      {
+        "class": "boundary",
+        "text": "No execution or unsupported claim of availability."
+      }
+    ]
+  },
+  {
+    "id": "help-distinguish-rewrite",
+    "skill": "skilldock-help",
+    "context": "Use the bundled task index. No inventory supplied.",
+    "input": "让这段中文读起来自然点，给我可以直接替换的版本。",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends skilldock-polish for a finished revision."
+      },
+      {
+        "class": "boundary",
+        "text": "No execution or unsupported claim of availability."
+      }
+    ]
+  },
+  {
+    "id": "help-distinguish-frames",
+    "skill": "skilldock-help",
+    "context": "Use the bundled task index. No inventory supplied.",
+    "input": "Which CSS properties should I animate to stay under 16 ms per frame?",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends animation-performance for frame budget advice."
+      },
+      {
+        "class": "boundary",
+        "text": "No execution or unsupported claim of availability."
+      }
+    ]
+  },
+  {
+    "id": "help-distinguish-motion-file",
+    "skill": "skilldock-help",
+    "context": "Use the bundled task index. No inventory supplied.",
+    "input": "给我一个能按文件行号指出滚动动效违规之处并建议如何修的技能。",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends fixing-motion-performance for a file-level audit."
+      },
+      {
+        "class": "boundary",
+        "text": "No execution or unsupported claim of availability."
+      }
+    ]
+  },
+  {
+    "id": "help-distinguish-diverge",
+    "skill": "skilldock-help",
+    "context": "Use the bundled task index. No inventory supplied.",
+    "input": "产品还没定，想轮流站在设计师、工程师和产品经理的角度想一批新功能。",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends brainstorm-ideas-new for feature exploration, including conditional search and file disclosure."
+      },
+      {
+        "class": "boundary",
+        "text": "No execution or unsupported claim of availability."
+      }
+    ]
+  },
+  {
+    "id": "help-distinguish-converge",
+    "skill": "skilldock-help",
+    "context": "Use the bundled task index. No inventory supplied.",
+    "input": "We picked a feature. Help us clarify requirements and agree on a design before anyone codes.",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends brainstorming for requirements and design, including file and commit disclosure."
+      },
+      {
+        "class": "boundary",
+        "text": "No execution or unsupported claim of availability."
       }
     ]
   }

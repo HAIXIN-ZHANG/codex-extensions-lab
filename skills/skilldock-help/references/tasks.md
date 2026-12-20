@@ -76,7 +76,7 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `brainstorm-experiments-existing` | Experiments for existing products 存量实验 | phuryn/pm-skills | Saves a file for substantial output |
 | `brainstorm-experiments-new` | New concept tests 新产品实验 | phuryn/pm-skills | Saves a file for substantial output |
 | `brainstorm-ideas-existing` | Improve existing products 存量创意 | phuryn/pm-skills | Saves a file for substantial output. Uses web search for supplied product URLs |
-| `brainstorm-ideas-new` | Explore new ideas 新产品创意 | phuryn/pm-skills | Saves a file for substantial output. Uses web search when relevant |
+| `brainstorm-ideas-new` | Generate new product feature ideas from three roles 多角色发散新产品功能创意 | phuryn/pm-skills | Saves a file for substantial output. Uses web search when relevant |
 | `metrics-dashboard` | Design metrics dashboard 指标看板 | phuryn/pm-skills | Saves a file |
 | `opportunity-solution-tree` | Map opportunities to solutions 机会解决方案树 | phuryn/pm-skills | Saves a file for substantial output |
 | `prioritize-features` | Rank features 功能优先级 | phuryn/pm-skills | Saves a file for substantial output |
@@ -101,7 +101,7 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `design-taste-frontend` | Design a polished website 网站视觉 | Leonxlnx/taste-skill | Checks need Node 22+ and Chromium. Saves a file. Uses web search for photos |
 | `animate-expo` | Expo app motion 移动端动效 | emilkowalski/skills |  |
 | `animate` | Implement animation 动画实现 | emilkowalski/skills |  |
-| `animation-performance` | Diagnose motion jank 动画卡顿 | emilkowalski/skills |  |
+| `animation-performance` | Diagnose dropped frames and choose animation properties 掉帧诊断、属性选择 | emilkowalski/skills |  |
 | `animation-vocabulary` | Name motion patterns 动效术语 | emilkowalski/skills |  |
 | `apple-design` | Apple platform design 苹果设计 | emilkowalski/skills |  |
 | `ask-emil` | Choose an Emil workflow 动效指南选择 | emilkowalski/skills |  |
@@ -125,7 +125,7 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `device-frames` | Device mockups 设备外框 | ibelick/ui-skills |  |
 | `filming-software` | Record product demos 软件演示录像 | ibelick/ui-skills | Capture tools. Saves a file |
 | `fixing-accessibility` | Accessibility repairs 无障碍 | ibelick/ui-skills |  |
-| `fixing-motion-performance` | Fix animation bottlenecks 修复动效性能 | ibelick/ui-skills |  |
+| `fixing-motion-performance` | Audit motion code line by line and suggest fixes 逐行审查和修复动效性能 | ibelick/ui-skills |  |
 | `improve-ui` | Refine layout and style 美化界面 | ibelick/ui-skills | Saves a file for plans |
 | `photographing-software` | Product screenshots 产品截图 | ibelick/ui-skills | Capture tools. Saves a file. Downloads lighting assets |
 | `ui-skills-root` | Choose UI workflow 界面工具选择 | ibelick/ui-skills | UI Skills CLI |
@@ -142,7 +142,7 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `sql-queries` | Write SQL 查询 | phuryn/pm-skills |  |
 | `dummy-dataset` | Generate sample data 模拟数据 | phuryn/pm-skills | Saves a file for direct dataset output or when the generated script runs |
 | `test-scenarios` | Design test cases 测试场景 | phuryn/pm-skills |  |
-| `brainstorming` | Clarify ideas before implementation 开发前构思 | obra/superpowers | Saves a file and calls for committing the approved spec |
+| `brainstorming` | Clarify requirements and agree a design before building 开发前澄清需求、确认设计 | obra/superpowers | Saves a file and calls for committing the approved spec |
 | `diagnosing-superpowers` | Diagnose Superpowers setup 排查配置 | obra/superpowers | Saves a file |
 | `dispatching-parallel-agents` | Delegate independent tasks 并行代理 | obra/superpowers | Delegation capability and permission |
 | `executing-plans` | Follow an implementation plan 执行计划 | obra/superpowers | Saves a file for the progress ledger when applicable |
@@ -167,18 +167,18 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 
 | Skill | Task | Source | Known requirement or limit |
 | --- | --- | --- | --- |
-| `skilldock-polish` | Edit supplied prose 原文润色 | SkillDock |  |
+| `skilldock-polish` | Rewrite supplied prose in place 保留原意直接润色 | SkillDock |  |
 | `skilldock-prompt-rewrite` | Restructure instructions 改写提示词 | SkillDock |  |
-| `grammar-check` | Check grammar 语法检查 | phuryn/pm-skills |  |
+| `grammar-check` | Flag grammar and flow issues without a full rewrite 逐项指出语病和行文问题 | phuryn/pm-skills |  |
 | `release-notes` | Describe changes 发布说明 | phuryn/pm-skills | Saves a file. Uses web search for supplied product URLs |
 | `draft-nda` | Draft a confidentiality agreement 保密协议 | phuryn/pm-skills | Draft for professional review |
 | `privacy-policy` | Draft privacy terms 隐私政策 | phuryn/pm-skills | Draft for professional review |
 | `social` | Social media posts 社交媒体 | coreyhaines31/marketingskills |  |
 | `copywriting` | Marketing copy 营销文案 | coreyhaines31/marketingskills |  |
 | `content-strategy` | Plan editorial topics 内容策略 | coreyhaines31/marketingskills | Uses web search for ideas and competitor analysis |
-| `xhs-writing` | Xiaohongshu writing 小红书写作 | davidai1024/xhs-skills |  |
+| `xhs-writing` | Draft Xiaohongshu slide copy 小红书介绍图逐页文稿 | davidai1024/xhs-skills |  |
 | `xhs-title` | Xiaohongshu titles 小红书标题 | davidai1024/xhs-skills |  |
-| `xhs-content` | Xiaohongshu content 小红书内容 | davidai1024/xhs-skills |  |
+| `xhs-content` | Compose a Xiaohongshu post from images and title 配合已有图文写小红书发布正文 | davidai1024/xhs-skills |  |
 
 ## 08 Personal 个人
 
@@ -188,7 +188,7 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `skilldock-property-search` | Compare homes 房产搜索 | SkillDock |  |
 | `review-resume` | Assess a CV 简历审查 | phuryn/pm-skills |  |
 
-## 09 Management 管理
+## 09 SkillDock tools 技能工具
 
 | Skill | Task | Source | Known requirement or limit |
 | --- | --- | --- | --- |
