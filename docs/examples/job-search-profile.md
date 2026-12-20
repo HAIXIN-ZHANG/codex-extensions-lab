@@ -15,7 +15,13 @@ Separate confirmed hard constraints from soft preferences. Scope the values by d
 | Exclusions | Explicit hard eligibility limits and soft tradeoffs |
 | Engagement | Employment and permitted contract options, including international options |
 | Experience evidence | Relevant professional delivery, personal prototypes and unknowns |
+| Side work | Available hours, protected time, approvals, payment and workload limits |
+| Evidence index | Optional review date, permitted local sources, versions and expiry or change signals |
+| Resume variants | Private labels, strongest deliverables, availability and draft status |
+| Stories and projects | Stable labels, tags, setting, own action, verification and limits |
 | Tracker | Existing local tracker and its read/update conventions |
 | Output | Language and preferred private report destination if used |
+
+An inline index is enough. For example, a fictional engineer lists a Systems resume and story Q about tracing a stalled queue at work. A separate lab exercise tested replay, with no commercial traffic. Keep review dates and unresolved claims alongside each entry. See [candidate matching](../../skills/skilldock-job-search/references/candidate-evidence.md). Omit any or all preparation fields.
 
 Private compensation criteria are evaluated locally. Use only desired compensation. A setting cannot authorize searches, mail access, tracker writes, publication or Hub sync. A one-run override becomes a default only on explicit request.

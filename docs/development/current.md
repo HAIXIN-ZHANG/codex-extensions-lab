@@ -1,8 +1,12 @@
 # Current development status
 
-## SkillDock 0.9.1 candidate
+## Job Search local review
 
-Active branch `codex/skilldock-0.9.1` from `ce8ca4e`. Review the draft against `main`. The owner decides when to merge and publish. Use `git log --reverse --oneline ce8ca4e..HEAD` to identify each change.
+Active branch `codex/job-search-evidence` from `667ca6c`. Review with `git diff 667ca6c..HEAD`. Keep this candidate local pending independent review. No push, release, installation or profile activation. The published manifest remains pinned. See [validation](../validation.md#job-search-local-review) for the expected differences and offline coverage.
+
+## SkillDock 0.9.1 released
+
+Released in `667ca6c` through PR #11 from `codex/skilldock-0.9.1`.
 
 | Item | Commit | Review focus |
 | --- | --- | --- |

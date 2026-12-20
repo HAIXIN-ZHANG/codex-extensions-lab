@@ -2,6 +2,12 @@
 
 Apply the decision table in the skill body. Assess roles with supplied evidence as of its recorded date. Keep direction fit and candidate fit distinct.
 
+## Assess responsibility
+
+Keep the official title and stated level verbatim. Infer scope separately from independent delivery, architecture and technical decisions, product tradeoffs, complexity, production accountability, cross-team or customer work, mentoring and commercial consequences. Cite concrete duties. Do not require every signal or infer a promotion. Check management, breadth and risk for Founding, Lead, Staff and Principal roles.
+
+Compare required duties against available evidence before weighing preferences, growth and compensation. Without candidate evidence, report role scope and unknown fit, at most B pending evidence. Reserve C for a supported fallback. Never let title or high pay cancel a hard conflict. For priority leads or a requested match use [candidate evidence](candidate-evidence.md).
+
 ## Grade examples
 
 | Evidence | Grade and action |
@@ -18,16 +24,18 @@ A preference applies to the relevant purpose, currency and compensation basis. C
 
 ## Build one ranked table
 
+Grade replacement and extra income independently. Choose the strongest surviving grade, then explicit purpose preference, then first in scope for ties. Separate pending checks from verified-open claims. If the profile reserves a shortlist for fully verified leads, keep unresolved leads visible as observations outside that shortlist. Show the other verdict by ID without transferring eligibility or pay assumptions. Report unique total and primary counts by purpose and direction, with gaps and exclusions once. Keep rating separate within its purpose.
+
 Use one row per requisition. Sort the table once by A, B and C, then documented fit, expected value and feasibility, then newest first. Break otherwise exact ties by canonical requisition or URL. Assign consecutive numbers only after sorting. Keep that order when filtered. Mention secondary fits using the existing row ID without increasing their group count.
 
-For each lead connect a documented candidate example to a requirement, name a material gap, and give one action. Keep lower-ranked notes short. For the strongest leads state what could change the recommendation. Distinguish employment, internal systems and personal prototype evidence. Avoid interview odds or generic praise.
+For each lead separate verified facts, inferences and open questions. Where available connect a documented candidate example to a requirement, name a material gap, and give one action. Keep lower-ranked notes short. For the strongest leads state what could change the recommendation. Distinguish employment, internal systems and personal prototype evidence. Avoid interview odds or generic praise.
 
 ### Brief and list example
 
-The first line gives a few decisions from the numbered table. Keep it to one phone screen, with at most three short actions by ID. Show counts and limited coverage once. When only one lead remains, give the counts and single row without a duplicate brief entry.
+The first line gives a few decisions from the numbered table. Keep it to one phone screen, with at most three short actions by ID. Show counts and limited coverage once. Put the reason and biggest risk next to each priority action. On narrow screens allow stacked rows retaining the same fields, IDs and order. When only one lead remains, give the counts and single row without a duplicate brief entry.
 
-> Replacement Product 2 · side Applied AI 1 · rating 1 · Product side work checked, 0\
-> #1 apply · #2 ask about overlap
+> 4 unique · replacement 2 Product, 0 Applied AI · side 1 Applied AI, 1 Rating, 0 Product · replacement Rating outside scope\
+> #1 consider applying (UI fit, confirm office policy) · #2 check meeting overlap before committing
 
 | # | Purpose | Direction | Role / source | First post / age | Location / mode | Pay / basis | Evidence / grade | Verdict / next action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -36,11 +44,17 @@ The first line gives a few decisions from the numbered table. Keep it to one pho
 | 3 | Replacement | Product | Sample C, Platform Engineer, C-9 | 14 Jun / 2 days | On-site, location eligible | Unknown | Specific form, C | Adjacent stack. Keep as fallback. |
 | 4 | Side work | Rating | Sample D, task evaluation, D-10 | 13 Jun / 3 days | Local eligibility unknown | NZD 4 per accepted task, volume unknown | Generic platform, C | Non-engineering fallback. Check task availability. |
 
-For a real report put the canonical listing link in the role column. Include verification date, coverage gaps, excluded counts and known seen status. Use one authorized private report for long scans with filters for purpose, direction, grade, location and seen status. When unavailable, show the same table in chat. Keep every in-scope dated lead.
+For a real report put the public canonical listing link in the role column. Include verification date, coverage gaps, excluded counts and known seen status. Only when asked to save, use one private report for long scans with filters for purpose, direction, grade, location and seen status. When unavailable, show the same table in chat. Keep every in-scope dated lead.
+
+### Compensation comparisons
+
+Separate annual base, superannuation or pension, fixed allowances, variable bonus, equity and total package. Distinguish guaranteed amounts from targets. For contracts show duration, billable time, tax and benefit inclusions, leave and gaps. Preserve currency and rate unit. Never annualize unsupported utilization or compare a gross invoice to employee base pay.
 
 ### Side-work pay
 
 Report published rate or task price, whether hours are billable, required hours and overlap, and relevant volume or acceptance uncertainty. Weekly and monthly totals are omitted by default. An explicit scenario request can include arithmetic with assumptions about billable hours or accepted tasks. Do not infer net pay, reliable volume or what an existing employment contract permits.
+
+If configured or requested, effective pre-tax hourly return = (revenue − fees − direct costs) / total hours. Include acquisition, delivery, meetings, messages, revisions and administration. Use the same period and currency. Leave unknown when inputs are missing. Show standby obligations separately.
 
 ## Example requests by action
 

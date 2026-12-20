@@ -20,7 +20,7 @@ Test the on-demand learning repository reminder and pending-note recovery across
 
 [Learning Copilot](../skills/skilldock-learning/SKILL.md) covers on-demand explanations, private notes, recall and short exercises. Try resuming a real session from its notes and check whether the exercise fits the learner’s available time before expanding the workflow.
 
-Job Search now defaults to a 14-day ranked scan. Future evaluation should compare missed listings, time to first decision and usefulness of individual advice on the same dated sample.
+Job Search defaults to a 14-day ranked scan. The local review branch adds responsibility and side-work checks with optional preparation guidance. Future evaluation should compare missed listings, time to first decision and usefulness of individual advice on the same dated sample.
 
 The [third-party selection catalog](../integrations/README.md) records pinned design, PM, engineering and SEO skills, with separate local installation verification. Future catalog-driven installation/update automation remains unimplemented; evaluate actual skill usefulness and host discovery before adding it.
 

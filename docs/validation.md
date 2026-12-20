@@ -8,6 +8,14 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## Job Search local review
+
+The release manifest stays at 0.9.1. On the candidate branch, `node scripts/check.ts` detects the stale manifest and the all-skills installation test compares the new Job Search artifact against the published hash. Run the full checks in a disposable source copy with a temporary manifest and verify that only the Job Search source and two artifact hashes differ. Never ship that temporary file.
+
+On macOS with Node.js 24.14.1 the pinned tree passed 135 of 136 tests. The isolated copy passed 136 of 136 and validated 188 cases as data. Only the three expected hashes differed. Type checking used existing locked development dependencies.
+
+The [evaluation corpus](../evals/cases.json) includes 15 new `job-evidence-*` scenarios. [Host preparation](../tests/job-search.test.ts) checks packaged references, host commands, scenarios and unscored results. These tests do not measure model decisions, native invocation, live listings or private data access.
+
 ## 0.9.1 candidate
 
 At `057c3f4`, local checks on macOS with Node.js 24.14.1, npm 11.11.0 and Ruby 2.6.10 passed. The checks covered runtime and manifest regeneration, offline locked `npm ci`, strict TypeScript, metadata, local links, YAML, 133 executable tests and whitespace. The four English compatibility tests also passed in a temporary depth-one clone of `a859fc1`.
