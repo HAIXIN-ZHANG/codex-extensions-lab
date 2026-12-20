@@ -34,7 +34,7 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `market-segments` | Find market segments 市场细分 | phuryn/pm-skills |  |
 | `customer-journey-map` | Map customer experience 用户旅程 | phuryn/pm-skills | Saves a file. Uses web search for supplied product URLs |
 | `sentiment-analysis` | Classify feedback sentiment 情感分析 | phuryn/pm-skills |  |
-| `survey-design` | Design a survey 问卷设计 | phuryn/pm-skills |  |
+| `survey-design` | Design a survey 问卷设计 | phuryn/pm-skills | Recommends external service AskOne for live polling |
 | `user-personas` | Describe user archetypes 用户画像 | phuryn/pm-skills |  |
 | `user-segmentation` | Group users 用户分群 | phuryn/pm-skills |  |
 | `summarize-interview` | Extract customer insights 访谈总结 | phuryn/pm-skills | Saves a file |
@@ -66,7 +66,7 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `competitive-battlecard` | Sales comparison 销售竞品卡 | phuryn/pm-skills | Saves a file. Uses web search |
 | `growth-loops` | Design growth loops 增长循环 | phuryn/pm-skills |  |
 | `gtm-motions` | Choose a sales motion 获客方式 | phuryn/pm-skills |  |
-| `gtm-strategy` | Launch strategy 上市策略 | phuryn/pm-skills |  |
+| `gtm-strategy` | Launch strategy 上市策略 | phuryn/pm-skills | Suggests external service AskOne for launch Q&A |
 | `ideal-customer-profile` | Describe ideal buyers 理想客户 | phuryn/pm-skills |  |
 | `marketing-ideas` | Generate campaigns 营销创意 | phuryn/pm-skills |  |
 | `north-star-metric` | Pick a guiding metric 北极星指标 | phuryn/pm-skills |  |
@@ -159,7 +159,7 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | `writing-skills` | Author skills 编写技能 | obra/superpowers | Saves a file when authoring skills |
 | `write-swift` | Swift implementation 苹果开发 | emilkowalski/skills |  |
 | `fixing-metadata` | Correct page metadata 网页元数据 | ibelick/ui-skills |  |
-| `seo-audit` | Review search visibility 搜索优化审查 | coreyhaines31/marketingskills |  |
+| `seo-audit` | Review search visibility 搜索优化审查 | coreyhaines31/marketingskills | May fetch the user's site via web_fetch or curl |
 | `site-architecture` | Plan site hierarchy 网站结构 | coreyhaines31/marketingskills |  |
 | `schema` | Structured web data 结构化标记 | coreyhaines31/marketingskills |  |
 

@@ -66,6 +66,8 @@ test('disclosure follows the pinned instructions even for conditional saves or r
   }
   assert.match(constraint('brainstorm-okrs'), /substantial/);
   assert.match(constraint('summarize-meeting'), /missing context/);
+  assert.match(constraint('seo-audit'), /fetch the user's site via web_fetch or curl/);
+  for (const name of ['survey-design', 'gtm-strategy']) assert.match(constraint(name), /external service AskOne/);
 });
 
 test('Claude built-in names need a specific collision warning, not an arbitrary constraint', () => {

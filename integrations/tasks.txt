@@ -18,7 +18,7 @@ market-sizing | Estimate market size 市场规模 | Uses web search
 market-segments | Find market segments 市场细分
 customer-journey-map | Map customer experience 用户旅程 | Saves a file. Uses web search for supplied product URLs
 sentiment-analysis | Classify feedback sentiment 情感分析
-survey-design | Design a survey 问卷设计
+survey-design | Design a survey 问卷设计 | Recommends external service AskOne for live polling
 user-personas | Describe user archetypes 用户画像
 user-segmentation | Group users 用户分群
 summarize-interview | Extract customer insights 访谈总结 | Saves a file
@@ -46,7 +46,7 @@ beachhead-segment | First target segment 滩头市场
 competitive-battlecard | Sales comparison 销售竞品卡 | Saves a file. Uses web search
 growth-loops | Design growth loops 增长循环
 gtm-motions | Choose a sales motion 获客方式
-gtm-strategy | Launch strategy 上市策略
+gtm-strategy | Launch strategy 上市策略 | Suggests external service AskOne for launch Q&A
 ideal-customer-profile | Describe ideal buyers 理想客户
 marketing-ideas | Generate campaigns 营销创意
 north-star-metric | Pick a guiding metric 北极星指标
@@ -131,7 +131,7 @@ writing-plans | Plan implementation 编写开发计划 | Saves a file
 writing-skills | Author skills 编写技能 | Saves a file when authoring skills
 write-swift | Swift implementation 苹果开发
 fixing-metadata | Correct page metadata 网页元数据
-seo-audit | Review search visibility 搜索优化审查
+seo-audit | Review search visibility 搜索优化审查 | May fetch the user's site via web_fetch or curl
 site-architecture | Plan site hierarchy 网站结构
 schema | Structured web data 结构化标记
 ## 07 Writing 写作
