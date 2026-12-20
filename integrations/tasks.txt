@@ -108,7 +108,7 @@ ui-skills-root | Choose UI workflow 界面工具选择 | UI Skills CLI
 unslop | Remove generic AI styling 去除模板感 | Saves a file for URL snapshots or requested stories
 ## 06 Development 开发
 skilldock-tech-design | Plan implementation and verification 技术方案
-code-review | Review code changes 代码审查
+code-review | Review code changes 代码审查 | Claude Code: collides with built-in /code-review; use the command the client exposes
 intended-vs-implemented | Compare requirements and implementation 需求对照
 shipping-artifacts | Document app for review 交付文档 | Saves a file
 sql-queries | Write SQL 查询

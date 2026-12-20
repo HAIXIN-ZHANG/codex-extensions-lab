@@ -70,10 +70,10 @@
     {
       "name": "skilldock-help",
       "path": "skills/skilldock-help",
-      "hash": "4bf278dc2240f2348d672ffe2cada7beeea33cff8583177c1d442bb931febab8",
+      "hash": "c295e6a0e449e043807f95b040018582e86008b2ee78a374e0530651febbc7f9",
       "artifacts": {
-        "codex": "75f0c0bb08c4c3f52e8a7bb956132b6609c65dd216b73800286b048f758028b8",
-        "claude": "75f0c0bb08c4c3f52e8a7bb956132b6609c65dd216b73800286b048f758028b8"
+        "codex": "7e23c53ca48a2c825f99a2761e3bc31920966539a8420f92d624192ee67947b2",
+        "claude": "7e23c53ca48a2c825f99a2761e3bc31920966539a8420f92d624192ee67947b2"
       }
     },
     {

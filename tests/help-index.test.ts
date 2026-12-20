@@ -67,3 +67,20 @@ test('disclosure follows the pinned instructions even for conditional saves or r
   assert.match(constraint('brainstorm-okrs'), /substantial/);
   assert.match(constraint('summarize-meeting'), /missing context/);
 });
+
+test('Claude built-in names need a specific collision warning, not an arbitrary constraint', () => {
+  const original = tasks.split('\n').find(line => line.startsWith('code-review |'))!;
+  const [name, label, note] = original.split(' | ');
+  assert.equal(note, 'Claude Code: collides with built-in /code-review; use the command the client exposes');
+  for (const candidate of [name, 'review', 'init', 'security-review']) {
+    const selection = structuredClone(manifest);
+    const pkg = selection.packages.find((entry: { id: string }) => entry.id === 'product-engineering');
+    pkg.skills.find((skill: { name: string }) => skill.name === name).name = candidate;
+    const entry = candidate + ' | ' + label;
+    for (const suffix of ['', ' | Saves a file', ' | Claude Code: collides with built-in /other']) {
+      assert.throws(() => renderTaskIndex(tasks.replace(original, entry + suffix), selection), /collision notice/);
+    }
+    const warned = entry + ' | ' + note.replace('/code-review', '/' + candidate);
+    assert.doesNotThrow(() => renderTaskIndex(tasks.replace(original, warned), selection));
+  }
+});

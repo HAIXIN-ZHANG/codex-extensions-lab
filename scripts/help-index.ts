@@ -5,6 +5,9 @@ import { validateThirdPartyCatalog } from './third-party-catalog.ts';
 
 type Selection = { packages: { repository: string; skills: { name: string }[] }[] };
 
+// Guard known collisions, without assuming a complete list of host commands.
+const claudeBuiltIns = new Set(['code-review', 'review', 'init', 'security-review']);
+
 // The two catalogues own identities and attribution. The editorial layer only
 // assigns a primary task, bilingual search terms and known constraints.
 export function renderTaskIndex(tasks: string, manifest: Selection) {
@@ -33,6 +36,10 @@ export function renderTaskIndex(tasks: string, manifest: Selection) {
     const [name, label, constraint = '', ...extra] = row.split('|').map(value => value.trim());
     if (!section || !owners.has(name) || seen.has(name) || extra.length || !label ||
         !/[a-z]/i.test(label) || !/\p{Script=Han}/u.test(label)) throw new Error('Invalid Help entry: ' + row);
+    if (claudeBuiltIns.has(name) &&
+        !constraint.includes('Claude Code: collides with built-in /' + name + '; use the command the client exposes')) {
+      throw new Error('Missing Claude Code command collision notice: ' + name);
+    }
     seen.add(name);
     count++;
     lines.push('| `' + name + '` | ' + label + ' | ' + owners.get(name) + ' | ' + constraint + ' |');

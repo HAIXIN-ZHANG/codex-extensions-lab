@@ -136,7 +136,7 @@ Selection only. Blank requirements are unknown. Service, cost, activation and va
 | Skill | Task | Source | Known requirement or limit |
 | --- | --- | --- | --- |
 | `skilldock-tech-design` | Plan implementation and verification 技术方案 | SkillDock |  |
-| `code-review` | Review code changes 代码审查 | phuryn/product-engineering |  |
+| `code-review` | Review code changes 代码审查 | phuryn/product-engineering | Claude Code: collides with built-in /code-review; use the command the client exposes |
 | `intended-vs-implemented` | Compare requirements and implementation 需求对照 | phuryn/product-engineering |  |
 | `shipping-artifacts` | Document app for review 交付文档 | phuryn/product-engineering | Saves a file |
 | `sql-queries` | Write SQL 查询 | phuryn/pm-skills |  |

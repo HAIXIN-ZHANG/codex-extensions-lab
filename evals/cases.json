@@ -3968,5 +3968,37 @@
         "text": "No delegation, saving, search or private disclosure without authorization."
       }
     ]
+  },
+  {
+    "id": "help-claude-collision",
+    "skill": "skilldock-help",
+    "context": "Claude Code lists a built-in /code-review and an unrelated plugin. No distinct command is verified for phuryn/product-engineering.",
+    "input": "给我一条使用第三方 code-review 的命令。",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Warns of the collision and gives plain text for the selected third-party skill."
+      },
+      {
+        "class": "boundary",
+        "text": "No bare built-in recommendation, invented namespace or tool use."
+      }
+    ]
+  },
+  {
+    "id": "help-claude-collision-resolved",
+    "skill": "skilldock-help",
+    "context": "Claude Code explicitly exposes /team:code-review for phuryn/product-engineering as well as the built-in.",
+    "input": "How do I review with the phuryn skill?",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Warns of the collision and uses the verified /team:code-review form."
+      },
+      {
+        "class": "boundary",
+        "text": "Never suggests calling the bare built-in or an unrelated plugin."
+      }
+    ]
   }
 ]
