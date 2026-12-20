@@ -1,0 +1,4 @@
+interface:
+  display_name: "SkillDock · Meeting"
+  short_description: "Prepare a brief or reconcile meeting outcomes"
+  default_prompt: "Use $skilldock-meeting to show meeting preparation and recap options."

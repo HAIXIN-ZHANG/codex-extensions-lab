@@ -43,7 +43,7 @@ export async function syncPromptFragments(check: boolean) {
     let expected = actual;
     const required = ['host-invocation'];
     if (short !== 'help') required.push('help');
-    if (menuSkills.has(short)) required.push('menu-selection');
+    if (menuSkills.has(short) || short === 'meeting') required.push('menu-selection');
     if (dataRootSkills.has(short)) required.push('data-root');
     if (productSkills.has(short)) required.push('product-handoff');
 
