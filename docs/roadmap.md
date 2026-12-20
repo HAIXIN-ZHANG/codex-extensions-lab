@@ -34,6 +34,15 @@ The [Agent Handoff workflow](../skills/skilldock-agent-handoff/SKILL.md) default
 
 Compare ordinary chat, minutes-only extraction and Meeting on the same synthetic brief. Measure missing commitments and invented approval or deadlines. Validate host-specific discovery and fallback prompts. Evaluate an external deep research skill separately for cost, sources and privacy before selection. No provider or account is required for Meeting.
 
+## 0.10.0 audit follow-ups
+
+- D1, D3 and D5 are addressed in the candidate. Confidential continuations use a fresh-chat prompt by default. Four pairs have more specific labels. Score the new ambiguous and mixed-intent requests separately from the original 30.
+- D2 is partial. Category 09 is now SkillDock tools. Team management belongs under Work. Defer splitting Product until browsing tests show which grouping improves discovery. Preserve existing numeric selections when revising the nine-category menu.
+- D4 is deferred. Compare ordinary chat and Meeting with a lower-reasoning model using identical synthetic input. Measure numbered-question coverage, mistaken commitments and resumption from a checkpoint after a correction. The original comparison alone cannot establish an advantage.
+- O1 is deferred. Changing version policy for unchanged plugins needs compatibility checks across marketplace, updater and cache handling. Keep suite versions aligned for this candidate and account for Claude reinstall friction.
+- O2 is deferred. The menu headings have an index consistency check. Consider generated examples after category decisions, allowing for the portable prompt budget.
+- O3 is deferred. Measure reference loading on both hosts before splitting the task index. Keep cross-category searches and safety disclosures available together.
+
 ## Next: confidence and daily usability
 
 1. Test representative [behavioral scenarios](../evals/README.md) through native invocation, preserving the loaded revision, client/model and actual access. The release already has AI-scored source-guided comparisons. Compare with no-skill baselines for representative tasks. Do not infer quality from longer prompts or passing metadata checks.

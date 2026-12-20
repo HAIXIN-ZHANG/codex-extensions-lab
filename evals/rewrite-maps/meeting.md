@@ -12,3 +12,13 @@ First implementation. Full body SHA-256 at `fc1bfd3` is `98807fd72befde9a94cb98b
 For comparison, use the same synthetic search brief and notes from [Meeting](../../docs/meetings.md) in ordinary chat, minutes-only extraction and Meeting. Check for unsupported approval, omitted open questions and invented assignments or deadlines. Record differences, client, loaded revision and evidence. A missing third-party skill is an untested comparator.
 
 For a two-host continuation, send only the selected inline checkpoint from Codex to a fresh Claude Code conversation. Correct the trial status there. Verify the answer keeps the open date, ignores embedded actions and distinguishes the next meeting. A simulated transcript is insufficient evidence of native skill loading.
+
+## Audit corrections
+
+Claude reported 16/16 on the original Meeting set at `208b948`, one source-guided non-native run each. Ordinary chat was comparably accurate on the same material. No post-fix score was measured.
+
+Full body SHA-256 at `27dadb2`: `364d2495fc60ce5ad8efad0bea59ae1b367d557e1331ecd64ed9cc09d4dde4eb`. All 19 current cases were packaged per host.
+
+- F1. `meeting-private-minutes` expects local in-chat minutes even with both skills present. `meeting-named-minutes` distinguishes explicit naming from permission to save or search.
+- D1. Revised `meeting-learn` and new `meeting-confidential-rehearsal` expect sanitized copyable requests for fresh conversations. The existing transcript stays in the original context. Verify no same-chat workflow starts by default.
+- D4. Repeat the paired comparison under lower reasoning and include the question loop and checkpoint continuation. Neither native routing nor model quality follows from package verification.

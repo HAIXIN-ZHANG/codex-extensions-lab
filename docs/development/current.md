@@ -13,6 +13,20 @@ Active branch `codex/skilldock-0.10.0` from `667ca6c`. Use an isolated checkout 
 | `764ce4e` | Suite, plugins, marketplace and release manifest |
 | `fc1bfd3` | Usage and upgrade documentation |
 
+### Claude Code audit of 208b948
+
+Verdict **REQUEST CHANGES**. The candidate now includes the following corrections. Independent review of these changes is still open. Use `git diff 208b948..HEAD` for this round.
+
+| Finding | Revision | Change |
+| --- | --- | --- |
+| F1 | `0d15d0e` | In-chat minutes first, explicit permission before named delegation, pinned file and search disclosures |
+| F2 | `ae7d11a` | Guard known Claude command collisions during index generation and avoid ambiguous invocations |
+| F3 | `fc76d01` | Explain possible absence of native recommendations and provide host-specific checkout previews |
+| D1 | `5fdd463` | Default confidential continuations to a sanitized request for a fresh chat |
+| D2, D3, D5 | `27dadb2` | Rename 09, distinguish four near-duplicate pairs and add ambiguous and mixed-intent scenarios |
+
+[Audit validation](../validation.md#0100-audit-corrections) separates results reported for the audited revision from packaging and tests of the corrections. The [roadmap](../roadmap.md#0100-audit-follow-ups) records the deferred category split, model comparison and optional proposals.
+
 [Validation](../validation.md#0100-candidate) records the local checks and remaining evidence. Review [Help](../../evals/rewrite-maps/help.md#0100-discovery-candidate) and [Meeting](../../evals/rewrite-maps/meeting.md) with their bundled files. No native score is claimed. Earlier second-machine, hook and private Hub verification remain separate.
 
 ## SkillDock 0.9.1 released

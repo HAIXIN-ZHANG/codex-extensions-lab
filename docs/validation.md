@@ -8,6 +8,16 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## 0.10.0 audit corrections
+
+Claude Code requested changes on `208b948`. The supplied audit reported one source-guided, non-native run of each original routing case (30/30), the six other new Help cases (6/6) and the original Meeting set (16/16). That run rewarded a minutes destination that could save a file or search the web. It predates the corrected expectations. The audit also found similar accuracy between ordinary chat and Meeting on the supplied material. No superiority claim follows from that comparison.
+
+For F1, the audit follow-up read all selected SKILL.md files from the 11 exact GitHub archive revisions in [the selection](../integrations/manifest.json). There were 133 files for 132 skills because Impeccable has two host paths. No upstream code ran. The [index](../skills/skilldock-help/references/tasks.md) now flags 44 file-saving and 15 search entries, with overlap. Some saves depend on substantial output, including brainstorm-okrs and outcome-roadmap. The search count includes live photo search. These are instruction disclosures, not observed executions or a complete inventory of downstream code effects.
+
+At `27dadb2`, the entire AGENTS.md checklist passed on macOS with Node 24.14.1, npm 11.11.0 and Ruby 2.6.10. Runtime copies and the release manifest were regenerated. **141/141 tests** passed, including the new disclosure and command collision tests. The latter rejects missing or unrelated notes for four host names. Standalone Meeting previews on synthetic Codex and Claude homes each proposed one install and created no skill directory.
+
+Both isolated standalone upgrades from `667ca6c` again installed Meeting and backed up Help byte-for-byte. Repeating each upgrade returned 15 unchanged copies. Separate clean evaluation packages for both hosts contained 246 cases (60 Help, 19 Meeting). All 30 first-choice targets resolved in the packaged index. Package checks do not load references in a client. All revised cases remain unscored. No Codex model, native invocation, connected service, real install, charged command, private transfer or fresh independent rerun was exercised. See the [Help](../evals/rewrite-maps/help.md#audit-corrections) and [Meeting](../evals/rewrite-maps/meeting.md#audit-corrections) maps.
+
 ## 0.10.0 candidate
 
 The local macOS run on `fc1bfd3` used Node 24.14.1, npm 11.11.0 and Ruby 2.6.10. Runtime sync check, locked dependency installation, strict type checking, repository checks including the release manifest and local links, full YAML parsing, 139 tests and whitespace checks passed. Four new tests exercise publisher coverage, invalid mappings, name collisions and continuation targets. The first full run found a stale count of optional skills. The corrected test compares the exact catalogue remainder when only Learning is present.
