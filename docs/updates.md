@@ -1,6 +1,6 @@
 # SkillDock update notices
 
-SkillDock checks the same published release from Codex and Claude Code. The twelve task skills remain independently installable. A standalone `skilldock-update` supports explicit checks; the plugin contains the same canonical update skill plus a session-start hook. Choose one installation per skill and client. Full installs skip standalone English and Update when their respective plugins are enabled with at least one valid cached copy.
+SkillDock checks the same published release from Codex and Claude Code. The thirteen task skills remain independently installable. A standalone `skilldock-update` supports explicit checks; the plugin contains the same canonical update skill plus a session-start hook. Choose one installation per skill and client. Full installs skip standalone English and Update when their respective plugins are enabled with at least one valid cached copy.
 
 ## Set up automatic checks once per client
 
@@ -24,10 +24,10 @@ A session ID from the hook input deduplicates notices for a release; the cache r
 
 ## Local installation
 
-Install the twelve task skills and Help and register their exact current contents using the source installer. An unchanged skill gets a baseline receipt without changing its folder. Before adopting an existing installation, inspect differences; do not bless unexplained local edits as a managed baseline.
+Install the thirteen task skills and Help and register their exact current contents using the source installer. An unchanged skill gets a baseline receipt without changing its folder. Before adopting an existing installation, inspect differences; do not bless unexplained local edits as a managed baseline.
 
 ```sh
-node scripts/install-skills.ts skilldock-help skilldock-polish skilldock-pr-comms skilldock-work-messages skilldock-prompt-rewrite skilldock-agent-handoff skilldock-learning skilldock-job-search skilldock-property-search skilldock-product-discovery skilldock-ux-brief skilldock-tech-design skilldock-english --target codex --update --dry-run
+node scripts/install-skills.ts skilldock-help skilldock-meeting skilldock-polish skilldock-pr-comms skilldock-work-messages skilldock-prompt-rewrite skilldock-agent-handoff skilldock-learning skilldock-job-search skilldock-property-search skilldock-product-discovery skilldock-ux-brief skilldock-tech-design skilldock-english --target codex --update --dry-run
 # After reviewing the preview, repeat without --dry-run.
 codex plugin marketplace add /absolute/path/to/codex-extensions-lab
 codex plugin add skilldock-updates@codex-extensions-lab
