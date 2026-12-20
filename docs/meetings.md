@@ -28,6 +28,8 @@ A transcript with no brief still supports a recap. An AI summary that contradict
 
 ## Continue selectively
 
+For confidential material, default to a generic request the user can paste into a fresh chat. Switching skills in the same conversation leaves the original transcript in context. For English or Learning, remove names, company identifiers, quotations and internal figures. For example, “Practise asking a project lead in English whether a trial also authorizes rollout. One question at a time.” Review the text before copying. No transcript or checkpoint is transferred automatically.
+
 - “Explain P95. I know averages.” Learning gets a technical goal and a generic example.
 - “Practise asking about rollout in English.” English gets generic roles and one question at a time. Keep work material out of public lessons.
 - “Draft a short message asking the chair for a date.” Work Messages gets the intended recipient, confirmed responsibility and open question. Polish can edit the selected text afterwards.

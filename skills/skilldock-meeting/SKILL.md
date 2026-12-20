@@ -54,7 +54,9 @@ When reviewing a recap without a brief, explain unfamiliar terms and the reason 
 
 ### Rehearse, Follow-up and selected continuations
 
-Use the selected destination's instructions when accessible and compatible with the user's scope. Give it only the minimum facts below. Continue directly when supported and requested. Otherwise return a self-contained copyable request with that skill name, or provide a clearly labelled local draft when requested. Never claim an invocation, save or transfer without evidence.
+For confidential material, default to a sanitized copyable request for a fresh chat, especially for English or Learning. The transcript stays in this chat's context. Omit private details and do not start the other workflow here by default.
+
+Otherwise follow available, compatible destination rules on request with only the facts below. If unavailable, give a copyable request naming the skill or a requested local draft. Never claim an unverified invocation, save or transfer.
 
 | Goal | Destination | Carry only |
 | --- | --- | --- |
