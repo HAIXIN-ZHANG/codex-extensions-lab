@@ -8,6 +8,14 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## 0.10.0 candidate
+
+The local macOS run on `fc1bfd3` used Node 24.14.1, npm 11.11.0 and Ruby 2.6.10. Runtime sync check, locked dependency installation, strict type checking, repository checks including the release manifest and local links, full YAML parsing, 139 tests and whitespace checks passed. Four new tests exercise publisher coverage, invalid mappings, name collisions and continuation targets. The first full run found a stale count of optional skills. The corrected test compares the exact catalogue remainder when only Learning is present.
+
+In separate synthetic Codex and Claude directories, the source installer from `667ca6c` placed 14 standalone skills per host. The candidate preview left Help unchanged and Meeting absent. Apply backed up Help, installed Meeting, left 13 unchanged and routed no third-party installations. Prior Help bodies matched the backups byte-for-byte. A repeat reported 15 unchanged per host. This standalone simulation did not alter real installations or exercise a live plugin client.
+
+The corpus contains 225 synthetic cases including 30 new first-choice requests, six other new Help scenarios and 16 new Meeting scenarios. Clean evaluation packages from `fc1bfd3` were prepared for both hosts. All 30 expected choices resolve in the bundled index. The prepared Help and Meeting cases have the correct host invocation and remain unrun. See the [Help protocol](../evals/rewrite-maps/help.md#0100-discovery-candidate) and [Meeting protocol](../evals/rewrite-maps/meeting.md). The 90% first-choice target, model behaviour, real reference loading, cross-client continuation, minutes-only comparison and independent audit remain unverified.
+
 ## 0.9.1 candidate
 
 At `057c3f4`, local checks on macOS with Node.js 24.14.1, npm 11.11.0 and Ruby 2.6.10 passed. The checks covered runtime and manifest regeneration, offline locked `npm ci`, strict TypeScript, metadata, local links, YAML, 133 executable tests and whitespace. The four English compatibility tests also passed in a temporary depth-one clone of `a859fc1`.

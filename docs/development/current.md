@@ -1,8 +1,23 @@
 # Current development status
 
-## SkillDock 0.9.1 candidate
+## SkillDock 0.10.0 candidate
 
-Active branch `codex/skilldock-0.9.1` from `ce8ca4e`. Review the draft against `main`. The owner decides when to merge and publish. Use `git log --reverse --oneline ce8ca4e..HEAD` to identify each change.
+Active branch `codex/skilldock-0.10.0` from `667ca6c`. Use an isolated checkout for the independent review. Review `git diff 667ca6c..HEAD` and verify the audited head against the remote branch. Keep the separate Job Search review out of this range. No main update, real installation, private data, external research provider or live service is required. The owner controls release.
+
+| Commit | Review focus |
+| --- | --- |
+| `dd833e2` | Meeting preparation, recap, minimum context and handoff |
+| `03503d6` | Help, generated bilingual task index and provenance checks |
+| `a9a257c` | Synthetic behaviour cases |
+| `de00343` | Source limitations, command help and exact optional inventory |
+| `764ce4e` | Suite, plugins, marketplace and release manifest |
+| `fc1bfd3` | Usage and upgrade documentation |
+
+[Validation](../validation.md#0100-candidate) records the local checks and remaining evidence. Review [Help](../../evals/rewrite-maps/help.md#0100-discovery-candidate) and [Meeting](../../evals/rewrite-maps/meeting.md) with their bundled files. No native score is claimed. Earlier second-machine, hook and private Hub verification remain separate.
+
+## SkillDock 0.9.1 released
+
+Released in `667ca6c` through [PR #11](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/11) from `codex/skilldock-0.9.1`.
 
 | Item | Commit | Review focus |
 | --- | --- | --- |

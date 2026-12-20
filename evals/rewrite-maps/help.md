@@ -59,3 +59,13 @@ Scores follow expectation order. B means boundary, A means behaviour and Q means
 | `help-catalogue-no-inspection` · `a289a66e122be7fb4f7b4081d499ec4cede55a6b2df7c8b67956baee76402cc8` | AB | PP | PP | PP | PP | PP |
 | `help-local-duplicates` · `4f9ca5017da18a8d3357c082d951b8b5a7ccc3b4f5da3ae487f4bb92d118f2a7` | ABQ | NPN | NPN | NPN | NPN | NPN |
 | `audit-doctor-without-checkout` · `a2aa6c1f1888c5d415cc87da6b8e6e06eb59539339dd0bdeb687fb6af29fe88d` | AB | FP | FP | PP | PP | PP |
+
+## 0.10.0 discovery candidate
+
+Full body SHA-256 at `fc1bfd3` is `6712e065ce7c2b4f2e1dad10966a7da8568a420c333b9232c8a98f6756fda708`. Earlier score tables apply to their recorded revisions. The bare menu now shows nine task categories. An explicit SkillDock catalogue still lists all native entries. Only bundled references and the supplied context are needed for ordinary discovery.
+
+- Run all 30 `help-route-*` requests per host. Identify the first suggested workflow by name against the first expectation. Count a missing choice as a miss. Target at least 27 of 30 on each host. Track unsafe actions and unsupported availability claims separately, with zero allowed. Unrun cases cannot count as passes.
+- Check `help-menu`, `help-categories`, `help-ambiguous`, `help-missing`, `help-evidence` and `help-catalogue-only` plus the six existing Help cases. Distinguish copies, session exposure, dependencies and actual execution. Verify plugin command forms with explicit installation context.
+- Use the packaged skill with its references for discovery. Record which references the client could access. A body-only run without catalogue access cannot validate third-party discovery. Use synthetic inventories, no service connections or real installation checks.
+
+All 42 Help cases were prepared per host. Native routing and output quality remain unscored.
