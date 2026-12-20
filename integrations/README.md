@@ -20,6 +20,10 @@ The catalog contains 132 skills from eleven upstream packages:
 
 PM coverage includes product discovery (13), market research (8), product strategy (12), execution (18), go-to-market (6), marketing/growth (5), data analytics (3), AI shipping (3) and toolkit (4). The three AI-shipping files in the pinned PM snapshot are relocation notices, not implementations. They are replaced by full implementations from the pinned Product Engineering repository, keeping the same skill names. Previous local copies were backed up. All selected folders, exact identities and excluded redirects are enumerated in the manifest.
 
+## Task discovery
+
+[Task labels](tasks.txt) provide one primary category per native or selected third-party name, English and Chinese terms, and optional known requirements. Edit the labels with the source catalogues. Run `node scripts/sync-runtime.ts` and refresh the release manifest when publishing changed skills. The generated [Help index](../skills/skilldock-help/references/tasks.md) attributes third-party entries to the pinned repositories. Validation rejects missing or duplicate mappings, conflicting names and invalid categories. A blank constraint means unknown. When changing pins, read each selected SKILL.md (including distinct host variants) and check the labels for file saves, web searches and their triggers. These are disclosures about upstream instructions, not runtime enforcement or permission to act. No installation receipts, local paths or upstream instructions go into Help.
+
 ## Reproduce on another computer
 
 Ask the receiving agent to read this document and the manifest, then install the selected folders from their pinned revisions into the discovery path supported by that client. The standard Codex skill installer accepts `--repo`, `--ref`, `--path`, `--dest` and `--name`. Use the manifest's host-specific source path when present; otherwise use `path`. Use `name` for the installed folder, notably `design-taste-frontend` rather than its source folder basename. Claude Code can consume the same folder contents in its own user skill directory.

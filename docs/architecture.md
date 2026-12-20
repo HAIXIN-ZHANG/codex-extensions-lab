@@ -4,7 +4,13 @@ The optional [third-party catalog](../integrations/README.md) is declarative sou
 
 ## Action selection
 
-Learning, English, Job Search and Property Search use a short menu for bare invocations and neutral starter prompts. Explicit requests go directly to the chosen action. Menu display has no storage or network dependency. Writing workflows perform the requested edit or draft. Each skill uses an Always, Modes, Settings and References structure. Shared rules, Help catalogue commands and the product handoff block are generated from project sources.
+Help, Meeting, Learning, English, Job Search and Property Search use a short menu for bare invocations and neutral starter prompts. Explicit requests go directly to the chosen action. Menu display has no storage or network dependency. Writing workflows perform the requested edit or draft. Each skill uses an Always, Modes, Settings and References structure. Shared rules, Help catalogue commands and the product handoff block are generated from project sources.
+
+## Help discovery and meeting continuity
+
+The [task index](../skills/skilldock-help/references/tasks.md) is generated during runtime sync from native entries, the pinned third-party selection and [bilingual task labels](../integrations/tasks.txt). It ships with Help. A bare menu needs no catalogue scan. Recommendations are model-guided. The reference carries task, source and known limits without upstream instructions or local installation history. The offline doctor covers SkillDock only.
+
+[Meeting](meetings.md) uses the selected brief and notes as evidence. Numbered questions join the two stages. The user selects what continues into an existing workflow, with minimal context or copyable text when direct invocation is unavailable. The optional private checkpoint uses Agent Handoff. No new service, store, hook or automatic dispatch is required.
 
 ## Learning Copilot
 
@@ -52,7 +58,7 @@ Saved standalone checkpoints preserve prior revisions and the chat’s last-read
 
 | Location | Purpose | Public? |
 | --- | --- | --- |
-| `skills/<name>` | Eleven standalone task workflows and Help | Yes |
+| `skills/<name>` | Twelve standalone task workflows and Help | Yes |
 | `plugins/skilldock-english/skills/skilldock-english` | Single canonical English skill and helpers | Yes |
 | `.agents/plugins/marketplace.json` | Local plugin discovery catalog | Yes |
 | `scripts/catalog.ts` | Canonical installation catalogue, Help descriptions and starter prompts | Yes |

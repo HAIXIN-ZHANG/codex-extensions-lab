@@ -8,6 +8,7 @@ import { hookOutput } from '../plugins/skilldock-updates/skills/skilldock-update
 import { check, diagnose, plan } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/engine.ts';
 import { pluginInventory } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/plugin-inventory.ts';
 import { atomicJSON, hashTree, readReceipts, repository, validateManifest } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/protocol.ts';
+import { skills } from '../scripts/catalog.ts';
 import { install } from '../scripts/install-skills.ts';
 
 const english = 'skilldock-english';
@@ -147,7 +148,9 @@ test('offline inventory counts only installed copies and scopes explicit checks 
   const client = result.clients.claude;
   assert.equal(client.matching, 1);
   assert.equal(client.total, 1);
-  assert.equal(client.available.length, 13);
+  const optional = skills.map(skill => skill.name).filter(name => name !== 'skilldock-learning');
+  assert.deepEqual([...client.available].sort(), optional.sort());
+  assert.ok(client.available.includes('skilldock-meeting'));
   assert.equal(client.installed[0].name, 'skilldock-learning');
   assert.deepEqual(client.attention, []);
   await writeFile(join(destination, 'skilldock-learning/SKILL.md'), 'changed');

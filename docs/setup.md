@@ -117,6 +117,10 @@ Property exports always use schema 1. The current helper also reads earlier cand
 
 ## Help and installation health
 
+Help includes a portable bilingual task index. Ask for one category, a third-party recommendation or a sequence. Catalogue entries do not prove installation, account access, payment status or working integrations. For third parties use evidence from the current session or a supplied inventory. The installer and doctor cover SkillDock only.
+
+For an existing installation preview the two changed workflows with `node scripts/install-skills.ts skilldock-help skilldock-meeting --target codex --update --dry-run` or use `--target claude`. Review the preview before applying. Meeting is an optional addition on existing installations. If your session does not expose it, Help flags the uncertainty and suggests a preview from the matching checkout, for example `node scripts/install-skills.ts skilldock-meeting --target codex --dry-run`. Help does not run the preview or install anything. Neither a Help update nor an update notice installs a new task skill. See [Meeting](meetings.md) for scope and continuation examples.
+
 Ask an installed skill for `help` or `示例` to get its commands and a ready-to-send example. Use [SkillDock Help](../skills/skilldock-help/SKILL.md) to choose a workflow. For an explicit local inventory run `node <installed-update-skill>/scripts/updates.ts doctor --host codex` or use `--host claude`. Inspect standalone files and configured plugins separately from historical receipts. Only from a source checkout use `npm run doctor -- --host codex` or `npm run doctor -- --host claude`. This offline mode skips Hub checks and compares copies to the checkout. The denominator counts installed copies, including configured plugins. Optional additions appear under `available`.
 
 From a checkout, run `npm run doctor` for the local release, configured Hub checkouts, standalone skills and plugin caches. Use `npm run doctor -- --online` for a live comparison with the configured origins. Confirm actual hook activation in the client.

@@ -313,7 +313,25 @@ API response includes filters. Check how the page initializes its state next.
 
 **Next message** `Add the repository, branch and commit so a fresh chat can pick it up.` For a real handoff, verify the source revision and include the location of any uncommitted changes. See [how to check versions and resume a task](../cross-agent.md#verify-a-version-and-resume-a-task).
 
-### Help
+### Meeting
+
+<!-- skilldock:example -->
+**Codex**
+
+```text
+$skilldock-meeting Quick prep for a search review. We may try hybrid search. What should I ask about latency and rollout?
+```
+
+**Claude Code**
+
+```text
+/skilldock-meeting Quick prep for a search review. We may try hybrid search. What should I ask about latency and rollout?
+```
+<!-- /skilldock:example -->
+
+Afterwards, try “Compare the brief with these notes. A trial was agreed. Rollout needs a separate review. I will measure latency. No due date was discussed.” Then ask to rehearse one question in English or draft a follow-up. [Meeting guide](../meetings.md).
+
+## Help
 
 <!-- skilldock:example -->
 **Codex**

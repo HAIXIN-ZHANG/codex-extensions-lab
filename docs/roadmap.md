@@ -10,7 +10,7 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 
 ## Release priorities
 
-SkillDock remains personal tooling in one repository. The 0.9.0 release added recovery, scoped installation checks, explicit draft and sync actions and observable study progress. Next, verify the second machine, notice delivery and private Hub sync before expanding storage or adding skills. Release checks and open verification are recorded in the [development handoff](development/current.md).
+SkillDock remains personal tooling in one repository. The 0.9.0 release added recovery, scoped installation checks, explicit draft and sync actions and observable study progress. The 0.10.0 candidate adds task discovery and Meeting without expanding storage. Validate first-choice routing and cross-client meeting continuity. Second-machine upgrades, notice delivery and private Hub sync remain open. Release checks and open verification are recorded in the [development handoff](development/current.md).
 
 The [product requirements](PRD-SkillDock.md) describe the 0.3 experience update and the Career and Property continuity milestones through 0.5. Current support includes a private Career summary and selected Property observations. Evaluate repeated refreshes, larger archives and device-specific access before expanding the data models. Shared tooling follows demonstrated reuse.
 
@@ -24,11 +24,24 @@ Job Search now defaults to a 14-day ranked scan. Future evaluation should compar
 
 The [third-party selection catalog](../integrations/README.md) records pinned design, PM, engineering and SEO skills, with separate local installation verification. Future catalog-driven installation/update automation remains unimplemented; evaluate actual skill usefulness and host discovery before adding it.
 
-Twelve independent task skills, including PR communication and workplace message drafting, plus Help and an Update workflow and optional cached session-start update plugin; private defaults and one-run overrides; on-demand research; local English chapters/history/audio/manual exports; separately published English Markdown learning records shared via Git; install/update backups; source attribution and runtime regression tests. See [validation](validation.md) for what was actually exercised and [architecture](architecture.md) for current boundaries.
+Thirteen independent task skills, including PR communication and workplace message drafting, plus Help and an Update workflow and optional cached session-start update plugin; private defaults and one-run overrides; on-demand research; local English chapters/history/audio/manual exports; separately published English Markdown learning records shared via Git; install/update backups; source attribution and runtime regression tests. See [validation](validation.md) for what was actually exercised and [architecture](architecture.md) for current boundaries.
 
 Reference-line formatting and compact PR-summary validation have a local deterministic helper with shared fenced-code exclusion and HTTP endpoint handling. English exports check total archive and per-audio import limits before writing. Explicit update checks explain migration for installations without receipts. Host-wide automatic output interception remains unimplemented.
 
 The [Agent Handoff workflow](../skills/skilldock-agent-handoff/SKILL.md) defaults to inline transfer. On request it can use existing project records, relay prompts or a private checkpoint, including for non-code work. Defaults fill gaps without rewriting existing README, brief or review conventions. It does not start agents or continuously merge chat histories. Validate actual Codex/Claude desktop file access and checkpoint quality before adding a connector or transport service. Future AI clients can be evaluated against the same Markdown handoff; no Gemini adapter or native skill support is implemented or verified.
+
+## Help and Meeting follow-up
+
+Compare ordinary chat, minutes-only extraction and Meeting on the same synthetic brief. Measure missing commitments and invented approval or deadlines. Validate host-specific discovery and fallback prompts. Evaluate an external deep research skill separately for cost, sources and privacy before selection. No provider or account is required for Meeting.
+
+## 0.10.0 audit follow-ups
+
+- D1, D3 and D5 are addressed in the candidate. Confidential continuations that need no original facts default to a fresh-chat prompt. Work Messages can draft in chat. Four pairs have more specific labels. Score the new ambiguous and mixed-intent requests separately from the original 30.
+- D2 is partial. Category 09 is now SkillDock tools. Team management belongs under Work. Defer splitting Product until browsing tests show which grouping improves discovery. Preserve existing numeric selections when revising the nine-category menu.
+- D4 is deferred. Compare ordinary chat and Meeting with a lower-reasoning model using identical synthetic input. Measure numbered-question coverage, mistaken commitments and resumption from a checkpoint after a correction. The original comparison alone cannot establish an advantage.
+- O1 is deferred. Changing version policy for unchanged plugins needs compatibility checks across marketplace, updater and cache handling. Keep suite versions aligned for this candidate and account for Claude reinstall friction.
+- O2 is deferred. The menu headings have an index consistency check. Consider generated examples after category decisions, allowing for the portable prompt budget.
+- O3 is deferred. Measure reference loading on both hosts before splitting the task index. Keep cross-category searches and safety disclosures available together.
 
 ## Next: confidence and daily usability
 

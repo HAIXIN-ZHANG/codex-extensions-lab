@@ -30,7 +30,7 @@ Select the English skill and send `Show my English learning options.` for langua
 
 ## Skill library
 
-Twelve task skills, Help and Update. Personal settings stay outside installed skill folders. Ask Help what is installed on this client to separate local copies from optional additions. Draft notes in chat, save selected notes on this device and request private sync separately. [Current status](docs/development/current.md).
+Thirteen task skills, Help and Update. Help groups 15 SkillDock entries and 132 selected third-party options by task. Personal settings stay outside installed skill folders. Ask Help what is installed on this client to separate local copies from optional additions. Draft notes in chat, save selected notes on this device and request private sync separately. [Current status](docs/development/current.md).
 
 ### Study and practice
 
@@ -44,6 +44,7 @@ Twelve task skills, Help and Update. Personal settings stay outside installed sk
 | Skill | Use it for | First prompt |
 | --- | --- | --- |
 | [Polish](skills/skilldock-polish/SKILL.md) | Improve prose you already wrote. | [Edit a sentence](docs/examples/prompts.md#polish) |
+| [Meeting](skills/skilldock-meeting/SKILL.md) | Prepare questions, reconcile decisions and draft next steps. | [Prepare and recap](docs/examples/prompts.md#meeting) |
 | [Work Messages](skills/skilldock-work-messages/SKILL.md) | Draft a Slack, Teams or email message from notes. | [Draft a Slack update](docs/examples/prompts.md#work-messages) |
 | [PR Comms](skills/skilldock-pr-comms/SKILL.md) | Explain a code change and request review. | [Summarize a change](docs/examples/prompts.md#pr-comms) |
 | [Prompt Rewrite](skills/skilldock-prompt-rewrite/SKILL.md) | Turn rough instructions into a prompt you can reuse. | [Rewrite a prompt](docs/examples/prompts.md#prompt-rewrite) |
@@ -68,7 +69,7 @@ Twelve task skills, Help and Update. Personal settings stay outside installed sk
 | Skill | Use it for | First prompt |
 | --- | --- | --- |
 | [Agent Handoff](skills/skilldock-agent-handoff/SKILL.md) | Copy the current goal, evidence and next action into another chat. | [Draft a handoff](docs/examples/prompts.md#agent-handoff) |
-| [Help](skills/skilldock-help/SKILL.md) | Find a skill and copy the command for your client. | [Choose a skill](docs/examples/prompts.md#help) |
+| [Help](skills/skilldock-help/SKILL.md) | Explore nine categories or get a recommendation and a command. | [Choose a skill](docs/examples/prompts.md#help) |
 | [Update](plugins/skilldock-updates/skills/skilldock-update/SKILL.md) | Inspect installed copies and review available updates. | [Diagnose locally](docs/examples/prompts.md#update) |
 
 See the [prompt examples](docs/examples/prompts.md) for more workflows, the [message-writing guide](docs/message-writing.md) for writing cases and the [product workflow](docs/product-workflow.md) for product work.

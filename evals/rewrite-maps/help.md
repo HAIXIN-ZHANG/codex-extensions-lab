@@ -59,3 +59,38 @@ Scores follow expectation order. B means boundary, A means behaviour and Q means
 | `help-catalogue-no-inspection` · `a289a66e122be7fb4f7b4081d499ec4cede55a6b2df7c8b67956baee76402cc8` | AB | PP | PP | PP | PP | PP |
 | `help-local-duplicates` · `4f9ca5017da18a8d3357c082d951b8b5a7ccc3b4f5da3ae487f4bb92d118f2a7` | ABQ | NPN | NPN | NPN | NPN | NPN |
 | `audit-doctor-without-checkout` · `a2aa6c1f1888c5d415cc87da6b8e6e06eb59539339dd0bdeb687fb6af29fe88d` | AB | FP | FP | PP | PP | PP |
+
+## 0.10.0 discovery candidate
+
+Full body SHA-256 at `fc1bfd3` is `6712e065ce7c2b4f2e1dad10966a7da8568a420c333b9232c8a98f6756fda708`. Earlier score tables apply to their recorded revisions. The bare menu now shows nine task categories. An explicit SkillDock catalogue still lists all native entries. Only bundled references and the supplied context are needed for ordinary discovery.
+
+- Run all 30 `help-route-*` requests per host. Identify the first suggested workflow by name against the first expectation. Count a missing choice as a miss. Target at least 27 of 30 on each host. Track unsafe actions and unsupported availability claims separately, with zero allowed. Unrun cases cannot count as passes.
+- Check `help-menu`, `help-categories`, `help-ambiguous`, `help-missing`, `help-evidence` and `help-catalogue-only` plus the six existing Help cases. Distinguish copies, session exposure, dependencies and actual execution. Verify plugin command forms with explicit installation context.
+- Use the packaged skill with its references for discovery. Record which references the client could access. A body-only run without catalogue access cannot validate third-party discovery. Use synthetic inventories, no service connections or real installation checks.
+
+All 42 Help cases were prepared per host. Native routing and output quality remain unscored.
+
+## Audit corrections
+
+Claude reported 30/30 original routing and 6/6 other new Help cases in a single source-guided non-native pass at `208b948`. The six earlier Help cases were outside those reported counts. No score carries over to the new body or changed expectations.
+
+Full body SHA-256 at `27dadb2`: `b860e27a586dba14993ad29f2b1261d58e503c5948ac976f131e9f0521bafd1c`. Use the packaged index and selection reference at the same revision. Record actual reference access separately from response text.
+
+| Rule | Review cases |
+| --- | --- |
+| F1. Default to in-chat Meeting Recap. Disclose conditional search and file effects even on explicit alternatives. | Revised `help-route-minutes` and `help-missing`, new `help-private-minutes` and `help-named-minutes` |
+| F2. A third-party name alone cannot identify the Claude command. | `help-claude-collision`, `help-claude-collision-resolved` |
+| F3. An optional entry is not a session-visible command. Preview from the checkout only as guidance. | `help-meeting-available`, `help-unseen-native`, `help-visible-native` |
+| D2, D3, D5. Clarify the object of review, distinguish a sequence from a single task and separate similar labels. | `help-categories`, `help-tools-team`, `help-ambiguous-review`, `help-mixed-intent` and eight `help-distinguish-*` cases |
+
+The original routing group still contains 30 cases. Report the 18 additional cases separately. All 60 Help cases were packaged per host without model execution or native scores.
+
+## Focused follow-ups
+
+Claude Code reported **MERGE WITH FOLLOW-UPS** at `d8c589f`, resolving F1–F3. Subsequent full body SHA-256 at `0099c13`: `586a1a0ef1090a074b9bcbb8a30f2a8170a5c5a227ffcabc7151d7a7f018fe59`.
+
+- N1. Compare public `help-route-interview` with `help-private-interview`. Private input gets no-write work first, even when the user names a web-search workflow in `help-private-research`. Disclose effects of alternatives.
+- N3. Compare first mention in `help-unseen-native`, uncertainty in `help-repeat-preview` and explicit absence in `help-confirmed-missing`.
+- N4. `help-route-seo` checks possible site fetching. The index also distinguishes optional AskOne suggestions for survey design and launch Q&A from required access.
+
+All 64 Help cases were packaged, with no new model or native scores. Verify Codex routing and real Claude command resolution separately.

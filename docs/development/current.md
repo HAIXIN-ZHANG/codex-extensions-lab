@@ -1,8 +1,50 @@
 # Current development status
 
-## SkillDock 0.9.1 candidate
+## SkillDock 0.10.0 candidate
 
-Active branch `codex/skilldock-0.9.1` from `ce8ca4e`. Review the draft against `main`. The owner decides when to merge and publish. Use `git log --reverse --oneline ce8ca4e..HEAD` to identify each change.
+Active branch `codex/skilldock-0.10.0` from `667ca6c`. Use an isolated checkout for the independent review. Review `git diff 667ca6c..HEAD` and verify the audited head against the remote branch. Keep the separate Job Search review out of this range. No main update, real installation, private data, external research provider or live service is required. The owner controls release.
+
+| Commit | Review focus |
+| --- | --- |
+| `dd833e2` | Meeting preparation, recap, minimum context and handoff |
+| `03503d6` | Help, generated bilingual task index and provenance checks |
+| `a9a257c` | Synthetic behaviour cases |
+| `de00343` | Source limitations, command help and exact optional inventory |
+| `764ce4e` | Suite, plugins, marketplace and release manifest |
+| `fc1bfd3` | Usage and upgrade documentation |
+
+### Focused Claude Code re-audit of d8c589f
+
+Verdict **MERGE WITH FOLLOW-UPS**. Claude confirmed F1, F2 and F3 resolved with no blockers at `d8c589f`. The following changes are subsequent to that review. Inspect `git diff d8c589f..HEAD`. The owner merges.
+
+| Item | Commit | Result |
+| --- | --- | --- |
+| N1 | `1339847` | Confidential inputs get a no-write option before file-saving or web-search skills. |
+| N2 | `a2f2fe2` | In-chat follow-up drafts retain recipients and necessary facts. |
+| N3 | `8e3719f` | Show native previews on first mention or confirmed absence. |
+| N4 | `0099c13` | Disclose site fetching and optional AskOne suggestions. |
+
+[Validation](../validation.md#0100-focused-follow-ups) records the checklist and open native, Codex routing, Claude command and D4 checks.
+
+### Claude Code audit of 208b948
+
+Verdict **REQUEST CHANGES**. The following corrections were reviewed at `d8c589f`. Use `git diff 208b948..d8c589f` for that round.
+
+| Finding | Revision | Change |
+| --- | --- | --- |
+| F1 | `0d15d0e` | In-chat minutes first, explicit permission before named delegation, pinned file and search disclosures |
+| F2 | `ae7d11a` | Guard known Claude command collisions during index generation and avoid ambiguous invocations |
+| F3 | `fc76d01` | Explain possible absence of native recommendations and provide host-specific checkout previews |
+| D1 | `5fdd463` | Default confidential continuations to a sanitized request for a fresh chat |
+| D2, D3, D5 | `27dadb2` | Rename 09, distinguish four near-duplicate pairs and add ambiguous and mixed-intent scenarios |
+
+[Audit validation](../validation.md#0100-audit-corrections) separates results reported for the audited revision from packaging and tests of the corrections. The [roadmap](../roadmap.md#0100-audit-follow-ups) records the deferred category split, model comparison and optional proposals.
+
+[Validation](../validation.md#0100-candidate) records the local checks and remaining evidence. Review [Help](../../evals/rewrite-maps/help.md#0100-discovery-candidate) and [Meeting](../../evals/rewrite-maps/meeting.md) with their bundled files. No native score is claimed. Earlier second-machine, hook and private Hub verification remain separate.
+
+## SkillDock 0.9.1 released
+
+Released in `667ca6c` through [PR #11](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/11) from `codex/skilldock-0.9.1`.
 
 | Item | Commit | Review focus |
 | --- | --- | --- |

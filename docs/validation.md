@@ -8,6 +8,32 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## 0.10.0 focused follow-ups
+
+Claude Code reported **MERGE WITH FOLLOW-UPS** on `d8c589f`, with F1–F3 resolved and no blockers. This verdict predates N1–N4. The candidate now prioritizes private in-chat work, permits scoped follow-up drafts, reduces repeated install guidance and discloses possible site fetching and optional services.
+
+At `0099c13`, regenerated runtime copies and the release manifest passed the full AGENTS.md checklist with Node 24.14.1, npm 11.11.0 (offline install) and Ruby 2.6.10. All 141 tests passed with isolated fixtures. The index test checks the three new disclosures. Both evaluation packages contained 251 scenarios, including 64 Help and 20 Meeting cases. All 30 routing targets were present in the index. These are package and data checks only.
+
+No new model scores. Native invocation and reference loading, Codex-side routing, resolution of `/code-review` in a real Claude Code session and the D4 lower-reasoning comparison remain open. See the [Help](../evals/rewrite-maps/help.md#focused-follow-ups) and [Meeting](../evals/rewrite-maps/meeting.md#focused-follow-ups) maps.
+
+## 0.10.0 audit corrections
+
+Claude Code requested changes on `208b948`. The supplied audit reported one source-guided, non-native run of each original routing case (30/30), the six other new Help cases (6/6) and the original Meeting set (16/16). That run rewarded a minutes destination that could save a file or search the web. It predates the corrected expectations. The audit also found similar accuracy between ordinary chat and Meeting on the supplied material. No superiority claim follows from that comparison.
+
+For F1, the audit follow-up read all selected SKILL.md files from the 11 exact GitHub archive revisions in [the selection](../integrations/manifest.json). There were 133 files for 132 skills because Impeccable has two host paths. No upstream code ran. The [index](../skills/skilldock-help/references/tasks.md) now flags 44 file-saving and 15 search entries, with overlap. Some saves depend on substantial output, including brainstorm-okrs and outcome-roadmap. The search count includes live photo search. These are instruction disclosures, not observed executions or a complete inventory of downstream code effects.
+
+At `27dadb2`, the entire AGENTS.md checklist passed on macOS with Node 24.14.1, npm 11.11.0 and Ruby 2.6.10. Runtime copies and the release manifest were regenerated. **141/141 tests** passed, including the new disclosure and command collision tests. The latter rejects missing or unrelated notes for four host names. Standalone Meeting previews on synthetic Codex and Claude homes each proposed one install and created no skill directory.
+
+Both isolated standalone upgrades from `667ca6c` again installed Meeting and backed up Help byte-for-byte. Repeating each upgrade returned 15 unchanged copies. Separate clean evaluation packages for both hosts contained 246 cases (60 Help, 19 Meeting). All 30 first-choice targets resolved in the packaged index. Package checks do not load references in a client. All revised cases remain unscored. No Codex model, native invocation, connected service, real install, charged command, private transfer or fresh independent rerun was exercised. See the [Help](../evals/rewrite-maps/help.md#audit-corrections) and [Meeting](../evals/rewrite-maps/meeting.md#audit-corrections) maps.
+
+## 0.10.0 candidate
+
+The local macOS run on `fc1bfd3` used Node 24.14.1, npm 11.11.0 and Ruby 2.6.10. Runtime sync check, locked dependency installation, strict type checking, repository checks including the release manifest and local links, full YAML parsing, 139 tests and whitespace checks passed. Four new tests exercise publisher coverage, invalid mappings, name collisions and continuation targets. The first full run found a stale count of optional skills. The corrected test compares the exact catalogue remainder when only Learning is present.
+
+In separate synthetic Codex and Claude directories, the source installer from `667ca6c` placed 14 standalone skills per host. The candidate preview left Help unchanged and Meeting absent. Apply backed up Help, installed Meeting, left 13 unchanged and routed no third-party installations. Prior Help bodies matched the backups byte-for-byte. A repeat reported 15 unchanged per host. This standalone simulation did not alter real installations or exercise a live plugin client.
+
+The corpus contains 225 synthetic cases including 30 new first-choice requests, six other new Help scenarios and 16 new Meeting scenarios. Clean evaluation packages from `fc1bfd3` were prepared for both hosts. All 30 expected choices resolve in the bundled index. The prepared Help and Meeting cases have the correct host invocation and remain unrun. See the [Help protocol](../evals/rewrite-maps/help.md#0100-discovery-candidate) and [Meeting protocol](../evals/rewrite-maps/meeting.md). The 90% first-choice target, model behaviour, real reference loading, cross-client continuation, minutes-only comparison and independent audit remain unverified.
+
 ## 0.9.1 candidate
 
 At `057c3f4`, local checks on macOS with Node.js 24.14.1, npm 11.11.0 and Ruby 2.6.10 passed. The checks covered runtime and manifest regeneration, offline locked `npm ci`, strict TypeScript, metadata, local links, YAML, 133 executable tests and whitespace. The four English compatibility tests also passed in a temporary depth-one clone of `a859fc1`.

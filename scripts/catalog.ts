@@ -11,6 +11,7 @@ const entries: Entry[] = [
   ['skilldock-prompt-rewrite', 'prompt-rewriting', 'Rewrite a prompt for later use.', 'Rewrite this prompt: investigate a flaky login test before fixing it.'],
   ['skilldock-agent-handoff', 'skilldock-agent-handoff', 'Resume or transfer a task.', 'Draft a handoff: filters reset on reload; check page initialization.'],
   ['skilldock-learning', 'skilldock-learning', 'Study courses and technical topics.', 'Show my study options.'],
+  ['skilldock-meeting', 'skilldock-meeting', 'Prepare or recap a meeting.', 'Prep: review search latency. What should I ask?'],
   ['skilldock-help', 'skilldock-help', 'Choose a SkillDock workflow.', 'Show the SkillDock catalogue.'],
   ['skilldock-job-search', 'job-opportunity-search', 'Compare roles and review applications.', 'Compare these samples only: hybrid TypeScript and remote Python.'],
   ['skilldock-property-search', 'property-opportunity-search', 'Review listing evidence and decisions.', 'Compare these samples: AUD 720,000 with 400 m²; AUD 690,000 and unknown lot size.'],
