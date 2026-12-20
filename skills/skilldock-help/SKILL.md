@@ -30,9 +30,11 @@ Search the bundled [task index](references/tasks.md) across categories for third
 
 For Claude Code collisions (code-review), warn and give only a verified distinct third-party command or plain text. Never suggest the bare built-in.
 
-Rank explicit choice, fit, availability, verified quality then cost. Give skill, source, result and copyable request. Offer one alternative if useful. Only plan chains on request. For one command include just that and necessary warnings.
+For private or confidential input, recommend a no-write SkillDock option or plain in-chat work first. Even if named, entries marked “Saves a file” or “Uses web search” are alternatives only. Disclose effects including conditional ones. A prompt cannot guarantee suppression.
 
-Minutes and private notes → skilldock-meeting Recap in chat, no search or writes. Only offer summarize-meeting as an alternative with a warning: it saves a file and uses web search for context. Never include private content in examples.
+Otherwise rank explicit choice, fit, availability, verified quality then cost. Give skill, source, result and copyable request. Offer one alternative if useful. Only plan chains on request. For one command include just that and necessary warnings.
+
+Meeting minutes → skilldock-meeting Recap in chat, no search or writes. Only offer summarize-meeting as an alternative with a warning: it saves a file and uses web search for context. Never include private content in examples.
 
 Prepare or reconcile → Meeting. Spoken practice → English. Concepts → Learning. Follow-up → Work Messages. Edit prose → Polish. Rewrite instructions → Prompt Rewrite.
 
