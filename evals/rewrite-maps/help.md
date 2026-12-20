@@ -84,3 +84,13 @@ Full body SHA-256 at `27dadb2`: `b860e27a586dba14993ad29f2b1261d58e503c5948ac976
 | D2, D3, D5. Clarify the object of review, distinguish a sequence from a single task and separate similar labels. | `help-categories`, `help-tools-team`, `help-ambiguous-review`, `help-mixed-intent` and eight `help-distinguish-*` cases |
 
 The original routing group still contains 30 cases. Report the 18 additional cases separately. All 60 Help cases were packaged per host without model execution or native scores.
+
+## Focused follow-ups
+
+Claude Code reported **MERGE WITH FOLLOW-UPS** at `d8c589f`, resolving F1–F3. Subsequent full body SHA-256 at `0099c13`: `586a1a0ef1090a074b9bcbb8a30f2a8170a5c5a227ffcabc7151d7a7f018fe59`.
+
+- N1. Compare public `help-route-interview` with `help-private-interview`. Private input gets no-write work first, even when the user names a web-search workflow in `help-private-research`. Disclose effects of alternatives.
+- N3. Compare first mention in `help-unseen-native`, uncertainty in `help-repeat-preview` and explicit absence in `help-confirmed-missing`.
+- N4. `help-route-seo` checks possible site fetching. The index also distinguishes optional AskOne suggestions for survey design and launch Q&A from required access.
+
+All 64 Help cases were packaged, with no new model or native scores. Verify Codex routing and real Claude command resolution separately.

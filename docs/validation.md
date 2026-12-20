@@ -8,6 +8,14 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## 0.10.0 focused follow-ups
+
+Claude Code reported **MERGE WITH FOLLOW-UPS** on `d8c589f`, with F1–F3 resolved and no blockers. This verdict predates N1–N4. The candidate now prioritizes private in-chat work, permits scoped follow-up drafts, reduces repeated install guidance and discloses possible site fetching and optional services.
+
+At `0099c13`, regenerated runtime copies and the release manifest passed the full AGENTS.md checklist with Node 24.14.1, npm 11.11.0 (offline install) and Ruby 2.6.10. All 141 tests passed with isolated fixtures. The index test checks the three new disclosures. Both evaluation packages contained 251 scenarios, including 64 Help and 20 Meeting cases. All 30 routing targets were present in the index. These are package and data checks only.
+
+No new model scores. Native invocation and reference loading, Codex-side routing, resolution of `/code-review` in a real Claude Code session and the D4 lower-reasoning comparison remain open. See the [Help](../evals/rewrite-maps/help.md#focused-follow-ups) and [Meeting](../evals/rewrite-maps/meeting.md#focused-follow-ups) maps.
+
 ## 0.10.0 audit corrections
 
 Claude Code requested changes on `208b948`. The supplied audit reported one source-guided, non-native run of each original routing case (30/30), the six other new Help cases (6/6) and the original Meeting set (16/16). That run rewarded a minutes destination that could save a file or search the web. It predates the corrected expectations. The audit also found similar accuracy between ordinary chat and Meeting on the supplied material. No superiority claim follows from that comparison.

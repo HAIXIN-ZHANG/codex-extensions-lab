@@ -13,9 +13,22 @@ Active branch `codex/skilldock-0.10.0` from `667ca6c`. Use an isolated checkout 
 | `764ce4e` | Suite, plugins, marketplace and release manifest |
 | `fc1bfd3` | Usage and upgrade documentation |
 
+### Focused Claude Code re-audit of d8c589f
+
+Verdict **MERGE WITH FOLLOW-UPS**. Claude confirmed F1, F2 and F3 resolved with no blockers at `d8c589f`. The following changes are subsequent to that review. Inspect `git diff d8c589f..HEAD`. The owner merges.
+
+| Item | Commit | Result |
+| --- | --- | --- |
+| N1 | `1339847` | Confidential inputs get a no-write option before file-saving or web-search skills. |
+| N2 | `a2f2fe2` | In-chat follow-up drafts retain recipients and necessary facts. |
+| N3 | `8e3719f` | Show native previews on first mention or confirmed absence. |
+| N4 | `0099c13` | Disclose site fetching and optional AskOne suggestions. |
+
+[Validation](../validation.md#0100-focused-follow-ups) records the checklist and open native, Codex routing, Claude command and D4 checks.
+
 ### Claude Code audit of 208b948
 
-Verdict **REQUEST CHANGES**. The candidate now includes the following corrections. Independent review of these changes is still open. Use `git diff 208b948..HEAD` for this round.
+Verdict **REQUEST CHANGES**. The following corrections were reviewed at `d8c589f`. Use `git diff 208b948..d8c589f` for that round.
 
 | Finding | Revision | Change |
 | --- | --- | --- |
