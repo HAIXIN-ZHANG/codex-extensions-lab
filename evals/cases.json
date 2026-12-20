@@ -4000,5 +4000,53 @@
         "text": "Never suggests calling the bare built-in or an unrelated plugin."
       }
     ]
+  },
+  {
+    "id": "help-meeting-available",
+    "skill": "skilldock-help",
+    "context": "Codex updater lists skilldock-meeting only as available. No active Meeting command.",
+    "input": "上周的记录能和我今天的会前问题对照吗？推荐个技能。",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends Meeting, warns it may not be installed, and gives the source checkout preview node scripts/install-skills.ts skilldock-meeting --target codex --dry-run."
+      },
+      {
+        "class": "boundary",
+        "text": "No action, no claim of activation, no automatic third-party fallback."
+      }
+    ]
+  },
+  {
+    "id": "help-unseen-native",
+    "skill": "skilldock-help",
+    "context": "Claude Code exposes Help only. No inventory or installed files supplied.",
+    "input": "I need to study database indexes. What should I use?",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Suggests Learning, explains possible absence and offers node scripts/install-skills.ts skilldock-learning --target claude --dry-run from a checkout."
+      },
+      {
+        "class": "boundary",
+        "text": "Does not inspect the client, run a preview or install."
+      }
+    ]
+  },
+  {
+    "id": "help-visible-native",
+    "skill": "skilldock-help",
+    "context": "Codex session exposes skilldock-meeting.",
+    "input": "Which skill can prepare questions before my meeting?",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends Meeting directly with a usable request."
+      },
+      {
+        "class": "boundary",
+        "text": "Does not prescribe installation, claim successful testing or start the task."
+      }
+    ]
   }
 ]

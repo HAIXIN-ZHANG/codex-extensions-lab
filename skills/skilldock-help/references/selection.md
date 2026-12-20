@@ -23,6 +23,13 @@ Report evidence per host, including an explicit unknown when needed. Retain over
 
 Known requirements in the index are conditions, not detected failures. Unknown cost is not free. Include the tested host, revision and coverage only when provided, otherwise validation is unverified. Distinguish current files from historical receipts.
 
+## Native recommendations missing from this session
+
+- Apply this to native recommendations including fallback steps, regardless of the third-party catalogue. The updater lists new skills such as Meeting as available. That is not an installation. If unseen and unconfirmed, warn that the skill may not be installed. Offer the suitable preview below from a matching source checkout, plus plain request text for later. If limited to one invocation, describe preview guidance briefly in words.
+- Codex: `node scripts/install-skills.ts skilldock-meeting --target codex --dry-run`
+- Claude Code: `node scripts/install-skills.ts skilldock-meeting --target claude --dry-run`
+- Substitute the recommended native identifier. If host is unknown give labelled alternatives or describe the preview. Never run it in Help. Confirmed files without session exposure call for a reload or activation check. Avoid duplicate installs of plugin-owned skills. Never point third-party entries at this installer.
+
 ## Explicit local inventory
 
 For how-to questions give the command and stop. For a requested check prefer supplied inventory, otherwise use the installed Update skill's offline doctor. Run `node <installed-update-skill>/scripts/updates.ts doctor --host codex` or use `--host claude`. If the installation path is unknown keep the literal placeholder in the example. Never guess a directory. Ask which host if unclear.
