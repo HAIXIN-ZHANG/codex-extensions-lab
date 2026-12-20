@@ -317,8 +317,12 @@ test('the dual-host CLI installs the advertised skill artifacts and skips plugin
   assert.deepEqual(results[1].skipped.map((entry: { name: string }) => entry.name), ['skilldock-update']);
   const contents = await readFile(new URL('../updates/manifest.json', import.meta.url), 'utf8');
   const manifest = validateManifest(JSON.parse(contents));
-  assert.equal(manifest.skills.length, 14);
+  assert.equal(manifest.skills.length, 15);
+  assert.ok(manifest.skills.some(skill => skill.name === 'skilldock-meeting'));
   for (const [host, destination] of [['codex', codexDest], ['claude', claudeDest]] as const) {
+    const help = join(destination, 'skilldock-help', 'references');
+    assert.match(await readFile(join(help, 'tasks.md'), 'utf8'), /summarize-meeting.*phuryn\/pm-skills/);
+    assert.match(await readFile(join(help, 'selection.md'), 'utf8'), /Doctor covers SkillDock/);
     const expected = manifest.skills.filter(skill => host === 'codex' || skill.name !== 'skilldock-update');
     assert.deepEqual((await readdir(destination)).sort(), expected.map(skill => skill.name).sort());
     for (const skill of expected) {

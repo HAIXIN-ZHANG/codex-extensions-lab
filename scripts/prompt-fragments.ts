@@ -1,6 +1,7 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { helpEntries, repoRoot, skills } from './catalog.ts';
+import { taskIndex } from './help-index.ts';
 import { invocation, invocationExamples } from './invocations.ts';
 
 const menuSkills = new Set(['english', 'job-search', 'learning', 'property-search']);
@@ -35,6 +36,15 @@ export async function syncPromptFragments(check: boolean) {
     if (check) throw new Error('Stale prompt content: ' + file + '. Run node scripts/sync-runtime.ts.');
     await writeFile(file, expected);
   }
+
+  const helpDir = join(repoRoot, 'skills/skilldock-help/references');
+  const index = join(helpDir, 'tasks.md');
+  if (!check) await mkdir(helpDir, { recursive: true });
+  const current = await readFile(index, 'utf8').catch((error: NodeJS.ErrnoException) => {
+    if (!check && error.code === 'ENOENT') return '';
+    throw error;
+  });
+  await apply(index, current, await taskIndex());
 
   for (const skill of skills) {
     const short = skill.name.slice('skilldock-'.length);
