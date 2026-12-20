@@ -13,7 +13,7 @@ Compare required duties against available evidence before weighing preferences, 
 | Evidence | Grade and action |
 | --- | --- |
 | Strong React fit for a full-time role. Personal eligibility confirmed and an original listing with a role-specific form. No stated schedule or known conflict. Pay undisclosed and no hard pay minimum. | A. Show unknown pay and ask for the range. |
-| Strong product API fit and verified route. Annual base is materially lower than a comparable full-time product role in the same currency. No threshold or fallback condition applies. | B. State the pay difference and the comparable role. |
+| Strong product API fit and verified route. Annual base is materially lower than a comparable full-time product role in the same currency. No threshold or fallback condition applies. | B. Compare the public offers without disclosing private deltas. |
 | The candidate has TypeScript experience. The role's main duties require mostly unfamiliar Ruby, with some TypeScript. | C. Keep the feasible role as a stack-change fallback and label any pending checks. |
 | The employer accepts NZ residents. The supplied evidence leaves the candidate's residence or required work authorization unconfirmed. | B if otherwise a credible fit. State the employer's policy and ask about the outstanding requirement. |
 | Remote side-work contract with a specific form and good fit. Required hours or local overlap unknown. | B pending the schedule. Ask for minimum hours and meeting times. |
@@ -24,27 +24,40 @@ A preference applies to the relevant purpose, currency and compensation basis. C
 
 ## Build one ranked table
 
-Grade replacement and extra income independently. Choose the strongest surviving grade, then explicit purpose preference, then first in scope for ties. Separate pending checks from verified-open claims. If the profile reserves a shortlist for fully verified leads, keep unresolved leads visible as observations outside that shortlist. Show the other verdict by ID without transferring eligibility or pay assumptions. Report unique total and primary counts by purpose and direction, with gaps and exclusions once. Keep rating separate within its purpose.
+For each requested purpose, apply hard gates before soft preferences. A confirmed conflict excludes that purpose only. Unknown gates stay pending. For a comparable range, the lower bound must meet the minimum to clear it. If only the upper bound qualifies, ask about the range. Exclude when even the upper bound is too low. Missing components on a different pay basis leave the comparison open. A stricter configured source, size, pay or eligibility rule controls shortlist admission. Grades describe evidence and fit, separate from official level, inferred scope and private priority tags.
 
-Use one row per requisition. Sort the table once by A, B and C, then documented fit, expected value and feasibility, then newest first. Break otherwise exact ties by canonical requisition or URL. Assign consecutive numbers only after sorting. Keep that order when filtered. Mention secondary fits using the existing row ID without increasing their group count.
+Give each surviving purpose its own verdict. Actionable means the role and route are verified, applicable hard checks clear and there is no unresolved material delivery, submission or schedule gap. If a configured tracker cannot be checked, verify submission before acting. Missing candidate fit stays pending. Otherwise show an observation with the next check. A fallback can be actionable when the transition is evidenced as feasible and no check is outstanding. Never turn a verified link into a claim of fit or permission.
+
+Assign one primary purpose by strongest grade, then actionable within grade, explicit purpose preference and finally scope order. Sort once by A, B, C, then fit, value, feasibility, freshness and canonical identity. Use configured preferences within grade. Number after sorting. Keep IDs and row order when filtered. Give each purpose a separate priority order by referencing those IDs.
+
+Report two views of the same rows.
+- Unique inventory counts each opening once by primary purpose, direction and region. Show coverage gaps and exclusion reasons separately. Keep Rating separate.
+- For each purpose show actionable and pending counts including secondary verdicts, with shared IDs. These counts overlap. Never add them across purposes. For example, one role ready for both means one unique opening and one actionable choice for each. If blocked, show partial counts only for checked sources.
 
 For each lead separate verified facts, inferences and open questions. Where available connect a documented candidate example to a requirement, name a material gap, and give one action. Keep lower-ranked notes short. For the strongest leads state what could change the recommendation. Distinguish employment, internal systems and personal prototype evidence. Avoid interview odds or generic praise.
 
 ### Brief and list example
 
-The first line gives a few decisions from the numbered table. Keep it to one phone screen, with at most three short actions by ID. Show counts and limited coverage once. Put the reason and biggest risk next to each priority action. On narrow screens allow stacked rows retaining the same fields, IDs and order. When only one lead remains, give the counts and single row without a duplicate brief entry.
+Start with scope, date, gaps and counts. Use the current request’s action limit, then the profile’s, otherwise up to three actions total. With a shared limit, include the best actionable choice from each viable purpose before a second from either unless the user requests a different focus. A shared ID may cover both.
 
-> 4 unique · replacement 2 Product, 0 Applied AI · side 1 Applied AI, 1 Rating, 0 Product · replacement Rating outside scope\
-> #1 consider applying (UI fit, confirm office policy) · #2 check meeting overlap before committing
+For a per-purpose limit, select independently. A shared ID uses one slot in each selected purpose. State the respective actions without copying the row or increasing the unique count. Neither type of limit trims the full list. Include the reason and biggest risk. Use spare space for decisive checks only. For a single result keep all actions in its row.
+
+Keep the complete list below the brief. Stack fields by ID on narrow screens. For long lists continue in numbered blocks without dropping rows or restarting IDs. If a limit interrupts output, name the missing IDs and mark it incomplete.
+
+Example as of 16 June. All four are unsubmitted, with no hard pay floor. The infrastructure role is a confirmed feasible transition.
+
+> 4 unique · primary replacement 2 Product, side 1 Applied AI and 1 Rating · other groups outside scope\
+> Replacement 2 actionable (one fallback) · side 2 pending · no overlap\
+> #1 consider applying (UI fit, check start date) · #2 confirm meeting overlap (tooling fit, hours uncertain)
 
 | # | Purpose | Direction | Role / source | First post / age | Location / mode | Pay / basis | Evidence / grade | Verdict / next action |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | Replacement | Product | Sample A, UI Engineer, A-7 | 15 Jun / 1 day | Remote, location eligible | NZD 100,000 annual base | Specific form, A | Shipped React fits. Apply. |
-| 2 | Side work | Applied AI | Sample B, tooling contract, B-8 | 15 Jun / 1 day | Remote, overlap unknown | NZD 75 per billable hour, 6 h/week | Specific form, B | Tool delivery fits. Are there fixed meetings? |
-| 3 | Replacement | Product | Sample C, Platform Engineer, C-9 | 14 Jun / 2 days | On-site, location eligible | Unknown | Specific form, C | Adjacent stack. Keep as fallback. |
-| 4 | Side work | Rating | Sample D, task evaluation, D-10 | 13 Jun / 3 days | Local eligibility unknown | NZD 4 per accepted task, volume unknown | Generic platform, C | Non-engineering fallback. Check task availability. |
+| 1 | Replacement | Product | Sample A, UI Engineer, A-7 | 15 Jun / 1 day | Remote, location eligible | NZD 100,000 annual base | Original and form, A | React fit. Confirm start date. |
+| 2 | Side work | Applied AI | Sample B, tooling contract, B-8 | 15 Jun / 1 day | Remote, overlap unknown | NZD 75 per billable hour, 6 h/week | Original and form, B | Tool delivery fits. Are there fixed meetings? |
+| 3 | Replacement | Product | Sample C, Platform Engineer, C-9 | 14 Jun / 2 days | On-site, location eligible | Unknown | Eligible, original and form, C | Feasible adjacent stack. Keep as fallback. |
+| 4 | Side work | Rating | Sample D, task evaluation, D-10 | 13 Jun / 3 days | Local eligibility unknown | NZD 4 per accepted task, volume unknown | Specific listing and form, C | Non-engineering fallback. Check eligibility and task supply. |
 
-For a real report put the public canonical listing link in the role column. Include verification date, coverage gaps, excluded counts and known seen status. Only when asked to save, use one private report for long scans with filters for purpose, direction, grade, location and seen status. When unavailable, show the same table in chat. Keep every in-scope dated lead.
+For a real report put the public canonical listing link in the role column. Include verification date, coverage gaps, excluded counts and known seen status. Only when asked to save, use one private report for long scans with filters for purpose, direction, grade, location and seen status. When unavailable, show the same table in chat. Keep every surviving dated lead, including observations. Identify channels separately.
 
 ### Compensation comparisons
 

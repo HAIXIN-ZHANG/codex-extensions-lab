@@ -52,7 +52,7 @@ Twelve task skills, Help and Update. Personal settings stay outside installed sk
 
 | Skill | Use it for | First prompt |
 | --- | --- | --- |
-| [Job Search](skills/skilldock-job-search/SKILL.md) | Rank jobs and side work, match evidence or review applications. | [Compare two jobs](docs/examples/prompts.md#job-search) |
+| [Job Search](skills/skilldock-job-search/SKILL.md) | Rank jobs and side work separately in one list, match evidence or review applications. | [Compare two jobs](docs/examples/prompts.md#job-search) |
 | [Property Search](skills/skilldock-property-search/SKILL.md) | Compare listings, check evidence or review a watchlist. | [Review listing evidence](docs/examples/prompts.md#property-search) |
 
 ### Product and engineering

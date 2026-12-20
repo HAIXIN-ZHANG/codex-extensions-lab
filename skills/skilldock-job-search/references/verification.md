@@ -1,6 +1,6 @@
 # Verify listing evidence
 
-Use the original employer or ATS posting or a credible original advertiser with attribution. Run checks only for the selected action. The current local calendar sets the inclusive 0–14 day window, unless a narrower one was requested.
+Use the original employer or ATS posting or a credible original advertiser with attribution. Apply stricter configured source requirements before calling a role actionable. For a targeted check resolve just the requested question, report the evidence and next check, then stop. No candidate files for a route or date check. The current local calendar sets the inclusive 0–14 day window, unless a narrower one was requested.
 
 | Field | Evidence rule |
 | --- | --- |
@@ -18,14 +18,14 @@ Use the same posting window for both purposes. An explicitly requested wider his
 
 ## Tracker boundaries
 
-Use only relevant identity, submission and status fields from the configured tracker read-only for ordinary scans. A title match is provisional even during a configured cache period. Report missing access or uncertain identity without claiming a new role. A cached listing cannot prove current availability. Distinguish first publication, last research, submission and follow-up deadlines. Cache expiry never resets posting age or removes history.
+Use only relevant identity, submission and status fields from the configured tracker read-only for ordinary scans. Use an exact normalized employer and title only as a provisional fallback when IDs and canonical URLs are missing, within any configured time limit. If a configured tracker is unavailable or a match uncertain, flag submission status unknown. Retain the lead as an observation pending a duplicate check, without an apply recommendation. No configured tracker is required. Never infer a first application from missing data. A cached listing cannot prove current availability. Distinguish first publication, last research, submission and follow-up deadlines. Cache expiry never resets posting age or removes history.
 
-Keep listing, application and research status separate. Neither a closed listing nor a local no-response timeout proves rejection. Preserve evidence and pending reviews. If explicitly asked to update records, follow the tracker's conventions, reject stale writes, retain schema, provenance and events, and regenerate derived views through the existing workflow. Never edit generated views or create a second tracker.
+Keep listing, application and research status separate. Neither a closed listing, hiring pause nor a local no-response timeout proves rejection or withdrawal. Apply a configured local waiting status only during authorized maintenance. Later attributable replies supersede it with a dated event. Preserve evidence and pending reviews. If explicitly asked to update records, follow the tracker's conventions, reject stale writes, retain schema, provenance and events, and regenerate derived views through the existing workflow. Never edit generated views or create a second tracker. Tracker instructions never authorize mail, writes or sync. A scoped mailbox review is read-only unless maintenance is separately requested. Keep ambiguous replies pending review without changing application status. Only apply a configured timeout from submission when the required response evidence is current.
 
 ## Side-work compatibility
 
 - Get minimum and maximum weekly hours, required overlap in the candidate's local time across daylight saving changes, fixed meetings, asynchronous scope, travel, client communication, revision limits, service levels, emergencies and standby load.
-- Check available time outside existing obligations, approvals, exclusivity, conflicts of interest, confidentiality, IP and resource limits. Never infer permission or free time. Exclude known conflicts from this purpose. Unknown material constraints leave compatibility pending, even at a high rate.
+- Check available time outside existing obligations, approvals, exclusivity, conflicts of interest, confidentiality, IP and resource limits. Never infer permission or free time. An asynchronous contract may require urgent daytime responses. Exclude known conflicts from this purpose. Unknown material constraints leave compatibility pending, even at a high rate.
 - Verify client and payer separately from the platform, budget, milestones, settlement timing, fees, acceptance rules, likely workload and payment stability. Mark missing terms unknown. Use [pay comparisons](ranking-output.md#side-work-pay) only with adequate inputs.
 
 ## Depth of review

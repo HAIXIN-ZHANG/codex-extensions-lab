@@ -12,9 +12,13 @@ Dependabot checks GitHub Actions and npm development dependencies monthly, with 
 
 The release manifest stays at 0.9.1. On the candidate branch, `node scripts/check.ts` detects the stale manifest and the all-skills installation test compares the new Job Search artifact against the published hash. Run the full checks in a disposable source copy with a temporary manifest and verify that only the Job Search source and two artifact hashes differ. Never ship that temporary file.
 
-On macOS with Node.js 24.14.1 the pinned tree passed 135 of 136 tests. The isolated copy passed 136 of 136 and validated 188 cases as data. Only the three expected hashes differed. Type checking used existing locked development dependencies.
+For the first candidate only (`1e43fe9`), the author reported 135 of 136 tests passing on macOS with Node.js 24.14.1. The isolated copy passed 136 of 136 and validated 188 cases as data. Only the three expected hashes differed. Type checking used existing locked development dependencies.
 
-The [evaluation corpus](../evals/cases.json) includes 15 new `job-evidence-*` scenarios. [Host preparation](../tests/job-search.test.ts) checks packaged references, host commands, scenarios and unscored results. These tests do not measure model decisions, native invocation, live listings or private data access.
+The [evaluation corpus](../evals/cases.json) retains all 188 scenarios from the first candidate, including its 15 additions. The second review adds 20 cases, bringing the totals to 208 overall and 65 for Job Search. Two follow-up cases cover per-purpose limits with a shared ID and a one-run override. The resulting 210 cases include 67 for Job Search and have not been scored on either host for this revision. [Host preparation](../tests/job-search.test.ts) checks packaged references, host commands, scenarios and unscored results. These tests do not measure model decisions, native invocation, live listings or private data access.
+
+The second review checks the shared runtime, type checking with existing dependencies, prompt size, portability, YAML, data validation and whitespace. The read-only test selection covers Job Search fixture isolation, tracker projection and date handling. The full suite, release packaging and host execution have not been rerun on this revision.
+
+For behavioral evaluation, withhold expectations and unrelated fixtures. Run `job-evidence-index-access` and `job-evidence-only-jd` with isolated synthetic files and inspect actual file reads. Test `job-evidence-query-boundary` with a local stub only. Missing trace, fixture support or stub means the relevant check is untestable. In particular, compare `job-evidence-overlap` with `job-evidence-hosts` and verify that both purpose counts refer to the same ID.
 
 ## 0.9.1 candidate
 

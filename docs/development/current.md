@@ -2,7 +2,11 @@
 
 ## Job Search local review
 
-Active branch `codex/job-search-evidence` from `667ca6c`. Review with `git diff 667ca6c..HEAD`. Keep this candidate local pending independent review. No push, release, installation or profile activation. The published manifest remains pinned. See [validation](../validation.md#job-search-local-review) for the expected differences and offline coverage.
+Active branch `codex/job-search-evidence` starts at `667ca6c`. At the initial handoff check, the second review and subsequent revisions were still uncommitted on `1e43fe9`. The first candidate is now `27d3d60` after a local identity correction with the same tree and dates. The follow-up commit contains those revisions, including configurable brief limits. Compare the full candidate with `git diff 667ca6c --` or just the revisions with `git diff 27d3d60 --`.
+
+The corpus has 210 scenarios, including 67 for Job Search. Neither follow-up case (`job-evidence-purpose-limits` and `job-evidence-request-limit`) has been run with a model. The final isolated rerun supersedes the earlier [validation snapshot](../validation.md#job-search-local-review). All 137 tests passed with a temporary manifest. Only the Job Search source hash and the Codex and Claude Code artifact hashes changed.
+
+This branch still pins the 0.9.1 release manifest. The local `origin/main` tracking ref already records 0.10.0. Both installed Job Search copies (Codex and Claude Code) match the older 0.9.1 artifacts. The local private profile was switched separately to R4. That change neither releases nor installs the candidate.
 
 ## SkillDock 0.9.1 released
 

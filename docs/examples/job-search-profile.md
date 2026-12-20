@@ -19,8 +19,8 @@ Separate confirmed hard constraints from soft preferences. Scope the values by d
 | Evidence index | Optional review date, permitted local sources, versions and expiry or change signals |
 | Resume variants | Private labels, strongest deliverables, availability and draft status |
 | Stories and projects | Stable labels, tags, setting, own action, verification and limits |
-| Tracker | Existing local tracker and its read/update conventions |
-| Output | Language and preferred private report destination if used |
+| Tracker | Optional tracker, permitted identity checks and separately authorized maintenance |
+| Output | Language, priority order, optional total or per-purpose action limit and private destination for requested saves |
 
 An inline index is enough. For example, a fictional engineer lists a Systems resume and story Q about tracing a stalled queue at work. A separate lab exercise tested replay, with no commercial traffic. Keep review dates and unresolved claims alongside each entry. See [candidate matching](../../skills/skilldock-job-search/references/candidate-evidence.md). Omit any or all preparation fields.
 

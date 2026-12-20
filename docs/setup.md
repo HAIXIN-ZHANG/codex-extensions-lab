@@ -29,7 +29,7 @@ For the v0.1.2 naming migration, add `--migrate-legacy`: preview with `node scri
 
 Job Search accepts an optional compensation preference (desired range/minimum, currency and pay basis) from the current request or private profile. Current/previous salary is not required. Public source and examples contain generic fields only; apply sensitive thresholds locally and avoid repeating them in ordinary results or external searches. One-run inputs do not become saved defaults automatically.
 
-For optional [role preparation](../skills/skilldock-job-search/references/candidate-evidence.md), list reviewed examples, resume labels and any access limits in the existing private profile. Both clients use the same Markdown rules. No separate import or document reader is required for the index. Old scheduling or mail instructions in profiles grant no authority.
+For optional [role preparation](../skills/skilldock-job-search/references/candidate-evidence.md), list reviewed examples, resume labels and any access limits in the existing private profile. Both clients use the same Markdown rules. No separate import or document reader is required for the index. Old scheduling or mail instructions in profiles grant no authority. A supplied-only comparison skips stored profiles and trackers. When a configured tracker is unavailable, check prior submission before acting. A user without a tracker can still rank leads.
 
 Use the blank [Job Search](examples/job-search-profile.md) and [Property Search](examples/property-search-profile.md) profiles for optional preferences. Existing private filenames stay in use.
 

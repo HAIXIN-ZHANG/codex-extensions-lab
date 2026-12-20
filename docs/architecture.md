@@ -16,7 +16,7 @@ The [study workflow](../skills/skilldock-learning/SKILL.md) uses host-visible co
 
 [Job Search](../skills/skilldock-job-search/SKILL.md) separates broad, date-bounded discovery from deeper verification. One set of numbered leads feeds a short brief and the complete list. Each lead separates recommendation, listing evidence and application-route status. The Direction cell uses one fixed label, and unsearched or out-of-scope groups are recorded as coverage gaps. Routine scans use available application IDs read-only and leave inbox refresh and record maintenance to separate requests.
 
-Job Search evaluates replacement and side work independently before assigning a single primary count. Titles, duties, inferred responsibility and candidate evidence remain distinct. Optional [candidate matching](../skills/skilldock-job-search/references/candidate-evidence.md) uses private Markdown settings for a priority lead or deep request. There is no candidate database, upload or automatic resume change.
+Job Search evaluates replacement and side work independently before assigning a single primary count. Purpose-specific actionable and pending totals also include shared IDs, so they must never be added across purposes. Each purpose can prioritize its own IDs while the full list keeps one order. Briefs default to three actions total. An explicit request or profile can set separate limits per purpose without limiting the full list. Titles, duties, inferred responsibility and candidate evidence remain distinct. Optional [candidate matching](../skills/skilldock-job-search/references/candidate-evidence.md) uses private Markdown settings for a priority lead or deep request. There is no candidate database, upload or automatic resume change.
 
 ## Responsibility map
 
