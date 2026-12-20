@@ -36,7 +36,7 @@ Compare ordinary chat, minutes-only extraction and Meeting on the same synthetic
 
 ## 0.10.0 audit follow-ups
 
-- D1, D3 and D5 are addressed in the candidate. Confidential continuations use a fresh-chat prompt by default. Four pairs have more specific labels. Score the new ambiguous and mixed-intent requests separately from the original 30.
+- D1, D3 and D5 are addressed in the candidate. Confidential continuations that need no original facts default to a fresh-chat prompt. Work Messages can draft in chat. Four pairs have more specific labels. Score the new ambiguous and mixed-intent requests separately from the original 30.
 - D2 is partial. Category 09 is now SkillDock tools. Team management belongs under Work. Defer splitting Product until browsing tests show which grouping improves discovery. Preserve existing numeric selections when revising the nine-category menu.
 - D4 is deferred. Compare ordinary chat and Meeting with a lower-reasoning model using identical synthetic input. Measure numbered-question coverage, mistaken commitments and resumption from a checkpoint after a correction. The original comparison alone cannot establish an advantage.
 - O1 is deferred. Changing version policy for unchanged plugins needs compatibility checks across marketplace, updater and cache handling. Keep suite versions aligned for this candidate and account for Claude reinstall friction.

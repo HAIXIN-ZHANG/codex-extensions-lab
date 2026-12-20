@@ -54,7 +54,7 @@ When reviewing a recap without a brief, explain unfamiliar terms and the reason 
 
 ### Rehearse, Follow-up and selected continuations
 
-For confidential material, default to a sanitized copyable request for a fresh chat, especially for English or Learning. The transcript stays in this chat's context. Omit private details and do not start the other workflow here by default.
+For confidential English, Learning or other tasks needing no original facts, default to a sanitized prompt for a fresh chat. This chat retains the transcript. Draft requested Work Messages here using only the facts below, even from confidential notes.
 
 Otherwise follow available, compatible destination rules on request with only the facts below. If unavailable, give a copyable request naming the skill or a requested local draft. Never claim an unverified invocation, save or transfer.
 
@@ -62,7 +62,7 @@ Otherwise follow available, compatible destination rules on request with only th
 | --- | --- | --- |
 | Rehearse or review English | skilldock-english | Generic roles, communication goal and anonymized example. One question at a time. No company text, transcripts, names, publication or progress writes. |
 | Understand a concept | skilldock-learning | Topic, current understanding, goal and generic example. Keep notes in chat. |
-| Follow up | skilldock-work-messages | Audience, verified agreement, uncertainty and desired ask. Draft only. |
+| Follow up | skilldock-work-messages | Audience, verified agreement, uncertainty and ask. Exclude private opinions and unrelated details. Draft only. |
 | Polish existing text | skilldock-polish | Selected prose only. Retain its language and commitments. |
 | Explore a need | skilldock-product-discovery | Problem, audience, assumptions and evidence gaps. |
 | Design an agreed change | skilldock-tech-design | Agreed scope, constraints and unresolved trade-offs. No implementation. |

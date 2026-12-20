@@ -28,11 +28,11 @@ A transcript with no brief still supports a recap. An AI summary that contradict
 
 ## Continue selectively
 
-For confidential material, default to a generic request the user can paste into a fresh chat. Switching skills in the same conversation leaves the original transcript in context. For English or Learning, remove names, company identifiers, quotations and internal figures. For example, “Practise asking a project lead in English whether a trial also authorizes rollout. One question at a time.” Review the text before copying. No transcript or checkpoint is transferred automatically.
+For confidential material, use a fresh-chat prompt by default for English, Learning and other tasks that do not need original facts. Switching skills in the same conversation leaves the original transcript in context. For English or Learning, remove names, company identifiers, quotations and internal figures. For example, “Practise asking a project lead in English whether a trial also authorizes rollout. One question at a time.” Review the text before copying. No transcript or checkpoint is transferred automatically.
 
 - “Explain P95. I know averages.” Learning gets a technical goal and a generic example.
 - “Practise asking about rollout in English.” English gets generic roles and one question at a time. Keep work material out of public lessons.
-- “Draft a short message asking the chair for a date.” Work Messages gets the intended recipient, confirmed responsibility and open question. Polish can edit the selected text afterwards.
+- “Draft a short message asking the chair for a date.” Draft in this chat even from confidential notes. Keep the intended recipient, verified agreement, uncertainty and ask. Omit private opinions and unrelated confidential details. Do not send. Polish can edit the selected text afterwards.
 - Ask Product Discovery to validate the problem or Tech Design to plan an agreed change. Neither is automatic.
 - For a new chat, request a portable checkpoint and paste it into the other client. Include a topic, date or session key, source labels, numbered status, agreed actions and open questions. Example resume request: “Use the selected search review checkpoint. Prepare a new brief for the next meeting. The trial is now paused.” Distinguish separate meetings even when their titles match.
 

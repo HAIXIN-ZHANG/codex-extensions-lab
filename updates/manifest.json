@@ -61,10 +61,10 @@
     {
       "name": "skilldock-meeting",
       "path": "skills/skilldock-meeting",
-      "hash": "78a8c4c159e4695d9668adc6bbcaeb878b73125d7a2c8c9853b0aa50e67a4597",
+      "hash": "ddd15fe4fb19f3250ba3633de1f98943ee96aa171c66fad45d86f351227f0e6e",
       "artifacts": {
-        "codex": "c2c14d803a94095c6a8c36713e0b144b8279226216aed11d6cbc5f6ec440e4d6",
-        "claude": "c2c14d803a94095c6a8c36713e0b144b8279226216aed11d6cbc5f6ec440e4d6"
+        "codex": "2730bc221907f2057950ef237ba9d200890aba3a82aa5a09ac7d357a05229859",
+        "claude": "2730bc221907f2057950ef237ba9d200890aba3a82aa5a09ac7d357a05229859"
       }
     },
     {
