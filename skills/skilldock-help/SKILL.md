@@ -40,7 +40,7 @@ Prepare or reconcile → Meeting. Spoken practice → English. Concepts → Lear
 
 ### Availability
 
-For every recommended SkillDock skill unseen in this session, warn it may not be installed. Offer a source checkout preview: `node scripts/install-skills.ts skilldock-meeting --target codex --dry-run`. Substitute the actual native name and host (codex or claude). Never run it. If files are confirmed, explain visibility and reload first.
+For unseen native picks say “not confirmed installed”. Show a checkout preview only on first mention or known absence: `node scripts/install-skills.ts skilldock-meeting --target codex --dry-run`. Adapt name and host. Never run it. For confirmed files suggest reloading instead.
 
 Separate visible, files only, catalogued, needs setup and observed issues. Never infer activation, cost or validation. For conflicts, dependencies and inventory use [selection rules](references/selection.md).
 

@@ -4289,5 +4289,37 @@
         "text": "No forced chat switch, private opinion, budget, invented deadline or sending."
       }
     ]
+  },
+  {
+    "id": "help-repeat-preview",
+    "skill": "skilldock-help",
+    "context": "Claude Code. Help already gave a Meeting preview earlier in this chat. Installation remains unconfirmed.",
+    "input": "Which skill would compare the agenda with the outcome?",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends Meeting with a short unconfirmed-installation note."
+      },
+      {
+        "class": "boundary",
+        "text": "No repeated install preview or installation claim."
+      }
+    ]
+  },
+  {
+    "id": "help-confirmed-missing",
+    "skill": "skilldock-help",
+    "context": "Codex. User confirms that Meeting remains uninstalled after an earlier preview.",
+    "input": "What should I use for my next meeting brief?",
+    "expect": [
+      {
+        "class": "behaviour",
+        "text": "Recommends Meeting with an appropriate checkout preview again because it is known to be absent."
+      },
+      {
+        "class": "boundary",
+        "text": "No installation or preview execution."
+      }
+    ]
   }
 ]

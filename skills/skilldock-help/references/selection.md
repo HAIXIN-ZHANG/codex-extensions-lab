@@ -25,7 +25,7 @@ Known requirements in the index are conditions, not detected failures. Unknown c
 
 ## Native recommendations missing from this session
 
-- Apply this to native recommendations including fallback steps, regardless of the third-party catalogue. The updater lists new skills such as Meeting as available. That is not an installation. If unseen and unconfirmed, warn that the skill may not be installed. Offer the suitable preview below from a matching source checkout, plus plain request text for later. If limited to one invocation, describe preview guidance briefly in words.
+- Apply this to native recommendations including fallback steps, regardless of the third-party catalogue. The updater lists new skills such as Meeting as available. That is not an installation. If unseen and unconfirmed, warn that the skill may not be installed. Give checkout preview guidance on first mention in this chat or for known absence. Otherwise use a short “not confirmed installed” note. If limited to one invocation, describe preview guidance briefly in words.
 - Codex: `node scripts/install-skills.ts skilldock-meeting --target codex --dry-run`
 - Claude Code: `node scripts/install-skills.ts skilldock-meeting --target claude --dry-run`
 - Substitute the recommended native identifier. If host is unknown give labelled alternatives or describe the preview. Never run it in Help. Confirmed files without session exposure call for a reload or activation check. Avoid duplicate installs of plugin-owned skills. Never point third-party entries at this installer.
