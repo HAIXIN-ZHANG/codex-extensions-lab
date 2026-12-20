@@ -10,7 +10,7 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 
 ## Release priorities
 
-SkillDock remains personal tooling in one repository. The 0.9.0 release added recovery, scoped installation checks, explicit draft and sync actions and observable study progress. The 0.10.0 candidate adds task discovery and Meeting without expanding storage. Validate first-choice routing and cross-client meeting continuity. Second-machine upgrades, notice delivery and private Hub sync remain open. Release checks and open verification are recorded in the [development handoff](development/current.md).
+SkillDock remains personal tooling in one repository. The 0.9.0 release added recovery, scoped installation checks, explicit draft and sync actions and observable study progress. The 0.10.0 release added task discovery and Meeting without expanding storage. The 0.10.1 candidate fixes the false Claude cache mismatch from process-marker directories. Verify the installed fix after release. Second-machine upgrades, notice delivery and private Hub sync remain open. Release checks and open verification are recorded in the [development handoff](development/current.md).
 
 The [product requirements](PRD-SkillDock.md) describe the 0.3 experience update and the Career and Property continuity milestones through 0.5. Current support includes a private Career summary and selected Property observations. Evaluate repeated refreshes, larger archives and device-specific access before expanding the data models. Shared tooling follows demonstrated reuse.
 
@@ -32,16 +32,16 @@ The [Agent Handoff workflow](../skills/skilldock-agent-handoff/SKILL.md) default
 
 ## Help and Meeting follow-up
 
-Compare ordinary chat, minutes-only extraction and Meeting on the same synthetic brief. Measure missing commitments and invented approval or deadlines. Validate host-specific discovery and fallback prompts. Evaluate an external deep research skill separately for cost, sources and privacy before selection. No provider or account is required for Meeting.
+The [native runs](validation.md#0100-post-release-validation) covered Codex routing and manual checkpoint continuation in both directions. Revisit the Work submenu, bundled lookup expectations for a collision, assumed doctor paths and visibility wording. A full Claude native benchmark and a separate minutes-only comparison remain open. Evaluate an external deep research skill separately for cost, sources and privacy before selection. No provider or account is required for Meeting.
 
 ## 0.10.0 audit follow-ups
 
-- D1, D3 and D5 are addressed in the candidate. Confidential continuations that need no original facts default to a fresh-chat prompt. Work Messages can draft in chat. Four pairs have more specific labels. Score the new ambiguous and mixed-intent requests separately from the original 30.
+- F1–F3, D1, D3, D5 and N1–N4 shipped in 0.10.0. Confidential continuations that need no original facts default to a fresh-chat prompt. Work Messages can draft in chat. Four pairs have more specific labels. The extra 34 Help cases were scored separately from the original 30 on Codex.
 - D2 is partial. Category 09 is now SkillDock tools. Team management belongs under Work. Defer splitting Product until browsing tests show which grouping improves discovery. Preserve existing numeric selections when revising the nine-category menu.
-- D4 is deferred. Compare ordinary chat and Meeting with a lower-reasoning model using identical synthetic input. Measure numbered-question coverage, mistaken commitments and resumption from a checkpoint after a correction. The original comparison alone cannot establish an advantage.
+- D4 completed for one [low-reasoning pair](validation.md#d4-low-reasoning-comparison). Initial factual coverage tied. Meeting preserved numbering and reporting uncertainty better on resumption. Replicate before generalizing.
 - O1 is deferred. Changing version policy for unchanged plugins needs compatibility checks across marketplace, updater and cache handling. Keep suite versions aligned for this candidate and account for Claude reinstall friction.
 - O2 is deferred. The menu headings have an index consistency check. Consider generated examples after category decisions, allowing for the portable prompt budget.
-- O3 is deferred. Measure reference loading on both hosts before splitting the task index. Keep cross-category searches and safety disclosures available together.
+- O3 is deferred. Both references were read on both hosts across the runs. Measure lookup cost before splitting the task index. Keep cross-category searches and safety disclosures available together.
 
 ## Next: confidence and daily usability
 
