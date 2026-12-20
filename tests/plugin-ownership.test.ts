@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { hookOutput } from '../plugins/skilldock-updates/skills/skilldock-update/scripts/adapters.ts';
@@ -157,33 +157,58 @@ test('offline inventory counts only installed copies and scopes explicit checks 
   assert.equal(inspect().clients.claude.attention[0].status, 'local-changes');
 });
 
-test('only the root .in_use file in a Claude plugin cache is excluded from comparison', async t => {
+for (const marker of ['file', 'directory'] as const) {
+  test('Claude cache ignores only a root .in_use ' + marker, async t => {
+    const root = await temporary();
+    t.after(() => rm(root, { recursive: true, force: true }));
+    const plugin = 'skilldock-updates', version = '1.0.0', base = join(root, '.claude');
+    const folder = join(base, 'plugins/cache/codex-extensions-lab', plugin, version);
+    const skill = join(folder, 'skills', update);
+    await atomicJSON(join(base, 'settings.json'), { enabledPlugins: { [plugin + marketplace]: true } });
+    await atomicJSON(join(base, 'plugins/installed_plugins.json'), { plugins: { [plugin + marketplace]: [{ scope: 'user', version }] } });
+    await atomicJSON(join(folder, '.claude-plugin/plugin.json'), { name: plugin, version });
+    await mkdir(skill, { recursive: true });
+    await writeFile(join(skill, 'SKILL.md'), 'release');
+    const hash = await hashTree(folder);
+    const manifest = validateManifest({ schema: 1, version, repository, updaterHash: hash,
+      skills: [{ name: update, path: 'plugins/' + plugin + '/skills/' + update, hash: await hashTree(skill) }],
+      plugins: { [plugin]: { version, hash, artifacts: { codex: hash, claude: hash } } },
+    });
+    const path = join(folder, '.in_use');
+    if (marker === 'file') await writeFile(path, 'host');
+    else {
+      await mkdir(path);
+      await writeFile(join(path, '1234'), '');
+      await writeFile(join(path, '5678'), '');
+    }
+    const inventory = await pluginInventory('claude', root, {});
+    const status = async () => (await plan(join(base, 'skills'), manifest, 'claude', inventory))[0].status;
+    assert.equal(await status(), 'plugin-current');
+    assert.notEqual(await hashTree(folder), hash);
+    assert.notEqual(await hashTree(folder, { pluginCacheHost: 'codex' }), hash);
+    const nested = join(skill, '.in_use');
+    if (marker === 'file') await writeFile(nested, 'skill content');
+    else {
+      await mkdir(nested);
+      await writeFile(join(nested, '1234'), '');
+    }
+    assert.equal(await status(), 'plugin-mismatch');
+    await rm(nested, { recursive: true });
+    await writeFile(join(folder, '.in_use.bak'), 'other');
+    assert.equal(await status(), 'plugin-mismatch');
+    await rm(join(folder, '.in_use.bak'));
+    assert.equal(await status(), 'plugin-current');
+    await writeFile(join(skill, 'SKILL.md'), 'edited');
+    assert.equal(await status(), 'plugin-mismatch');
+  });
+}
+
+test('a Claude cache root .in_use symlink is rejected', async t => {
   const root = await temporary();
   t.after(() => rm(root, { recursive: true, force: true }));
-  const plugin = 'skilldock-updates', version = '1.0.0', base = join(root, '.claude');
-  const folder = join(base, 'plugins/cache/codex-extensions-lab', plugin, version);
-  const skill = join(folder, 'skills', update);
-  await atomicJSON(join(base, 'settings.json'), { enabledPlugins: { [plugin + marketplace]: true } });
-  await atomicJSON(join(base, 'plugins/installed_plugins.json'), { plugins: { [plugin + marketplace]: [{ scope: 'user', version }] } });
-  await atomicJSON(join(folder, '.claude-plugin/plugin.json'), { name: plugin, version });
-  await mkdir(skill, { recursive: true });
-  await writeFile(join(skill, 'SKILL.md'), 'release');
-  const hash = await hashTree(folder);
-  const manifest = validateManifest({ schema: 1, version, repository, updaterHash: hash,
-    skills: [{ name: update, path: 'plugins/' + plugin + '/skills/' + update, hash: await hashTree(skill) }],
-    plugins: { [plugin]: { version, hash, artifacts: { codex: hash, claude: hash } } },
-  });
-  await writeFile(join(folder, '.in_use'), 'host');
-  const inventory = await pluginInventory('claude', root, {});
-  const status = async () => (await plan(join(base, 'skills'), manifest, 'claude', inventory))[0].status;
-  assert.equal(await status(), 'plugin-current');
-  assert.notEqual(await hashTree(folder), hash);
-  assert.notEqual(await hashTree(folder, { pluginCacheHost: 'codex' }), hash);
-  await writeFile(join(skill, '.in_use'), 'skill content');
-  assert.notEqual(await status(), 'plugin-current');
-  await rm(join(skill, '.in_use'));
-  await writeFile(join(skill, 'SKILL.md'), 'edited');
-  assert.notEqual(await status(), 'plugin-current');
+  await mkdir(join(root, 'target'));
+  await symlink('target', join(root, '.in_use'));
+  await assert.rejects(hashTree(root, { pluginCacheHost: 'claude' }), /Unsupported entry in skill: \.in_use/);
 });
 
 for (const host of ['codex', 'claude'] as const) {
@@ -221,7 +246,10 @@ for (const host of ['codex', 'claude'] as const) {
       assert.match(text, /restart/i);
       assert.doesNotMatch(text, /claude plugin update/);
     }
-    if (host === 'claude') await writeFile(join(folder, '.in_use'), 'marker');
+    if (host === 'claude') {
+      await mkdir(join(folder, '.in_use'));
+      await writeFile(join(folder, '.in_use', '1234'), '');
+    }
     await writeFile(file, 'from development branch');
     assert.equal((await diagnose(options)).plugins[0].status, 'cached');
     const result = await check(options);
@@ -247,7 +275,10 @@ for (const host of ['codex', 'claude'] as const) {
       assert.equal(legacy.noticeEntries?.[0].status, 'plugin-mismatch');
     }
     await writeFile(file, 'published');
-    assert.equal((await check({ ...options, session: 'second' })).notify, false);
+    const restored = await check({ ...options, session: 'second' });
+    assert.equal(restored.entries?.[0].status, 'plugin-current');
+    assert.equal(restored.notify, false);
+    assert.equal((await diagnose(options)).plugins[0].status, 'plugin-current');
     assert.deepEqual((await diagnose(options)).needsAttention, []);
   });
 }

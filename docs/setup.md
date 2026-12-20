@@ -85,6 +85,8 @@ The 2026-11-29 source review considered [Basic Memory](https://github.com/basicm
 
 ## Update notice troubleshooting
 
+If Claude Code reports a same-version mismatch, check [what changed in the plugin cache](updates.md#same-version-plugin-mismatches). If the only difference is a root `.in_use` directory, reinstalling the same 0.10.0 build will not resolve it. Use the 0.10.1 or later Updates plugin once published. Leave the client’s markers intact.
+
 The Update skill supports `doctor --host codex` or `doctor --host claude` for offline diagnostics and `check --host <host> --force` for an explicit fresh remote check. Use the selected skill's `scripts/updates.ts` entrypoint. A standalone skill enables manual checks; the updater plugin and the client's applicable hook review are needed for session notices. Ordinary Claude chat skill uploads are not Claude Code hook installation. Notices apply to published main, not local edits. Doctor reports when it ran offline and groups information and issues separately. Automatic notices name installed skills only. An explicit inventory can show optional additions. [Update notices](updates.md).
 
 ## Learning Copilot

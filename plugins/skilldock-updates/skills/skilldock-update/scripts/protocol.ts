@@ -20,7 +20,7 @@ export async function hashTree(path: string, options?: { pluginCacheHost: 'codex
     for (const item of (await readdir(dir, { withFileTypes: true })).sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
       const key = prefix + item.name, file = join(dir, item.name);
       // Claude Code owns this marker only at the root of its installed plugin cache.
-      if (options?.pluginCacheHost === 'claude' && key === '.in_use' && item.isFile()) continue;
+      if (options?.pluginCacheHost === 'claude' && key === '.in_use' && (item.isFile() || item.isDirectory())) continue;
       if (item.isDirectory()) await walk(file, key + '/');
       else if (item.isFile()) { const bytes = await readFile(file); hash.update(JSON.stringify([key, bytes.length]) + '\n'); hash.update(bytes); }
       else throw new Error('Unsupported entry in skill: ' + key);

@@ -87,7 +87,7 @@ Use `--target claude` for Claude Code. Then send the [first prompt](#try-your-fi
 
 Install individual skills or choose the full catalog. Preview with `--dry-run`, use `--update` to replace differing installed copies with a backup, and use `--dest` for an explicit discovery directory. Legacy folder migration is opt-in. See [setup](docs/setup.md) and [naming and compatibility](docs/naming.md).
 
-For automatic notices about installed skills, enable the updater once per client. Use an explicit check to see optional additions. The Update skill can diagnose local files and cached status offline. [Update setup](docs/updates.md#set-up-automatic-checks-once-per-client).
+For automatic notices about installed skills, enable the updater once per client. Use an explicit check to see optional additions. The Update skill can diagnose local files and cached status offline. In 0.10.1, Claude Code’s root `.in_use` file or directory no longer triggers a plugin mismatch. [Update setup](docs/updates.md#set-up-automatic-checks-once-per-client).
 
 [Australian English](plugins/skilldock-english/README.md) and [Update notices](docs/updates.md) also have optional local plugins. Choose one installation route for each skill to avoid duplicate entries. Hook execution and local audio depend on the client and runtime. See [Codex and Claude Code packaging](docs/cross-agent.md).
 
