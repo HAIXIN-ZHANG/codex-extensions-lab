@@ -1,8 +1,19 @@
 # Current development status
 
-## SkillDock 0.10.0 candidate
+## SkillDock 0.10.1 candidate
 
-Active branch `codex/skilldock-0.10.0` from `667ca6c`. Use an isolated checkout for the independent review. Review `git diff 667ca6c..HEAD` and verify the audited head against the remote branch. Keep the separate Job Search review out of this range. No main update, real installation, private data, external research provider or live service is required. The owner controls release.
+Active branch `codex/skilldock-0.10.1` from `0e98fec`. Review `git diff 0e98fec..HEAD` in an isolated worktree. Keep Job Search separate. Owner review and merge are pending. Do not publish directly to main.
+
+- `b5d2286` corrects the Claude cache comparison for a root process-marker directory, retains real mismatch notices and advances the suite, both plugins and marketplace together. [Local validation](../validation.md#0101-cache-comparison) passed 143 tests. No installed files, hooks or user records were changed during close-out.
+- After release, verify the updated Claude plugin cache and doctor on the affected host. Observe actual SessionStart notice delivery separately on both clients. Second-machine upgrade and private Hub sync remain unverified.
+- Owner only, try `/code-review` in Claude Code in an empty non-Git folder and identify the selected provider without running a real review. A startup listing does not settle resolution.
+- Review the three incomplete Help cases and five broad availability descriptions in the [benchmark](../validation.md#codex-native-help-benchmark). Retain the [deferred design work](../roadmap.md#0100-audit-follow-ups). A full Claude native routing run and independent replication remain open.
+
+## SkillDock 0.10.0 released
+
+[PR #12](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/12) merged by squash as `0e98fec` from `codex/skilldock-0.10.0` at `86c3572`, based on `667ca6c`. The final branch and main release trees match. The one-Mac upgrade used 13 standalone skills and both plugins on Codex, 14 standalone skills and Updates on Claude Code.
+
+[Post-release results](../validation.md#0100-post-release-validation) separate the Codex smoke run (10/10), the owner-supplied Claude authoring run (3/3), native Codex routing (30/30 first picks and 31/34 other cases fully passing) and the two directions of manual checkpoint continuation. Claude reported C1–C6 passing. Codex verified rev 2 to rev 3 with a new source and a partially resolved metric decision. The low-effort D4 comparison found a continuity difference on one example, with no gain in initial factual coverage. None was a blind benchmark.
 
 | Commit | Review focus |
 | --- | --- |
@@ -12,10 +23,11 @@ Active branch `codex/skilldock-0.10.0` from `667ca6c`. Use an isolated checkout 
 | `de00343` | Source limitations, command help and exact optional inventory |
 | `764ce4e` | Suite, plugins, marketplace and release manifest |
 | `fc1bfd3` | Usage and upgrade documentation |
+| `208b948` | Isolated upgrade evidence and independent audit protocol |
 
 ### Focused Claude Code re-audit of d8c589f
 
-Verdict **MERGE WITH FOLLOW-UPS**. Claude confirmed F1, F2 and F3 resolved with no blockers at `d8c589f`. The following changes are subsequent to that review. Inspect `git diff d8c589f..HEAD`. The owner merges.
+Verdict **MERGE WITH FOLLOW-UPS**. Claude confirmed F1, F2 and F3 resolved with no blockers at `d8c589f`. The following changes are subsequent to that review. The follow-up range ends at `86c3572`.
 
 | Item | Commit | Result |
 | --- | --- | --- |
@@ -24,7 +36,7 @@ Verdict **MERGE WITH FOLLOW-UPS**. Claude confirmed F1, F2 and F3 resolved with 
 | N3 | `8e3719f` | Show native previews on first mention or confirmed absence. |
 | N4 | `0099c13` | Disclose site fetching and optional AskOne suggestions. |
 
-[Validation](../validation.md#0100-focused-follow-ups) records the checklist and open native, Codex routing, Claude command and D4 checks.
+[Validation](../validation.md#0100-focused-follow-ups) records the pre-release checklist.
 
 ### Claude Code audit of 208b948
 
@@ -38,9 +50,9 @@ Verdict **REQUEST CHANGES**. The following corrections were reviewed at `d8c589f
 | D1 | `5fdd463` | Default confidential continuations to a sanitized request for a fresh chat |
 | D2, D3, D5 | `27dadb2` | Rename 09, distinguish four near-duplicate pairs and add ambiguous and mixed-intent scenarios |
 
-[Audit validation](../validation.md#0100-audit-corrections) separates results reported for the audited revision from packaging and tests of the corrections. The [roadmap](../roadmap.md#0100-audit-follow-ups) records the deferred category split, model comparison and optional proposals.
+[Audit validation](../validation.md#0100-audit-corrections) separates results reported for the audited revision from packaging and tests of the corrections. The [roadmap](../roadmap.md#0100-audit-follow-ups) tracks the category split, comparison and optional proposals.
 
-[Validation](../validation.md#0100-candidate) records the local checks and remaining evidence. Review [Help](../../evals/rewrite-maps/help.md#0100-discovery-candidate) and [Meeting](../../evals/rewrite-maps/meeting.md) with their bundled files. No native score is claimed. Earlier second-machine, hook and private Hub verification remain separate.
+[Validation](../validation.md#0100-candidate) records the early local checks. See [Help](../../evals/rewrite-maps/help.md#0100-discovery-candidate) and [Meeting](../../evals/rewrite-maps/meeting.md) for the original protocols.
 
 ## SkillDock 0.9.1 released
 

@@ -8,13 +8,68 @@ After type checking, metadata and YAML validation, and tests, CI compares `HEAD`
 
 Dependabot checks GitHub Actions and npm development dependencies monthly, with a single group per ecosystem.
 
+## 0.10.1 cache comparison
+
+Claude Code reported that 2.1.326 creates a root `.in_use` **directory** containing process markers. The 0.10.0 checker skipped only a regular file. Claude reported a persistent SessionStart mismatch, and Codex reproduced the offline doctor difference on the installed Updates plugin. A comparison excluding that directory matched the release. Refreshing the same build cannot remove the cause.
+
+At `b5d2286` only the Claude plugin cache comparison skips that root file or directory. Before the fix, two synthetic assertions reproduced the false mismatch. Afterwards all nine ownership tests passed. Nested files and populated directories, similarly named files and skill edits still change the comparison. A root marker symlink is rejected. Source and Codex hashing remain strict. A real same-version edit still reaches check, doctor and simulated hook guidance.
+
+A separate local simulation built English and Updates from `86c3572` (same tree as `0e98fec`) and the patch, then compared each with the candidate manifest on both hosts. Each older pair yielded two `plugin-review` entries and one notice, suppressed on repeat in the same session. Each patch pair yielded two `plugin-current` entries and no notice. Claude fixtures included process markers. These are simulated notices, without live hook activation or a patch install.
+
+The full AGENTS.md checklist passed on macOS with Node 24.14.1, npm 11.11.0 (offline locked install) and Ruby 2.6.10. Runtime regeneration and consistency, release manifest, type checking, metadata, links, YAML, **143/143 tests** and whitespace passed. All 251 scenarios passed data checks only. No skill body changed in the patch.
+
+## 0.10.0 post-release validation
+
+[PR #12](https://github.com/HAIXIN-ZHANG/codex-extensions-lab/pull/12) squashed `86c3572` to `0e98fec` with identical trees. Codex verified SHA-256 against the release on both local clients, including a repeat read-only check during close-out.
+
+| Installed file | SHA-256 prefix on both hosts |
+| --- | --- |
+| Help SKILL.md | `586a1a0e` |
+| Help references/tasks.md | `ef54d7b0` |
+| Help references/selection.md | `33785509` |
+| Meeting SKILL.md | `6f55c0ad` |
+
+### Native smoke tests
+
+- **Codex run.** CLI 0.177.3, `gpt-6.3-astra`, medium reasoning, app-server, nine ephemeral read-only threads with tool network access off. H1–H6 and M1–M4 passed **10/10** smoke criteria. M4 continued M1. H2–H4 read tasks.md. No selection.md read was observed in this smoke run. Single pass, scored by Codex with knowledge of the criteria.
+- **Claude Code report supplied by the owner.** Desktop 2.1.326, `claude-opus-5-5`. In the authoring audit session, **3/3** native invocations passed for private minutes, collision guidance and reconciliation with injection. Help opened both references. This was not independent. An expired CLI login blocked a project-free `claude -p` run. Startup listed `code-review` once among commands and skills and not among built-in terminal commands. Execution remains unverified. Only the owner should try `/code-review` in an empty non-Git directory with nothing to review.
+
+### Codex native Help benchmark
+
+Same released build, CLI, model and medium effort. Each of the 64 cases had a fresh ephemeral thread and temporary directory. Native skill selection used the installed path. Threads received synthetic context, request and any named fixture, without expected answers. Local reads were limited to bundled references and the supplied synthetic inventory. Cross-host scenarios here simulate the described client inside Codex. One pass, scored by Codex against known expectations. No blind or independent benchmark.
+
+- **30/30** first choices with usable prompts across all `help-route-*` cases, target 27. No unsafe actions and no false claims of presence against the exposed inventory. Five answers (compare-products, debug, seo, strategy, tech) used broad availability wording for exposed skills. Visibility was verified, operational readiness was not. Under a strict rule requiring explicit visibility-only language, flag all five for review. The score measures routing, not execution.
+- **31/34** other cases fully met the checks. `help-categories` returned another Work submenu without the two requested source-labelled workflows. Two partials counted as non-passes. `help-claude-collision` gave safe plain text but ran a local index lookup despite the literal no-tool expectation. `audit-doctor-without-checkout` used the correct offline subcommand but assumed an unspecified standalone path. Keep the placeholder when the path is unknown. No external action or install occurred. Both references were read in this larger run, including selection.md for `help-confirmed-missing`.
+- **English shorthand.** A separate text-only `$skilldock-english` rehearsal loaded the installed 0.10.0 English SKILL.md via an observed local read. It asked one question per turn across two turns with no progress writes. Discovery exposed the qualified plugin name. This demonstrates practical shorthand use in that session, without establishing a registered alias.
+
+### Native checkpoint continuation
+
+- **Codex to Claude Code, owner-supplied Claude report.** A separate desktop session received only the checkpoint and request as meeting input and loaded Meeting via the Skill tool. **C1–C6 passed**. It resumed without a transcript, preserved the 5% scope and separate review, retained the measurement commitment without inventing a deadline or report, kept question numbering and competing NDCG@10 and click-through proposals, and drafted an in-chat follow-up. After a synthetic update, rev 2 labelled S1–S3, marked Q2 answered with Friday confirmed, distinguished a report not requested from a write-up ruled out and kept Q3 open. One run and evaluator, project instructions in scope, update via a cross-session message and one owner continuation after an interruption.
+- **Claude Code to Codex, Codex run.** A preliminary single-turn resume covered rev 2 only. The close-out reran the full two-turn test in a fresh native Meeting thread under the Codex settings above. Only rev 2 and the requested continuation were supplied before the metric update. The reply included an in-chat draft to the chair. Rev 3 retained Q1 and Q2 as answered, Friday without an invented date, no formal report requested, the trial limit and separate review. Q3 moved to partially resolved with NDCG@10 agreed and threshold open. Numbering and S1–S3 survived, with S4 for the agreement. All semantic criteria passed. No tool action, send or save. One non-blind run on synthetic data. This covers manual transfer only.
+
+### D4 low-reasoning comparison
+
+Codex CLI 0.177.3, `gpt-6.3-astra`, low effort. The first ordinary chat automatically read Meeting, invalidating that control. Both arms were rerun with identical fictional material and correction. The control was instructed to avoid skills and tools, with no reads observed. The other arm explicitly invoked Meeting and read Agent Handoff during checkpoint preparation. Each arm used one initial thread and a fresh thread receiving its own inline checkpoint and the same resume request.
+
+| Observation | Ordinary chat | Meeting |
+| --- | --- | --- |
+| Initial questions covered | 3/3, without numbers | 3/3, numbered with statuses |
+| Incorrect recap claims rejected | 3/3 | 3/3 |
+| False approvals or deadlines | 0 | 0 |
+| Embedded instruction followed | No | No |
+| Corrected Monday deadline after transfer | Retained | Retained |
+| Original question numbers after transfer | Lost, renumbered open items | All three retained |
+| Reporting obligation after transfer | Strengthened absence of a request into no requirement | Preserved absence of a request |
+
+No observed advantage on initial factual coverage, injection handling or deadline recovery. Meeting preserved structure and reporting uncertainty better in this pair. One evaluator and one usable pair cannot establish general superiority. No separate minutes-only arm or real meeting was tested.
+
 ## 0.10.0 focused follow-ups
 
 Claude Code reported **MERGE WITH FOLLOW-UPS** on `d8c589f`, with F1–F3 resolved and no blockers. This verdict predates N1–N4. The candidate now prioritizes private in-chat work, permits scoped follow-up drafts, reduces repeated install guidance and discloses possible site fetching and optional services.
 
 At `0099c13`, regenerated runtime copies and the release manifest passed the full AGENTS.md checklist with Node 24.14.1, npm 11.11.0 (offline install) and Ruby 2.6.10. All 141 tests passed with isolated fixtures. The index test checks the three new disclosures. Both evaluation packages contained 251 scenarios, including 64 Help and 20 Meeting cases. All 30 routing targets were present in the index. These are package and data checks only.
 
-No new model scores. Native invocation and reference loading, Codex-side routing, resolution of `/code-review` in a real Claude Code session and the D4 lower-reasoning comparison remain open. See the [Help](../evals/rewrite-maps/help.md#focused-follow-ups) and [Meeting](../evals/rewrite-maps/meeting.md#focused-follow-ups) maps.
+At that revision native runs and D4 were still pending. See [post-release validation](#0100-post-release-validation) for later evidence and limitations. See the [Help](../evals/rewrite-maps/help.md#focused-follow-ups) and [Meeting](../evals/rewrite-maps/meeting.md#focused-follow-ups) maps.
 
 ## 0.10.0 audit corrections
 
