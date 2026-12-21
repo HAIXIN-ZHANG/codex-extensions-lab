@@ -5,7 +5,7 @@ This is a proposed direction, not permission to implement, deploy, spend money o
 ## Project decisions · 2026-12-03
 
 - **Buyer research.** Keep [Property Search](../skills/skilldock-property-search/SKILL.md) and the [local observation helper](../perth-property-intelligence/README.md) usable as they are. Run the [AreaScope two-listing trial](https://github.com/HAIXIN-ZHANG/property-tracker/blob/main/docs/TODO.md#current-focus) before extracting anything. The proposed buyer plugin should run independently. If the trial succeeds, reuse one workflow through an optional SkillDock adapter. Check that the same sample inputs produce the same evidence, unknowns and next actions with or without SkillDock. Keep private records outside both repositories.
-- **Writing.** Keep [Polish](../skills/skilldock-polish/SKILL.md) focused on editing supplied prose. [DraftWise AI](https://github.com/HAIXIN-ZHANG/DraftWise-AI) is retired. No replacement service or dependency is planned. The buyer workflow owns its enquiry drafts.
+- **Writing.** Keep [Polish](../skills/skilldock-polish/SKILL.md) focused on editing supplied prose. The original DraftWise writing API is retired. Its [source history](https://github.com/HAIXIN-ZHANG/DraftWise/blob/main/docs/history.md#source-history) is kept in DraftWise. No replacement service or dependency is planned. The buyer workflow owns its enquiry drafts.
 - **Next review.** Compare the manual trial with an ordinary chat. Proceed only if retaining evidence and revisiting a shortlist saves repeated work. No plugin packaging or host integration has been verified for this proposal.
 
 ## Release priorities

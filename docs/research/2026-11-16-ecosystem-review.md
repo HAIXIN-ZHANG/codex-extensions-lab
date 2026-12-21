@@ -20,7 +20,7 @@ All decisions above are independent adaptations of workflow ideas except the alr
 
 ## DraftWise-AI: product lessons, not a service migration
 
-The user's older repository is [HAIXIN-ZHANG/DraftWise-AI](https://github.com/HAIXIN-ZHANG/DraftWise-AI), inspected at `d38d0860f13dd75482f0140695afab0dfb536ae3`. We read README, `src/prompt.ts`, `src/polish-options.ts`, `src/embedded-note.ts`, `src/polish-request.ts` and `test/prompt.test.ts`. We did not run or modify the service.
+The user's older repository was `HAIXIN-ZHANG/DraftWise-AI`, inspected at `d38d0860f13dd75482f0140695afab0dfb536ae3`. That commit is now preserved in DraftWise as [`86d6db53`](https://github.com/HAIXIN-ZHANG/DraftWise/commit/86d6db53fdb55561d144b92014731e5fbd3e72b4), without its deployment files. We read README, `src/prompt.ts`, `src/polish-options.ts`, `src/embedded-note.ts`, `src/polish-request.ts` and `test/prompt.test.ts`. We did not run or modify the service.
 
 It is a Shortcuts-facing writing API, rather than a chat skill. The useful product behaviors carried into Polish are optional natural/professional/concise styles, an explicit final writing note, literal preservation of work references/error text, conservative wording, and tidy grouping of dictated prose. Existing source-language and Australian-English rules remain in force; ambiguous mixed language remains conservative.
 
