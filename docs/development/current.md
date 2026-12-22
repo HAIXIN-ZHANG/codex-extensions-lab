@@ -1,5 +1,9 @@
 # Current development status
 
+## SkillDock 0.10.2 license notice
+
+Branch `codex/skilldock-0.10.2` from `8497c44`. The three original-work license notices now name Jason (Haixin) Zhang, matching the README. The MIT terms and skill instructions are unchanged. Installed artifacts carry the notice, so the suite, both plugins, the marketplace and the release manifest advance together. Installed copies will report an update. No installed copy was changed.
+
 ## SkillDock 0.10.1 candidate
 
 Active branch `codex/skilldock-0.10.1` from `0e98fec`. Review `git diff 0e98fec..HEAD` in an isolated worktree. Keep Job Search separate. Owner review and merge are pending. Do not publish directly to main.
