@@ -4,6 +4,8 @@ Build portable, focused workflows for the user's actual tasks. Read the relevant
 
 For cross-agent project work, read [current development status](docs/development/current.md) and compare it with the actual branch, commit and working tree.
 
+Use [REVIEW.md](REVIEW.md) to review changed skills, package boundaries and release evidence.
+
 ## Cross-machine work
 
 - `current.md` is the only handoff record. It names the active branch. Start a session with `git fetch` and `git pull` on that branch. End it by updating `current.md`, running the checks and pushing.

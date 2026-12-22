@@ -452,3 +452,11 @@ This records the initial v0.1 run. The [v0.1.1 review](reviews/2026-11-16-v01-re
 This earlier run used Node.js 24 runtime TypeScript support and the built-in test runner. It predated compiler checking and did not perform full upstream JSON/YAML schema validation. Skill behavior still needs real usage feedback. We did not run live job/property searches, perform customer research or claim teaching effectiveness from static checks. Source links in the resource guide are starting points; availability is checked when a lesson uses them.
 
 No paid API calls, microphone collection, cloud deployment, cross-device automatic sync or sign-out/sign-in account migration was tested. Plugin marketplace/package format is provided for compatible clients; successful local installation does not prove mobile or cloud support. Manual exports/imports, not automatic sync, are the implemented portability mechanism.
+
+## Help routing and design evidence candidate
+
+Baseline `6055bcf` and the candidate passed all 143 Node tests. The candidate also passed runtime sync, type checking, repository metadata and manifest checks, and YAML parsing. The repository checker validated 259 scenario records as data.
+
+Two source-guided baseline samples were tried. Help could not use a selected private route under the baseline rules. Technical Design already distinguished the local sequential test from pending staging and restart checks in its sample. This sample does not establish that the evidence format improves accuracy.
+
+In the candidate, Codex subagents applying the final skill sources met the reviewed expectations in eight synthetic cases (six Help, two Technical Design). Cases were isolated by fixture directory but several were evaluated in one agent turn. The Help trace used synthetic profile reads, including one missing path. This was a smoke run with session visibility supplied as fixture context, not a native skill-discovery run, Claude Code parity check, or human review. Real profile contents and raw model replies are excluded.

@@ -120,4 +120,4 @@ GitHub Actions runs a single Ubuntu job with Node.js 24 on pushes to `main`, pul
 
 ## Contributing and license
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md). MIT licensed. See [LICENSE](LICENSE) and [licensing and attribution](docs/licensing.md). See the [upstream attribution](skills/skilldock-prompt-rewrite/UPSTREAM.md) for Prompt Rewrite.
+See [CONTRIBUTING.md](CONTRIBUTING.md), [AGENTS.md](AGENTS.md) and the [review standard](REVIEW.md). MIT licensed. See [LICENSE](LICENSE) and [licensing and attribution](docs/licensing.md). See the [upstream attribution](skills/skilldock-prompt-rewrite/UPSTREAM.md) for Prompt Rewrite.

@@ -8,7 +8,7 @@ Help, Meeting, Learning, English, Job Search and Property Search use a short men
 
 ## Help discovery and meeting continuity
 
-The [task index](../skills/skilldock-help/references/tasks.md) is generated during runtime sync from native entries, the pinned third-party selection and [bilingual task labels](../integrations/tasks.txt). It ships with Help. A bare menu needs no catalogue scan. Recommendations are model-guided. The reference carries task, source and known limits without upstream instructions or local installation history. The offline doctor covers SkillDock only.
+The [task index](../skills/skilldock-help/references/tasks.md) is generated during runtime sync from native entries, the pinned third-party selection and [bilingual task labels](../integrations/tasks.txt). It ships with Help. A bare menu needs no catalogue scan. Recommendations are model-guided. The reference carries task, source and known limits without upstream instructions or local installation history. The offline doctor covers SkillDock only. Help can consult an explicitly selected, scope-matched local routing profile. Profiles supply routing preferences and known requirements. Session evidence and the normal privacy rules still determine what Help can recommend and cite.
 
 [Meeting](meetings.md) uses the selected brief and notes as evidence. Numbered questions join the two stages. The user selects what continues into an existing workflow, with minimal context or copyable text when direct invocation is unavailable. The optional private checkpoint uses Agent Handoff. No new service, store, hook or automatic dispatch is required.
 

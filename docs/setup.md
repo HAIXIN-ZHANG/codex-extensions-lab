@@ -65,6 +65,8 @@ A different computer, operating-system user, isolated environment or cloud execu
 
 Polish, PR Comms and Work Messages can read `extension-profiles/writing.md` under the selected SkillDock data root. Use the [blank writing profile](examples/writing-style-profile.md) for preferred spelling, format and examples. The message-writing guide documents the local formatter and validation commands. Source updates preserve that profile.
 
+Help can read an explicitly selected private route table for a named workplace or project. Start with the [blank Help routing profile](examples/help-routing-profile.md). The profile stays under the selected data root and is separate from skill installation and provider access.
+
 ## Agent handoff
 
 [Agent Handoff](../skills/skilldock-agent-handoff/SKILL.md) defaults to a copyable inline checkpoint. It can also save to a selected private or project record and resume an exact checkpoint on request. It supports coding, research, writing, planning and other work, with one AI across chats or different AI agents. It requires no new Git repository or runtime service.

@@ -1,5 +1,11 @@
 # Current development status
 
+## SkillDock 0.11.0 candidate
+
+Branch `codex/skilldock-workflow-routing` from `6055bcf` (0.10.2). Help accepts an explicitly selected private route for a named scope. Technical Design records verification scope for consequential claims. Eight synthetic cases cover routing decisions, profile access boundaries and evidence reporting. See [validation](../validation.md#help-routing-and-design-evidence-candidate). The suite version and generated manifests advance to 0.11.0 so managed installations can detect the changed skills after merge. The branch is for review before publication.
+
+The same candidate adds [review criteria](../../REVIEW.md), documents the [runtime package boundary](../cross-agent.md#package-boundary), and checks generated plugin root entries for both clients. The existing 143-test suite and repository checks passed with the expanded package assertion.
+
 ## SkillDock 0.10.2 license notice
 
 Branch `codex/skilldock-0.10.2` from `8497c44`. The three original-work license notices now name Jason (Haixin) Zhang, matching the README. The MIT terms and skill instructions are unchanged. Installed artifacts carry the notice, so the suite, both plugins, the marketplace and the release manifest advance together. Installed copies will report an update. No installed copy was changed.

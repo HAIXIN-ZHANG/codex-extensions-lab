@@ -32,6 +32,11 @@ Specify relevant API/tool contracts, errors, retries, security, sensitive data a
 
 Address relevant performance, accessibility, reliability, observability and maintainability; label observed data, proposed targets and cost assumptions. Verify changeable API and pricing facts only with authorized primary sources, otherwise mark unverified.
 
+For consequential requirements, record **claim or requirement ID → verification method → evidence and scope → status and remaining gap**. Preserve existing IDs and cite the source or test when available.
+
+- Distinguish planned checks, failed checks, and behavior verified in a named environment. Mark the unchecked conditions explicitly. A local sequential check leaves concurrency, restart and production outcomes unverified.
+- Use one inline evidence note for a small design and a compact table for several claims. Carry material gaps into the acceptance and verification handoff.
+
 For model behavior, apply the [AI systems guide](references/ai-systems.md). Cover safe fallback, unknown outcomes, retries, evaluation and observability. Example: a ticket draft requires authenticated permission and exact user approval before apply. On timeout, look up the idempotency key before retrying. Provider, latency and cost are open until checked.
 
 Example: for one local user storing settings, compare an atomic JSON file with a local database and choose based on complexity and concurrent access. No distributed service by default.
