@@ -74,6 +74,17 @@ Claude setup uses its native marketplace (the repository or generated `claude/` 
 
 For development validation, use `claude plugin validate /absolute/plugin/root` when the CLI is available. The installed Claude Code 2.1.193 CLI was used for read-only validation of generated English/Updates packages and the native marketplace. This validates packaging, not actual discovery, hook execution or model behavior. Confirm both clients' skill listing and exact invocation before use: Codex uses `$skill-name`; Claude standalone skills use `/skill-name`, and plugin skills use the actual plugin namespace, such as `/skilldock-english:skilldock-english`.
 
+### Package boundary
+
+| Area | Canonical location and purpose |
+| --- | --- |
+| Editable skills and plugin metadata | `skills/`, `plugins/` and the host marketplace manifests. Source-only material such as public English learning records lives alongside its owner. |
+| Shared runtime and maintainer tools | `runtime/`, `scripts/`, `tests/`, `evals/` and `docs/`. Package generation copies required runtime dependencies into the skill. Committed snapshots support direct source installs and are checked against the canonical runtime. |
+| Generated standalone plugin packages | A new output directory passed to `build-plugins.ts`. It contains host catalogues and each plugin's skills, manifests, license and any declared hooks. Building a distributable does not install it. |
+| Local data and unrelated projects | Keep profiles, progress, receipts, caches, backups, and other repositories outside plugin roots. Any future hosted service should have a separately owned source and deployment path. |
+
+The cross-agent package test checks the root entries for each generated plugin and runs a bundled helper from outside the repository. For release review, inspect affected skill contents and imports too. A source marketplace checkout and a generated distribution have different contents.
+
 ## Updates and release integrity
 
 The update engine contains release retrieval, planning, cache, hash validation and baseline checks. The CLI selects host/data/destination; the adapter formats host-facing notices. Legacy `updates.ts` is retained as a wrapper. New hook commands pass `--host codex` or `--host claude` explicitly.

@@ -77,6 +77,9 @@ test('generated plugins are self-contained and execute helpers away from the rep
      const plugin=join(out,host,'plugins',name),m=JSON.parse(await readFile(join(plugin,'.claude-plugin/plugin.json'),'utf8'));
      assert.equal(m.name,name);assert.equal(m.version,JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8')).version);
      assert.deepEqual(await duplicateSkills([join(plugin,'skills')]),[]);
+     const runtimeEntries = ['.claude-plugin', 'LICENSE', 'plugin.json', 'skills'];
+     if (name === 'skilldock-updates') runtimeEntries.push('hooks');
+     assert.deepEqual((await readdir(plugin)).sort(), runtimeEntries.sort(), name + ' runtime package entries');
    }
    const plugin=join(out,host,'plugins/skilldock-english'),script=join(plugin,'skills/skilldock-english/scripts/learning.ts');
    const result=JSON.parse(execFileSync(process.execPath,[script,'status'],{cwd:root,env:{...process.env,SKILLDOCK_HOME:join(root,'private'),ENGLISH_LEARNING_HOME:''},encoding:'utf8'}));
