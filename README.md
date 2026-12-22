@@ -2,7 +2,7 @@
 
 An independent, open-source extension library with shared Agent Skills and local plugin packaging for Codex and Claude Code. Every public skill uses the `skilldock-` namespace and a `SkillDock · Purpose` display name. Not affiliated with or endorsed by OpenAI or Anthropic. The GitHub repository URL remains `HAIXIN-ZHANG/codex-extensions-lab`.
 
-Maintained by [Haixin Zhang](https://github.com/HAIXIN-ZHANG) under the name **Jar & Prince Explore the World**.
+Maintained by [Jason (Haixin) Zhang](https://github.com/HAIXIN-ZHANG) under the name **Jar & Prince Explore the World**.
 
 ## Try your first skill
 
