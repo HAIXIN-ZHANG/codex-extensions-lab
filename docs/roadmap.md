@@ -1,16 +1,16 @@
 # Roadmap
 
-This is a proposed direction, not permission to implement, deploy, spend money or create schedules. Prioritize recurring user friction over adding a large catalog. No dates or delivery commitments are implied.
+These are proposals without dates or delivery commitments. Recurring user friction takes priority over a larger catalogue. The [README](../README.md) describes what is available now.
 
 ## Project decisions · 2026-12-03
 
-- **Buyer research.** Keep [Property Search](../skills/skilldock-property-search/SKILL.md) and the [local observation helper](../perth-property-intelligence/README.md) usable as they are. Run the [AreaScope two-listing trial](https://github.com/HAIXIN-ZHANG/property-tracker/blob/main/docs/TODO.md#current-focus) before extracting anything. The proposed buyer plugin should run independently. If the trial succeeds, reuse one workflow through an optional SkillDock adapter. Check that the same sample inputs produce the same evidence, unknowns and next actions with or without SkillDock. Keep private records outside both repositories.
+- **Buyer research.** Keep [Property Search](../skills/skilldock-property-search/SKILL.md) and the [local observation helper](../perth-property-intelligence/README.md) usable as they are. Run the [AreaScope two-listing trial](https://github.com/HAIXIN-ZHANG/areascope/blob/main/docs/archive/TODO.md#two-listing-trial) before extracting anything. The proposed buyer plugin should run independently. If the trial succeeds, reuse one workflow through an optional SkillDock adapter. Check that the same sample inputs produce the same evidence, unknowns and next actions with or without SkillDock. Keep private records outside both repositories.
 - **Writing.** Keep [Polish](../skills/skilldock-polish/SKILL.md) focused on editing supplied prose. The original DraftWise writing API is retired. Its [source history](https://github.com/HAIXIN-ZHANG/DraftWise/blob/main/docs/history.md#source-history) is kept in DraftWise. No replacement service or dependency is planned. The buyer workflow owns its enquiry drafts.
 - **Next review.** Compare the manual trial with an ordinary chat. Proceed only if retaining evidence and revisiting a shortlist saves repeated work. No plugin packaging or host integration has been verified for this proposal.
 
 ## Release priorities
 
-SkillDock remains personal tooling in one repository. The 0.9.0 release added recovery, scoped installation checks, explicit draft and sync actions and observable study progress. The 0.10.0 release added task discovery and Meeting without expanding storage. The 0.10.1 candidate fixes the false Claude cache mismatch from process-marker directories. Verify the installed fix after release. Second-machine upgrades, notice delivery and private Hub sync remain open. Release checks and open verification are recorded in the [development handoff](development/current.md).
+The 0.9.0 release added recovery, scoped installation checks, explicit draft and sync actions and observable study progress. The 0.10.0 release added task discovery and Meeting without expanding storage. The 0.10.1 candidate fixes the false Claude cache mismatch from process-marker directories. Verify the installed fix after release. Second-machine upgrades, notice delivery and private Hub sync remain open. Release checks and open verification are recorded in the [development handoff](development/current.md).
 
 The [product requirements](PRD-SkillDock.md) describe the 0.3 experience update and the Career and Property continuity milestones through 0.5. Current support includes a private Career summary and selected Property observations. Evaluate repeated refreshes, larger archives and device-specific access before expanding the data models. Shared tooling follows demonstrated reuse.
 

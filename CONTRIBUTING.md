@@ -1,7 +1,16 @@
 # Contributing
 
-Propose a concrete use case before adding an extension. Keep each skill or plugin independently understandable and document what it does, when to use it, prerequisites, installation, examples, and limitations.
+## Propose a change
 
-Test changes in an appropriate Codex environment and report what was verified. Do not include secrets or copy third-party material without the right to redistribute it. New contributions are provided under the repository’s MIT license unless explicitly agreed otherwise. Retain the applicable [licenses and attribution](docs/licensing.md).
+Open an issue with a concrete use case before adding a skill or plugin. Each one should be understandable by itself. Document what it does, when to use it, its prerequisites, how to install it, examples and limitations.
 
-Use [REVIEW.md](REVIEW.md) for merge criteria and [AGENTS.md](AGENTS.md) for the canonical English skill location, install/update boundaries and check commands. Update the catalog, relevant docs and [behavioral scenarios](evals/README.md) when behavior changes. Separate prepared scenarios from actual model runs, and proposed integrations from implemented functionality. Source adaptations need retained license/provenance; linking a research reference is not source reuse.
+## Make a change
+
+- Follow [AGENTS.md](AGENTS.md) for the location of each skill, the install and update boundaries, and the check commands.
+- Update the catalogue, the relevant documents and the [behavioural scenarios](evals/README.md) when behaviour changes.
+- Test the change in Codex or Claude Code and say in the pull request what you verified and what you did not. A prepared scenario is not a model run.
+- [REVIEW.md](REVIEW.md) sets the criteria for merging.
+
+## Licensing
+
+Contributions are provided under the repository's [MIT License](LICENSE) unless agreed otherwise. Do not include secrets, or third-party material that you have no right to redistribute. Keep the [licences and attribution](docs/licensing.md) of any source you adapt.
