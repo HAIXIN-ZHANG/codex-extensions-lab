@@ -1,7 +1,19 @@
-# Security reports and private data
+# Security and private data
 
-Do not include credentials, job application records, private research, private learning archives, voice samples or personal profiles in public issues or this repository. The owner's explicitly published [English learning notes](plugins/skilldock-english/learning-records/README.md) are a separate, curated collection; their publication does not authorize copying private archives or another person's information. If a problem could expose data, use GitHub private vulnerability reporting when enabled; otherwise contact the repository owner through a verified private channel. This project does not promise a response SLA.
+## Reporting a problem
 
-Local helpers run with the user's filesystem permissions. Review skill updates before use, keep backups of private records, and grant only the access needed for the current task. Browser, account and cloud integrations retain their own permissions. Exported HTML and JSON contain personal study data even when they work offline.
+If a problem could expose data, use GitHub's private vulnerability reporting when the repository's **Security** tab offers it. Otherwise, contact the [repository owner](https://github.com/HAIXIN-ZHANG) through a private method listed on their profile. There is no guaranteed response time.
 
-Job Search must not embed a real user's salary history, compensation targets, contact details or private application data in public prompts, fixtures or reports. Optional compensation preferences come from private configuration or the current request. Public discoverability is not consent to aggregate or republish personal information. The skill's instructions are behavioral safeguards, not access control or a guarantee against every model disclosure. A current-tree check does not establish that Git history, forks, caches or crawler copies contain no historical disclosure.
+Do not include credentials, job application records, private research, learning archives, voice samples or personal profiles in public issues or pull requests.
+
+## What the skills can access
+
+- Local helpers run with your file system permissions. Review an update before using it, back up private records and grant only the access the current task needs.
+- Browser, account and cloud integrations keep their own permissions.
+- Exported HTML and JSON files contain personal study data, even when they work offline.
+- Instructions in a skill guide the model. They are not access control, and cannot guarantee that a model never discloses something.
+
+## Rules for contributions
+
+- Job Search prompts, fixtures and reports must not contain a real person's salary history, pay targets, contact details or application data. Optional pay preferences come from private configuration or the current request.
+- The [English learning notes](plugins/skilldock-english/learning-records/README.md) in this repository are published deliberately. This does not extend to private archives or another person's information.
